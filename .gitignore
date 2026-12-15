@@ -17,10 +17,13 @@ auth.json
 
 # Data lokal dan berkas sementara
 /storage/*.key
-/storage/app/private/
+/storage/app/private/*
+!/storage/app/private/.gitignore
 /storage/app/backups/
-/storage/framework/cache/data/
-/storage/framework/sessions/
+/storage/framework/cache/data/*
+!/storage/framework/cache/data/.gitignore
+/storage/framework/sessions/*
+!/storage/framework/sessions/.gitignore
 /storage/framework/views/*.php
 /storage/logs/*.log
 /database/*.sqlite*
@@ -30,3 +33,18 @@ npm-debug.log*
 yarn-error.log*
 .DS_Store
 Thumbs.db
+
+# Pengecualian tambahan dari fondasi NusaCore
+__pycache__/
+*.pyc
+*.log
+*.zip
+.idea/
+.vscode/
+/public/fonts-manifest.dev.json
+/storage/pail/
+/storage/inertia-devtools/
+/.phpactor.json
+/_ide_helper.php
+/Homestead.json
+/Homestead.yaml

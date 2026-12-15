@@ -2,7 +2,7 @@
 
 **Status:** ACUAN AKHIR MVP — PAKET KERJA CODEX YANG DIPERLUAS  
 **Tanggal:** 15 Desember 2026  
-**Fondasi:** Salinan kode sumber NusaCore dengan SHA-256 `ed7e8482f7f3e7704351896212bbdf02755d0935d0e4b458de6088e75288029c`
+**Fondasi aktual:** NusaCore commit `5a0f6f20de673be60403d39ae0a3000bebe52329`; hash ZIP pada catatan lama adalah acuan historis.
 
 Paket ini adalah hasil penyesuaian cetak biru lama terhadap keputusan MVP terbaru. MVP adalah versi awal produk dengan fitur utama. NusaNet Cloud akan menjadi aplikasi penagihan internet RT/RW Net dengan operasi jaringan MikroTik yang terbatas.
 
@@ -41,3 +41,9 @@ Cetak biru ringkas v1.1 hanya sedikit file karena dibuat sebagai **dokumen keput
 - NusaCore diwarisi, bukan dibangun ulang.
 
 Lihat `docs/migration/MIGRATION_REPORT.md` untuk perbandingan rinci dan `docs/migration/LEGACY_FILE_DISPOSITION.csv` untuk status seluruh file lama.
+
+## Kode sumber NusaCore
+
+Kode aplikasi dan pengujian telah disalin dari repositori NusaCore tanpa membawa konfigurasi rahasia atau data lokal sumber. Repository tujuan `AnggonoUtomo/nayanikanet` berstatus **private**. Dokumen pengendali proyek ini tetap menjadi acuan utama; `docsNusacore` menyimpan referensi fondasi dan hasil historis sumber.
+
+Lihat [kondisi awal sumber](docs/foundation/NUSACORE_SYNC_BASELINE.md) dan [panduan lingkungan workspace](docs/foundation/NUSANET_LOCAL_SETUP.md). Penyalinan belum berarti seluruh VS-001 selesai atau aplikasi siap digunakan dengan basis data.

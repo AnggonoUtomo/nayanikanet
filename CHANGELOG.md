@@ -1,5 +1,13 @@
 # Riwayat Perubahan
 
+## Penyalinan NusaCore — 15 Desember 2026 — NUSACORE-DELTA
+
+- Menyalin kode aktual NusaCore commit `5a0f6f2` beserta pengujian dan dokumentasi fondasi ke workspace tujuan; sumber terverifikasi utuh.
+- Memisahkan konfigurasi aplikasi, APP_KEY, nama basis data/pengujian, cookie, prefix, dan port SSR/Vite dari NusaCore.
+- Mempertahankan Git/cetak biru tujuan dan file pengunci sumber; memasang dependensi terkunci serta memverifikasi TypeScript, build klien/SSR, bootstrap rute, dan 38 pengujian komponen.
+- Memperbarui asal sumber, panduan lokal, bukti integritas dan status. Basis data, akun awal, pengujian fitur PostgreSQL, penerimaan browser serta runtime SSR masih pekerjaan penerimaan penuh VS-001.
+- Mengonfirmasi repository tujuan private; tidak ada perubahan visibility atau push baru.
+
 ## Persiapan Git — 15 Desember 2026
 
 - Menyiapkan commit awal paket dokumentasi dan push ke `origin/main` atas instruksi pengguna.

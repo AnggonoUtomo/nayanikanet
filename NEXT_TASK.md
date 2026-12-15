@@ -1,11 +1,17 @@
 # Tugas Berikutnya — TASK-NN-001 / VS-001
 
 **Judul:** Sinkronisasi NusaCore dan verifikasi kondisi awal  
-**Status:** menunggu PLAN final dan APPROVAL eksplisit.
+**Status:** penyalinan sumber selesai melalui TASK-NN-IMPORT-001; penerimaan penuh menunggu PLAN final dan APPROVAL eksplisit.
 
 ## Tujuan
 
 Menetapkan commit dasar NusaCore yang dapat dihasilkan ulang dengan kondisi yang sama, memulihkan kode sumber pengujian, menyelaraskan metadata skema dan dokumentasi aktivasi email, lalu memperoleh hasil pengujian, build, dan perenderan sisi server (SSR) untuk kondisi awal sebelum membuat tabel tenant.
+
+## Hasil yang sudah tersedia
+
+Sumber aktual commit `5a0f6f20de673be60403d39ae0a3000bebe52329`, folder pengujian, dan metadata skema 15 sudah tersedia. Penyalinan serta konfigurasi dasar tujuan selesai tanpa mengubah sumber. Dependensi terkunci, TypeScript, build klien/SSR, bootstrap rute, dan 38 pengujian komponen sudah lulus. Bukti ada pada [REPORT penyalinan](tasks/plans/TASK-NN-IMPORT-001/REPORT.md); jangan mengulang pemeriksaan yang tetap sah tanpa perubahan terkait.
+
+Sisa penerimaan mencakup basis data PostgreSQL dan role khusus tujuan, basis data pengujian terpisah, migrasi/pengisi data/akun awal, pengujian fitur PHP, uji layanan SSR, serta penerimaan aplikasi di browser. Jangan memakai basis data, kredensial, atau layanan NusaCore. Panduan konfigurasi ada di [NUSANET_LOCAL_SETUP.md](docs/foundation/NUSANET_LOCAL_SETUP.md).
 
 ## Kumpulan referensi tugas
 

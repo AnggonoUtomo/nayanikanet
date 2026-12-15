@@ -1,0 +1,64 @@
+# PLAN — Manajemen Pengguna
+
+Task ID: TASK-013
+Vertical Slice: VS-009
+Status: APPROVED; revisi 3 Web dan API sesuai persetujuan A04
+Versi: 3, 10 Desember 2026 (Asia/Jakarta). Bagian versi 1/2 dipertahankan sebagai riwayat cakupan; keputusan revisi 3 di bawah berlaku untuk API.
+
+## Persetujuan dan acuan
+
+Instruksi “commit push lalu lanjut task berikutnya.” mengizinkan pengiriman TASK-012 (selesai melalui 6ac04b1/03e5021) lalu TASK-013 sesuai NEXT_TASK. Tepat satu VS aktif. BR-012/018/025/028–040/094/095, NFR-001–009/011–015; CT-003/004/005/017/019/020/022/025, ADR-001–004/007–009/012/014–019/021–023/026, A02/A03. API hanya operasi VS-009 pada matriks: daftar/buat/detail/ubah pengguna dan ubah profil sendiri. Empat kemampuan tambahan diusulkan dalam [A04](../../../blueprint/amendments/AMENDMENT-A04-DRAFT.md), belum diimplementasikan sebelum pengguna menyetujui perubahan kontrak token beku.
+
+## Hasil Web dan aturan bisnis
+
+1. Tabel system.users memakai NusaDataTable/FilterToolbar/Pagination, konfigurasi bertipe, kueri server dengan kolom/urut/penyaring daftar izin, pencarian literal nama/surel, status aktif/nonaktif/terhapus dan tampilan pribadi/default. Perluas pendaftaran tabel/tampilan/ekspor secara tegas; jangan mengubah perilaku tabel notifikasi. CSV privat/antrean/batas/izin/pengunduhan sama dengan fondasi; izin system.users.export khusus.
+2. Buat/detail/ubah pengguna dengan panel/halaman sesuai konteks, validasi Indonesia, fokus, draf nonrahasia dan konfirmasi tindakan. Nama/surel/status/versi perubahan saja dapat diubah; pembuatan memerlukan kata sandi kuat 12–72 karakter. Kata sandi tidak disimpan dalam history/remember atau laporan/log, dan tidak dapat diubah lewat formulir ubah pengguna. Peran/izin tidak dapat diisi massal atau ditugaskan di sini; VS-010 terpisah.
+3. Hapus sementara/pulihkan melalui Web saja dengan konfirmasi, bukan penghapusan permanen. Lindungi pengguna sendiri dari penonaktifan/penghapusan dan super-admin aktif terakhir. Kunci peran super-admin dan baris target dalam transaksi yang urutannya tetap untuk menahan perubahan serentak; perubahan peran VS-010 harus mengikuti kunci yang sama kelak. Surel tetap unik termasuk akun terhapus. Formulir ubah memakai sidik keadaan/version untuk mendeteksi perubahan serentak; konflik meminta muat ulang, tidak diam-diam menimpa data.
+4. Tindakan massal khusus Web: nonaktifkan pilihan maksimal 100, pemeriksaan izin khusus system.users.bulk_update DAN update/per baris, transaksi tiap unsur, hasil success/unchanged/failed, pertahankan pilihan gagal/audit/sorotan. Tidak menyediakan aksi massal destruktif atau API massal.
+5. Avatar pengguna menjadi konsumen Core/Media: model HasMedia, koleksi privat, Policy viewMedia/updateMedia, gambar JPEG/PNG/WebP <=2 MiB/4096 piksel, attach/replace/remove melalui layanan yang ada dan URL Web terautentikasi terkait pengguna/media. Tidak mengekspos URL cakram atau API media generik. Media hanya dikelola untuk pemilik aktif sesuai fondasi; avatar saat buat oleh admin memerlukan hak ubah media/users.update selain create. API JSON tidak mengunggah avatar. Kolom avatar_path lama bukan masukan bebas.
+6. Profil sendiri Web dapat mengubah nama/surel/avatar dengan aturan keunikan dan versi yang sama; tidak dapat mengubah status/peran/izin/kata sandi. Perubahan surel mengosongkan email_verified_at. Avatar muncul pada profil/bilah atas/tabel; metadata API tidak memberi jalur privat Web tanpa sesi. Penggantian/rollback mempertahankan keselamatan berkas Core/Media.
+7. Semua mutasi memakai aksi/kueri aplikasi bersama, Policy/Gate dan audit selisih aman tanpa password/rahasia/filepath. Audit pengguna dicatat oleh aktor asli/efektif yang saat ini sama; tidak mengaktifkan impersonasi. Linimasa mengenali kejadian baru yang aman. Pengguna nonaktif/terhapus tidak dapat melanjutkan Web/Bearer pada permintaan berikutnya.
+8. Izin kode system.users.view/create/update/delete/restore/export/bulk_update didaftarkan melalui manifest/seeder idempoten untuk super-admin. Pengisi demo lokal terpisah memberi izin pada demo yang diverifikasi dan menambahkan contoh akun dengan domain .test/nama wajar tanpa peran admin; tidak mereset akun/kredensial/preferensi/log lama. Kata sandi contoh acak privat; akun contoh nonaktif sebagai bawaan dan tidak dimaksudkan untuk login. Jangan mengubah status/peran admin demo lama menjadi super-admin.
+9. Navigasi/palet/penjaga mengikuti izin; N buat, E pada detail yang dapat diubah, G→U daftar pengguna. Panduan bergambar bagi ruang kerja baru dan profil tulis, pesan/formulir/sorotan/responsif/tema mengikuti fondasi. Tidak menambah komponen ke-16.
+
+## API setelah keputusan A04
+
+Jika disetujui, kemampuan profile:write/users:read/create/update dipilih tegas pada token baru; token lama tidak berubah. API Bearer dan Policy terkini bersama, ULID, paginasi/penyaring daftar izin, status 201/200/401/403/404/409/422/429 aman, tidak mengembalikan hash/remember/rawroles/permissions. Tidak ada API delete/restore/bulk/avatar. OpenAPI dan kontrak implementasi diperinci sebelum implementasi jalur ini. Tanpa persetujuan A04, pekerjaan Web tetap berjalan dan bagian API dicatat tertunda, bukan diam-diam menggunakan kemampuan lama untuk kewenangan baru.
+
+## Berkas, migrasi dan batas
+
+UserManagement model/Policies/Providers/Routes/Http/{Web,Api}/Application/Domain; manifest/seeder izin/demo; Core/Tables registri/dispatch pemilik/ekspor, tabel pengguna; Identity profil baca/kemampuan hanya bagian yang disetujui, ShellState/UiAuthorization/share avatar; komponen/halaman pengguna/profil/tipe/panduan/ikon/CSS; tes dan dokumentasi. Tidak ada migrasi karena users/media/tabel tampilan sudah tersedia; jangan mengubah kontrak basis data beku tanpa alasan/amendemen. Tidak ada dependensi baru, Wayfinder/Boost, REST internal, pengelolaan peran, 2FA/reset kata sandi, impersonasi atau VS lain. Jangan reset DB/APP_KEY/kredensial/log, migrate:fresh atau mengulang rotasi demo. Hasil TASK-012 yang telah terkirim dipertahankan. Commit/push hasil TASK-013 belum diizinkan otomatis.
+
+## Risiko dan bukti terarah
+
+Tes merah Policy/mutasi/eskalasi atribut dan admin terakhir sebelum kode; pengujian transaksional untuk validasi/keunikan/versi/aktif-terhapus/softdelete-restore/bulk parsial/audit, akses peran campuran, avatar ilegal/pemilik/rollback/privasi, tabel/tampilan/CSV dan API bila disetujui. Uji kunci/transaksi admin terakhir dengan pemeriksaan terarah; jangan mengklaim p95/semua beban produksi. Seeder dua kali dengan hash data lama; data sementara browser harus ditandai, audit dipertahankan dan tidak menghapus data lain. TypeScript/build SSR/Pint/Node SSR/form-state serta browser nyata alur CRUD/restore/profil/avatar/izin/pintasan/draf/tema/320 piksel/konsol/hidrasi. Pertahankan tes lama yang sumbernya tetap; ulang hanya regresi komponen bersama yang berubah. Verifikasi SSR hanya 13715 sesudah memeriksa pemilik, jangan menyentuh 13714. REPORT/check-report/status/serah terima/indeks tugas diperbarui sampai selesai.
+
+## Revisi 2 — Popup dan pengolahan gambar bersama
+
+Disetujui melalui instruksi nyata pengguna berikut (menggantikan pilihan tampilan panel pengguna pada versi 1):
+
+> bro, tambah, lihat dan edit jadikan popup bukan sheet. kemudian upload avatar tambahkan image crop, review dan gambar yang dikompres saat simpan (implementasikan juga hal itu jika ada mosul yang memiliki upload gambar).
+
+Tetap TASK-013/VS-009, bukan VS baru. Terapkan dialog popup tengah untuk tambah/lihat/edit pengguna serta edit profil. Pertahankan komponen NusaFormSheet dengan varian dialog aditif (15 komponen tetap); detail dari tabel terbuka di popup, URL detail langsung tetap bekerja dengan tabel sebagai latar. Fokus/penutupan/draf/validasi/status/izin/privasi tetap mengikuti fondasi. Tidak membuat REST internal atau mengubah aturan CRUD.
+
+Unggahan gambar memakai bagian formulir bersama ImageUploadField: pemilihan JPEG/PNG/WebP, crop persegi dengan pembesaran/posisi melalui pointer atau papan ketik, pratinjau potongan langsung dan pratinjau avatar. Satu tombol Simpan memotong gambar ke PNG sementara maksimal 512 piksel tanpa pembesaran, lalu mengirim multipart ke aksi yang ada. Tidak menyimpan berkas/URL blob dalam history/draf; URL blob dan proses asinkron dibersihkan saat ganti gambar/tutup/logout. Berkas terlalu besar/rusak/tidak didukung menampilkan pesan Indonesia. Tidak menambah paket.
+
+Server Core/Media memvalidasi sumber asli terlebih dahulu, lalu selalu menyandikan ulang unggahan baru/pengganti menjadi WebP kualitas 80 maksimal 512 piksel tanpa pembesaran dan mempertahankan transparansi. Layanan bersama menerapkan ini kepada seluruh konsumen gambar, termasuk avatar pengguna dan profil yang saat ini merupakan satu-satunya unggahan gambar aplikasi. Berkas sumber/metadata tidak menjadi arsip media; avatar lama tidak dikonversi massal. Pembersihan berkas sementara melalui finally; validasi, Policy, cakram privat, kompensasi/rollback/penggantian tetap. Format metadata hasil dapat menjadi image/webp sesuai amendemen A05 yang disetujui melalui permintaan ini. Sumber <512 tidak diperbesar; ukuran byte tidak dijanjikan selalu lebih kecil untuk gambar sangat kecil/sederhana.
+
+Berkas: komponen formulir/CSS, Support/ImageUpload, ImageUploadField, UserEditor/Index/Show/detail popup, controller detail, layanan optimizer Core/Media, panduan/dokumentasi dan tes. Tanpa migrasi/dependensi/seed/rotasi/password/reset/pembersihan data lama/commit/push. API/A04 tetap menunggu keputusan terpisah.
+
+Bukti terarah: tes merah pemrosesan gambar dan rute popup sebelum kode, kemudian tes kompresi/dimensi/transparansi/masukan tidak sah/rollback/temp-file, regresi Core/Media yang sumbernya terdampak; Node perhitungan crop dan formulir varian; TypeScript/build SSR. Browser nyata popup tambah/lihat/edit/profile, crop/preview/simpan/download MIME-dimensi, fokus/Escape/draf, gambar gagal, 320 piksel/tema/konsol/SSR. Gunakan pengguna perlengkapan nonaktif yang ada bila aman (aktifkan sementara hanya perlengkapan milik pengujian dan kembalikan statusnya), jangan mengubah data pengguna lain. Perbarui bukti/dokumen akhir; VS tetap PARTIAL selama API belum diselesaikan.
+
+## Revisi 3 — API dan A04 disetujui
+
+Status: APPROVED, 10 Desember 2026. Jawaban “ok, setuju. lanjutkan pekerjaanmu” secara langsung mengesahkan pertanyaan A04. Revisi ini mengakhiri penundaan API pada catatan versi 1/2; cakupan Web yang telah dikirim tetap berlaku.
+
+Pemetaan: VS-009; BR-019/020/028–040, CT-002/003/004/022, ADR-003/004/007/009/014/019/021/023, NFR keamanan/otorisasi/SSR yang relevan, API-AUTH-001 dan API-USERS-001, A02/A03/A04/A05. UI tetap 15 komponen; formulir token hanya menambah label Indonesia bagi kemampuan baru.
+
+Hasil: PATCH /api/v1/me; GET/POST /api/v1/users; GET/PATCH /api/v1/users/{user}. GET /me menambah version secara aditif. Bearer nyata, akun aktif, kemampuan DAN Policy terkini, kueri/mutasi/DTO bersama dengan Web; JSON daftar izin, tidak ada gambar/peran/password edit/delete/restore/bulk API. Paginasi API 10/25/50/100 bawaan 10, page 1–100000, pencarian literal minimal 3 maksimal 160; sort name/email/is_active/created_at, direction asc/desc, filters[status] all/active/inactive/deleted. Parameter asing ditolak, preferensi Web tidak dibaca. ULID, UTC, data/meta/links, detail akun terhapus dapat dibaca admin tetapi tidak diubah.
+
+TokenCapabilities memetakan delapan kemampuan, IssueToken menerima 1–8 unik dan memeriksa izin lagi di transaksi; token turunan tetap subset kemampuan/kedaluwarsa asal. Token lama tidak diubah. Konflik versi memakai pengecualian turunan ValidationException: Web tetap kesalahan formulir, API 409/code conflict. Kesalahan 415 hanya untuk mutasi non-JSON; status aman lain tetap sama.
+
+Berkas terdampak: Identity/Domain/TokenCapabilities, IssueToken, ProfileController baca versi; UserManagement Routes/api, Provider, Http/Api/V1/UserController, Application/Queries/ListUsersApi, Domain/UserVersionConflict, MutateUser; pemetaan kesalahan bootstrap/app.php; label Account/Tokens; API-AUTH-001/API-USERS-001/OpenAPI/indeks/status/laporan/tes. Tanpa migrasi, dependensi, seed atau perubahan data lokal. Pemulihan kode selektif; token lama dan tabel tidak dimigrasi.
+
+Batas verifikasi: satu tes merah pendek untuk jalur baru sebelum kode, lalu tes baru lengkap API (autentikasi/izin/CRUD/versi/atribut/token turunan/audit/paginasi/rute-kontrak). Regresi hanya IdentityTokenApiTest dan IdentityApiContractTest yang kontraknya berubah, satu Web CRUD untuk shared exception dan satu penerbitan Web untuk IssueToken. Pint hanya PHP berubah; pemeriksaan tipe dan satu build klien/SSR karena label UI berubah. Periksa label token lewat HTML SSR/runtime terarah, tidak mengulang browser CRUD/avatar/tema/media atau suite lain yang buktinya masih sah. Berhenti ketika cakupan ini hijau; ulang hanya kegagalan pada sumber yang diperbaiki.

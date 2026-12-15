@@ -1,0 +1,79 @@
+{
+  "task": "TASK-NN-IMPORT-001",
+  "source_repository": "https://github.com/AnggonoUtomo/nusacore.git",
+  "source_commit": "5a0f6f20de673be60403d39ae0a3000bebe52329",
+  "target_repository": "https://github.com/AnggonoUtomo/nayanikanet.git",
+  "target_visibility": "private",
+  "tracked_source_files": 1520,
+  "copied_files": 1517,
+  "identical_copied_files": 1512,
+  "preserved_existing_files": [
+    ".gitattributes",
+    ".gitignore",
+    "README.md"
+  ],
+  "target_adaptations": [
+    {
+      "path": ".env.example",
+      "source_sha256": "0a348559f0cfe7bd8cd301e4406d31597986a67da19625450b4dbe8aca15fdca",
+      "target_sha256": "19bc3ff602bcd8cf71d8186a32877fc52d8ea4aaba0a4160f7e994181055bd41"
+    },
+    {
+      "path": "config/inertia.php",
+      "source_sha256": "b22ddd54b31b90b2bc69e620ea4740b5876df5882412534e98e25698bbf61f4a",
+      "target_sha256": "e05c239bbd9856816a621796ee515c35cb6c97abc6e7d358e8f6eb8a60fcf4e8"
+    },
+    {
+      "path": "phpunit.xml",
+      "source_sha256": "6bf78b76b2116ce5129519162bc5ed8f13851f26b27ba3f25601d9b20d3c2b25",
+      "target_sha256": "c5c1d82a58ff78ec91ba10571a397fcb4769f2bfba7de99cfbbb47f24aa21573"
+    },
+    {
+      "path": "tests/Feature/AuditLogTest.php",
+      "source_sha256": "694b6f0911e7caf6a5cd68144ce80e3ea1b837c453b27a63228937e4bfc52741",
+      "target_sha256": "38999f5945da642aa225f23a1fcdb354cbe89c0c3c06ab3b956872db3c6e3123"
+    },
+    {
+      "path": "vite.config.js",
+      "source_sha256": "641627ee1b9c82cd4d776215f57b28a746583f320ea2a91ae026736579f26642",
+      "target_sha256": "53d453f6f07d072f4a4a6265219df88e256d68a6727e95ba50240cf8918e3ae0"
+    }
+  ],
+  "source_unchanged_verified": true,
+  "database_migrations_run": false,
+  "unchanged_tracked_source_files": 1520,
+  "source_git_clean_after": true,
+  "source_local_env_unchanged": true,
+  "source_local_env_copied": false,
+  "lockfiles_identical": true,
+  "source_baseline_manifest": "NUSACORE_SOURCE_FILES.sha256",
+  "verification": {
+    "composer_install": "PASS",
+    "npm_ci": "PASS",
+    "composer_validate_strict": "PASS",
+    "composer_platform_requirements": "PASS",
+    "package_discovery": "PASS",
+    "application_routes": 80,
+    "isolated_target_config": "PASS",
+    "typescript": "PASS",
+    "client_build": "PASS",
+    "ssr_build": "PASS",
+    "node_component_tests": {
+      "passed": 38,
+      "failed": 0
+    },
+    "secret_pattern_scan": {
+      "files": 1520,
+      "candidates": 0
+    },
+    "postgresql_feature_tests": "NOT_RUN",
+    "database_setup": "NOT_RUN",
+    "browser_acceptance": "NOT_RUN",
+    "ssr_service_runtime": "NOT_RUN",
+    "test_database_guard": "PASS: nama basis data dan DB_URL dipaksa terpisah; assertion AuditLogTest tetap aktif.",
+    "blueprint_validation": "PASS",
+    "report_structure": "PASS"
+  },
+  "note": "Hasil historis docsNusacore adalah bukti sumber, bukan penerimaan ulang aplikasi tujuan.",
+  "hash_basis": "Inventaris sumber dan perbandingan salinan memakai byte filesystem saat penyalinan. Git menormalkan teks ke LF sesuai .gitattributes; MANIFEST.sha256 root memakai isi blob Git setelah normalisasi."
+}

@@ -5,6 +5,10 @@ Task-ID: TASK-NN-001
 VS: VS-001
 Base-Commit: UNKNOWN
 
+## Konteks terbaru — 15 Desember 2026
+
+Penyalinan terbatas yang diperintahkan pengguna telah selesai melalui `TASK-NN-IMPORT-001`. Sumber aktual adalah NusaCore commit `5a0f6f20de673be60403d39ae0a3000bebe52329`; pengujian sumber tersedia dan metadata skema sudah 15. Lihat `docs/foundation/NUSACORE_IMPORT_EVIDENCE.json` dan REPORT penyalinan untuk bukti build/komponen yang sudah lulus. Rencana penuh ini tetap DRAFT dan APPROVAL tetap PENDING; finalisasi dari kondisi aktual sebelum penerimaan PostgreSQL dan aplikasi penuh.
+
 ## Tujuan dan Cakupan <!-- Goal and Scope -->
 
 Sinkronkan kode sumber NusaCore, tentukan commit dasar yang disetujui, pulihkan kode sumber pengujian, selaraskan skema/dokumentasi, lalu jalankan pengujian kondisi awal, build, dan SSR. BR/CT/ADR terkait: kebutuhan fondasi, CT-001/002/003/007/008, ADR-001/002/007/020/022.

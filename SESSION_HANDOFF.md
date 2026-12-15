@@ -51,3 +51,14 @@ Hasil pemeriksaan penerjemahan: **LULUS**. Sebanyak 153 dokumen Markdown subfold
 - Pertahankan `.git`, dokumen pengendali root, `docs/`, `tasks/`, `agent/`, dan `diagrams/` NusaNet. Dokumentasi NusaCore yang bertabrakan dipisahkan sebagai referensi, bukan ditimpa langsung.
 - Jangan membawa `.env`, APP_KEY, kredensial, basis data, media privat, cache, sesi, atau cadangan dari proyek sumber. Gunakan konfigurasi dan lingkungan NusaNet sendiri.
 - Catat repositori serta commit/tag NusaCore asal. Penyalinan sumber bukan bukti kelulusan VS-001 dan tidak menyetujui implementasi domain.
+
+## Penyalinan sumber oleh agen — 15 Desember 2026
+
+- Instruksi terbaru pengguna mengizinkan penyalinan dari `C:\laragon\www\nusacore` dan penyesuaian hanya di `C:\laragon\www\nayanikabillingnet`. Sumber dilarang diubah. Otorisasi terbatas direkam pada `tasks/plans/TASK-NN-IMPORT-001`; TASK-NN-001 penuh tetap draf/PENDING.
+- Commit sumber `5a0f6f20de673be60403d39ae0a3000bebe52329`, skema 15, 58 file pengujian. Sebanyak 1.517 file disalin. Tiga benturan root dipertahankan; aturan Git digabung dan kerangka penyimpanan tetap dapat dilacak.
+- Seluruh hash 1.520 file sumber, HEAD, kondisi Git, dan `.env` sumber tetap sama. Tidak ada perintah aplikasi/pemasangan/pengujian dijalankan di sumber. `.env`, APP_KEY, dependensi, basis data dan runtime sumber tidak disalin.
+- `.env` tujuan memiliki APP_KEY baru, APP_NAME NusaNet Cloud, URL `http://nayanikabillingnet.test`, basis data/role `nayanikanet`, basis data PHPUnit `nayanikanet_testing`, cookie/prefix terpisah, SSR 13716, dan Vite 5176. Kata sandi basis data belum diisi; basis data/akun belum dibuat.
+- Dependensi dipasang terkunci. Composer/platform, package discovery, bootstrap 80 rute, konfigurasi terisolasi, TypeScript, build klien/SSR dan 38 pengujian komponen lulus. Tidak ada pengujian fitur PostgreSQL, browser, atau layanan SSR yang dijalankan. Label UI NusaCore yang tertulis langsung masih termasuk penyesuaian merek VS-002.
+- `agent/scripts/validate-blueprint` kini memeriksa dokumentasi milik proyek (root/docs/agent/tasks/diagrams), bukan dependensi atau arsip `docsNusacore` yang memakai riwayat sendiri. Tautan proyek menuju referensi sumber tetap diperiksa keberadaan tujuannya.
+- Repository tujuan dikonfirmasi private melalui metadata GitHub. Riwayat Git dan dokumen pengendali NusaNet dipertahankan; tidak ada push baru untuk penyalinan.
+- Lanjutkan penerimaan VS-001 dari hasil aktual pada `docs/foundation/NUSACORE_IMPORT_EVIDENCE.json` dan REPORT penyalinan. Jangan menyatakan seluruh VS-001/VS-002 atau produk billing selesai.

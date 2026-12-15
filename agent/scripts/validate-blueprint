@@ -16,7 +16,12 @@ for term in ['Local Connector','Super System','Super Admin','RouterOS 6','Router
 if 'RouterOS 5 dan 7' in canon: errors.append('canonical contains old RouterOS 5 active phrase')
 # Relative markdown links, ignoring anchors/external/mailto.
 link_re=re.compile(r'\[[^\]]+\]\(([^)]+)\)')
-for p in root.rglob('*.md'):
+# Periksa dokumentasi proyek sendiri. Dependensi, hasil build, dan arsip
+# docsNusacore memiliki cakupan/riwayat tersendiri setelah fondasi disalin.
+markdown_paths=list(root.glob('*.md'))
+for directory in ['docs','agent','tasks','diagrams']:
+    markdown_paths.extend((root/directory).rglob('*.md'))
+for p in markdown_paths:
     txt=p.read_text(encoding='utf-8',errors='ignore')
     for target in link_re.findall(txt):
         if target.startswith(('http://','https://','mailto:','#')): continue
