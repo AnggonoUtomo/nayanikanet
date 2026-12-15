@@ -1,0 +1,30 @@
+# Katalog Bagian Fitur
+
+Sepuluh fase produk pada cetak biru utama dipecah menjadi 24 bagian fitur atomik untuk Codex.
+
+| VS | Judul | Fase | Dependensi |
+|---|---|---|---|
+| [VS-001](specifications/VS-001.md) | Sinkronisasi NusaCore dan verifikasi kondisi awal | Fase 0 | - |
+| [VS-002](specifications/VS-002.md) | Pembuatan basis proyek turunan NusaNet dan panduan integrasi | Fase 0 | VS-001 |
+| [VS-003](specifications/VS-003.md) | Persetujuan rancangan tampilan dan navigasi seluruh aplikasi | Fase 0 | VS-002 |
+| [VS-004](specifications/VS-004.md) | Skema, pengaturan, dan konteks operator | Fase 1 | VS-002, VS-003 |
+| [VS-005](specifications/VS-005.md) | Isolasi tenant dan pengujian penolakan akses tanpa izin | Fase 1 | VS-004 |
+| [VS-006](specifications/VS-006.md) | Pendaftaran awal melalui platform dan aktivasi Owner | Fase 2 | VS-004, VS-005 |
+| [VS-007](specifications/VS-007.md) | Keanggotaan tenant dan peran tetap | Fase 2 | VS-006 |
+| [VS-008](specifications/VS-008.md) | Penyesuaian akses dukungan yang terkontrol | Fase 2 | VS-006, VS-007 |
+| [VS-009](specifications/VS-009.md) | Tambah, baca, ubah, hapus pelanggan dan impor CSV | Fase 3 | VS-005, VS-007 |
+| [VS-010](specifications/VS-010.md) | Lokasi layanan dan paket internet | Fase 3 | VS-009 |
+| [VS-011](specifications/VS-011.md) | Siklus hidup layanan berlangganan | Fase 3 | VS-010 |
+| [VS-012](specifications/VS-012.md) | Pengaturan penagihan dan tagihan bulanan | Fase 4 | VS-011 |
+| [VS-013](specifications/VS-013.md) | Pembayaran manual dan kuitansi | Fase 4 | VS-012 |
+| [VS-014](specifications/VS-014.md) | Laporan penagihan dan tampilan kelayakan pemulihan layanan | Fase 4 | VS-013 |
+| [VS-015](specifications/VS-015.md) | Siklus hidup profil koneksi jaringan | Fase 5 | VS-007, VS-014 |
+| [VS-016](specifications/VS-016.md) | Pemasangan Local Connector dan identitas instalasi | Fase 5 | VS-015 |
+| [VS-017](specifications/VS-017.md) | Sinyal berkala, versi, dan kondisi connector | Fase 5 | VS-016 |
+| [VS-018](specifications/VS-018.md) | Peminjaman tugas connector, pencegahan efek ganda, dan batas data rahasia | Fase 5 | VS-017 |
+| [VS-019](specifications/VS-019.md) | Pendaftaran router dan penemuan data tanpa perubahan melalui connector | Fase 6 | VS-018 |
+| [VS-020](specifications/VS-020.md) | Pencocokan PPPoE dan kepemilikan yang dikelola | Fase 6 | VS-019, VS-011 |
+| [VS-021](specifications/VS-021.md) | Jalur koneksi alternatif Secure Tunnel | Fase 7 | VS-019, VS-020 |
+| [VS-022](specifications/VS-022.md) | Alternatif Direct API-SSL dan perpindahan mode | Fase 7 | VS-019, VS-021 |
+| [VS-023](specifications/VS-023.md) | Penghentian dan pemulihan layanan manual di seluruh jalur koneksi | Fase 8 | VS-020, VS-021, VS-022 |
+| [VS-024](specifications/VS-024.md) | Laporan, pemulihan cadangan, penguatan keamanan, dan uji coba | Fase 9 | VS-001, VS-002, VS-003, VS-004, VS-005, VS-006, VS-007, VS-008, VS-009, VS-010, VS-011, VS-012, VS-013, VS-014, VS-015, VS-016, VS-017, VS-018, VS-019, VS-020, VS-021, VS-022, VS-023 |

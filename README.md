@@ -1,0 +1,43 @@
+# NusaNet Cloud — Cetak Biru Utama v1.2
+
+**Status:** ACUAN AKHIR MVP — PAKET KERJA CODEX YANG DIPERLUAS  
+**Tanggal:** 15 Desember 2026  
+**Fondasi:** Salinan kode sumber NusaCore dengan SHA-256 `ed7e8482f7f3e7704351896212bbdf02755d0935d0e4b458de6088e75288029c`
+
+Paket ini adalah hasil penyesuaian cetak biru lama terhadap keputusan MVP terbaru. MVP adalah versi awal produk dengan fitur utama. NusaNet Cloud akan menjadi aplikasi penagihan internet RT/RW Net dengan operasi jaringan MikroTik yang terbatas.
+
+> **ATURAN KERAS:** **WAJIB: mulai sekarang, semua dokumen baru dan pembaruan dokumen harus menggunakan Bahasa Indonesia sederhana, jelas, dan mudah dipahami.** Nama file tetap seperti semula. Identifier, enum, kode izin, nama rute, kode kesalahan, nama komponen, perintah, dan struktur yang dibaca alat tetap mengikuti bentuk teknis aslinya. Istilah teknis yang harus dipertahankan wajib dijelaskan secara singkat saat pertama digunakan. Aturan lengkap ada di `AGENTS.md`.
+
+## Mengapa cetak biru lama memiliki jauh lebih banyak file?
+
+Cetak biru v1.0 berisi **540 file** karena:
+
+- 86 catatan keputusan arsitektur (ADR) dipisahkan satu file per keputusan;
+- 96 kontrak logis dipisahkan satu file per kontrak;
+- 76 bagian fitur yang dikerjakan dari awal sampai akhir (vertical slice/VS);
+- 90 spesifikasi ruang kerja dan 90 rancangan tampilan HTML;
+- fitur yang sekarang tidak lagi masuk MVP, seperti RouterOS 5, gerbang pembayaran, portal pelanggan, penagih lapangan, buku pembantu keuangan, penutupan periode, dan penghentian layanan otomatis.
+
+Cetak biru ringkas v1.1 hanya sedikit file karena dibuat sebagai **dokumen keputusan tunggal**, bukan paket kerja repositori. v1.2 menggabungkan kelebihan keduanya: keputusan v1.1 tetap menjadi sumber kebenaran, sedangkan struktur kerja Codex lama dipertahankan secara lebih terukur.
+
+## Urutan baca
+
+1. `AGENTS.md`
+2. `STATUS.md`, `NEXT_TASK.md`, `TASK_INDEX.md`, `SESSION_HANDOFF.md`
+3. `PROJECT-BLUEPRINT.md`
+4. `docs/blueprint/INDEX.md`
+5. Kumpulan referensi tugas VS aktif saja
+
+## Kontrak utama
+
+- Super System memegang hak tertinggi seluruh sistem.
+- Super Admin adalah operator internal NusaNet pusat, bukan pengguna tenant.
+- Tenant, yaitu operator pengguna aplikasi, memiliki Owner, Admin, Kasir, dan Admin Jaringan.
+- Local Connector termasuk MVP dan menjadi jalur uji coba pertama.
+- Secure Tunnel dan Direct API-SSL tetap mode alternatif MVP.
+- RouterOS hanya versi 6 dan 7.
+- Penagihan memakai siklus bulanan tetap; pembayaran dicatat manual untuk satu tagihan.
+- Penghentian/pemulihan layanan dilakukan manual per pelanggan; tindakan otomatis/massal ditunda.
+- NusaCore diwarisi, bukan dibangun ulang.
+
+Lihat `docs/migration/MIGRATION_REPORT.md` untuk perbandingan rinci dan `docs/migration/LEGACY_FILE_DISPOSITION.csv` untuk status seluruh file lama.

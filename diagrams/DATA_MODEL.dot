@@ -1,0 +1,5 @@
+digraph G {
+ graph [rankdir=LR,bgcolor="white",pad=0.3]; node [shape=record,style="filled",fillcolor="#f7f9fb",fontname="DejaVu Sans",fontsize=10];
+ op[label="{operators|id|code|status}"]; mem[label="{operator_memberships|operator_id|user_id|role_key}"]; cust[label="{customers|operator_id|customer_number}"]; sub[label="{subscriptions|operator_id|customer_id|package_id}"]; inv[label="{invoices|operator_id|subscription_id|obligation_key}"]; pay[label="{payments|operator_id|invoice_id|amount}"]; conn[label="{network_connections|operator_id|mode|status}"]; con[label="{connectors|operator_id|connection_id|installation_id}"]; rt[label="{routers|operator_id|connection_id|routeros_version}"]; acct[label="{network_accounts|operator_id|subscription_id|router_id|username}"]; job[label="{network_jobs|operator_id|router_id|account_id|status}"];
+ op->mem; op->cust; cust->sub; sub->inv; inv->pay; op->conn; conn->con; conn->rt; sub->acct; rt->acct; acct->job;
+}

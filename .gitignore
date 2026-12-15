@@ -1,0 +1,32 @@
+# Rahasia dan konfigurasi lokal
+.env
+.env.*
+!.env.example
+auth.json
+*.pem
+*.key
+
+# Dependensi dan keluaran aplikasi
+/vendor/
+/node_modules/
+/public/build/
+/public/hot
+/public/storage
+/bootstrap/ssr/
+/bootstrap/cache/*.php
+
+# Data lokal dan berkas sementara
+/storage/*.key
+/storage/app/private/
+/storage/app/backups/
+/storage/framework/cache/data/
+/storage/framework/sessions/
+/storage/framework/views/*.php
+/storage/logs/*.log
+/database/*.sqlite*
+/.phpunit.cache/
+.phpunit.result.cache
+npm-debug.log*
+yarn-error.log*
+.DS_Store
+Thumbs.db

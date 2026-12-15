@@ -1,0 +1,88 @@
+# AGENTS — Instruksi wajib Codex untuk NusaNet Cloud
+
+## ATURAN KERAS — Bahasa dokumen
+
+**WAJIB: mulai sekarang, semua dokumen baru dan pembaruan dokumen harus menggunakan Bahasa Indonesia sederhana, jelas, dan mudah dipahami.** Aturan ini berlaku untuk seluruh dokumentasi proyek, termasuk PLAN, REPORT, catatan keputusan, panduan pengguna, dan catatan serah terima. Jangan menulis judul, penjelasan, atau instruksi dalam bahasa Inggris jika ada padanan Indonesia yang jelas.
+
+Nama file tetap seperti semula. Identifier, enum, kode izin, nama rute, kode kesalahan, nama komponen, perintah, dan struktur yang dibaca alat tetap mengikuti bentuk teknis aslinya. Istilah teknis yang harus dipertahankan wajib dijelaskan secara singkat saat pertama digunakan.
+
+Gunakan Bahasa Indonesia juga untuk komunikasi dan antarmuka pengguna (UI). Jangan memperluas cakupan pekerjaan. PLAN adalah rencana kerja, APPROVAL adalah persetujuan, dan REPORT adalah laporan hasil. ADR adalah catatan keputusan arsitektur. VS adalah bagian fitur yang diselesaikan dari awal sampai akhir (vertical slice).
+
+## Sumber otoritas
+
+1. Keputusan eksplisit pengguna terbaru.
+2. `PROJECT-BLUEPRINT.md` untuk produk dan arsitektur.
+3. File ini untuk alur kerja, keselamatan, dan perilaku agen.
+4. ADR, kontrak, kebutuhan, ruang kerja, dan VS yang relevan.
+5. PLAN tugas yang telah disetujui.
+
+PLAN tidak boleh mengubah cetak biru proyek. Konflik makna memerlukan permintaan perubahan (Change Request).
+
+## Mulai setiap sesi
+
+- Baca `STATUS.md`, `NEXT_TASK.md`, `TASK_INDEX.md`, `SESSION_HANDOFF.md`.
+- Baca `docs/blueprint/INDEX.md` dan kumpulan referensi tugas aktif.
+- Periksa status Git, cabang, repositori tujuan, dan commit dasar tanpa merusak perubahan pengguna.
+- Jangan membaca seluruh katalog bila kumpulan referensi tugas sudah cukup.
+- Jangan menulis kredensial atau data rahasia dalam PLAN, REPORT, log, atau tangkapan layar.
+
+## Alur kerja wajib
+
+PLAN satu VS → APPROVAL eksplisit → `agent/scripts/check-plan` → implementasi → pengujian terarah → pemeriksaan penerimaan → REPORT → `agent/scripts/check-report` → perbarui status dan catatan serah terima → commit setelah bagian fitur/modul selesai → push hanya bila diotorisasi.
+
+Tidak ada persetujuan otomatis. Jangan membuka VS berikutnya sebelum laporan lulus pemeriksaan. Bukti historis bukan pengganti pengujian yang dapat dijalankan.
+
+## Fondasi dan arsitektur
+
+- Gunakan kode sumber NusaCore aktual sebagai dasar.
+- Laravel 13, Inertia React TypeScript SSR, PostgreSQL, ULID, Ziggy konvensional.
+- Tanpa Wayfinder, Laravel Boost, atau kewajiban Docker.
+- Gunakan DDD-lite modular monolith: satu aplikasi bermodul dengan aturan domain yang terpisah. Controller tetap tipis; Action/Query dan Policy menjadi acuan aturan dan kewenangan.
+- Pengaturan Global (Global Settings) berbeda dari Pengaturan Operator (Operator Settings).
+- `users` bersifat global; akses tenant (operator pengguna aplikasi) melalui `operator_memberships` dan konteks operator.
+- Entitas tenant penting menyimpan `operator_id` dan diuji lintas tenant.
+
+## Cakupan akhir
+
+- Platform: Super System dan Super Admin pusat.
+- Tenant: Owner, Admin, Kasir, Admin Jaringan.
+- Pelanggan, lokasi, paket, layanan berlangganan, tagihan bulanan, pembayaran manual, kuitansi.
+- Local Connector, Secure Tunnel, Direct API-SSL.
+- RouterOS 6/7 dan PPPoE lokal `/ppp/secret`, `/ppp/profile`, `/ppp/active`.
+- Penghentian/pemulihan layanan secara manual per pelanggan dengan pembacaan ulang hasil pada router.
+
+Dilarang menambahkan RouterOS 5, Hotspot, FreeRADIUS, OLT/ONT, gerbang pembayaran, portal pelanggan, penagih lapangan, perintah kerja, inventaris, buku besar (GL), saldo kredit pelanggan, penghentian layanan otomatis/massal, perintah RouterOS bebas, atau fitur lain di luar cakupan.
+
+## Keselamatan jaringan
+
+- Penemuan data perangkat hanya boleh membaca dan tidak boleh mengubah router.
+- Hanya pemetaan berstatus `MANAGED` dengan target yang tepat yang boleh ditulis.
+- Kredensial RouterOS pada mode connector tetap disimpan lokal.
+- Connector hanya menjalankan operasi dalam daftar yang diizinkan.
+- Direct API wajib memverifikasi TLS dan membatasi sumber akses sesuai daftar yang diizinkan.
+- Jika batas waktu habis setelah penulisan, wajib membaca ulang hasil; jangan mengulang tanpa mengetahui hasil sebelumnya.
+- Router tidak terjangkau berarti `UNKNOWN`/`PENDING_CONNECTION`.
+- Tugas latar lama tidak boleh mengalahkan keputusan terbaru.
+- Pengujian otomatis tidak boleh menulis ke router produksi.
+
+## Integritas penagihan
+
+- Uang disimpan sebagai bilangan bulat rupiah; tidak memakai float.
+- Hanya siklus bulanan tetap.
+- Percobaan ulang atau proses bersamaan tidak boleh menggandakan tagihan.
+- Satu pembayaran untuk satu tagihan; pembayaran sebagian diizinkan, kelebihan pembayaran dilarang.
+- Pembayaran terkonfirmasi tidak dibatalkan karena router gagal.
+- Pembayaran tidak otomatis memulihkan layanan.
+
+## Antarmuka, pengalaman pengguna, dan penyelesaian
+
+- Rancangan tampilan seluruh aplikasi disetujui sebelum penulisan kode domain.
+- Gunakan komponen NusaCore, 11 tema, palet perintah, Sonner, tabel/paginasi bersama, dan panduan mengambang.
+- Bagian fitur yang selesai mencakup sisi server, UI, izin akses, audit, pengisi data contoh, panduan pengguna, pengujian terarah, dan REPORT.
+- Pembatasan pada antarmuka tidak menggantikan Policy/Gate.
+
+## Git
+
+- Dilarang melakukan force push, reset/migrasi yang merusak, menghapus data, atau menambah dependensi tanpa persetujuan.
+- Perubahan fondasi diberi label `NUSACORE-DELTA`; perubahan domain diberi label `NUSANET-DOMAIN`.
+- Buat commit setelah bagian fitur/modul selesai; push hanya jika tugas memberi otorisasi.

@@ -1,0 +1,11 @@
+digraph G {
+ graph [rankdir=LR,bgcolor="white",pad=0.3]; node [shape=box,style="rounded,filled",fontname="DejaVu Sans"];
+ cloud[label="NusaNet Cloud\nRouterAccessGateway",fillcolor="#dcecff"];
+ connector[label="Local Connector\nUji coba awal",fillcolor="#fff1cf"];
+ tunnel[label="Secure Tunnel\nAlternatif",fillcolor="#e9f8ef"];
+ direct[label="Direct API-SSL\nAlternatif",fillcolor="#f2e9ff"];
+ router[label="MikroTik RouterOS 6/7",fillcolor="#ffe8e8"];
+ cloud->connector[label="tugas HTTPS keluar",dir=both]; connector->router[label="API asli lokal"];
+ cloud->tunnel[label="jaringan manajemen",dir=both]; tunnel->router[label="API asli"];
+ cloud->direct[label="TLS + daftar izin",dir=both]; direct->router[label="API-SSL"];
+}

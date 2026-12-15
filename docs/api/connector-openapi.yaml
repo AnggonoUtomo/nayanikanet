@@ -1,0 +1,61 @@
+openapi: 3.1.0
+info:
+  title: Protokol Local Connector NusaNet
+  version: 1.0.0-draft
+  description: Kerangka kontrak; skema terperinci diselesaikan pada VS-016 sampai VS-018.
+servers:
+  - url: https://cloud.example.test/api/connector/v1
+paths:
+  /pair:
+    post:
+      operationId: pairConnector
+      responses:
+        '201': {description: Connector dipasangkan}
+        '401': {description: Token pemasangan tidak valid atau kedaluwarsa}
+        '409': {description: Token telah digunakan atau instalasi berkonflik}
+  /heartbeat:
+    post:
+      operationId: connectorHeartbeat
+      security: [{ConnectorCredential: []}]
+      responses:
+        '200': {description: Sinyal berkala diterima dan metadata kompatibilitas dikembalikan}
+        '401': {description: Kredensial dicabut atau tidak valid}
+        '426': {description: Versi connector tidak kompatibel}
+  /jobs/lease:
+    post:
+      operationId: leaseConnectorJob
+      security: [{ConnectorCredential: []}]
+      responses:
+        '200': {description: Tugas yang diizinkan dipinjamkan}
+        '204': {description: Tidak ada tugas tersedia}
+        '409': {description: Konflik ikatan connector/profil}
+  /jobs/{jobId}/ack:
+    post:
+      operationId: acknowledgeConnectorJob
+      security: [{ConnectorCredential: []}]
+      parameters:
+        - in: path
+          name: jobId
+          required: true
+          schema: {type: string}
+      responses:
+        '202': {description: Konfirmasi penerimaan diterima}
+        '409': {description: Peminjaman tugas kedaluwarsa atau tidak cocok}
+  /jobs/{jobId}/result:
+    post:
+      operationId: submitConnectorJobResult
+      security: [{ConnectorCredential: []}]
+      parameters:
+        - in: path
+          name: jobId
+          required: true
+          schema: {type: string}
+      responses:
+        '202': {description: Hasil yang telah disamarkan diterima untuk verifikasi}
+        '409': {description: Peminjaman tugas/kunci pencegah efek ganda tidak cocok}
+components:
+  securitySchemes:
+    ConnectorCredential:
+      type: http
+      scheme: bearer
+      bearerFormat: installation-credential

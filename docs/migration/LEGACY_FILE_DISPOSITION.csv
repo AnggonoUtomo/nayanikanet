@@ -1,0 +1,541 @@
+old_path,old_title,disposition,new_target,reason
+AGENTS.md,AGENTS — Instruksi wajib Codex,REWRITTEN,AGENTS.md,Aturan Codex di root dipertahankan dengan cakupan baru.
+CHANGELOG.md,Riwayat perubahan,REWRITTEN,CHANGELOG.md,Aturan Codex di root dipertahankan dengan cakupan baru.
+MANIFEST.sha256,,REGENERATED,MANIFEST.sha256,Manifest dibuat ulang setelah penyusunan v1.2.
+NEXT_TASK.md,NEXT_TASK — VS-001,REWRITTEN,NEXT_TASK.md,Aturan Codex di root dipertahankan dengan cakupan baru.
+README.md,NusaNet Cloud — Cetak Biru Utama v1.0,REWRITTEN,README.md,Aturan Codex di root dipertahankan dengan cakupan baru.
+SESSION_HANDOFF.md,SESSION_HANDOFF,REWRITTEN,SESSION_HANDOFF.md,Aturan Codex di root dipertahankan dengan cakupan baru.
+STATUS.md,STATUS — NusaNet Cloud,REWRITTEN,STATUS.md,Aturan Codex di root dipertahankan dengan cakupan baru.
+TASK_INDEX.md,TASK_INDEX,REWRITTEN,TASK_INDEX.md,Aturan Codex di root dipertahankan dengan cakupan baru.
+agent/scripts/check-plan,,REWRITTEN,agent/scripts/check-plan,Alur validasi dipertahankan dan diperbarui untuk TASK-NN/VS-xxx.
+agent/scripts/check-report,,REWRITTEN,agent/scripts/check-report,Alur validasi dipertahankan dan diperbarui untuk TASK-NN/VS-xxx.
+diagrams/ARCHITECTURE.dot,,REPLACED,diagrams/README.md,"Diagram dibuat ulang sesuai konteks, domain, jalur koneksi, dan alur saat ini."
+diagrams/ARCHITECTURE.svg,,REPLACED,diagrams/README.md,"Diagram dibuat ulang sesuai konteks, domain, jalur koneksi, dan alur saat ini."
+diagrams/DATABASE_ERD.dot,,REPLACED,diagrams/README.md,"Diagram dibuat ulang sesuai konteks, domain, jalur koneksi, dan alur saat ini."
+diagrams/DATABASE_ERD.svg,,REPLACED,diagrams/README.md,"Diagram dibuat ulang sesuai konteks, domain, jalur koneksi, dan alur saat ini."
+diagrams/DEVELOPMENT_DEPENDENCY.dot,,REPLACED,diagrams/README.md,"Diagram dibuat ulang sesuai konteks, domain, jalur koneksi, dan alur saat ini."
+diagrams/DEVELOPMENT_DEPENDENCY.svg,,REPLACED,diagrams/README.md,"Diagram dibuat ulang sesuai konteks, domain, jalur koneksi, dan alur saat ini."
+diagrams/DOMAIN_MAP.dot,,REPLACED,diagrams/README.md,"Diagram dibuat ulang sesuai konteks, domain, jalur koneksi, dan alur saat ini."
+diagrams/DOMAIN_MAP.svg,,REPLACED,diagrams/README.md,"Diagram dibuat ulang sesuai konteks, domain, jalur koneksi, dan alur saat ini."
+diagrams/NETWORK_TOPOLOGY.dot,,REPLACED,diagrams/README.md,"Diagram dibuat ulang sesuai konteks, domain, jalur koneksi, dan alur saat ini."
+diagrams/NETWORK_TOPOLOGY.svg,,REPLACED,diagrams/README.md,"Diagram dibuat ulang sesuai konteks, domain, jalur koneksi, dan alur saat ini."
+diagrams/PAYMENT_FLOW.dot,,REPLACED,diagrams/README.md,"Diagram dibuat ulang sesuai konteks, domain, jalur koneksi, dan alur saat ini."
+diagrams/PAYMENT_FLOW.svg,,REPLACED,diagrams/README.md,"Diagram dibuat ulang sesuai konteks, domain, jalur koneksi, dan alur saat ini."
+diagrams/README.md,Diagram,REPLACED,diagrams/README.md,"Diagram dibuat ulang sesuai konteks, domain, jalur koneksi, dan alur saat ini."
+diagrams/WORKFLOW_16x9.png,,REPLACED,diagrams/README.md,"Diagram dibuat ulang sesuai konteks, domain, jalur koneksi, dan alur saat ini."
+diagrams/WORKFLOW_16x9.svg,,REPLACED,diagrams/README.md,"Diagram dibuat ulang sesuai konteks, domain, jalur koneksi, dan alur saat ini."
+docs/api/API_EXPOSURE_MATRIX.md,Matriks eksposur API NusaNet,REPLACED,docs/api/API_EXPOSURE_MATRIX.md,Akses API dipersempit; protokol connector memiliki kerangka OpenAPI terpisah.
+docs/api/openapi.yaml,,REPLACED,docs/api/API_EXPOSURE_MATRIX.md,Akses API dipersempit; protokol connector memiliki kerangka OpenAPI terpisah.
+docs/blueprint/DECISION_REGISTER.md,Register keputusan final,REWRITTEN,docs/blueprint/,Cetak biru inti dipertahankan dengan keputusan acuan utama yang baru.
+docs/blueprint/GLOSSARY.md,Glosarium,REWRITTEN,docs/blueprint/,Cetak biru inti dipertahankan dengan keputusan acuan utama yang baru.
+docs/blueprint/INDEX.md,Indeks Cetak Biru Utama,REWRITTEN,docs/blueprint/,Cetak biru inti dipertahankan dengan keputusan acuan utama yang baru.
+docs/blueprint/MASTER_BLUEPRINT.md,Cetak Biru Utama NusaNet Cloud v1.0,REWRITTEN,docs/blueprint/,Cetak biru inti dipertahankan dengan keputusan acuan utama yang baru.
+docs/blueprint/PRODUCT_SCOPE.md,Ruang lingkup v1.0,REWRITTEN,docs/blueprint/,Cetak biru inti dipertahankan dengan keputusan acuan utama yang baru.
+docs/blueprint/QUALITY_CONTROL.md,Pengendalian Mutu — 6 Desember 2026,REWRITTEN,docs/blueprint/,Cetak biru inti dipertahankan dengan keputusan acuan utama yang baru.
+docs/blueprint/RELEASE_READINESS.md,Kesiapan rilis — tiga tingkat,REWRITTEN,docs/blueprint/,Cetak biru inti dipertahankan dengan keputusan acuan utama yang baru.
+docs/blueprint/RISK_REGISTER.md,Register risiko,REWRITTEN,docs/blueprint/,Cetak biru inti dipertahankan dengan keputusan acuan utama yang baru.
+docs/blueprint/acceptance/ACCEPTANCE_GATES.md,32 syarat penerimaan utama,REWRITTEN,docs/blueprint/acceptance/,Syarat penerimaan diselaraskan dengan Local Connector/ROS6/7 dan penagihan sederhana.
+docs/blueprint/acceptance/NETWORK_ACCEPTANCE.md,Subgate jaringan,REWRITTEN,docs/blueprint/acceptance/,Syarat penerimaan diselaraskan dengan Local Connector/ROS6/7 dan penagihan sederhana.
+docs/blueprint/architecture/ADR-001.md,ADR-001 — Modular monolith,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-002.md,ADR-002 — DDD-lite hexagonal,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-003.md,ADR-003 — Shared skema multi-tenant,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-004.md,ADR-004 — RLS wajib,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-005.md,ADR-005 — ULID,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-006.md,ADR-006 — Global identitas dan keanggotaan,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-007.md,ADR-007 — Dual antarmuka,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-008.md,ADR-008 — Integer IDR,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-009.md,ADR-009 — Redis,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-010.md,ADR-010 — Transactional outbox,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-011.md,ADR-011 — Transport VPN-pertama + connector,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-012.md,ADR-012 — Async jaringan commands,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-013.md,ADR-013 — Desired dan hasil pengamatan keadaan,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-014.md,ADR-014 — Bulanan Tetap dan Tanggal Mulai Berlangganan,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-015.md,ADR-015 — Pembayaran alokasi,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-016.md,ADR-016 — Reversal,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-017.md,ADR-017 — Entitlement,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-018.md,ADR-018 — SaaS tidak memutus internet,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-019.md,ADR-019 — Typed pengaturan,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-020.md,ADR-020 — Secret enkripsi dan rotasi,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-021.md,ADR-021 — Private tenant object penyimpanan,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-022.md,ADR-022 — Portal perlindungan,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-023.md,ADR-023 — Audit append-hanya,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-024.md,ADR-024 — Asli VPS,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-025.md,ADR-025 — PIMS bagian fitur,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-026.md,ADR-026 — Linux WireGuard,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-027.md,ADR-027 — Management-hanya tunnel,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-028.md,ADR-028 — API-SSL bila mampu,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-029.md,ADR-029 — RouterOS 5/6/7 berbasis kemampuan,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-030.md,ADR-030 — Hard Penghentian layanan,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-031.md,ADR-031 — Dedicated kredensial,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-032.md,ADR-032 — State versi,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-033.md,ADR-033 — Penemuan data pertama,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-034.md,ADR-034 — Observe Only,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-035.md,ADR-035 — Serialisasi mutasi router,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-036.md,ADR-036 — Independent penghentian layanan reasons,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-037.md,ADR-037 — Simulator dan hardware,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-038.md,ADR-038 — NusaCore v1.0.2,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-039.md,ADR-039 — Multi-generation RouterOS,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-040.md,ADR-040 — Kemampuan adapter,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-041.md,ADR-041 — Isolated lama gateway,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-042.md,ADR-042 — NusaCore v1.0.2,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-043.md,ADR-043 — Bahasa Indonesia,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-044.md,ADR-044 — Hierarki penagihan,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-045.md,ADR-045 — Prabayar dan pascabayar,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-046.md,ADR-046 — Actual calendar proration,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-047.md,ADR-047 — Immutable tagihan,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-048.md,ADR-048 — Debit dan kredit penyesuaian,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-049.md,ADR-049 — Double-entry subledger,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-050.md,ADR-050 — FIFO dan manual,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-051.md,ADR-051 — Pelanggan kredit,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-052.md,ADR-052 — Cash collection dan settlement,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-053.md,ADR-053 — Financial penutupan periode,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-054.md,ADR-054 — Pembayaran gateway abstraction,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-055.md,ADR-055 — Quota dan entitlement,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-056.md,ADR-056 — Versioned pricing,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-057.md,ADR-057 — Trial tanpa kartu,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-058.md,ADR-058 — Upgrade prorata,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-059.md,ADR-059 — Downgrade akhir periode,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-060.md,ADR-060 — Restricted ruang kerja aman,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-061.md,ADR-061 — BYOPG,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-062.md,ADR-062 — Midtrans Snap,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-063.md,ADR-063 — Persistent webhook inbox,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-064.md,ADR-064 — Confirmation vs settlement,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-065.md,ADR-065 — Gateway fee subledger,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-066.md,ADR-066 — Self-layanan pendaftaran awal,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-067.md,ADR-067 — White-label portal,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-068.md,ADR-068 — Verified custom domain,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-069.md,ADR-069 — Provider-based notifikasi,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-070.md,ADR-070 — Scoped akses dukungan,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-071.md,ADR-071 — Commercial analytics,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-072.md,ADR-072 — Isolated lama infrastructure,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-073.md,ADR-073 — Safe offboarding,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-074.md,ADR-074 — Data retensi,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-075.md,ADR-075 — Adaptasi desain system,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-076.md,ADR-076 — Peran ruang kerja,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-077.md,ADR-077 — Theme token,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-078.md,ADR-078 — Pelanggan 360,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-079.md,ADR-079 — Server-side tabel/pencarian,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-080.md,ADR-080 — Mobile-pertama portal,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-081.md,ADR-081 — PWA-siap terhubung-hanya,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-082.md,ADR-082 — Explicit keadaan presentation,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-083.md,ADR-083 — Contextual panduan,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-084.md,ADR-084 — Approval-oriented tindakan,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-085.md,ADR-085 — Rancangan tampilan sebelum coding,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR-086.md,ADR-086 — Accessibility keyboard,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/ADR_CATALOG.md,Katalog keputusan arsitektur,REPLACED,docs/blueprint/architecture/ADR_CATALOG.md,Katalog ADR lama digantikan 22 ADR aktif.
+docs/blueprint/architecture/EVENT_CATALOG.md,Domain peristiwa dan delivery,REWRITTEN,docs/blueprint/,Cetak biru inti dipertahankan dengan keputusan acuan utama yang baru.
+docs/blueprint/contracts/CATALOG.md,Katalog 96 kontrak,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-001.md,CT-001 — TenantContext,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-002.md,CT-002 — Membership,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-003.md,CT-003 — Authorization,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-004.md,CT-004 — SaaSEntitlement,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-005.md,CT-005 — Pengaturan,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-006.md,CT-006 — ConnectorTransport,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-007.md,CT-007 — NetworkAdapter,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-008.md,CT-008 — NetworkCommand,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-009.md,CT-009 — Pelanggan,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-010.md,CT-010 — InternetCatalog,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-011.md,CT-011 — SubscriptionLifecycle,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-012.md,CT-012 — BillingPolicy,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-013.md,CT-013 — InvoiceGeneration,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-014.md,CT-014 — BillingCalculation,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-015.md,CT-015 — PaymentRecording,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-016.md,CT-016 — PaymentAllocation,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-017.md,CT-017 — PaymentReversal,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-018.md,CT-018 — ServiceEligibility,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-019.md,CT-019 — ServiceState,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-020.md,CT-020 — Notification,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-021.md,CT-021 — Reporting,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-022.md,CT-022 — Audit,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-023.md,CT-023 — RESTResource,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-024.md,CT-024 — Idempotency,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-025.md,CT-025 — VpnPeerProvisioning,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-026.md,CT-026 — VpnAddressAllocation,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-027.md,CT-027 — RouterOnboarding,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-028.md,CT-028 — RouterCredential,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-029.md,CT-029 — NetworkDiscovery,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-030.md,CT-030 — NetworkImport,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-031.md,CT-031 — ProfileMapping,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-032.md,CT-032 — SuspendReason,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-033.md,CT-033 — NetworkReconciliation,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-034.md,CT-034 — NetworkHealth,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-035.md,CT-035 — RouterMaintenance,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-036.md,CT-036 — RouterDecommission,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-037.md,CT-037 — RouterCapability,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-038.md,CT-038 — LegacyTransport,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-039.md,CT-039 — RouterProtocolNegotiation,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-040.md,CT-040 — BillingCalendar,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-041.md,CT-041 — BillingPolicyResolution,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-042.md,CT-042 — ProrationCalculation,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-043.md,CT-043 — PlanChangeBilling,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-044.md,CT-044 — InvoiceAdjustment,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-045.md,CT-045 — FinancialDocumentSequence,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-046.md,CT-046 — FinancialLedger,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-047.md,CT-047 — CustomerCredit,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-048.md,CT-048 — CashCollection,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-049.md,CT-049 — CashSettlement,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-050.md,CT-050 — FinancialReconciliation,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-051.md,CT-051 — FinancialPeriod,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-052.md,CT-052 — PaymentGatewayAdapter,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-053.md,CT-053 — PaymentWebhook,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-054.md,CT-054 — FinancialOpeningBalance,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-055.md,CT-055 — SaaSPlanVersion,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-056.md,CT-056 — SaaSPricing,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-057.md,CT-057 — SaaSTrial,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-058.md,CT-058 — SaaSUpgrade,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-059.md,CT-059 — SaaSDowngrade,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-060.md,CT-060 — SaaSAddon,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-061.md,CT-061 — Promotion,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-062.md,CT-062 — UsageMetering,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-063.md,CT-063 — EntitlementEnforcement,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-064.md,CT-064 — SaaSRenewal,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-065.md,CT-065 — SaaSRestriction,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-066.md,CT-066 — MerchantConfiguration,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-067.md,CT-067 — PaymentRequest,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-068.md,CT-068 — WebhookInbox,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-069.md,CT-069 — GatewayReconciliation,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-070.md,CT-070 — GatewaySettlement,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-071.md,CT-071 — TenantOnboarding,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-072.md,CT-072 — TenantGoLive,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-073.md,CT-073 — TenantBranding,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-074.md,CT-074 — CustomDomain,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-075.md,CT-075 — NotificationProvider,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-076.md,CT-076 — SupportAccess,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-077.md,CT-077 — CommercialMetrics,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-078.md,CT-078 — TenantOffboarding,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-079.md,CT-079 — DataRetention,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-080.md,CT-080 — ServiceReliability,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-081.md,CT-081 — ApplicationLayout,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-082.md,CT-082 — ThemeToken,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-083.md,CT-083 — WorkspaceNavigation,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-084.md,CT-084 — CommandPalette,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-085.md,CT-085 — DataTable,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-086.md,CT-086 — SavedTableView,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-087.md,CT-087 — FormInteraction,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-088.md,CT-088 — UserGuide,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-089.md,CT-089 — CustomerOverview,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-090.md,CT-090 — NetworkStatusPresentation,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-091.md,CT-091 — PaymentPreview,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-092.md,CT-092 — ApprovalInteraction,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-093.md,CT-093 — NotificationCenter,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-094.md,CT-094 — PortalAuthentication,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-095.md,CT-095 — ResponsiveWorkspace,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/contracts/CT-096.md,CT-096 — WorkspaceAccessibility,REPLACED,docs/blueprint/contracts/CATALOG.md,Sebanyak 96 kontrak lama digantikan 40 kontrak aktif yang dikelompokkan per domain.
+docs/blueprint/database/DATABASE_CONSTRAINTS.md,Constraint dan konsistensi data,REWRITTEN,docs/blueprint/database/,Model data disederhanakan dan isolasi operator_id dipertahankan tanpa mewajibkan RLS pada kondisi awal.
+docs/blueprint/database/DATA_DICTIONARY.md,Kamus data fisik,REWRITTEN,docs/blueprint/database/,Model data disederhanakan dan isolasi operator_id dipertahankan tanpa mewajibkan RLS pada kondisi awal.
+docs/blueprint/database/PHYSICAL_DATA_MODEL.md,Model data fisik,REWRITTEN,docs/blueprint/database/,Model data disederhanakan dan isolasi operator_id dipertahankan tanpa mewajibkan RLS pada kondisi awal.
+docs/blueprint/database/RLS_POLICY.md,RLS dan basis data peran,REWRITTEN,docs/blueprint/database/,Model data disederhanakan dan isolasi operator_id dipertahankan tanpa mewajibkan RLS pada kondisi awal.
+docs/blueprint/database/schema_reference_pg14.sql,,REWRITTEN,docs/blueprint/database/,Model data disederhanakan dan isolasi operator_id dipertahankan tanpa mewajibkan RLS pada kondisi awal.
+docs/blueprint/domains/DOM-001.md,DOM-001 — Platform Management,REPLACED,docs/blueprint/domains/,Sebanyak 16 domain lama digantikan 8 domain aktif.
+docs/blueprint/domains/DOM-002.md,DOM-002 — Pengelolaan banyak tenant,REPLACED,docs/blueprint/domains/,Sebanyak 16 domain lama digantikan 8 domain aktif.
+docs/blueprint/domains/DOM-003.md,DOM-003 — Identitas,REPLACED,docs/blueprint/domains/,Sebanyak 16 domain lama digantikan 8 domain aktif.
+docs/blueprint/domains/DOM-004.md,DOM-004 — Kontrol Akses,REPLACED,docs/blueprint/domains/,Sebanyak 16 domain lama digantikan 8 domain aktif.
+docs/blueprint/domains/DOM-005.md,DOM-005 — SaaS Langganan,REPLACED,docs/blueprint/domains/,Sebanyak 16 domain lama digantikan 8 domain aktif.
+docs/blueprint/domains/DOM-006.md,DOM-006 — Pengaturan,REPLACED,docs/blueprint/domains/,Sebanyak 16 domain lama digantikan 8 domain aktif.
+docs/blueprint/domains/DOM-007.md,DOM-007 — Jaringan,REPLACED,docs/blueprint/domains/,Sebanyak 16 domain lama digantikan 8 domain aktif.
+docs/blueprint/domains/DOM-008.md,DOM-008 — Connector,REPLACED,docs/blueprint/domains/,Sebanyak 16 domain lama digantikan 8 domain aktif.
+docs/blueprint/domains/DOM-009.md,DOM-009 — Pelanggan,REPLACED,docs/blueprint/domains/,Sebanyak 16 domain lama digantikan 8 domain aktif.
+docs/blueprint/domains/DOM-010.md,DOM-010 — Internet Catalog,REPLACED,docs/blueprint/domains/,Sebanyak 16 domain lama digantikan 8 domain aktif.
+docs/blueprint/domains/DOM-011.md,DOM-011 — Service Langganan,REPLACED,docs/blueprint/domains/,Sebanyak 16 domain lama digantikan 8 domain aktif.
+docs/blueprint/domains/DOM-012.md,DOM-012 — Penagihan,REPLACED,docs/blueprint/domains/,Sebanyak 16 domain lama digantikan 8 domain aktif.
+docs/blueprint/domains/DOM-013.md,DOM-013 — Pembayaran,REPLACED,docs/blueprint/domains/,Sebanyak 16 domain lama digantikan 8 domain aktif.
+docs/blueprint/domains/DOM-014.md,DOM-014 — Service Automation,REPLACED,docs/blueprint/domains/,Sebanyak 16 domain lama digantikan 8 domain aktif.
+docs/blueprint/domains/DOM-015.md,DOM-015 — Pelanggan Experience,REPLACED,docs/blueprint/domains/,Sebanyak 16 domain lama digantikan 8 domain aktif.
+docs/blueprint/domains/DOM-016.md,DOM-016 — Governance,REPLACED,docs/blueprint/domains/,Sebanyak 16 domain lama digantikan 8 domain aktif.
+docs/blueprint/matrices/AUTHORIZATION_MATRIX.md,Authorization matriks,REWRITTEN,docs/blueprint/matrices/,"Matriks disusun ulang untuk peran, aturan wajib, dan mode baru."
+docs/blueprint/matrices/CONSISTENCY_MATRIX.md,Matriks konsistensi,REWRITTEN,docs/blueprint/matrices/,"Matriks disusun ulang untuk peran, aturan wajib, dan mode baru."
+docs/blueprint/matrices/ENTITLEMENT_MATRIX.md,Entitlement paket SaaS,REWRITTEN,docs/blueprint/matrices/,"Matriks disusun ulang untuk peran, aturan wajib, dan mode baru."
+docs/blueprint/matrices/INVARIANT_MATRIX.md,Matriks invarian,REWRITTEN,docs/blueprint/matrices/,"Matriks disusun ulang untuk peran, aturan wajib, dan mode baru."
+docs/blueprint/requirements/REQUIREMENT_REGISTER.md,Register kebutuhan bisnis,REWRITTEN,docs/blueprint/requirements/,Kebutuhan dan ketertelusuran dibuat ulang dari kontrak aktif.
+docs/blueprint/requirements/TRACEABILITY_MATRIX.md,Matriks keterlacakan,REWRITTEN,docs/blueprint/requirements/,Kebutuhan dan ketertelusuran dibuat ulang dari kontrak aktif.
+docs/blueprint/requirements/traceability.csv,,REWRITTEN,docs/blueprint/requirements/,Kebutuhan dan ketertelusuran dibuat ulang dari kontrak aktif.
+docs/blueprint/testing/TEST_CATALOG.md,Katalog pengujian — 122 skenario,REWRITTEN,docs/blueprint/testing/TEST_CATALOG.md,Pengujian disusun ulang dari kontrak aktif dan pemeriksaan keselamatan.
+docs/blueprint/vertical-slices/DEPENDENCY_GRAPH.md,Dependensi,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/EXECUTION_ORDER.md,Urutan eksekusi kanonik,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/VS_CATALOG.md,Katalog bagian fitur,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-001.md,VS-001 — Konsolidasi desain dan inventaris rancangan tampilan,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-001A.md,VS-001A — Rancangan tampilan situs publik,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-001B.md,VS-001B — Rancangan tampilan administrasi platform,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-001C.md,VS-001C — Rancangan tampilan operator,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-001D.md,VS-001D — Rancangan tampilan portal pelanggan,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-001E.md,VS-001E — Rancangan tampilan kolektor dan teknisi,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-002.md,VS-002 — Fondasi dan pemeriksaan NusaCore,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-003.md,VS-003 — Identitas dan autentikasi,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-004.md,VS-004 — Peran dan izin akses,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-005.md,VS-005 — Pengaturan dan UI dasar,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-005A.md,VS-005A — Kompatibilitas token dan komponen,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-005B.md,VS-005B — DataTable dan preferensi,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-005C.md,VS-005C — Palet perintah dan shortcut,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-005D.md,VS-005D — Pengguna panduan dan notifikasi center,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-006.md,"VS-006 — Audit, login dan impersonation",REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-007.md,VS-007 — Tenant daftar dan isolasi,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-008.md,VS-008 — Registrasi dan keanggotaan,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-008A.md,VS-008A — Pendaftaran awal mandiri,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-008B.md,VS-008B — Go-live persetujuan,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-009.md,VS-009 — Paket SaaS dan entitlement,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-009A.md,VS-009A — Versi harga dan entitlement,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-009B.md,VS-009B — Metering dan add-on,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-010.md,VS-010 — Penagihan SaaS,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-010A.md,VS-010A — Trial dan renewal,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-010B.md,VS-010B — Upgrade downgrade dan promo,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-010C.md,VS-010C — Restriction dan offboarding,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-011.md,VS-011 — Simulator dan port jaringan,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-012.md,VS-012 — WireGuard,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-012A.md,VS-012A — Provisioning gateway,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-012B.md,VS-012B — Firewall gateway,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-012C.md,VS-012C — VPN kompatibilitas,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-012D.md,VS-012D — Go Connector dan lama gateway,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-013.md,VS-013 — Inventaris dan wizard router,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-013A.md,VS-013A — Kredensial dan TLS,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-013B.md,VS-013B — Kemampuan daftar,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-013C.md,VS-013C — Adapter API lama,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-014.md,VS-014 — Penemuan data hanya baca,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-014A.md,VS-014A — Impor PPPoE,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-015.md,VS-015 — Command engine,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-015A.md,VS-015A — Rekonsiliasi dan pemantauan,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-016.md,VS-016 — Master pelanggan,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-016A.md,VS-016A — Pelanggan 360,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-017.md,VS-017 — Katalog internet dan pemetaan profil,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-018.md,VS-018 — Provisioning layanan,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-019.md,VS-019 — Siklus hidup layanan,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-020.md,VS-020 — Penagihan kebijakan,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-020A.md,VS-020A — Kalender prabayar/pascabayar,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-021.md,VS-021 — Tagihan generation,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-021A.md,VS-021A — Prorata dan perubahan paket,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-022.md,VS-022 — Dokumen dan tagihan tambahan,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-022A.md,VS-022A — Debit dan kredit penyesuaian,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-023.md,VS-023 — Pembayaran dan alokasi,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-023A.md,VS-023A — Subledger dasar,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-023B.md,VS-023B — Saldo kredit pelanggan,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-024.md,VS-024 — Reversal dan collection,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-024A.md,VS-024A — Merchant gateway,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-024B.md,VS-024B — Pembayaran permintaan dan webhook,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-024C.md,VS-024C — Rekonsiliasi gateway,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-024D.md,VS-024D — Kas kolektor dan settlement,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-024E.md,VS-024E — Closing dan rekonsiliasi,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-024F.md,VS-024F — Biaya dan settlement subledger,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-024G.md,VS-024G — Persistent inbox,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-024H.md,VS-024H — Ruang kerja kolektor,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-025.md,VS-025 — Isolir dan reaktivasi,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-026.md,VS-026 — Jaringan keselamatan perlindungan,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-027.md,VS-027 — Notifikasi,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-027A.md,VS-027A — Email dan WhatsApp resmi,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-028.md,VS-028 — Portal pelanggan,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-028A.md,VS-028A — White-label,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-028B.md,VS-028B — Custom domain,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-029.md,VS-029 — Laporan dan REST consolidation,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-029A.md,VS-029A — Analitik komersial,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-030.md,VS-030 — Konsolidasi dan uji coba,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-030A.md,VS-030A — Sertifikasi RouterOS,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-030B.md,VS-030B — Readiness komersial dan legal,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/blueprint/vertical-slices/specifications/VS-030C.md,VS-030C — Acceptance UI/UX,REPLACED,docs/blueprint/vertical-slices/VS_CATALOG.md,Sebanyak 76 VS lama digantikan 24 bagian fitur aktif.
+docs/commercial/SAAS_COMMERCIAL.md,SaaS komersial engineering,RETIRED,PROJECT-BLUEPRINT.md#20-Non-scope,"Paket komersial, masa coba, dan promosi tidak termasuk MVP aktif."
+docs/connector/LEGACY_CONNECTOR.md,NusaNet Connector — Go + SQLite,REWRITTEN,docs/connector/LOCAL_CONNECTOR.md,Connector lama digantikan Local Connector sebagai uji coba pertama MVP.
+docs/development/APPROVAL_TEMPLATE.md,APPROVAL,REWRITTEN,docs/development/APPROVAL_TEMPLATE.md,Alur kerja PIMS/Codex dipertahankan dengan format dan kumpulan referensi tugas baru.
+docs/development/CHANGE_REQUEST_TEMPLATE.md,permintaan perubahan,REWRITTEN,docs/development/CHANGE_REQUEST_TEMPLATE.md,Alur kerja PIMS/Codex dipertahankan dengan format dan kumpulan referensi tugas baru.
+docs/development/CHECK_PLAN.md,Check-plan,REWRITTEN,docs/development/CHECK_PLAN.md,Alur kerja PIMS/Codex dipertahankan dengan format dan kumpulan referensi tugas baru.
+docs/development/CHECK_REPORT.md,Check-laporan,REWRITTEN,docs/development/CHECK_REPORT.md,Alur kerja PIMS/Codex dipertahankan dengan format dan kumpulan referensi tugas baru.
+docs/development/PLAN_TEMPLATE.md,PLAN — VS-ID,REWRITTEN,docs/development/PLAN_TEMPLATE.md,Alur kerja PIMS/Codex dipertahankan dengan format dan kumpulan referensi tugas baru.
+docs/development/REPORT_TEMPLATE.md,REPORT — VS-ID,REWRITTEN,docs/development/REPORT_TEMPLATE.md,Alur kerja PIMS/Codex dipertahankan dengan format dan kumpulan referensi tugas baru.
+docs/development/WORKFLOW.md,Alur kerja PIMS,REWRITTEN,docs/development/WORKFLOW.md,Alur kerja PIMS/Codex dipertahankan dengan format dan kumpulan referensi tugas baru.
+docs/financial/BILLING_RULES.md,Penagihan dan integritas keuangan,REWRITTEN,docs/financial/BILLING_RULES.md,Kerumitan keuangan digantikan aturan bulanan tetap dan pembayaran manual.
+docs/financial/MIDTRANS.md,Midtrans Snap — integrasi pembayaran,RETIRED,PROJECT-BLUEPRINT.md#20-Non-scope,Gerbang pembayaran tidak termasuk MVP aktif.
+docs/foundation/COMPATIBILITY_REVIEW.md,Fondasi Kompatibilitas Pemeriksaan — NusaCore v1.0.2,REWRITTEN,docs/foundation/DERIVATIVE_INTEGRATION_GUIDE.md,Kode sumber aktual NusaCore kini diwarisi dan disinkronkan.
+docs/foundation/MODULE_CONVENTION.md,Konvensi modul fondasi,REWRITTEN,docs/foundation/DERIVATIVE_INTEGRATION_GUIDE.md,Kode sumber aktual NusaCore kini diwarisi dan disinkronkan.
+docs/foundation/NUSACORE_REFERENCE_REVIEW.md,Pemeriksaan referensi NusaCore v1.0.2,REWRITTEN,docs/foundation/DERIVATIVE_INTEGRATION_GUIDE.md,Kode sumber aktual NusaCore kini diwarisi dan disinkronkan.
+docs/mockups/README.md,Rancangan tampilan prototipe,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-C01.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-C02.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-C03.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-C04.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-C05.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-C06.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-C07.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-C08.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-C09.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-C10.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-K01.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-K02.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-K03.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-K04.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-K05.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-K06.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-K07.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-N01.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-N02.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-N03.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-N04.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-N05.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-P01.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-P02.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-P03.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-P04.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-P05.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-P06.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-P07.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-P08.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-P09.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-P10.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-P11.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-P12.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-P13.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-P14.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-P15.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-P16.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-P17.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-P18.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-P19.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-P20.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-T01.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-T02.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-T03.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-T04.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-T05.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-T06.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-T07.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-T08.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-T09.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-T10.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-T11.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-T12.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-T13.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-T14.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-T15.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-T16.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-T17.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-T18.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-T19.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-T20.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-T21.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-T22.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-T23.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-T24.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-T25.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-T26.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-T27.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-T28.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-T29.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-T30.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-T31.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-T32.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-T33.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-T34.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-T35.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-T36.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-T37.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-T38.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-W01.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-W02.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-W03.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-W04.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-W05.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-W06.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-W07.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-W08.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-W09.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/WS-W10.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/assets/app.js,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/assets/style.css,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/mockups/index.html,,RETIRED,docs/mockups/README.md,Rancangan tampilan lama memuat halaman di luar cakupan; rancangan baru memerlukan persetujuan VS-003.
+docs/network/NETWORK_ARCHITECTURE.md,Jaringan dan jalur koneksi,REWRITTEN,docs/network/NETWORK_ARCHITECTURE.md,Cakupan jaringan diganti dengan tiga mode koneksi dan hanya ROS6/7.
+docs/network/NETWORK_SAFETY.md,Jaringan Command Engine dan keselamatan,REWRITTEN,docs/network/NETWORK_ARCHITECTURE.md,Cakupan jaringan diganti dengan tiga mode koneksi dan hanya ROS6/7.
+docs/network/ROUTEROS_COMPATIBILITY.md,Matriks sertifikasi perangkat,REWRITTEN,docs/network/NETWORK_ARCHITECTURE.md,Cakupan jaringan diganti dengan tiga mode koneksi dan hanya ROS6/7.
+docs/operations/BACKUP_RESTORE.md,Runbook cadangan dan pemulihan,REWRITTEN,docs/operations/,"Operasi dipertahankan dan disesuaikan dengan aplikasi layanan cloud, connector, dan validasi ulang."
+docs/operations/DEPLOYMENT.md,Penerapan asli Linux,REWRITTEN,docs/operations/,"Operasi dipertahankan dan disesuaikan dengan aplikasi layanan cloud, connector, dan validasi ulang."
+docs/operations/SECURITY.md,Kontrol keamanan dan legal kesiapan,REWRITTEN,docs/operations/,"Operasi dipertahankan dan disesuaikan dengan aplikasi layanan cloud, connector, dan validasi ulang."
+docs/ui-ux/DESIGN_SYSTEM.md,Sistem desain dan interaksi,REVIEWED,docs/migration/MIGRATION_REPORT.md,Tidak menjadi acuan aktif kecuali dirujuk oleh indeks v1.2.
+docs/ui-ux/WORKSPACE_CATALOG.md,Katalog 90 ruang kerja,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-C01.md,WS-C01 — Masuk,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-C02.md,WS-C02 — Beranda,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-C03.md,WS-C03 — Layanan Saya,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-C04.md,WS-C04 — Daftar Tagihan,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-C05.md,WS-C05 — Detail Tagihan,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-C06.md,WS-C06 — Pembayaran,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-C07.md,WS-C07 — Status Pembayaran,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-C08.md,WS-C08 — Riwayat Pembayaran,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-C09.md,WS-C09 — Notifikasi,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-C10.md,WS-C10 — Profil dan Bantuan,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-K01.md,WS-K01 — Dasbor Kolektor,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-K02.md,WS-K02 — Daftar Penugasan,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-K03.md,WS-K03 — Detail Pelanggan,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-K04.md,WS-K04 — Pencatatan Pembayaran,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-K05.md,WS-K05 — Kuitansi,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-K06.md,WS-K06 — Riwayat Penerimaan,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-K07.md,WS-K07 — Penyetoran Kas,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-N01.md,WS-N01 — Dasbor Jaringan,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-N02.md,WS-N02 — Layanan Menunggu Aktivasi,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-N03.md,WS-N03 — Detail Aktivasi,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-N04.md,WS-N04 — Status Router dan PPPoE,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-N05.md,WS-N05 — Riwayat Pekerjaan Jaringan,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-P01.md,WS-P01 — Dasbor Platform,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-P02.md,WS-P02 — Pengelolaan Tenant,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-P03.md,WS-P03 — Detail Tenant,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-P04.md,WS-P04 — Paket SaaS,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-P05.md,WS-P05 — Langganan SaaS,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-P06.md,WS-P06 — Tagihan SaaS,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-P07.md,WS-P07 — Pembayaran SaaS,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-P08.md,WS-P08 — Add-on,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-P09.md,WS-P09 — Promosi,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-P10.md,WS-P10 — Penggunaan Resource,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-P11.md,WS-P11 — Infrastruktur,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-P12.md,WS-P12 — Inventaris MikroTik,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-P13.md,WS-P13 — Pembayaran Gateway,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-P14.md,WS-P14 — Dukungan Tenant,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-P15.md,WS-P15 — Insiden,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-P16.md,WS-P16 — Laporan Komersial,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-P17.md,WS-P17 — Pengguna Platform,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-P18.md,WS-P18 — Peran dan Izin akses,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-P19.md,WS-P19 — Audit dan Catatan Login,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-P20.md,WS-P20 — Pengaturan Global,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-T01.md,WS-T01 — Dasbor Operasional,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-T02.md,WS-T02 — Pelanggan,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-T03.md,WS-T03 — Detail Pelanggan,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-T04.md,WS-T04 — Area Layanan,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-T05.md,WS-T05 — Paket Internet,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-T06.md,WS-T06 — Langganan Internet,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-T07.md,WS-T07 — Router MikroTik,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-T08.md,WS-T08 — Hubungkan Router,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-T09.md,WS-T09 — Akun PPPoE,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-T10.md,WS-T10 — Profil PPPoE,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-T11.md,WS-T11 — Sesi Aktif,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-T12.md,WS-T12 — Impor Pelanggan,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-T13.md,WS-T13 — Perintah Jaringan,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-T14.md,WS-T14 — Rekonsiliasi Jaringan,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-T15.md,WS-T15 — Tagihan,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-T16.md,WS-T16 — Simulasi Penagihan,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-T17.md,WS-T17 — Pembayaran,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-T18.md,WS-T18 — Piutang,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-T19.md,WS-T19 — Saldo Kredit,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-T20.md,WS-T20 — Kas Kolektor,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-T21.md,WS-T21 — Penyetoran Kas,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-T22.md,WS-T22 — Penyesuaian,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-T23.md,WS-T23 — Pengembalian Dana,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-T24.md,WS-T24 — Jurnal Keuangan,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-T25.md,WS-T25 — Rekonsiliasi Keuangan,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-T26.md,WS-T26 — Penutupan Periode,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-T27.md,WS-T27 — Otomasi Layanan,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-T28.md,WS-T28 — Pengecualian Isolir,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-T29.md,WS-T29 — Notifikasi,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-T30.md,WS-T30 — Laporan,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-T31.md,WS-T31 — Tim dan Pengguna,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-T32.md,WS-T32 — Peran dan Izin akses,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-T33.md,WS-T33 — Audit dan Catatan Login,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-T34.md,WS-T34 — Pengaturan Operator,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-T35.md,WS-T35 — Pembayaran Gateway,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-T36.md,WS-T36 — Branding Portal,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-T37.md,WS-T37 — Langganan NusaNet,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-T38.md,WS-T38 — Dukungan,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-W01.md,WS-W01 — Beranda,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-W02.md,WS-W02 — Fitur Produk,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-W03.md,WS-W03 — Paket dan Harga,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-W04.md,WS-W04 — Cara Kerja,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-W05.md,WS-W05 — Kompatibilitas Perangkat,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-W06.md,WS-W06 — Demo Aplikasi,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-W07.md,WS-W07 — Registrasi dan Trial,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-W08.md,WS-W08 — Masuk Operator,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-W09.md,WS-W09 — Pusat Bantuan,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/ui-ux/workspaces/WS-W10.md,WS-W10 — Ketentuan dan Privasi,REPLACED,docs/ui-ux/WORKSPACE_CATALOG.md,Katalog ruang kerja dibatasi pada halaman platform/tenant aktif.
+docs/user-guides/README.md,Standar panduan pengguna,REVIEWED,docs/migration/MIGRATION_REPORT.md,Tidak menjadi acuan aktif kecuali dirujuk oleh indeks v1.2.
+tasks/approvals/README.md,Arsip approvals,REWRITTEN,tasks/approvals/README.md,Direktori tugas dipertahankan; tugas pertama diisi awal sebagai DRAFT.
+tasks/plans/README.md,Arsip plans,REWRITTEN,tasks/plans/README.md,Direktori tugas dipertahankan; tugas pertama diisi awal sebagai DRAFT.
+tasks/reports/README.md,Arsip laporan,REWRITTEN,tasks/reports/README.md,Direktori tugas dipertahankan; tugas pertama diisi awal sebagai DRAFT.

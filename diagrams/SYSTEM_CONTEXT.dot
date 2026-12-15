@@ -1,0 +1,15 @@
+digraph G {
+  graph [rankdir=LR, bgcolor="white", pad=0.3, nodesep=0.5, ranksep=0.8];
+  node [shape=box, style="rounded,filled", fillcolor="#eef5ff", color="#35618f", fontname="DejaVu Sans"];
+  edge [color="#52687a", fontname="DejaVu Sans"];
+  ss [label="Super System\nHak tertinggi"];
+  sa [label="Super Admin\nNusaNet pusat"];
+  cloud [label="NusaNet Cloud\nNusaCore + domain NusaNet", fillcolor="#dcecff"];
+  tenant [label="Tenant / Operator\nOwner · Admin · Kasir · Admin Jaringan", fillcolor="#e9f8ef"];
+  customer [label="Pelanggan · Tagihan · Jaringan"];
+  connector [label="Local Connector\nHTTPS Keluar", fillcolor="#fff5df"];
+  router [label="MikroTik\nRouterOS 6 / 7", fillcolor="#ffe8e8"];
+  ss -> cloud; sa -> cloud; cloud -> tenant [label="layanan platform"];
+  tenant -> customer; cloud -> connector [dir=both,label="pasang/sinyal/tugas"];
+  connector -> router [label="API asli"];
+}

@@ -1,0 +1,11 @@
+#!/usr/bin/env python3
+import pathlib,sys,subprocess,re
+if len(sys.argv)!=2: sys.exit('Usage: check-report TASK_DIR')
+p=pathlib.Path(sys.argv[1]); report=p/'REPORT.md'; checker=pathlib.Path(__file__).with_name('check-plan')
+if subprocess.run([sys.executable,str(checker),str(p)]).returncode: sys.exit('BLOCKED: check-plan failed')
+if not report.is_file(): sys.exit('BLOCKED: REPORT missing')
+s=report.read_text(encoding='utf-8')
+if not re.search(r'(?m)^Status:\s*PASS\s*$',s): sys.exit('BLOCKED: REPORT status not PASS')
+for key in ['Result','Testing','Acceptance','Evidence','Handoff']:
+    if key.lower() not in s.lower(): sys.exit('FAIL: missing section '+key)
+print('PASS structural; human must inspect evidence and actual source diff.')

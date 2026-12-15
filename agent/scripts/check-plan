@@ -1,0 +1,13 @@
+#!/usr/bin/env python3
+import pathlib,sys,hashlib,re
+if len(sys.argv)!=2: sys.exit('Usage: check-plan TASK_DIR')
+p=pathlib.Path(sys.argv[1]); plan=p/'PLAN.md'; app=p/'APPROVAL.md'
+if not plan.is_file() or not app.is_file(): sys.exit('BLOCKED: PLAN/APPROVAL missing')
+s=plan.read_text(encoding='utf-8'); a=app.read_text(encoding='utf-8'); digest=hashlib.sha256(plan.read_bytes()).hexdigest()
+if not re.search(r'(?m)^Status:\s*APPROVED\s*$',a): sys.exit('BLOCKED: approval not recorded')
+if not re.search(r'(?m)^Plan-SHA256:\s*'+digest+r'\s*$',a): sys.exit('BLOCKED: PLAN hash mismatch')
+if not re.search(r'(?m)^Task-ID:\s*TASK-NN-[A-Z0-9-]+\s*$',s): sys.exit('FAIL: Task-ID')
+if not re.search(r'(?m)^VS:\s*VS-\d{3}\s*$',s): sys.exit('FAIL: VS')
+for key in ['Goal and Scope','Dependencies','Planned Changes','Testing and Acceptance','Risks']:
+    if key.lower() not in s.lower(): sys.exit('FAIL: missing section '+key)
+print('PASS structural; human must verify approval, scope, dependencies, contracts, and risk.')

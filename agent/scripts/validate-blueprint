@@ -1,0 +1,44 @@
+#!/usr/bin/env python3
+from pathlib import Path
+import re,csv,sys
+root=Path(__file__).resolve().parents[2]
+errors=[]
+required=['PROJECT-BLUEPRINT.md','AGENTS.md','STATUS.md','NEXT_TASK.md','TASK_INDEX.md','SESSION_HANDOFF.md','docs/blueprint/INDEX.md']
+for r in required:
+    if not (root/r).is_file(): errors.append('missing '+r)
+checks=[('ADR',root/'docs/blueprint/architecture','ADR-*.md',22),('VS',root/'docs/blueprint/vertical-slices/specifications','VS-*.md',24),('Workspace',root/'docs/ui-ux/workspaces','WS-*.md',29)]
+for name,path,pat,expected in checks:
+    n=len(list(path.glob(pat)))
+    if n!=expected: errors.append(f'{name} count {n}, expected {expected}')
+canon=(root/'PROJECT-BLUEPRINT.md').read_text(encoding='utf-8')
+for term in ['Local Connector','Super System','Super Admin','RouterOS 6','RouterOS 7']:
+    if term not in canon: errors.append('canonical missing '+term)
+if 'RouterOS 5 dan 7' in canon: errors.append('canonical contains old RouterOS 5 active phrase')
+# Relative markdown links, ignoring anchors/external/mailto.
+link_re=re.compile(r'\[[^\]]+\]\(([^)]+)\)')
+for p in root.rglob('*.md'):
+    txt=p.read_text(encoding='utf-8',errors='ignore')
+    for target in link_re.findall(txt):
+        if target.startswith(('http://','https://','mailto:','#')): continue
+        target=target.split('#',1)[0]
+        if not target: continue
+        resolved=(p.parent/target).resolve()
+        try: resolved.relative_to(root.resolve())
+        except Exception: errors.append(f'link escapes root {p}: {target}'); continue
+        if not resolved.exists(): errors.append(f'broken link {p.relative_to(root)} -> {target}')
+# Traceability rows.
+trace=root/'docs/blueprint/requirements/traceability.csv'
+with trace.open(encoding='utf-8') as f: rows=list(csv.DictReader(f))
+if len(rows)!=80: errors.append(f'traceability rows {len(rows)}, expected 80')
+ids=[r['br_id'] for r in rows]
+if len(ids)!=len(set(ids)): errors.append('duplicate BR ids')
+# Syntax compile scripts without creating __pycache__.
+for s in ['agent/scripts/check-plan','agent/scripts/check-report']:
+    try:
+        compile((root/s).read_text(encoding='utf-8'), str(root/s), 'exec')
+    except Exception as e: errors.append(f'script compile {s}: {e}')
+if errors:
+    print('FAIL')
+    for e in errors: print('-',e)
+    sys.exit(1)
+print('PASS: blueprint structure, counts, links, traceability, and scripts validated.')

@@ -1,0 +1,8 @@
+digraph G {
+ graph [rankdir=LR, bgcolor="white", pad=0.3]; node [shape=box,style="rounded,filled",fillcolor="#eef5ff",fontname="DejaVu Sans"];
+ d1[label="DOM-001\nFondasi & Sistem"]; d2[label="DOM-002\nOperator & Anggota"]; d3[label="DOM-003\nPelanggan & Layanan"];
+ d4[label="DOM-004\nTagihan & Pembayaran"]; d5[label="DOM-005\nKoneksi Jaringan"]; d6[label="DOM-006\nLocal Connector"];
+ d7[label="DOM-007\nRouter & PPPoE"]; d8[label="DOM-008\nLaporan & Operasi"];
+ d1->d2; d2->d3; d3->d4; d2->d5; d5->d6; d5->d7; d6->d7; d3->d7; d4->d7 [style=dashed,label="tampilan kelayakan"];
+ d1->d8 [style=dotted]; d2->d8 [style=dotted]; d3->d8 [style=dotted]; d4->d8 [style=dotted]; d5->d8 [style=dotted]; d6->d8 [style=dotted]; d7->d8 [style=dotted];
+}

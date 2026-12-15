@@ -1,0 +1,6 @@
+digraph G {
+ graph [rankdir=LR,bgcolor="white",pad=0.3]; node [shape=box,style="rounded,filled",fillcolor="#eef5ff",fontname="DejaVu Sans"];
+ p[label="PENDING"]; v[label="VALIDATING"]; r[label="RUNNING"]; x[label="VERIFYING"]; s[label="SUCCEEDED",fillcolor="#e6f7e9"];
+ pc[label="PENDING_CONNECTION",fillcolor="#fff1cf"]; f[label="FAILED",fillcolor="#ffe8e8"]; c[label="CANCELLED"]; sp[label="SUPERSEDED"];
+ p->v->r->x->s; v->sp; p->c; r->pc; x->pc; r->f; x->f; pc->v[label="amati/validasi ulang"];
+}

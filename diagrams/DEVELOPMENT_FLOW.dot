@@ -1,0 +1,5 @@
+digraph G {
+ graph [rankdir=LR,bgcolor="white",pad=0.3]; node [shape=box,style="rounded,filled",fillcolor="#eef5ff",fontname="DejaVu Sans"];
+ plan[label="PLAN"]; app[label="APPROVAL",fillcolor="#fff1cf"]; cp[label="check-plan"]; impl[label="Satu VS\nImplementasi"]; test[label="Uji & Penerimaan"]; report[label="REPORT"]; cr[label="check-report"]; hand[label="Status/Serah Terima\nCommit/Push Berizin",fillcolor="#e6f7e9"];
+ plan->app->cp->impl->test->report->cr->hand;
+}

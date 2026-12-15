@@ -1,0 +1,40 @@
+# Riwayat Perubahan
+
+## Persiapan Git — 15 Desember 2026
+
+- Menyiapkan commit awal paket dokumentasi dan push ke `origin/main` atas instruksi pengguna.
+- Menambahkan `.gitignore` untuk rahasia, data lokal, dependensi, dan hasil build.
+- Menambahkan `.gitattributes` untuk akhir baris LF agar checksum tetap konsisten setelah clone.
+- Mencatat batas aman penggabungan source NusaCore tanpa menimpa dokumen pengendali proyek.
+
+## Penerjemahan seluruh subfolder — 15 Desember 2026
+
+- Melanjutkan penerjemahan seluruh dokumen di subfolder ke Bahasa Indonesia sederhana tanpa mengganti nama file.
+- Menerjemahkan uraian CSV, keterangan OpenAPI, komentar SQL, dan label diagram dengan mempertahankan struktur teknisnya.
+- Menyelaraskan salinan cetak biru utama, mempertahankan kompatibilitas format PLAN/REPORT, dan memperbarui manifest checksum.
+- Memperbarui status Git pada catatan sesi; tugas implementasi tetap belum disetujui.
+
+## Penerjemahan dokumentasi root — 15 Desember 2026
+
+- Menerjemahkan dan menyederhanakan delapan dokumen Markdown di folder root ke Bahasa Indonesia tanpa mengganti nama file.
+- Menetapkan aturan keras dalam `AGENTS.md`: semua dokumen baru dan pembaruan dokumen wajib memakai Bahasa Indonesia sederhana, jelas, dan mudah dipahami.
+- Mempertahankan keputusan produk, identifier teknis, perintah, dan status persetujuan tugas.
+- Memperbarui checksum SHA-256 dokumen root yang berubah pada `MANIFEST.sha256`.
+
+## v1.2 — 15 Desember 2026
+
+- Mempertahankan seluruh keputusan MVP cetak biru ringkas v1.1.
+- Mengubah kondisi awal ringkas menjadi paket kerja Codex dengan banyak file.
+- Local Connector tetap MVP dan jalur uji coba pertama.
+- Mengganti 86 ADR lama dengan 22 ADR aktif.
+- Mengganti 96 kontrak lama dengan 40 kontrak aktif yang dikelompokkan per domain.
+- Mengganti 76 bagian fitur lama dengan 24 bagian fitur yang masing-masing dapat diselesaikan secara utuh.
+- Mengganti 90 ruang kerja lama dengan 29 ruang kerja aktif.
+- Tidak membawa rancangan tampilan lama yang sudah bertentangan; rancangan tampilan baru menjadi VS-003.
+- Menambahkan laporan migrasi dan matriks penanganan seluruh 540 file v1.0.
+
+## Nilai hash sumber
+
+- Cetak biru lama: `c282eb5b1957eb4164cbc801df38fcb52124f304b06ad996a6821206a6841bcb`
+- Versi ringkas v1.1: `0e9b72210fa4ff544d67896b9042df3124469397a3aa72e59efc613d780a18fe`
+- NusaCore: `ed7e8482f7f3e7704351896212bbdf02755d0935d0e4b458de6088e75288029c`

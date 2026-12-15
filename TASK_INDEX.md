@@ -1,0 +1,30 @@
+# Indeks Tugas
+
+VS adalah bagian fitur yang diselesaikan dari awal sampai akhir. PLAN adalah rencana, APPROVAL adalah persetujuan, dan REPORT adalah laporan hasil.
+
+| Urutan | VS | Judul | Status | PLAN/APPROVAL/REPORT |
+|---:|---|---|---|---|
+| 1 | VS-001 | Sinkronisasi NusaCore dan verifikasi kondisi awal | Belum dimulai (`NOT_STARTED`) | Belum tersedia |
+| 2 | VS-002 | Pembuatan basis proyek turunan NusaNet dan panduan integrasi | Belum dimulai (`NOT_STARTED`) | Belum tersedia |
+| 3 | VS-003 | Persetujuan rancangan tampilan dan navigasi seluruh aplikasi | Belum dimulai (`NOT_STARTED`) | Belum tersedia |
+| 4 | VS-004 | Skema, pengaturan, dan konteks operator | Belum dimulai (`NOT_STARTED`) | Belum tersedia |
+| 5 | VS-005 | Isolasi tenant dan pengujian penolakan akses tanpa izin | Belum dimulai (`NOT_STARTED`) | Belum tersedia |
+| 6 | VS-006 | Pendaftaran awal melalui platform dan aktivasi Owner | Belum dimulai (`NOT_STARTED`) | Belum tersedia |
+| 7 | VS-007 | Keanggotaan tenant dan peran tetap | Belum dimulai (`NOT_STARTED`) | Belum tersedia |
+| 8 | VS-008 | Penyesuaian akses dukungan yang terkontrol | Belum dimulai (`NOT_STARTED`) | Belum tersedia |
+| 9 | VS-009 | Tambah, baca, ubah, hapus pelanggan dan impor CSV | Belum dimulai (`NOT_STARTED`) | Belum tersedia |
+| 10 | VS-010 | Lokasi layanan dan paket internet | Belum dimulai (`NOT_STARTED`) | Belum tersedia |
+| 11 | VS-011 | Siklus hidup layanan berlangganan | Belum dimulai (`NOT_STARTED`) | Belum tersedia |
+| 12 | VS-012 | Pengaturan penagihan dan tagihan bulanan | Belum dimulai (`NOT_STARTED`) | Belum tersedia |
+| 13 | VS-013 | Pembayaran manual dan kuitansi | Belum dimulai (`NOT_STARTED`) | Belum tersedia |
+| 14 | VS-014 | Laporan penagihan dan tampilan kelayakan pemulihan layanan | Belum dimulai (`NOT_STARTED`) | Belum tersedia |
+| 15 | VS-015 | Siklus hidup profil koneksi jaringan | Belum dimulai (`NOT_STARTED`) | Belum tersedia |
+| 16 | VS-016 | Pemasangan Local Connector dan identitas instalasi | Belum dimulai (`NOT_STARTED`) | Belum tersedia |
+| 17 | VS-017 | Sinyal berkala, versi, dan kondisi connector | Belum dimulai (`NOT_STARTED`) | Belum tersedia |
+| 18 | VS-018 | Peminjaman tugas connector, pencegahan efek ganda, dan batas data rahasia | Belum dimulai (`NOT_STARTED`) | Belum tersedia |
+| 19 | VS-019 | Pendaftaran router dan penemuan data tanpa perubahan melalui connector | Belum dimulai (`NOT_STARTED`) | Belum tersedia |
+| 20 | VS-020 | Pencocokan PPPoE dan kepemilikan yang dikelola | Belum dimulai (`NOT_STARTED`) | Belum tersedia |
+| 21 | VS-021 | Jalur koneksi alternatif Secure Tunnel | Belum dimulai (`NOT_STARTED`) | Belum tersedia |
+| 22 | VS-022 | Alternatif Direct API-SSL dan perpindahan mode | Belum dimulai (`NOT_STARTED`) | Belum tersedia |
+| 23 | VS-023 | Penghentian dan pemulihan layanan manual di seluruh jalur koneksi | Belum dimulai (`NOT_STARTED`) | Belum tersedia |
+| 24 | VS-024 | Laporan, pemulihan cadangan, penguatan keamanan, dan uji coba | Belum dimulai (`NOT_STARTED`) | Belum tersedia |
