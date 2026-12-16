@@ -1,3 +1,3 @@
-# Tugas berikutnya — VS-007
+# Tugas berikutnya — VS-008
 
-VS-006 selesai; lihat [REPORT](tasks/plans/TASK-NN-006/REPORT.md). Lanjut VS-007 keanggotaan/peran tetap lalu VS-008 dukungan sesuai otorisasi pengguna sampai VS-008. Tidak perlu meminta ulang otorisasi rutin. PLAN/hash/APPROVAL/check-plan tetap dicatat sebelum kode, REPORT/check-report dan commit setiap VS. Tidak ada push. Skema 18; Owner contoh sudah aktif melalui email lokal. Kredensial hanya privat through-vs008.
+VS-007 selesai; lihat [REPORT](tasks/plans/TASK-NN-007/REPORT.md). Lanjut dukungan terikat operator sesuai otorisasi pengguna sampai VS-008, tanpa meminta ulang otorisasi rutin. Empat peran nyata aktif, dua operator/enam keanggotaan. Skema 19; revisi untuk versi optimistis. Kredensial privat through-vs008. PLAN/hash/APPROVAL/check-plan sebelum kode; REPORT/check-report dan commit lokal setelah selesai. Tidak ada push.

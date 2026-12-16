@@ -78,6 +78,6 @@ class OperatorController
         }
         app(RecordOperatorAudit::class)->execute($request->user(), $operator, 'operator.activation.resent', [], ['membership_id' => $m->id]);
 
-        return back(303)->with('message','Tautan aktivasi dikirim ulang.');
+        return back(303)->with('message', 'Tautan aktivasi dikirim ulang.');
     }
 }

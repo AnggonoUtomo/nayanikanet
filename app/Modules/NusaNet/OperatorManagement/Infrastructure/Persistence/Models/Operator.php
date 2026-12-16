@@ -14,7 +14,7 @@ class Operator extends Model
 
     public const STATUSES = ['DRAFT', 'PENDING_ACTIVATION', 'ACTIVE', 'SUSPENDED', 'CLOSED'];
 
-    protected $guarded = ['id'];
+    protected $guarded = ['id', 'revision'];
 
     protected $attributes = ['status' => 'DRAFT', 'timezone' => 'Asia/Jakarta'];
 
@@ -30,6 +30,9 @@ class Operator extends Model
 
     protected static function booted(): void
     {
+        static::updating(function (self $model): void {
+            $model->revision = ((int) $model->getOriginal('revision')) + 1;
+        });
         static::saving(function (self $operator): void {
             $operator->code = strtoupper(trim($operator->code));
             $operator->name = trim($operator->name);

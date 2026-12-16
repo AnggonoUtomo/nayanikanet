@@ -5,6 +5,7 @@ namespace App\Modules\System\AccessControl\Application\Actions;
 use App\Modules\System\AccessControl\Application\Queries\AccessData;
 use App\Modules\System\AccessControl\Domain\AccessRules;
 use App\Modules\System\AccessControl\Infrastructure\Persistence\Models\Role;
+use App\Modules\System\UserManagement\Domain\BeforeUserAccessChange;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
@@ -57,6 +58,9 @@ class AssignUserRoles
                 }
                 if ($before === $after) {
                     return;
+                }
+                if ($roles->whereIn('id', $after)->whereIn('name', AccessRules::RESERVED)->isNotEmpty()) {
+                    event(new BeforeUserAccessChange($target));
                 }
                 $target->syncRoles($roles->whereIn('id', $after));
                 app(RecordAccessAudit::class)->execute($actor, 'roles.assigned', $target->id, ['role_ids' => $before], ['role_ids' => $after]);

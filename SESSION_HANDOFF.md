@@ -1,5 +1,10 @@
 # Catatan Serah Terima Sesi
 
+## Penyelesaian VS-007
+
+[REPORT](tasks/plans/TASK-NN-007/REPORT.md) lulus: empat peran, pengelolaan anggota, Owner terakhir termasuk jalur global, isolasi/tampilan pribadi, audit dan UI. Tambahan rencana menyelesaikan presisi/versi dengan migrasi aditif 19 dan cadangan. Delapan akun, dua operator, enam keanggotaan aktif, 38 izin/dua peran platform; pusat bukan anggota. Browser aktivasi/login semua staf, penambahan akun terverifikasi serta suspend/pulih A tanpa memutus B. Lanjut VS-008 sesuai otorisasi; tanpa push. Kredensial privat through-vs008.
+
+
 ## Penyelesaian VS-006
 
 [REPORT](tasks/plans/TASK-NN-006/REPORT.md) mencatat pendaftaran pusat/Owner nyata, aktivasi, konteks/navigasi dan lifecycle. Skema 18; cadangan sebelum migrasi. Owner contoh aktif melalui email lokal dan simpan pengaturan lewat browser. Mailpit sempat berhenti, kini berjalan pada 1025/8025. SSR diperbarui; penunjuk privat through-vs008/ssr.pid. Kredensial privat through-vs008/accounts.json. Lanjut VS-007 lalu VS-008 tanpa meminta ulang otorisasi rutin, tanpa push.

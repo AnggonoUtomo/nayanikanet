@@ -3,7 +3,9 @@
 namespace App\Core\Tables;
 
 use App\Core\Modules\ModuleCatalog;
+use App\Modules\NusaNet\OperatorManagement\Application\Queries\MembershipsTable;
 use App\Modules\NusaNet\OperatorManagement\Infrastructure\Persistence\Models\Operator;
+use App\Modules\NusaNet\OperatorManagement\Infrastructure\Persistence\Models\OperatorMembership;
 use App\Modules\System\AccessControl\Infrastructure\Persistence\Models\Permission;
 use App\Modules\System\AccessControl\Infrastructure\Persistence\Models\Role;
 use App\Modules\System\AuditLog\Application\Queries\AuditLogsTable;
@@ -41,6 +43,9 @@ class TableRegistry
 
     public function definition(string $tableId, User $actor): TableDefinition
     {
+        if (str_starts_with($tableId, 'tenant.members.')) {
+            return app(MembershipsTable::class)->definition($actor, $tableId);
+        }
         if ($tableId === self::OPERATORS) {
             Gate::forUser($actor)->authorize('viewAny', Operator::class);
 
@@ -105,6 +110,10 @@ class TableRegistry
 
     public function indexRoute(string $tableId): string
     {
+        if (str_starts_with($tableId, 'tenant.members.')) {
+            return 'tenant.members.index';
+        }
+
         return match ($tableId) {
             self::OPERATORS => 'operators.index', self::MODULES => 'modules.index', self::IMPERSONATIONS => 'impersonation.index', self::AUDIT_LOGS => 'audit-logs.index', self::LOGIN_LOGS => 'login-logs.index', self::NOTIFICATIONS => 'notifications.index', self::USERS => 'users.index', self::ROLES => 'roles.index', self::ACCESS_PERMISSIONS => 'permissions.index', default => abort(404)
         };
@@ -112,6 +121,10 @@ class TableRegistry
 
     public function subject(string $tableId): string
     {
+        if (str_starts_with($tableId, 'tenant.members.')) {
+            return OperatorMembership::class;
+        }
+
         return match ($tableId) {
             self::OPERATORS => Operator::class, self::MODULES => ModuleCatalog::class, self::IMPERSONATIONS => ImpersonationSession::class, self::AUDIT_LOGS => AuditLog::class, self::LOGIN_LOGS => LoginLog::class, self::NOTIFICATIONS => DatabaseNotification::class, self::USERS => User::class, self::ROLES => Role::class, self::ACCESS_PERMISSIONS => Permission::class, default => abort(404)
         };

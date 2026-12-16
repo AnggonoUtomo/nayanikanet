@@ -9,6 +9,7 @@ use App\Modules\System\GlobalSettings\Application\EmailSettings;
 use App\Modules\System\Identity\Application\Actions\SendAccountVerification;
 use App\Modules\System\Identity\Domain\PasswordRules;
 use App\Modules\System\UserManagement\Application\Queries\UserData;
+use App\Modules\System\UserManagement\Domain\BeforeUserAccessChange;
 use App\Modules\System\UserManagement\Domain\UserVersionConflict;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
 use Illuminate\Database\UniqueConstraintViolationException;
@@ -52,6 +53,9 @@ class MutateUser
                 }
                 if (($operation === 'delete' || ($data['is_active'] ?? true) === false || ($data['is_active'] ?? true) === 0 || ($data['is_active'] ?? true) === '0') && $target->exists) {
                     $this->protectAccess($actor, $target);
+                }
+                if ($target->exists && ($operation === 'delete' || (array_key_exists('is_active', $data) && ! (bool) $data['is_active']) || (isset($data['email']) && $data['email'] !== $target->email))) {
+                    event(new BeforeUserAccessChange($target));
                 }
                 if ($operation === 'delete') {
                     $target->delete();

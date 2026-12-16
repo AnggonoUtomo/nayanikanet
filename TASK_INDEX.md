@@ -12,7 +12,7 @@ VS adalah bagian fitur yang diselesaikan dari awal sampai akhir. PLAN adalah ren
 | 4 | VS-004 | Skema, pengaturan, dan konteks operator | Selesai (`COMPLETE`), akses nyata menunggu keanggotaan | [Rencana](tasks/plans/TASK-NN-004/PLAN.md); [persetujuan](tasks/plans/TASK-NN-004/APPROVAL.md); [laporan](tasks/plans/TASK-NN-004/REPORT.md) |
 | 5 | VS-005 | Isolasi tenant dan pengujian penolakan akses tanpa izin | Selesai (`COMPLETE`) | [Rencana](tasks/plans/TASK-NN-005/PLAN.md); [persetujuan](tasks/plans/TASK-NN-005/APPROVAL.md); [laporan](tasks/plans/TASK-NN-005/REPORT.md) |
 | 6 | VS-006 | Pendaftaran awal melalui platform dan aktivasi Owner | Selesai (`COMPLETE`) | [Rencana](tasks/plans/TASK-NN-006/PLAN.md); [persetujuan](tasks/plans/TASK-NN-006/APPROVAL.md); [laporan](tasks/plans/TASK-NN-006/REPORT.md) |
-| 7 | VS-007 | Keanggotaan tenant dan peran tetap | Belum dimulai (`NOT_STARTED`) | Belum tersedia |
+| 7 | VS-007 | Keanggotaan tenant dan peran tetap | Selesai (`COMPLETE`) | [Rencana](tasks/plans/TASK-NN-007/PLAN.md); [persetujuan](tasks/plans/TASK-NN-007/APPROVAL.md); [laporan](tasks/plans/TASK-NN-007/REPORT.md) |
 | 8 | VS-008 | Penyesuaian akses dukungan yang terkontrol | Belum dimulai (`NOT_STARTED`) | Belum tersedia |
 | 9 | VS-009 | Tambah, baca, ubah, hapus pelanggan dan impor CSV | Belum dimulai (`NOT_STARTED`) | Belum tersedia |
 | 10 | VS-010 | Lokasi layanan dan paket internet | Belum dimulai (`NOT_STARTED`) | Belum tersedia |

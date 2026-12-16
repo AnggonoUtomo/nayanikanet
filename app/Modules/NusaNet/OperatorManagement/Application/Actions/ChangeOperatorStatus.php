@@ -15,7 +15,7 @@ class ChangeOperatorStatus
 {
     public function version(Operator $op): string
     {
-        return hash('sha256', $op->id.'|'.$op->status.'|'.$op->updated_at->format('U.u'));
+        return hash('sha256', $op->id.'|'.$op->status.'|'.(int) $op->revision);
     }
 
     public function execute(User $actor, string $id, array $input): void
