@@ -1,0 +1,14 @@
+{
+  "task": "TASK-NN-004",
+  "base_commit": "9127792155bb7ba66a66ad54c0d8109b2fb45e26",
+  "plan_sha256": "b7e035689ef7e0118b0c29310d2276a8af60abadeb60a9a0d4e418a38ee74b26",
+  "approval": "PENDING",
+  "implementation": "NOT_STARTED",
+  "checks": {
+    "plan_structure_and_hash": "PASS",
+    "validate_blueprint": "PASS",
+    "check_plan": "BLOCKED: approval not recorded (expected)",
+    "git_diff_check": "PASS"
+  },
+  "scope": "Persiapan dokumentasi; kode, DB, router dan sumber NusaCore tidak diubah. Tidak menjalankan ulang tes aplikasi yang tidak terdampak."
+}

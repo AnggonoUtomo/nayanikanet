@@ -1,0 +1,9 @@
+{
+  "source_files_checked": 1520,
+  "hash_basis": "byte asli sesuai manifest impor, tanpa normalisasi akhir baris",
+  "hashes": "PASS",
+  "source_head": "5a0f6f20de673be60403d39ae0a3000bebe52329",
+  "source_git_clean": true,
+  "source_writes": false,
+  "initial_harness_correction": "Normalisasi LF pada pemeriksa awal tidak sesuai manifest byte asli; pemeriksa dikoreksi tanpa perubahan sumber."
+}

@@ -46,7 +46,7 @@ class SystemRolesTest extends SystemApiTestCase
         $this->assertFalse($user->can('unregistered.secret'));
         $this->assertFalse(Gate::forUser($user)->allows('delete', $user));
         $this->assertFalse(Gate::forUser($user)->allows('update', $user->roles->first()));
-        $this->assertCount(29, app(EffectivePermissions::class)->for($user, $user)['permissions']);
+        $this->assertCount(32, app(EffectivePermissions::class)->for($user, $user)['permissions']);
         $user->forceFill(['is_active' => false])->save();
         $this->assertFalse($user->fresh()->can('system.users.view'));
     }

@@ -28,9 +28,9 @@ class PermissionRegistry
         $parts = explode('.', $permission->name);
         $action = array_pop($parts);
         $resource = implode('.', $parts);
-        $labels = ['view_sensitive' => 'Lihat rincian sensitif', 'view' => 'Lihat', 'create' => 'Buat', 'update' => 'Ubah', 'delete' => 'Hapus', 'restore' => 'Pulihkan', 'assign' => 'Tetapkan peran',
+        $labels = ['update_payment_methods' => 'Ubah metode pembayaran', 'view_sensitive' => 'Lihat rincian sensitif', 'view' => 'Lihat', 'create' => 'Buat', 'update' => 'Ubah', 'delete' => 'Hapus', 'restore' => 'Pulihkan', 'assign' => 'Tetapkan peran',
             'export' => 'Ekspor', 'bulk_update' => 'Ubah massal', 'bulk_read' => 'Tandai dibaca massal', 'revoke' => 'Cabut'];
-        $resources = ['system.login_logs' => 'Log Masuk', 'system.settings' => 'Pengaturan Global', 'system.features' => 'Penanda fitur', 'system.users' => 'Pengguna', 'system.roles' => 'Peran', 'system.permissions' => 'Izin', 'system.tokens' => 'Token API', 'system.audit' => 'Log audit', 'system.notifications' => 'Notifikasi'];
+        $resources = ['tenant.settings' => 'Pengaturan Operator', 'system.login_logs' => 'Log Masuk', 'system.settings' => 'Pengaturan Global', 'system.features' => 'Penanda fitur', 'system.users' => 'Pengguna', 'system.roles' => 'Peran', 'system.permissions' => 'Izin', 'system.tokens' => 'Token API', 'system.audit' => 'Log audit', 'system.notifications' => 'Notifikasi'];
 
         return ['id' => $permission->id, 'name' => $permission->name, 'label' => $labels[$action] ?? $action,
             'group' => $resources[$resource] ?? $resource, 'module' => $this->definitions()[$permission->name] ?? null,

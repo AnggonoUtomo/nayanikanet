@@ -53,7 +53,7 @@ Jika belum berjalan dan port tujuan tidak dipakai proses lain, jalankan dari roo
 node bootstrap/ssr/app.js
 ```
 
-Jangan menjalankan dua proses pada port yang sama. Setelah perubahan yang memerlukan build, jalankan `npm run build`, mulai ulang hanya proses SSR milik tujuan, lalu uji hasil akhirnya. Jangan menghentikan proses NusaCore atau aplikasi lain. PID proses terbaru VS-002 dicatat lokal di `storage/app/private/task-nn-002/ssr.pid`; penunjuk VS-001 diperbarui juga. Periksa jalur proses sebelum menghentikannya karena PID dapat dipakai ulang oleh OS.
+Jangan menjalankan dua proses pada port yang sama. Setelah perubahan yang memerlukan build, jalankan `npm run build`, mulai ulang hanya proses SSR milik tujuan, lalu uji hasil akhirnya. Jangan menghentikan proses NusaCore atau aplikasi lain. PID proses terbaru dicatat lokal di `storage/app/private/task-nn-004/ssr.pid`; penunjuk VS-001/002 diperbarui juga. Periksa jalur proses sebelum menghentikannya karena PID dapat dipakai ulang oleh OS.
 
 ## Pengujian dan status penerimaan
 
@@ -68,3 +68,9 @@ php artisan test
 Doctor/readiness tidak mempunyai temuan kritis. Worker, penjadwal, pemulihan/konfigurasi produksi, pengawas/autostart dan cadangan otomatis belum diterima. Penerimaan lokal tidak berarti siap produksi; penerimaan operasi/pemulihan akhir mengikuti pekerjaan berikutnya dalam cetak biru.
 
 Referensi integrasi ada pada [PROJECT_INTEGRATION.md](../../docsNusacore/implementation/PROJECT_INTEGRATION.md). Instruksi AGENTS.md dan cetak biru NusaNet tetap lebih tinggi. Sumber `C:\laragon\www\nusacore` tidak diubah.
+
+## Pembaruan VS-004
+
+Skema aplikasi/pengujian kini 17 migrasi, 12 modul dan 32 izin terdaftar. Akun/peran lama tetap; data operator/pengaturan aplikasi kosong. Pengisi contoh tidak berjalan otomatis. Satu Super System tetap mempunyai semua izin; konteks/Policy tetap wajib dan tidak dibypass.
+
+[Pengaturan Operator](../user-guides/OPERATOR_SETTINGS.md) memiliki empat kelompok, penyimpanan dan audit. Akses tenant aplikasi biasa masih ditolak karena keanggotaan nyata belum tersedia. Jangan mengubah provider akses atau menambah Owner global untuk mendemokan formulir. [REPORT VS-004](../../tasks/plans/TASK-NN-004/REPORT.md) membedakan bukti integrasi/pratinjau SSR data uji dari browser akun nyata.

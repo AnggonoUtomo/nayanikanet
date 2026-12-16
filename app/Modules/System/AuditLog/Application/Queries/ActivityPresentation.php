@@ -6,7 +6,7 @@ use Carbon\CarbonImmutable;
 
 class ActivityPresentation
 {
-    public const EVENTS = ['settings.updated' => 'Pengaturan global diperbarui', 'roles.created' => 'Peran dibuat', 'roles.updated' => 'Peran diperbarui', 'roles.deleted' => 'Peran dihapus', 'roles.assigned' => 'Penugasan peran diperbarui', 'permissions.synced' => 'Definisi izin disinkronkan', 'users.created' => 'Pengguna dibuat', 'users.updated' => 'Pengguna diperbarui', 'users.profile_updated' => 'Profil diperbarui', 'users.deleted' => 'Pengguna dihapus sementara', 'users.restored' => 'Pengguna dipulihkan', 'token.created' => 'Token API diterbitkan', 'token.revoked' => 'Token API dicabut',
+    public const EVENTS = ['operator.settings.updated' => 'Pengaturan operator diperbarui', 'settings.updated' => 'Pengaturan global diperbarui', 'roles.created' => 'Peran dibuat', 'roles.updated' => 'Peran diperbarui', 'roles.deleted' => 'Peran dihapus', 'roles.assigned' => 'Penugasan peran diperbarui', 'permissions.synced' => 'Definisi izin disinkronkan', 'users.created' => 'Pengguna dibuat', 'users.updated' => 'Pengguna diperbarui', 'users.profile_updated' => 'Profil diperbarui', 'users.deleted' => 'Pengguna dihapus sementara', 'users.restored' => 'Pengguna dipulihkan', 'token.created' => 'Token API diterbitkan', 'token.revoked' => 'Token API dicabut',
         'notifications.marked_read' => 'Notifikasi ditandai dibaca', 'tables.exported' => 'Tabel diekspor',
         'backups.manual_requested' => 'Backup manual diminta', 'backups.automatic_requested' => 'Backup otomatis diminta', 'backups.restore_requested' => 'Restore diminta',
         'backups.manual_completed' => 'Backup manual selesai', 'backups.automatic_completed' => 'Backup otomatis selesai', 'backups.restore_completed' => 'Restore selesai',
@@ -30,6 +30,8 @@ class ActivityPresentation
             $changes[] = ['label' => 'Kredensial', 'after' => 'Password diperbarui; sesi lain dan token API dicabut'];
         } elseif (in_array($row->event, ['identity.verification_sent', 'identity.verification_delivery_failed', 'identity.email_verified'], true)) {
             $changes[] = ['label' => 'Verifikasi email', 'after' => 'Status dicatat; tautan aktivasi tidak ditampilkan'];
+        } elseif ($row->event === 'operator.settings.updated') {
+            $changes[] = ['label' => 'Pengaturan Operator', 'after' => 'Diperbarui; isi disamarkan'];
         } elseif ($row->event === 'settings.updated') {
             $changes[] = ['label' => 'Pengaturan global', 'after' => 'Diperbarui; rincian hanya tersedia bagi administrator berwenang'];
         } elseif (str_starts_with($row->event, 'roles.') || $row->event === 'permissions.synced') {

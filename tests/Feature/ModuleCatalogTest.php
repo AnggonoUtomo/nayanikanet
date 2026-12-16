@@ -8,24 +8,24 @@ use Tests\TestCase;
 
 class ModuleCatalogTest extends TestCase
 {
-    public function test_nusanet_uses_the_existing_namespace_and_manifest_contract_without_runtime_modules(): void
+    public function test_nusanet_uses_existing_namespace_and_does_not_register_a_probe_module(): void
     {
         $loader = require base_path('vendor/autoload.php');
         $this->assertContains(base_path('app'), array_map(realpath(...), $loader->getPrefixesPsr4()['App\\']));
 
         $catalog = app(ModuleCatalog::class);
         $runtime = $catalog->all();
-        $definition = array_replace($this->manifest('nusanet.operator-management'), [
-            'namespace' => 'App\\Modules\\NusaNet\\OperatorManagement',
+        $definition = array_replace($this->manifest('nusanet.example-probe'), [
+            'namespace' => 'App\\Modules\\NusaNet\\ExampleProbe',
             'dependencies' => ['system.user-management'],
         ]);
         $validated = $catalog->validate([...array_values($runtime), $definition]);
 
-        $this->assertSame($definition, $validated['nusanet.operator-management']);
+        $this->assertSame($definition, $validated['nusanet.example-probe']);
         $keys = array_keys($validated);
-        $this->assertLessThan(array_search('nusanet.operator-management', $keys), array_search('system.user-management', $keys));
-        $this->assertCount(11, $runtime);
-        $this->assertArrayNotHasKey('nusanet.operator-management', $catalog->all());
+        $this->assertLessThan(array_search('nusanet.example-probe', $keys), array_search('system.user-management', $keys));
+        $this->assertCount(12, $runtime);
+        $this->assertArrayNotHasKey('nusanet.example-probe', $catalog->all());
     }
 
     private function manifest(string $key): array
@@ -37,7 +37,7 @@ class ModuleCatalogTest extends TestCase
     {
         $catalog = app(ModuleCatalog::class);
         $actual = $catalog->all();
-        $this->assertCount(11, $actual);
+        $this->assertCount(12, $actual);
         $this->assertArrayHasKey('core.media', $actual);
         $this->assertArrayHasKey('system.system-health', $actual);
         $a = $this->manifest('example.alpha');

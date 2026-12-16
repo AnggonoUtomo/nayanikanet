@@ -9,7 +9,7 @@ VS adalah bagian fitur yang diselesaikan dari awal sampai akhir. PLAN adalah ren
 | 1 | VS-001 | Sinkronisasi NusaCore dan verifikasi kondisi awal | Selesai (`COMPLETE`), penerimaan lokal | [Rencana](tasks/plans/TASK-NN-001/PLAN.md); [persetujuan](tasks/plans/TASK-NN-001/APPROVAL.md); [laporan](tasks/plans/TASK-NN-001/REPORT.md) |
 | 2 | VS-002 | Pembuatan basis proyek turunan NusaNet dan panduan integrasi | Selesai (`COMPLETE`), penerimaan lokal | [Rencana](tasks/plans/TASK-NN-002/PLAN.md); [persetujuan](tasks/plans/TASK-NN-002/APPROVAL.md); [laporan](tasks/plans/TASK-NN-002/REPORT.md) |
 | 3 | VS-003 | Persetujuan rancangan tampilan dan navigasi seluruh aplikasi | Selesai (`COMPLETE`), visual `APPROVED` | [Rencana](tasks/plans/TASK-NN-003/PLAN.md); [persetujuan](tasks/plans/TASK-NN-003/APPROVAL.md); [keputusan](tasks/plans/TASK-NN-003/DECISIONS.md); [laporan](tasks/plans/TASK-NN-003/REPORT.md) |
-| 4 | VS-004 | Skema, pengaturan, dan konteks operator | Belum dimulai (`NOT_STARTED`) | Belum tersedia |
+| 4 | VS-004 | Skema, pengaturan, dan konteks operator | Selesai (`COMPLETE`), akses nyata menunggu keanggotaan | [Rencana](tasks/plans/TASK-NN-004/PLAN.md); [persetujuan](tasks/plans/TASK-NN-004/APPROVAL.md); [laporan](tasks/plans/TASK-NN-004/REPORT.md) |
 | 5 | VS-005 | Isolasi tenant dan pengujian penolakan akses tanpa izin | Belum dimulai (`NOT_STARTED`) | Belum tersedia |
 | 6 | VS-006 | Pendaftaran awal melalui platform dan aktivasi Owner | Belum dimulai (`NOT_STARTED`) | Belum tersedia |
 | 7 | VS-007 | Keanggotaan tenant dan peran tetap | Belum dimulai (`NOT_STARTED`) | Belum tersedia |

@@ -1,5 +1,25 @@
 # Catatan Serah Terima Sesi
 
+## Penyelesaian TASK-NN-004 / VS-004 — 16 Desember 2026
+
+- Persetujuan eksplisit "ok, disetujui bro." dicatat pada APPROVAL; hash PLAN `b7e035689ef7e0118b0c29310d2276a8af60abadeb60a9a0d4e418a38ee74b26` dipertahankan. check-plan lulus sebelum perubahan. [REPORT](tasks/plans/TASK-NN-004/REPORT.md) menjadi acuan penyelesaian.
+- Dua migrasi baru operators/operator_settings telah diterapkan: skema 17, modul 12, izin 32. Akun DB aplikasi tetap tiga dan dua peran; operator/pengaturan belum diisi contoh. Cadangan lokal berhasil sebelum migrasi, belum diuji pemulihannya. Sumber NusaCore 1.520 hash byte asli/HEAD/Git tetap sama.
+- Implementasi kontrak akses bawaan menolak seluruh tenant; pengganti grant hanya tests/Support. Tidak ada bypass/rute demo, Owner palsu, peran tenant global akun pusat atau dukungan tenant lengkap. Sambungan keanggotaan mengikuti VS terkait; alur pertama VS-006, dukungan VS-008.
+- Pengaturan memakai daftar kunci/tipe, versi, kunci per operator, transaksi dan audit wajib. Isian ditolak tidak masuk sesi lama; audit nama menggunakan bentuk sama dengan data tersimpan. Formulir empat kelompok, panduan, label izin/audit dan Ziggy tersedia. CSS textarea dimuat dari aset awal bersama untuk SSR.
+- Bukti: gabungan 66 tes PHP/770 pemeriksaan; dua tes profil/validasi 21 pemeriksaan sesudah perapian akhir; 14 tes komponen/panduan dan tiga bidang akhir, TypeScript/build klien/SSR/Pint lulus. Mutasi Policy tertangkap dan byte dipulihkan. Pengulangan terarah hanya karena sumber berubah/temuan baru.
+- Chrome nyata: login/logout dua akun pusat, menu tenant tersembunyi, GET tenant 403, 320 px/Esc/fokus dan konsol Dasbor bersih. Pratinjau HTML SSR dari props pengujian dilihat pada desktop/320 px dan disimpan sebagai gambar; bukan sesi/simpan browser tenant nyata. Pesan resource 403 adalah hasil uji penolakan yang diharapkan.
+- SSR akhir pada 13716; PID tersimpan privat task-nn-004/ssr.pid, penunjuk VS-001/002 diperbarui. Log stderr akhir kosong. Belum autostart/produksi. Tidak ada router, dependensi baru atau perubahan sumber.
+- Setelah check-report/dokumentasi/manifest/pemindaian rahasia lulus, buat commit lokal VS-004. Tidak ada otorisasi push. Berikutnya persiapan PLAN VS-005; jangan mengulang setup/tes historis atau memulai implementasi tahap berikutnya otomatis.
+
+## Persiapan TASK-NN-004 / VS-004 — 16 Desember 2026
+
+- Pengguna mengotorisasi commit/push VS-003; commit `9127792155bb7ba66a66ad54c0d8109b2fb45e26` berhasil dikirim ke `origin/main`. Status Git bersih dan selisih lokal/remote nol sebelum permintaan lanjut.
+- Pengguna meminta "ok, lanjut ke step berikutnya bro". [PLAN](tasks/plans/TASK-NN-004/PLAN.md) konkret disiapkan berdasarkan kode aktual, CT-009/012/013, ADR-004/005/006 dan VS-004. [APPROVAL](tasks/plans/TASK-NN-004/APPROVAL.md) PENDING; jangan mengubah permintaan mulai persiapan menjadi persetujuan implementasi.
+- Dua migrasi aditif direncanakan untuk operators/operator_settings, skema 15 menjadi 17 hanya setelah migrasi nyata dibuat. Pengaturan, Policy dan audit terpisah dari GlobalSettings; UI mengikuti WS-T16 yang sudah diterima. Tidak menambah peran tenant global pada akun Super System.
+- Batas dependensi jelas: belum ada keanggotaan. Pemeriksa akses awal menolak akses tenant tanpa bukti; implementasi pengganti hanya di pengujian. Tidak ada rute demo/bypass, akses tenant langsung pusat atau klaim browser akun tenant sudah lulus. Sambungan keanggotaan/pengalaman operator/Owner mengikuti VS terkait, alur pertama VS-006; dukungan lengkap VS-008.
+- Sesi ini hanya dokumentasi/status/manifest. Belum ada kode, migrasi, DB, seed akun, build, pengujian aplikasi atau operasi router/sumber NusaCore. Tidak mengulang bukti penerimaan fondasi yang tidak terdampak.
+- Berikutnya minta satu persetujuan atas rencana konkret, catat kutipan/hash tanpa mengubah PLAN, lalu check-plan sebelum implementasi. Jangan membuat REPORT PASS untuk persiapan ini atau menambah jumlah VS selesai. Hasil persiapan belum di-commit/push.
+
 ## Penutupan TASK-NN-003 / VS-003 — 16 Desember 2026
 
 - Interupsi terjadi sesudah APPROVAL diubah menjadi APPROVED dan check-plan lulus. Persetujuan itu dipertahankan; tidak diminta ulang. Pengguna mengikuti rancangan VS-003 sesuai mockup lalu memperjelas "satu peran Super System dengan seluruh izin sistem"; empat peran tenant diakses melalui impersonasi akun.

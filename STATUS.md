@@ -1,15 +1,30 @@
 # Status — NusaNet Cloud
 
 - Cetak biru aktif: v1.2, acuan akhir MVP — paket kerja Codex yang diperluas.
-- Implementasi domain: belum dimulai (`NOT_STARTED`).
+- Implementasi domain: berjalan (`IN_PROGRESS`); penyimpanan/pengaturan/konteks VS-004 selesai, akses tenant nyata menunggu keanggotaan.
 - Fondasi NusaCore: kode aktual commit `5a0f6f2` sudah diterima pada lingkungan lokal NusaNet melalui TASK-NN-001 / VS-001. PostgreSQL, dua akun admin, email lokal, 283 pengujian PHP, build klien/SSR dan penerimaan browser lulus.
-- Bagian fitur yang selesai: 3/24.
-- Tugas terakhir: TASK-NN-003 / VS-003 selesai; rancangan disetujui dengan penegasan Super System dan impersonasi. Berikutnya persiapan PLAN VS-004. Hasil VS-002 sudah di-push pada commit `4dc8cca`; hasil VS-003 menjadi commit lokal.
+- Bagian fitur yang selesai: 4/24.
+- Tugas terakhir: TASK-NN-004 / VS-004 selesai sesuai batas PLAN; berikutnya persiapan VS-005. Hasil VS-004 menjadi commit lokal; push belum diotorisasi.
 - Rancangan tampilan baru: 29 ruang kerja pada mockup statis disetujui (`APPROVED`) melalui VS-003. Sebanyak 90 rancangan v1.0 tetap tidak berlaku.
 - Matriks pengujian laboratorium RouterOS 6/7: belum dijalankan (`NOT_RUN`).
 - Local Connector: belum dimulai (`NOT_STARTED`).
 - Secure Tunnel / Direct API-SSL: belum dimulai (`NOT_STARTED`).
 - Penulisan ke jaringan dan penggunaan kredensial produksi dilarang sebelum pemeriksaan terkait lulus.
+
+## Penyelesaian TASK-NN-004 / VS-004 — 16 Desember 2026
+
+- Pengguna menyetujui PLAN melalui "ok, disetujui bro." Hash rencana tetap utuh; check-plan lulus sebelum implementasi. [REPORT](tasks/plans/TASK-NN-004/REPORT.md) mencatat hasil dan batas bukti.
+- Modul OperatorManagement, dua tabel aditif, pengaturan bertipe, konteks/Policy, transaksi/versi, audit, formulir/panduan serta pengisi contoh tersedia. Metadata/ledger 17, modul 12, izin 32; satu Super System tetap mempunyai seluruh izin tanpa peran tenant tambahan.
+- Cadangan lokal dibuat sebelum migrasi aplikasi. Akun/peran tetap tiga/dua, operator/pengaturan aplikasi kosong; sumber 1.520 berkas/HEAD/Git utuh. Tidak ada reset, keanggotaan baru atau router.
+- 66 tes PHP/770 pemeriksaan lulus; setelah perapian nama/audit hanya dua tes terkait/21 pemeriksaan diulang dan lulus. Sebanyak 14 tes komponen/panduan, TypeScript, build klien/SSR dan Pint lulus. Pratinjau SSR statis data uji diperiksa pada 1440/320 px; browser akun pusat membuktikan penolakan tenant.
+- Akses tenant aplikasi biasa tetap ditolak sampai bukti keanggotaan tersedia. Pratinjau SSR bukan sesi tenant nyata atau bukti simpan lewat browser. Alur operator/Owner tetap VS-006; impersonasi lengkap VS-008.
+
+## Persiapan TASK-NN-004 / VS-004 — 16 Desember 2026
+
+- Commit VS-003 `9127792155bb7ba66a66ad54c0d8109b2fb45e26` sudah di-push atas perintah pengguna; lokal/remote terverifikasi sama sebelum persiapan.
+- [PLAN](tasks/plans/TASK-NN-004/PLAN.md) memetakan dua tabel baru, pengaturan bertipe, konteks/Policy, audit dan formulir WS-T16 ke kode aktual. [APPROVAL](tasks/plans/TASK-NN-004/APPROVAL.md) masih PENDING.
+- Keanggotaan belum tersedia. Implementasi konteks awal direncanakan menolak akses tenant tanpa bukti; jalur sah diuji memakai pemeriksa khusus pengujian, bukan akses tenant langsung akun pusat. Alur operator/Owner yang dapat digunakan tetap VS-006.
+- Persiapan hanya dokumentasi. Belum ada kode domain, migrasi, perubahan DB, akun, router atau sumber NusaCore. Jumlah selesai tetap 3/24.
 
 ## Penutupan VS-003 — 16 Desember 2026
 

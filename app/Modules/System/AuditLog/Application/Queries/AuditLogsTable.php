@@ -88,7 +88,7 @@ class AuditLogsTable
     public function summary(User $actor): array
     {
         $query = $this->query($actor, ['filters' => [], 'search' => '']);
-        $mutations = ['users.created', 'users.updated', 'users.profile_updated', 'users.deleted', 'users.restored', 'roles.created', 'roles.updated', 'roles.deleted', 'roles.assigned', 'settings.updated', 'permissions.synced'];
+        $mutations = ['operator.settings.updated', 'users.created', 'users.updated', 'users.profile_updated', 'users.deleted', 'users.restored', 'roles.created', 'roles.updated', 'roles.deleted', 'roles.assigned', 'settings.updated', 'permissions.synced'];
         $operational = (clone $query)->where('audit_logs.module', 'ApplicationShell')->whereIn('audit_logs.event', AuditLogData::OPERATIONAL)
             ->whereRaw("audit_logs.context->'critical' = 'false'::jsonb")->whereNull('audit_logs.impersonation_session_id')->whereColumn('audit_logs.actor_id', 'audit_logs.effective_actor_id')->count();
         $total = (clone $query)->count();

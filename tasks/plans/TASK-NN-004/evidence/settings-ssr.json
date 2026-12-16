@@ -1,0 +1,11 @@
+{
+  "result": "PASS",
+  "source": "Props dari permintaan integrasi dengan pemeriksa akses khusus pengujian, dirender server SSR bundel akhir. Bukan sesi tenant nyata.",
+  "component": "NusaNet/OperatorManagement/Settings",
+  "form_rendered": true,
+  "test_source_restored": true,
+  "ui_runtime_access": "DENIED until real memberships",
+  "final_bundle_sha256": "811aeb233c4a827fa605c4496d7b2f613b991eabe65a7005e8b486a0ddc8974a",
+  "final_visuals": "browser.json",
+  "preview_has_no_application_session": true
+}

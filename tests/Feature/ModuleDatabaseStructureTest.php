@@ -18,7 +18,7 @@ class ModuleDatabaseStructureTest extends TestCase
         $migrator = app('migrator');
         $files = $migrator->getMigrationFiles([database_path('migrations'), ...$migrator->paths()]);
 
-        $this->assertCount(15, $files);
+        $this->assertCount(17, $files);
         $this->assertSame(
             realpath(app_path('Modules/System/AccessControl/database/migrations/0001_01_01_000003_create_permission_tables.php')),
             realpath($files['0001_01_01_000003_create_permission_tables']),
@@ -54,7 +54,7 @@ class ModuleDatabaseStructureTest extends TestCase
         $this->artisan('db:seed', ['--no-interaction' => true])->assertSuccessful();
         $before = [DB::table('roles')->count(), DB::table('permissions')->count(), DB::table('role_has_permissions')->count(), DB::table('users')->count()];
         $this->seed(DatabaseSeeder::class);
-        $this->assertSame([2, 29, 58, 0], $before);
+        $this->assertSame([2, 32, 61, 0], $before);
         $this->assertSame($before, [DB::table('roles')->count(), DB::table('permissions')->count(), DB::table('role_has_permissions')->count(), DB::table('users')->count()]);
     }
 }

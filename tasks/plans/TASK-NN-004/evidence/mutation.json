@@ -1,0 +1,7 @@
+{
+  "mutation": "Peran pengubah metode pembayaran owner diganti admin",
+  "detected": true,
+  "exit_code": 1,
+  "test": "OperatorSettingsTest::test_admin_cannot_change_payment_methods_and_revoked_access_is_rechecked",
+  "restored_sha256": "f48c00df5be0347c99160e10d5d8fc8a03792b58a0dc4a89d17ab04004b96cd4"
+}

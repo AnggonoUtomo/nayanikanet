@@ -1,0 +1,42 @@
+{
+  "real_application": {
+    "super_system": {
+      "login": "PASS",
+      "tenant_settings_status": 403,
+      "tenant_menu_visible": false,
+      "denial_widths": [
+        1440,
+        320
+      ]
+    },
+    "super_admin": {
+      "login": "PASS",
+      "tenant_settings_status": 403,
+      "tenant_menu_visible": false,
+      "denial_widths": [
+        320
+      ]
+    },
+    "mobile_navigation_escape_focus": "PASS",
+    "dashboard_final_console_errors_warnings_issues": 0,
+    "expected_resource_403_messages": true
+  },
+  "static_ssr_preview": {
+    "interactive": false,
+    "source": "Props pengujian, bukan sesi tenant nyata",
+    "widths": [
+      1440,
+      320
+    ],
+    "horizontal_overflow": false,
+    "textarea_height": 96,
+    "button_height": 44,
+    "mobile_textarea_width": 242,
+    "desktop_textarea_width": 512,
+    "final_console_errors_warnings_issues": 0,
+    "screenshots": [
+      "settings-ssr-desktop.png",
+      "settings-ssr-mobile.png"
+    ]
+  }
+}

@@ -8,9 +8,9 @@ use Illuminate\Support\Str;
 
 class AuditLogData
 {
-    public const MODULES = ['UserManagement' => 'Pengguna', 'AccessControl' => 'Peran dan izin', 'GlobalSettings' => 'Pengaturan Global', 'Identity' => 'Identitas', 'ApplicationShell' => 'Kerangka aplikasi', 'LoginLog' => 'Log Masuk', 'AuditLog' => 'Log Audit', 'Impersonation' => 'Impersonasi'];
+    public const MODULES = ['OperatorManagement' => 'Pengelolaan Operator', 'UserManagement' => 'Pengguna', 'AccessControl' => 'Peran dan izin', 'GlobalSettings' => 'Pengaturan Global', 'Identity' => 'Identitas', 'ApplicationShell' => 'Kerangka aplikasi', 'LoginLog' => 'Log Masuk', 'AuditLog' => 'Log Audit', 'Impersonation' => 'Impersonasi'];
 
-    public const SUBJECTS = ['user' => 'Pengguna', 'role' => 'Peran', 'permission_registry' => 'Registri izin', 'global_settings' => 'Pengaturan global', 'backups' => 'Backup & Restore', 'personal_access_token' => 'Token API', 'notification' => 'Notifikasi', 'table_export' => 'Ekspor tabel', 'login_log_retention' => 'Retensi Log Masuk', 'audit_log_retention' => 'Retensi Log Audit', 'impersonation_session' => 'Sesi impersonasi'];
+    public const SUBJECTS = ['operators' => 'Operator', 'user' => 'Pengguna', 'role' => 'Peran', 'permission_registry' => 'Registri izin', 'global_settings' => 'Pengaturan global', 'backups' => 'Backup & Restore', 'personal_access_token' => 'Token API', 'notification' => 'Notifikasi', 'table_export' => 'Ekspor tabel', 'login_log_retention' => 'Retensi Log Masuk', 'audit_log_retention' => 'Retensi Log Audit', 'impersonation_session' => 'Sesi impersonasi'];
 
     public const OPERATIONAL = ['notifications.marked_read', 'tables.exported'];
 
@@ -66,6 +66,8 @@ class AuditLogData
                 $format = fn ($values) => ! array_key_exists($key, $values) ? 'Tidak dicatat' : ($key === 'is_active' && is_bool($values[$key]) ? ($values[$key] ? 'Aktif' : 'Nonaktif') : ($values[$key] === null ? 'Tidak tersedia' : 'Tercatat; isi pribadi disamarkan'));
                 $changes[] = ['label' => $label, 'before' => $format($before), 'after' => $format($after)];
             }
+        } elseif ($row->module === 'OperatorManagement' && $row->event === 'operator.settings.updated') {
+            $changes[] = ['label' => 'Pengaturan Operator', 'before' => 'Nilai sebelumnya tercatat', 'after' => 'Diperbarui; isi disamarkan'];
         } elseif ($row->module === 'GlobalSettings' && str_starts_with($row->event, 'backups.')) {
             $changes[] = ['label' => 'Backup & Restore', 'before' => 'Operasi sebelumnya dicatat', 'after' => 'Arsip dan rincian pemulihan hanya tersedia bagi super-system'];
         } elseif ($row->module === 'GlobalSettings' && $row->event === 'settings.updated') {

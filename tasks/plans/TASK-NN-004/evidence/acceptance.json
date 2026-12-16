@@ -1,0 +1,21 @@
+{
+    "result": "PASS",
+    "plan_sha256": "b7e035689ef7e0118b0c29310d2276a8af60abadeb60a9a0d4e418a38ee74b26",
+    "approval": "APPROVED",
+    "database": "nayanikanet",
+    "schema_metadata": 17,
+    "migration_ledger": 17,
+    "module_count": 12,
+    "registered_permissions": 32,
+    "super_system_permissions": 32,
+    "super_admin_permissions": 29,
+    "roles": 2,
+    "users": 3,
+    "operators": 0,
+    "operator_settings": 0,
+    "default_operator_access": "App\\Modules\\NusaNet\\OperatorManagement\\Infrastructure\\DenyOperatorAccess",
+    "ssr_stderr_bytes": 0,
+    "router_operations": 0,
+    "real_memberships_accepted": false,
+    "real_tenant_browser_save_accepted": false
+}
