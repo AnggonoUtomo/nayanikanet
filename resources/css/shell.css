@@ -34,6 +34,7 @@
 .desktop-sidebar { position: fixed; inset: 0 auto 0 0; width: var(--sidebar-width); z-index: 40; display: flex; flex-direction: column; background: var(--app-sidebar); border-right: 1px solid var(--app-border); transition: width .18s ease; }
 .sidebar-brand { position: sticky; top: 0; min-height: 76px; padding: 20px 23px; display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--app-glass); backdrop-filter: blur(16px); border-bottom: 1px solid var(--app-border); z-index: 2; flex-shrink: 0; }
 .sidebar-brand .brand { gap: 11px; color: var(--app-text); font-size: 20px; letter-spacing: -.6px; }
+.mobile-sidebar .sidebar-brand .icon-button { width: 44px; height: 44px; flex-shrink: 0; }
 .application-shell .brand-mark, .mobile-sidebar .brand-mark { background: var(--app-accent); color: var(--app-accent-foreground); width: 33px; height: 33px; border-radius: 9px; flex-shrink: 0; }
 .sidebar-scroll { overflow-y: auto; overflow-x: hidden; min-height: 0; flex: 1; padding: 22px 14px; scrollbar-gutter: stable; }
 .workspace-switch { border: 1px solid var(--app-border); border-radius: 9px; padding: 11px 9px; display: flex; align-items: center; gap: 10px; margin: 0 0 30px; }

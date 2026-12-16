@@ -1,5 +1,9 @@
 # Kondisi Awal Sinkronisasi NusaCore
 
+## Penerimaan tujuan — 16 Desember 2026
+
+[REPORT TASK-NN-001](../../tasks/plans/TASK-NN-001/REPORT.md) menerima fondasi pada lingkungan lokal NusaNet: dua DB terpisah, 15 migrasi, akun privat, email lokal, 283 pengujian PHP lulus, build/SSR dan browser. Seluruh 1.520 file/commit/Git/`.env` sumber tetap sama. Riwayat di bawah adalah kondisi saat impor/ZIP, bukan status penerimaan terbaru. Operasi produksi/pemulihan akhir tetap belum diterima.
+
 ## Sumber aktual — 15 Desember 2026
 
 - Folder sumber: `C:\laragon\www\nusacore`, hanya dibaca; semua perubahan berada di `C:\laragon\www\nayanikabillingnet`.

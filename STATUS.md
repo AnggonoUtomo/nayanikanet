@@ -2,14 +2,30 @@
 
 - Cetak biru aktif: v1.2, acuan akhir MVP — paket kerja Codex yang diperluas.
 - Implementasi domain: belum dimulai (`NOT_STARTED`).
-- Fondasi NusaCore: kode aktual commit `5a0f6f2` telah disalin dan disesuaikan di tujuan. Build klien/SSR, TypeScript, dan 38 pengujian komponen lulus; penerimaan PostgreSQL/aplikasi penuh VS-001 belum dilakukan.
-- Bagian fitur yang selesai: 0/24.
-- Tugas aktif: TASK-NN-MOCKUP-001 / persiapan VS-003 selesai dibuat dan siap ditinjau pengguna. TASK-NN-001 / VS-001 untuk penerimaan penuh tetap draf (`DRAFT`).
+- Fondasi NusaCore: kode aktual commit `5a0f6f2` sudah diterima pada lingkungan lokal NusaNet melalui TASK-NN-001 / VS-001. PostgreSQL, dua akun admin, email lokal, 283 pengujian PHP, build klien/SSR dan penerimaan browser lulus.
+- Bagian fitur yang selesai: 1/24.
+- Tugas terakhir: TASK-NN-001 / VS-001 selesai. Berikutnya persiapan PLAN VS-002 untuk merek dan integrasi proyek turunan. Mockup tersedia; persetujuan visual VS-003 tetap PENDING.
 - Rancangan tampilan baru: 29 ruang kerja tersedia sebagai mockup statis; persetujuan visual VS-003 masih menunggu (`PENDING`). Sebanyak 90 rancangan v1.0 tetap tidak berlaku.
 - Matriks pengujian laboratorium RouterOS 6/7: belum dijalankan (`NOT_RUN`).
 - Local Connector: belum dimulai (`NOT_STARTED`).
 - Secure Tunnel / Direct API-SSL: belum dimulai (`NOT_STARTED`).
 - Penulisan ke jaringan dan penggunaan kredensial produksi dilarang sebelum pemeriksaan terkait lulus.
+
+## Penerimaan fondasi lokal — 16 Desember 2026 — NUSACORE-DELTA
+
+- Pengguna menyetujui TASK-NN-001 secara eksplisit. [APPROVAL](tasks/plans/TASK-NN-001/APPROVAL.md) dan hash PLAN diperiksa sebelum implementasi; [REPORT](tasks/plans/TASK-NN-001/REPORT.md) mencatat hasil akhir.
+- [Aplikasi nyata](http://nayanikabillingnet.test/login) memakai DB aplikasi/pengujian terpisah, role terbatas, 15 migrasi, dua akun admin privat aktif dan satu akun latihan verifikasi yang sudah dinonaktifkan. Pegangan akun hanya di berkas privat workspace, bukan Git.
+- Pengujian PHP akhir 283/283 lulus dengan 3.367 pemeriksaan. Build klien/SSR, sepuluh pengujian komponen terkait, Pint, SSR empat halaman HTTP, serta browser desktop/320 px lulus. TypeScript dan bukti komponen impor yang tetap sah digunakan kembali.
+- Perbaikan terbatas: daftar Ziggy untuk UI verifikasi, tiga acuan pengujian lama, regresi Profil dan ukuran tombol tutup navigasi seluler. Tidak ada modul/migrasi domain atau perubahan dependensi.
+- Doctor tidak memiliki temuan kritis; empat peringatan doctor/tujuh readiness mencakup worker, penjadwal, pemulihan/konfigurasi produksi, pengawas/autostart dan cadangan otomatis. SSR berjalan sebagai proses sesi lokal, belum autostart. Hasil ini bukan penerimaan produksi.
+- Seluruh 1.520 file sumber, commit/Git dan `.env` sumber tetap sama. Tidak ada reset/drop data, router, email keluar atau push.
+
+## Pemetaan dan rencana alur bisnis — 16 Desember 2026
+
+- [Pemetaan aktual](docs/foundation/NUSACORE_REQUIREMENT_MAPPING.md) mencakup seluruh BR-001–BR-080, kemampuan fondasi, penyesuaian dan lima modul bisnis yang belum diimplementasikan. [Inventaris kode](docs/foundation/NUSACORE_CAPABILITY_EVIDENCE.json) menyimpan bukti jalur/hash tanpa rahasia.
+- Urutan 24 VS dipertahankan. Alur bisnis pertama yang dituju pada VS-006: pusat mendaftarkan operator/Owner → aktivasi → login ke ruang operator dengan data persisten. Penagihan manual lengkap menjadi tonggak VS-013.
+- [PLAN TASK-NN-001](tasks/plans/TASK-NN-001/PLAN.md) sudah dilengkapi untuk penerimaan PostgreSQL, akun privat, pengujian PHP, SSR dan browser tujuan. Status tetap DRAFT/APPROVAL PENDING. Persetujuan visual juga masih PENDING.
+- Sesi pemetaan hanya mengubah dokumentasi. Tidak ada pembuatan DB/role/akun, migrasi, pengujian PHP, kode domain, atau perubahan pada sumber NusaCore.
 
 ## Pratinjau statis — 16 Desember 2026 — NUSANET-DOMAIN
 

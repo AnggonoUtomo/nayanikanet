@@ -17,7 +17,7 @@ Jalankan semua perintah dari `C:\laragon\www\nayanikabillingnet`. Folder `C:\lar
 | SSR | `127.0.0.1:13716` |
 | Vite pengembangan | `5176`, berhenti bila port terpakai |
 
-`.env` lokal dibuat dari `.env.example` dengan APP_KEY baru dan tidak dilacak Git. Kata sandi basis data belum diisi. Tidak ada basis data atau akun NusaCore yang disalin. Host lokal di atas masih mengikuti konfigurasi virtual host/hosts Laragon; belum diuji melalui browser.
+`.env` lokal dibuat dari `.env.example` dengan APP_KEY baru dan tidak dilacak Git. TASK-NN-001 telah membuat role/dua DB tujuan dari keadaan belum ada, mengisi kredensial baru secara privat, menerapkan 15 migrasi, dan menerima aplikasi melalui browser. Tidak ada basis data atau akun NusaCore yang disalin. Role aplikasi tidak memiliki hak superuser, membuat DB/role, atau replikasi.
 
 ## Dependensi dan build
 
@@ -33,8 +33,38 @@ npm run build
 
 Perintah tersebut mempertahankan versi yang dikunci. Jangan menjalankan `composer update` atau `npm update` untuk menyiapkan salinan ini. Dependensi, cache, bundel, dan `.env` tetap lokal serta diabaikan Git.
 
-## Pekerjaan berikutnya
+## Mengakses aplikasi dan akun awal
 
-TASK-NN-001 masih memerlukan rencana final dan persetujuan untuk penyiapan basis data serta penerimaan penuh. Siapkan basis data dan role khusus NusaNet dengan hak terbatas sebelum menjalankan migrasi/pengisi data awal. Gunakan basis data pengujian terpisah; jangan arahkan PHPUnit ke basis data aplikasi atau NusaCore. Konfigurasi PHPUnit memaksa nama `nayanikanet_testing` dan mengosongkan DB_URL; penjaga nama basis data pada AuditLogTest tetap aktif.
+Buka `http://nayanikabillingnet.test/login` saat Laragon berjalan. Dua akun awal aktif tersedia: Super System dan Super Admin. Email/kata sandi acak berada pada berkas privat `storage/app/private/task-nn-001/AKUN_LOKAL.txt`; jangan masukkan isinya ke Git, laporan, log, atau tangkapan layar. Folder privat dibatasi dengan ACL Windows untuk pengguna saat ini dan SYSTEM. Berkas privat tidak ikut clone; pemasangan baru memakai mekanisme setup fondasi dan akun baru.
 
-Penyalinan ini tidak membuat basis data, menjalankan migrasi/pengisi data, membuat akun admin/demo, menghubungi router, atau menjalankan layanan SSR. Penyesuaian merek lengkap, rancangan seluruh aplikasi, dan fitur tenant/billing mengikuti VS berikutnya. Referensi penyiapan fondasi ada pada [PROJECT_INTEGRATION.md](../../docsNusacore/implementation/PROJECT_INTEGRATION.md); instruksi proyek pada AGENTS.md dan cetak biru NusaNet tetap lebih tinggi.
+Pengaturan email memakai MailHog lokal di `127.0.0.1:1025`, kotak masuk lokal pada `http://127.0.0.1:8025`. Pengaturan pengirim dan aktivasi tersimpan di aplikasi tujuan. Tidak ada email yang diteruskan ke internet. Akun latihan verifikasi sudah dinonaktifkan; kedua akun awal tetap aktif. Jangan menyalin pesan atau tautan aktivasi ke dokumentasi.
+
+## Proses SSR lokal
+
+SSR sudah dijalankan dari hasil build akhir pada port 13716. Ini proses lokal sesi, belum autostart OS. Periksa lebih dahulu:
+
+```powershell
+php artisan inertia:check-ssr
+```
+
+Jika belum berjalan dan port tujuan tidak dipakai proses lain, jalankan dari root tujuan pada terminal khusus:
+
+```powershell
+node bootstrap/ssr/app.js
+```
+
+Jangan menjalankan dua proses pada port yang sama. Setelah perubahan yang memerlukan build, jalankan `npm run build`, mulai ulang hanya proses SSR milik tujuan, lalu uji hasil akhirnya. Jangan menghentikan proses NusaCore atau aplikasi lain. PID proses yang dimulai pada tugas ini dicatat lokal di `storage/app/private/task-nn-001/ssr.pid`.
+
+## Pengujian dan status penerimaan
+
+Gunakan DB pengujian terpisah. PHPUnit memaksa `nayanikanet_testing` dan mengosongkan DB_URL; penjaga nama DB pada AuditLogTest tetap aktif. Periksa konfigurasi efektif sebelum migrasi/test; jangan menjalankan reset atau `migrate:fresh` pada DB aplikasi/sumber.
+
+```powershell
+php artisan test
+```
+
+[REPORT TASK-NN-001](../../tasks/plans/TASK-NN-001/REPORT.md) mencatat 283 pengujian PHP lulus, build klien/SSR, pengujian UI terkait, SSR/HTTP empat halaman, dan penerimaan browser. Pada tahap ini tidak ada data operator/pelanggan/tagihan atau router. Beberapa label UI fondasi masih NusaCore; penyesuaian penuh termasuk VS-002.
+
+Doctor/readiness tidak mempunyai temuan kritis. Worker, penjadwal, pemulihan/konfigurasi produksi, pengawas/autostart dan cadangan otomatis belum diterima. Penerimaan lokal tidak berarti siap produksi; penerimaan operasi/pemulihan akhir mengikuti pekerjaan berikutnya dalam cetak biru.
+
+Referensi integrasi ada pada [PROJECT_INTEGRATION.md](../../docsNusacore/implementation/PROJECT_INTEGRATION.md). Instruksi AGENTS.md dan cetak biru NusaNet tetap lebih tinggi. Sumber `C:\laragon\www\nusacore` tidak diubah.

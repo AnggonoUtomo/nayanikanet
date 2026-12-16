@@ -1,5 +1,16 @@
 # Riwayat Perubahan
 
+## Penerimaan fondasi lokal — 16 Desember 2026 — NUSACORE-DELTA
+
+- Menyelesaikan TASK-NN-001 / VS-001: DB aplikasi/pengujian terpisah, role terbatas, migrasi fondasi, akun admin privat, email/aktivasi lokal, SSR dan aplikasi browser.
+- Memperbaiki daftar Ziggy untuk halaman verifikasi/Profil, menyelaraskan pengujian dengan nama aplikasi turunan/20 API/15 migrasi, serta menambah regresi dan tombol tutup navigasi seluler 44 px.
+- Pengujian PHP akhir 283/283 lulus, build klien/SSR dan pemeriksaan UI terkait lulus; sumber NusaCore tetap utuh. Peringatan operasi produksi tetap didokumentasikan. Tidak ada push atau kode domain.
+
+## Pemetaan kebutuhan dan persiapan alur bisnis — 16 Desember 2026
+
+- Mencocokkan BR-001–BR-080 dengan kode NusaCore aktual, mengidentifikasi lima modul bisnis serta penyesuaian, dan memperjelas hasil 24 bagian fitur.
+- Melengkapi PLAN penerimaan fondasi TASK-NN-001 untuk ditinjau; persetujuan dan implementasi tetap menunggu. Target alur pertama adalah pendaftaran operator/aktivasi Owner, lalu penagihan manual lengkap pada VS-013.
+
 ## Pratinjau statis seluruh aplikasi — 16 Desember 2026 — NUSANET-DOMAIN
 
 - Menyediakan 29 ruang kerja dengan data contoh, enam peran, 11 aksen/terang/gelap, palet perintah, dan panduan NusaCore pada alamat lokal `/mockups/nusanet/`.

@@ -1,0 +1,58 @@
+{
+  "task": "TASK-NN-001",
+  "vs": "VS-001",
+  "date": "2026-12-16",
+  "status": "PASS",
+  "scope": "Penerimaan fondasi lokal, bukan kesiapan produksi atau implementasi domain",
+  "label": "NUSACORE-DELTA",
+  "base_commit": "bb8b73379f025b1fd93d2943aed4a3d78a7f5327",
+  "plan_sha256": "712352f1a1850337e2bfca35d00528ee5dc37d5ab944888f9cbbe627d6cb83d5",
+  "results": {
+    "check_plan": "PASS",
+    "php_initial": {
+      "tests": 281,
+      "passed": 278,
+      "failed": 3
+    },
+    "php_final": {
+      "tests": 283,
+      "passed": 283,
+      "failed": 0,
+      "assertions": 3367
+    },
+    "ziggy_regression": "RED then GREEN",
+    "build_client_ssr": "PASS",
+    "build_warnings": 0,
+    "scoped_node_component_tests": {
+      "passed": 10,
+      "failed": 0
+    },
+    "pint_changed_php": "PASS",
+    "ssr_http_pages": 4,
+    "browser": "PASS",
+    "source_tracked_files_unchanged": 1520,
+    "diagnostics_critical": 0,
+    "doctor_warnings": 4,
+    "readiness_warnings": 7
+  },
+  "reused_evidence": [
+    "TypeScript impor; tidak ada perubahan TS/TSX atau dependensi",
+    "38 pengujian komponen impor; sepuluh terkait tetap diperiksa setelah CSS berubah",
+    "Composer/platform/lockfile impor; tidak ada perubahan dependensi"
+  ],
+  "runtime": {
+    "app_url": "http://nayanikabillingnet.test",
+    "ssr_url": "http://127.0.0.1:13716",
+    "ssr_autostart": false,
+    "mail_mode": "MailHog lokal; tanpa pengiriman keluar",
+    "active_initial_accounts": 2,
+    "disabled_practice_accounts": 1
+  },
+  "not_implemented": [
+    "VS-002: merek/integrasi penuh",
+    "VS-003: persetujuan visual akhir",
+    "Modul bisnis/tenant/billing/jaringan",
+    "Operasi produksi/autostart dan pemulihan terisolasi akhir"
+  ],
+  "push_authorized": false
+}

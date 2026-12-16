@@ -1,0 +1,29 @@
+{
+    "databases": [
+        {
+            "database": "nayanikanet",
+            "role": "nayanikanet",
+            "migrations": 15,
+            "users": 3,
+            "active_users": 2
+        },
+        {
+            "database": "nayanikanet_testing",
+            "role": "nayanikanet",
+            "migrations": 15,
+            "users": 0,
+            "active_users": 0
+        }
+    ],
+    "role": {
+        "rolsuper": false,
+        "rolcreatedb": false,
+        "rolcreaterole": false,
+        "rolreplication": false
+    },
+    "schema_metadata": 15,
+    "permissions": 29,
+    "roles": 2,
+    "audit_rows": 8,
+    "local_mail_activation": true
+}

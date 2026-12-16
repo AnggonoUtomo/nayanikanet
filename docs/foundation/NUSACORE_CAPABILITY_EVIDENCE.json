@@ -1,0 +1,157 @@
+{
+  "date": "2026-12-16",
+  "target_commit": "bb8b73379f025b1fd93d2943aed4a3d78a7f5327",
+  "foundation_commit": "5a0f6f20de673be60403d39ae0a3000bebe52329",
+  "scope": "Pemeriksaan berkas kode dan dokumentasi tujuan; tidak menjalankan migrasi atau pengujian aplikasi",
+  "hash_basis": "Byte filesystem saat pemeriksaan; bukan klaim runtime atau hash blob Git",
+  "modules": [
+    {
+      "key": "core.application-shell",
+      "path": "app/Core/ApplicationShell/module.php",
+      "sha256": "e9898a9c1b7494438b1c06f032d28268453b43dfc8abe153e01d064208cc45c4"
+    },
+    {
+      "key": "core.media",
+      "path": "app/Core/Media/module.php",
+      "sha256": "889cefcb6d3c7e7cf85966072b8981464fe6f99d217cf724bef3b80a9b9004a0"
+    },
+    {
+      "key": "system.access-control",
+      "path": "app/Modules/System/AccessControl/module.php",
+      "sha256": "c7bf9a6c91c6b471b0399916aee01e8eed01f2e24e06dc82773602ebdf17c925"
+    },
+    {
+      "key": "system.audit-log",
+      "path": "app/Modules/System/AuditLog/module.php",
+      "sha256": "c7ccfc53468da080f204d092114ad0ff08c2ae77ec426d95447244a2b3328e7c"
+    },
+    {
+      "key": "system.global-settings",
+      "path": "app/Modules/System/GlobalSettings/module.php",
+      "sha256": "c4f23d3ec4fab02b29593c49937dd41130f0e4523fc760b7cf4ecb1ac0d87825"
+    },
+    {
+      "key": "system.identity",
+      "path": "app/Modules/System/Identity/module.php",
+      "sha256": "4a6f729bb221e21c761ddfc35caa6f0255746d6dafadb1f5b558b52dafd25921"
+    },
+    {
+      "key": "system.impersonation",
+      "path": "app/Modules/System/Impersonation/module.php",
+      "sha256": "3f0c0511a68df8887c4f0efac07c32417ad9fd508f0eb85470b7e1ae00461195"
+    },
+    {
+      "key": "system.login-log",
+      "path": "app/Modules/System/LoginLog/module.php",
+      "sha256": "1db6c813f328cf7a79f2cdca0a1cd45a137ac2df69f4e4c1330e7b4e3c7f92be"
+    },
+    {
+      "key": "system.module-registry",
+      "path": "app/Modules/System/ModuleRegistry/module.php",
+      "sha256": "5423d5c1b543c573696ffea0e5eb4900559218ad9e7e8f7382f7c1b5d439337f"
+    },
+    {
+      "key": "system.system-health",
+      "path": "app/Modules/System/SystemHealth/module.php",
+      "sha256": "f75bef63e50167af5fbffb08fdf4cba77bdaeb553ed6edc225c366e363d90671"
+    },
+    {
+      "key": "system.user-management",
+      "path": "app/Modules/System/UserManagement/module.php",
+      "sha256": "5eab97442775f6d8656fe975350938a51da61a0e809d22a24f906c7c774e86f1"
+    }
+  ],
+  "capability_sources": [
+    {
+      "path": "app/Modules/System/Identity/module.php",
+      "sha256": "4a6f729bb221e21c761ddfc35caa6f0255746d6dafadb1f5b558b52dafd25921"
+    },
+    {
+      "path": "app/Modules/System/Identity/Http/Web/EmailVerificationController.php",
+      "sha256": "06cd7685d524da7ef3cea5e72ca07fe354e59ca6efaecee125de0fc22af98e8a"
+    },
+    {
+      "path": "app/Modules/System/UserManagement/Application/Actions/MutateUser.php",
+      "sha256": "6bb76ebc05ceec2d419ffeb91623f6d766908bd41c4f25f153760ec8cc72238c"
+    },
+    {
+      "path": "app/Modules/System/AccessControl/Domain/AccessRules.php",
+      "sha256": "ff8282ba39c3812f7275dc29644e1cbcbb2bea283cd3d0d95c141ae6e707468e"
+    },
+    {
+      "path": "app/Modules/System/GlobalSettings/module.php",
+      "sha256": "c4f23d3ec4fab02b29593c49937dd41130f0e4523fc760b7cf4ecb1ac0d87825"
+    },
+    {
+      "path": "app/Modules/System/GlobalSettings/Application/ConfiguredMail.php",
+      "sha256": "33c6cba0c9eb20ca21760340fe45102ffb6f37cf5de24d3c1318768b7ad85549"
+    },
+    {
+      "path": "app/Modules/System/AuditLog/Application/Actions/RecordAudit.php",
+      "sha256": "7fe6f111145972a2d87f6b4b3b998014254cb34eb1a24781df0a4dcde7e6a34b"
+    },
+    {
+      "path": "app/Modules/System/LoginLog/module.php",
+      "sha256": "1db6c813f328cf7a79f2cdca0a1cd45a137ac2df69f4e4c1330e7b4e3c7f92be"
+    },
+    {
+      "path": "app/Modules/System/Impersonation/Policies/ImpersonationPolicy.php",
+      "sha256": "66237e7c307d3cb736928e5fd8b2b1599b659d2dd22489355e16faf5495f4292"
+    },
+    {
+      "path": "resources/js/Layouts/ApplicationLayout.tsx",
+      "sha256": "900c7cccbcbe7eba15aa6111e4d3d1d4d2728d17c1832173306436478d1df4d5"
+    },
+    {
+      "path": "app/Core/ApplicationShell/module.php",
+      "sha256": "e9898a9c1b7494438b1c06f032d28268453b43dfc8abe153e01d064208cc45c4"
+    },
+    {
+      "path": "app/Core/Tables/TableRegistry.php",
+      "sha256": "3206346ad1a03da0075d0a4d6826d0af7717aef8d26f6baab27406c8f1d071b1"
+    },
+    {
+      "path": "app/Core/Media/module.php",
+      "sha256": "889cefcb6d3c7e7cf85966072b8981464fe6f99d217cf724bef3b80a9b9004a0"
+    },
+    {
+      "path": "app/Core/Modules/ModuleCatalog.php",
+      "sha256": "6792d5668640e5c383df9c3460bd1711e24a9519d09898296b7ed82984f1d311"
+    },
+    {
+      "path": "app/Core/Application/Queries/ApplicationVersion.php",
+      "sha256": "0891f47779dfe4e7cb355b81db9c25697a017efd30968cf2dc32ffd90aca7ea5"
+    },
+    {
+      "path": "app/Core/Application/Queries/CheckCompatibility.php",
+      "sha256": "e258523019e9da305f8220ac9679defb910def7550bf106e451a418054a8901c"
+    },
+    {
+      "path": "app/Modules/System/SystemHealth/module.php",
+      "sha256": "f75bef63e50167af5fbffb08fdf4cba77bdaeb553ed6edc225c366e363d90671"
+    },
+    {
+      "path": "app/Core/Console/Commands/ReadinessCommand.php",
+      "sha256": "037f720bea45f7f4d7ce6e30afaaa1eddde7872f69a1960a6335ef85f865fc64"
+    },
+    {
+      "path": "app/Modules/System/GlobalSettings/Infrastructure/Backup/PostgresBackup.php",
+      "sha256": "ab4991bb13aa2b6a63e8611ec132d5c498cdb4782286c1b7fba22e8ba46bd8c6"
+    }
+  ],
+  "counts": {
+    "foundation_modules": 11,
+    "migrations": 15,
+    "test_files": 58,
+    "php_test_files": 48,
+    "node_test_files": 8,
+    "php_support_files": 2,
+    "mapped_requirements": 80
+  },
+  "domain_modules_present": false,
+  "runtime_acceptance": "PENDING",
+  "plan_approval": "PENDING",
+  "visual_approval": "PENDING",
+  "database_mutations": false,
+  "source_repository_changes": false
+}

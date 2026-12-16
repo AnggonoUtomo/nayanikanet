@@ -2,6 +2,8 @@
 
 Panduan ini menerapkan keputusan bahwa fondasi NusaCore sudah cukup; fitur tambahan menjadi bagian aplikasi turunan.
 
+[Pemetaan aktual NusaNet](NUSACORE_REQUIREMENT_MAPPING.md) mencocokkan seluruh 80 kebutuhan dengan kode yang tersedia, lima modul bisnis yang belum dibuat, penyesuaian fondasi, dan urutan menuju alur pendaftaran operator serta penagihan manual yang bisa digunakan. Dokumen itu tidak menggantikan persetujuan PLAN atau persetujuan visual.
+
 ## Pembuatan Proyek Turunan/Penyiapan Awal
 
 1. Tentukan repositori, tag, dan commit NusaCore yang disetujui.

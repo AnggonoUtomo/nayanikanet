@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-16",
+  "scope": "Chrome nyata di lingkungan lokal; data akun latihan tanpa pelanggan produksi",
+  "checks": [
+    {
+      "case": "Super System login dan reload dasbor",
+      "result": "PASS"
+    },
+    {
+      "case": "Super Admin login dan akses pengaturan global/email",
+      "result": "PASS"
+    },
+    {
+      "case": "Super Admin tidak melihat tab cadangan penuh atau peran platform terlindungi",
+      "result": "PASS"
+    },
+    {
+      "case": "Logout melalui menu browser; akses dashboard setelah logout kembali ke login",
+      "result": "PASS"
+    },
+    {
+      "case": "Simpan pengirim email/aktivasi melalui UI; reload mempertahankan perubahan",
+      "result": "PASS"
+    },
+    {
+      "case": "Kirim email uji ke penangkap MailHog lokal; satu pesan target ditemukan",
+      "result": "PASS"
+    },
+    {
+      "case": "Akun baru wajib verifikasi diarahkan ke halaman aktivasi saat login",
+      "result": "PASS"
+    },
+    {
+      "case": "Tautan aktivasi lokal membuka dasbor; klik ulang tetap aman; tepat satu audit aktivasi",
+      "result": "PASS"
+    },
+    {
+      "case": "Pengguna tanpa peran ditolak dari URL langsung /system/users dengan 403",
+      "result": "PASS"
+    },
+    {
+      "case": "Akun latihan dinonaktifkan; akses berikutnya diarahkan ke login",
+      "result": "PASS"
+    },
+    {
+      "case": "Halaman Profil setelah perbaikan Ziggy tampil dengan tautan verifikasi",
+      "result": "PASS"
+    },
+    {
+      "case": "320 px: dasbor, profil dan pengaturan tanpa luapan horizontal halaman",
+      "result": "PASS"
+    },
+    {
+      "case": "Input email 46 px; tombol tutup navigasi final 44 x 44 px; Esc menutup dan fokus kembali",
+      "result": "PASS"
+    },
+    {
+      "case": "Dasbor desktop 1440 px dan 320 px ditinjau dari build akhir",
+      "result": "PASS"
+    }
+  ],
+  "final_console": {
+    "error": 0,
+    "warning": 0,
+    "issue": 0
+  },
+  "secrets_recorded": false,
+  "activation_links_recorded": false
+}

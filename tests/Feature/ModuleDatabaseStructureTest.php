@@ -18,7 +18,7 @@ class ModuleDatabaseStructureTest extends TestCase
         $migrator = app('migrator');
         $files = $migrator->getMigrationFiles([database_path('migrations'), ...$migrator->paths()]);
 
-        $this->assertCount(13, $files);
+        $this->assertCount(15, $files);
         $this->assertSame(
             realpath(app_path('Modules/System/AccessControl/database/migrations/0001_01_01_000003_create_permission_tables.php')),
             realpath($files['0001_01_01_000003_create_permission_tables']),
@@ -28,6 +28,15 @@ class ModuleDatabaseStructureTest extends TestCase
             realpath($files['0001_01_01_000001_create_cache_table']),
         );
         $this->assertEmpty(glob(database_path('migrations/*.php')));
+        foreach ([
+            '2026_12_15_000013_create_mail_settings' => 'GlobalSettings',
+            '2026_12_15_000014_add_email_verification_requirement_to_users' => 'UserManagement',
+        ] as $name => $owner) {
+            $this->assertSame(
+                realpath(app_path('Modules/System/'.$owner.'/database/migrations/'.$name.'.php')),
+                realpath($files[$name]),
+            );
+        }
         $this->artisan('migrate:status', ['--no-ansi' => true])->assertSuccessful();
     }
 

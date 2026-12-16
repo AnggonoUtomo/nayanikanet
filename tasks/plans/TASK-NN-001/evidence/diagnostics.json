@@ -1,0 +1,159 @@
+{
+  "doctor": {
+    "checks": [
+      {
+        "key": "runtime",
+        "status": "healthy",
+        "message": "PHP 8.4.16 · Laravel 13.46.0"
+      },
+      {
+        "key": "database",
+        "status": "healthy",
+        "message": "Koneksi baca tersedia · versi 14.5"
+      },
+      {
+        "key": "ssr",
+        "status": "healthy",
+        "message": "Layanan merespons pemeriksaan kesehatan."
+      },
+      {
+        "key": "queue",
+        "status": "warning",
+        "message": "Belum ada bukti pekerja table-exports terbaru."
+      },
+      {
+        "key": "scheduler",
+        "status": "warning",
+        "message": "Sinyal penjadwal belum tersedia atau kedaluwarsa."
+      },
+      {
+        "key": "storage",
+        "status": "healthy",
+        "message": "Izin direktori mendukung penulisan; probe tidak menulis berkas."
+      },
+      {
+        "key": "cache",
+        "status": "healthy",
+        "message": "Pembacaan cache berhasil."
+      },
+      {
+        "key": "backup",
+        "status": "warning",
+        "message": "Belum ada bukti uji pemulihan yang sah dan terbaru."
+      },
+      {
+        "key": "security",
+        "status": "warning",
+        "message": "Konfigurasi perlu ditinjau sebelum produksi."
+      },
+      {
+        "key": "compatibility.manifest",
+        "status": "healthy",
+        "message": "Sesuai dengan baseline kode dan dependensi."
+      },
+      {
+        "key": "compatibility.php_dependencies",
+        "status": "healthy",
+        "message": "Sesuai dengan baseline kode dan dependensi."
+      },
+      {
+        "key": "compatibility.node_dependencies",
+        "status": "healthy",
+        "message": "Sesuai dengan baseline kode dan dependensi."
+      },
+      {
+        "key": "compatibility.schema",
+        "status": "healthy",
+        "message": "Sesuai dengan baseline kode dan dependensi."
+      }
+    ],
+    "critical": 0,
+    "warnings": 4
+  },
+  "readiness": {
+    "checks": [
+      {
+        "key": "runtime",
+        "status": "healthy",
+        "message": "PHP 8.4.16 · Laravel 13.46.0"
+      },
+      {
+        "key": "database",
+        "status": "healthy",
+        "message": "Koneksi baca tersedia · versi 14.5"
+      },
+      {
+        "key": "ssr",
+        "status": "healthy",
+        "message": "Layanan merespons pemeriksaan kesehatan."
+      },
+      {
+        "key": "queue",
+        "status": "warning",
+        "message": "Belum ada bukti pekerja table-exports terbaru."
+      },
+      {
+        "key": "scheduler",
+        "status": "warning",
+        "message": "Sinyal penjadwal belum tersedia atau kedaluwarsa."
+      },
+      {
+        "key": "storage",
+        "status": "healthy",
+        "message": "Izin direktori mendukung penulisan; probe tidak menulis berkas."
+      },
+      {
+        "key": "cache",
+        "status": "healthy",
+        "message": "Pembacaan cache berhasil."
+      },
+      {
+        "key": "backup",
+        "status": "warning",
+        "message": "Belum ada bukti uji pemulihan yang sah dan terbaru."
+      },
+      {
+        "key": "security",
+        "status": "warning",
+        "message": "Konfigurasi perlu ditinjau sebelum produksi."
+      },
+      {
+        "key": "compatibility.manifest",
+        "status": "healthy",
+        "message": "Sesuai dengan baseline kode dan dependensi."
+      },
+      {
+        "key": "compatibility.php_dependencies",
+        "status": "healthy",
+        "message": "Sesuai dengan baseline kode dan dependensi."
+      },
+      {
+        "key": "compatibility.node_dependencies",
+        "status": "healthy",
+        "message": "Sesuai dengan baseline kode dan dependensi."
+      },
+      {
+        "key": "compatibility.schema",
+        "status": "healthy",
+        "message": "Sesuai dengan baseline kode dan dependensi."
+      },
+      {
+        "key": "runtime_supervisor",
+        "status": "warning",
+        "message": "Pengawas belum terbukti aktif."
+      },
+      {
+        "key": "autostart",
+        "status": "warning",
+        "message": "Registrasi autostart belum dapat dibuktikan pada akun/OS ini."
+      },
+      {
+        "key": "automatic_backup",
+        "status": "warning",
+        "message": "Jadwal atau pelaksana backup belum aktif."
+      }
+    ],
+    "critical": 0,
+    "warnings": 7
+  }
+}

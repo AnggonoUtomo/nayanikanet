@@ -2,9 +2,11 @@
 
 VS adalah bagian fitur yang diselesaikan dari awal sampai akhir. PLAN adalah rencana, APPROVAL adalah persetujuan, dan REPORT adalah laporan hasil.
 
+[Pemetaan kebutuhan terhadap kode aktual](docs/foundation/NUSACORE_REQUIREMENT_MAPPING.md) menjelaskan bagian yang diwarisi/disesuaikan/dibuat baru dan hasil konkret setiap tahap. Alur bisnis pertama dituju pada VS-006; penagihan manual lengkap pada VS-013. Urutan dan dependensi resmi tetap.
+
 | Urutan | VS | Judul | Status | PLAN/APPROVAL/REPORT |
 |---:|---|---|---|---|
-| 1 | VS-001 | Sinkronisasi NusaCore dan verifikasi kondisi awal | Penyalinan selesai; penerimaan penuh menunggu | [Persiapan](tasks/plans/TASK-NN-IMPORT-001/REPORT.md); [rencana penuh, draf](tasks/plans/TASK-NN-001/PLAN.md) |
+| 1 | VS-001 | Sinkronisasi NusaCore dan verifikasi kondisi awal | Selesai (`COMPLETE`), penerimaan lokal | [Rencana](tasks/plans/TASK-NN-001/PLAN.md); [persetujuan](tasks/plans/TASK-NN-001/APPROVAL.md); [laporan](tasks/plans/TASK-NN-001/REPORT.md) |
 | 2 | VS-002 | Pembuatan basis proyek turunan NusaNet dan panduan integrasi | Belum dimulai (`NOT_STARTED`) | Belum tersedia |
 | 3 | VS-003 | Persetujuan rancangan tampilan dan navigasi seluruh aplikasi | Mockup siap ditinjau; persetujuan visual `PENDING` | [Rencana](tasks/plans/TASK-NN-MOCKUP-001/PLAN.md); [persetujuan pembuatan](tasks/plans/TASK-NN-MOCKUP-001/APPROVAL.md); [laporan](tasks/plans/TASK-NN-MOCKUP-001/REPORT.md) |
 | 4 | VS-004 | Skema, pengaturan, dan konteks operator | Belum dimulai (`NOT_STARTED`) | Belum tersedia |

@@ -1,0 +1,35 @@
+{
+  "scope": "HTTP asli tanpa JavaScript; isi respons, cookie, dan kredensial tidak dicatat",
+  "pages": [
+    {
+      "path": "/dashboard",
+      "http": 200,
+      "server_heading": "Dasbor",
+      "ssr": true,
+      "hydration_payload": true
+    },
+    {
+      "path": "/system/settings",
+      "http": 200,
+      "server_heading": "Pengaturan Global",
+      "ssr": true,
+      "hydration_payload": true
+    },
+    {
+      "path": "/account/profile",
+      "http": 200,
+      "server_heading": "Profil saya",
+      "ssr": true,
+      "hydration_payload": true
+    },
+    {
+      "path": "/system/modules",
+      "http": 200,
+      "server_heading": "Registri Modul",
+      "ssr": true,
+      "hydration_payload": true
+    }
+  ],
+  "logout_redirect": true,
+  "guest_dashboard_redirect": true
+}

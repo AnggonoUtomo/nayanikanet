@@ -1,36 +1,40 @@
-# Tugas Berikutnya — Tinjauan mockup, lalu penerimaan fondasi
+# Tugas Berikutnya — VS-002 / Pembuatan basis proyek turunan NusaNet
 
-## Prioritas saat ini: tinjau rancangan
+## Kondisi yang sudah diterima
 
-Mockup TASK-NN-MOCKUP-001 sudah siap: [buka pratinjau lokal](http://nayanikabillingnet.test/mockups/nusanet/). Pilih enam peran dan peta 29 ruang kerja untuk melihat keseluruhan aplikasi. Gunakan [peta/daftar tinjauan](docs/ui-ux/mockups/INDEX.md) dan [REPORT](tasks/plans/TASK-NN-MOCKUP-001/REPORT.md) untuk memberi masukan. Persetujuan visual VS-003 masih `PENDING`; jangan memulai kode domain sebelum rancangan disetujui.
+TASK-NN-001 / VS-001 selesai untuk lingkungan lokal. [REPORT](tasks/plans/TASK-NN-001/REPORT.md) mencatat dua database terpisah, 15 migrasi, dua akun admin privat, email/aktivasi lokal, 283 pengujian PHP lulus, build klien/SSR, browser dan integritas sumber.
 
-Permintaan mockup mengizinkan pratinjau statis lebih dahulu, tanpa menyelesaikan dependensi VS-001/VS-002. Sesudah tinjauan, lanjutkan pekerjaan fondasi di bawah dengan rencana dan persetujuannya sendiri.
+[Aplikasi nyata](http://nayanikabillingnet.test/login) sudah dapat login. Pegangan akun awal hanya berada pada `storage/app/private/task-nn-001/AKUN_LOKAL.txt`, tidak dilacak Git. Gunakan [panduan lokal](docs/foundation/NUSANET_LOCAL_SETUP.md) untuk proses SSR dan batas penerimaan.
 
-## TASK-NN-001 / VS-001
+## Tujuan VS-002
 
-**Judul:** Sinkronisasi NusaCore dan verifikasi kondisi awal  
-**Status:** penyalinan sumber selesai melalui TASK-NN-IMPORT-001; penerimaan penuh menunggu PLAN final dan APPROVAL eksplisit.
+Lengkapi identitas merek NusaNet dan titik integrasi proyek turunan tanpa membuat ulang fondasi atau menambahkan domain. Repository/konfigurasi terpisah, asal sumber dan pemetaan kebutuhan sudah tersedia; jangan menyalin ulang NusaCore.
 
-## Tujuan
+Cakupan rencana berikutnya:
 
-Menetapkan commit dasar NusaCore yang dapat dihasilkan ulang dengan kondisi yang sama, memulihkan kode sumber pengujian, menyelaraskan metadata skema dan dokumentasi aktivasi email, lalu memperoleh hasil pengujian, build, dan perenderan sisi server (SSR) untuk kondisi awal sebelum membuat tabel tenant.
+- Sesuaikan label/logo/judul/keterangan organisasi yang masih literal NusaCore pada UI yang relevan.
+- Pastikan namespace dua tingkat NusaNet, provider/rute, izin/Policy, menu/palet/panduan, dan metadata skema mengikuti kontrak integrasi saat modul nyata ditambahkan; jangan membuat modul kosong yang tidak dipakai.
+- Pertahankan pengguna global, dua peran pusat terlindungi, pengaturan global dan audit. Pengaturan operator/keanggotaan tetap VS-004 dan seterusnya.
+- Jalankan hanya regresi fondasi, build/SSR dan browser yang terdampak perubahan. Gunakan ulang bukti VS-001 yang masih sah.
 
-## Hasil yang sudah tersedia
+Siapkan satu PLAN konkret VS-002 dan catat persetujuan eksplisit sebelum implementasinya. Tidak ada persetujuan otomatis VS berikutnya dari perintah TASK-NN-001.
 
-Sumber aktual commit `5a0f6f20de673be60403d39ae0a3000bebe52329`, folder pengujian, dan metadata skema 15 sudah tersedia. Penyalinan serta konfigurasi dasar tujuan selesai tanpa mengubah sumber. Dependensi terkunci, TypeScript, build klien/SSR, bootstrap rute, dan 38 pengujian komponen sudah lulus. Bukti ada pada [REPORT penyalinan](tasks/plans/TASK-NN-IMPORT-001/REPORT.md); jangan mengulang pemeriksaan yang tetap sah tanpa perubahan terkait.
+## Rancangan dan alur bisnis
 
-Sisa penerimaan mencakup basis data PostgreSQL dan role khusus tujuan, basis data pengujian terpisah, migrasi/pengisi data/akun awal, pengujian fitur PHP, uji layanan SSR, serta penerimaan aplikasi di browser. Jangan memakai basis data, kredensial, atau layanan NusaCore. Panduan konfigurasi ada di [NUSANET_LOCAL_SETUP.md](docs/foundation/NUSANET_LOCAL_SETUP.md).
+Mockup [29 ruang kerja](http://nayanikabillingnet.test/mockups/nusanet/) tetap tersedia. Persetujuan visual VS-003 masih PENDING; [peta/daftar tinjauan](docs/ui-ux/mockups/INDEX.md) menjadi pegangan sebelum kode domain VS-004.
 
-## Kumpulan referensi tugas
+[Pemetaan lengkap](docs/foundation/NUSACORE_REQUIREMENT_MAPPING.md) mencakup 80 kebutuhan, lima modul bisnis dan urutan 24 VS. Alur pertama pada VS-006: pusat mendaftarkan operator/Owner → aktivasi → login ke ruang operator. Penagihan manual hingga kuitansi lengkap pada VS-013.
 
-- `AGENTS.md`
-- `PROJECT-BLUEPRINT.md` bagian 1, 4, 5, 18, 19
-- `docs/foundation/NUSACORE_SYNC_BASELINE.md`
-- `docs/foundation/DERIVATIVE_INTEGRATION_GUIDE.md`
-- ADR-001, ADR-002, ADR-007, ADR-020, ADR-022
-- CT-001, CT-002, CT-003, CT-007, CT-008
-- `docs/blueprint/vertical-slices/specifications/VS-001.md`
+## Batas operasi yang belum diterima
 
-Gunakan draf `tasks/plans/TASK-NN-001/PLAN.md`. Jangan membuat migrasi tabel tenant atau connector pada tugas ini.
+Doctor tidak memiliki temuan kritis; worker, penjadwal, pemulihan/konfigurasi produksi, pengawas/autostart dan cadangan otomatis tetap peringatan. SSR saat ini proses sesi lokal, belum autostart. Tidak ada penerimaan produksi, migrasi tenant, domain, operasi router atau push yang diotorisasi pada tugas berikutnya sebelum PLAN-nya disetujui.
 
-Semua dokumen tugas berikutnya wajib memakai Bahasa Indonesia sederhana sesuai `AGENTS.md`. Nama file dan format yang dibaca alat tetap dipertahankan.
+## Referensi minimum
+
+- `AGENTS.md`, cetak biru bagian 4–7 dan 17–19.
+- `docs/foundation/NUSACORE_REQUIREMENT_MAPPING.md` dan `DERIVATIVE_INTEGRATION_GUIDE.md` pada folder yang sama.
+- `docs/foundation/NUSANET_LOCAL_SETUP.md`.
+- ADR-001/002/003/007/022, CT-001/004/005/007.
+- `docs/blueprint/vertical-slices/specifications/VS-002.md`.
+
+Seluruh dokumen/pembaruan tetap Bahasa Indonesia sederhana; nama file dan identifier teknis tetap.
