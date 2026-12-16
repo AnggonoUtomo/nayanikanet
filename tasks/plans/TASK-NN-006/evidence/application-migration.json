@@ -1,0 +1,22 @@
+{
+    "database": "nayanikanet",
+    "before": {
+        "users": 3,
+        "roles": 2,
+        "migrations": 17
+    },
+    "backup": {
+        "bytes": 62101,
+        "sha256": "734ace0b02dfe33026c74cce3f509b27fcb0c01517b04f7c8cf8138d3a29d7d5",
+        "restored_tested": false
+    },
+    "after": {
+        "users": 3,
+        "roles": 2,
+        "migrations": 18,
+        "operators": 0,
+        "operator_settings": 0,
+        "permissions": 36
+    },
+    "result": "PASS"
+}

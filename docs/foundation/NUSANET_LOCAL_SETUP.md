@@ -37,7 +37,7 @@ Perintah tersebut mempertahankan versi yang dikunci. Jangan menjalankan `compose
 
 Buka `http://nayanikabillingnet.test/login` saat Laragon berjalan. Dua akun awal aktif tersedia: Super System dan Super Admin. Email/kata sandi acak berada pada berkas privat `storage/app/private/task-nn-001/AKUN_LOKAL.txt`; jangan masukkan isinya ke Git, laporan, log, atau tangkapan layar. Folder privat dibatasi dengan ACL Windows untuk pengguna saat ini dan SYSTEM. Berkas privat tidak ikut clone; pemasangan baru memakai mekanisme setup fondasi dan akun baru.
 
-Pengaturan email memakai MailHog lokal di `127.0.0.1:1025`, kotak masuk lokal pada `http://127.0.0.1:8025`. Pengaturan pengirim dan aktivasi tersimpan di aplikasi tujuan. Tidak ada email yang diteruskan ke internet. Akun latihan verifikasi sudah dinonaktifkan; kedua akun awal tetap aktif. Jangan menyalin pesan atau tautan aktivasi ke dokumentasi.
+Pengaturan email memakai Mailpit lokal di `127.0.0.1:1025`, kotak masuk lokal pada `http://127.0.0.1:8025`. Pengaturan pengirim dan aktivasi tersimpan di aplikasi tujuan. Tidak ada email yang diteruskan ke internet. Akun latihan verifikasi sudah dinonaktifkan; kedua akun awal tetap aktif. Jangan menyalin pesan atau tautan aktivasi ke dokumentasi.
 
 ## Proses SSR lokal
 
@@ -74,3 +74,7 @@ Referensi integrasi ada pada [PROJECT_INTEGRATION.md](../../docsNusacore/impleme
 Skema aplikasi/pengujian kini 17 migrasi, 12 modul dan 32 izin terdaftar. Akun/peran lama tetap; data operator/pengaturan aplikasi kosong. Pengisi contoh tidak berjalan otomatis. Satu Super System tetap mempunyai semua izin; konteks/Policy tetap wajib dan tidak dibypass.
 
 [Pengaturan Operator](../user-guides/OPERATOR_SETTINGS.md) memiliki empat kelompok, penyimpanan dan audit. Akses tenant aplikasi biasa masih ditolak karena keanggotaan nyata belum tersedia. Jangan mengubah provider akses atau menambah Owner global untuk mendemokan formulir. [REPORT VS-004](../../tasks/plans/TASK-NN-004/REPORT.md) membedakan bukti integrasi/pratinjau SSR data uji dari browser akun nyata.
+
+## Operator lokal
+
+Pendaftaran dan aktivasi Owner tersedia sejak VS-006. Akun contoh tersimpan hanya di `storage/app/private/through-vs008/accounts.json`. Gunakan tautan aktivasi dari Mailpit; data contoh tidak melewati verifikasi. Panduan ada pada `docs/user-guides/OPERATOR_ONBOARDING.md`.

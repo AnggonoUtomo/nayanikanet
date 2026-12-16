@@ -23,14 +23,28 @@ class MutateUser
 {
     public function execute(User $actor, string $operation, array $input, ?string $id = null, string $source = 'web'): User
     {
+        return $this->mutate($actor, $operation, $input, $id, $source);
+    }
+
+    public function createForOperator(User $actor, array $input, string $operatorId): User
+    {
+        return $this->mutate($actor, 'create', $input, null, 'web', $operatorId);
+    }
+
+    private function mutate(User $actor, string $operation, array $input, ?string $id, string $source, ?string $operatorId = null): User
+    {
         try {
-            $result = DB::transaction(function () use ($actor, $operation, $input, $id, $source): User {
+            $result = DB::transaction(function () use ($actor, $operation, $input, $id, $source, $operatorId): User {
                 AccessRules::lockAdministrators();
                 $actor = User::findOrFail($actor->id);
                 $target = $operation === 'create' ? new User : User::withTrashed()->whereKey($id)->lockForUpdate()->firstOrFail();
-                Gate::forUser($actor)->authorize(match ($operation) {
-                    'create' => 'create', 'update' => 'update', 'profile' => 'updateProfile', 'delete' => 'delete', 'restore' => 'restore', default => abort(404)
-                }, $operation === 'create' ? User::class : $target);
+                if ($operatorId !== null) {
+                    Gate::forUser($actor)->authorize('tenant.accounts.create', $operatorId);
+                } else {
+                    Gate::forUser($actor)->authorize(match ($operation) {
+                        'create' => 'create', 'update' => 'update', 'profile' => 'updateProfile', 'delete' => 'delete', 'restore' => 'restore', default => abort(404)
+                    }, $operation === 'create' ? User::class : $target);
+                }
                 $data = $this->validate($input, $target, $operation);
                 $before = $target->exists ? $target->only('name', 'email', 'is_active', 'deleted_at') : [];
                 if ($target->exists && ! hash_equals(app(UserData::class)->version($target), $data['version'])) {
@@ -46,7 +60,7 @@ class MutateUser
                 } else {
                     $target->fill(array_intersect_key($data, array_flip(['name', 'email', 'password'])));
                     if (! $target->exists || $target->isDirty('email')) {
-                        $target->email_verification_required = (bool) $target->email_verification_required || app(EmailSettings::class)->configuration()['activation_enabled'];
+                        $target->email_verification_required = $operatorId !== null || (bool) $target->email_verification_required || app(EmailSettings::class)->configuration()['activation_enabled'];
                     }
                     if (isset($data['email']) && $target->isDirty('email')) {
                         $target->email_verified_at = null;
@@ -95,7 +109,11 @@ class MutateUser
                 return $target;
             });
             if ($result->is_active && $result->needsEmailVerification() && ($operation === 'create' || $result->wasChanged(['email', 'is_active']))) {
-                app(SendAccountVerification::class)->execute($result, $source);
+                if ($operatorId !== null) {
+                    DB::afterCommit(fn () => app(SendAccountVerification::class)->execute($result, $source));
+                } else {
+                    app(SendAccountVerification::class)->execute($result, $source);
+                }
             }
 
             return $result;

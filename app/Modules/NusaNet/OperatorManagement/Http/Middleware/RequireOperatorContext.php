@@ -33,6 +33,7 @@ class RequireOperatorContext
                 throw new AuthorizationException('Peran tidak dapat ditentukan dari permintaan.');
             }
             $state->current = $context;
+            $request->attributes->set('validated_operator_context', $context);
 
             return $next($request);
         } finally {

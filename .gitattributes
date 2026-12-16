@@ -1,2 +1,5 @@
 # Pertahankan akhir baris LF agar checksum dokumentasi konsisten.
 * text=auto eol=lf
+
+# Rencana VS-006 disetujui sebagai bita CRLF; pertahankan hash persetujuan asli.
+tasks/plans/TASK-NN-006/PLAN.md -text whitespace=cr-at-eol

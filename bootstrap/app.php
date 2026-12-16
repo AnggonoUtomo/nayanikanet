@@ -7,6 +7,7 @@ use App\Http\Middleware\EnsureEmailVerified;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\RequireTokenAbility;
 use App\Http\Middleware\SecurityHeaders;
+use App\Modules\NusaNet\OperatorManagement\Http\Middleware\RedirectTenantDashboard;
 use App\Modules\System\Impersonation\Http\Middleware\ResolveImpersonation;
 use App\Modules\System\UserManagement\Domain\UserVersionConflict;
 use Illuminate\Auth\Access\AuthorizationException;
@@ -40,7 +41,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->trimStrings(except: ['smtp_password']);
         $middleware->append(SecurityHeaders::class);
         $middleware->append(CoordinateDataRestore::class);
-        $middleware->web(append: [EnsureModuleActive::class, AuthenticateSession::class, ResolveImpersonation::class, EnsureActiveWebAccount::class, EnsureEmailVerified::class, HandleInertiaRequests::class]);
+        $middleware->web(append: [EnsureModuleActive::class, AuthenticateSession::class, ResolveImpersonation::class, EnsureActiveWebAccount::class, EnsureEmailVerified::class, HandleInertiaRequests::class, RedirectTenantDashboard::class]);
         $middleware->api(append: [EnsureModuleActive::class]);
         $middleware->alias(['token.ability' => RequireTokenAbility::class]);
         $middleware->prependToPriorityList(AuthenticatesRequests::class, EnsureActiveWebAccount::class);

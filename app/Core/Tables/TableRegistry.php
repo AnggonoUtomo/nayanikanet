@@ -3,6 +3,7 @@
 namespace App\Core\Tables;
 
 use App\Core\Modules\ModuleCatalog;
+use App\Modules\NusaNet\OperatorManagement\Infrastructure\Persistence\Models\Operator;
 use App\Modules\System\AccessControl\Infrastructure\Persistence\Models\Permission;
 use App\Modules\System\AccessControl\Infrastructure\Persistence\Models\Role;
 use App\Modules\System\AuditLog\Application\Queries\AuditLogsTable;
@@ -18,6 +19,8 @@ use Illuminate\Support\Facades\Gate;
 
 class TableRegistry
 {
+    public const OPERATORS = 'platform.operators';
+
     public const MODULES = 'system.modules';
 
     public const IMPERSONATIONS = 'system.impersonations';
@@ -38,6 +41,11 @@ class TableRegistry
 
     public function definition(string $tableId, User $actor): TableDefinition
     {
+        if ($tableId === self::OPERATORS) {
+            Gate::forUser($actor)->authorize('viewAny', Operator::class);
+
+            return new TableDefinition($tableId, [['key' => 'name', 'label' => 'Operator', 'sortable' => true, 'required' => true], ['key' => 'code', 'label' => 'Kode', 'sortable' => true], ['key' => 'status', 'label' => 'Status', 'sortable' => true], ['key' => 'created_at', 'label' => 'Dibuat', 'sortable' => true]], [['key' => 'status', 'label' => 'Status', 'options' => ['all' => 'Semua status', 'PENDING_ACTIVATION' => 'Menunggu aktivasi', 'ACTIVE' => 'Aktif', 'SUSPENDED' => 'Ditangguhkan', 'CLOSED' => 'Ditutup', 'DRAFT' => 'Draf']]], 'name');
+        }
         if ($tableId === self::MODULES) {
             return app(ModulesTable::class)->definition($actor);
         }
@@ -98,14 +106,14 @@ class TableRegistry
     public function indexRoute(string $tableId): string
     {
         return match ($tableId) {
-            self::MODULES => 'modules.index', self::IMPERSONATIONS => 'impersonation.index', self::AUDIT_LOGS => 'audit-logs.index', self::LOGIN_LOGS => 'login-logs.index', self::NOTIFICATIONS => 'notifications.index', self::USERS => 'users.index', self::ROLES => 'roles.index', self::ACCESS_PERMISSIONS => 'permissions.index', default => abort(404)
+            self::OPERATORS => 'operators.index', self::MODULES => 'modules.index', self::IMPERSONATIONS => 'impersonation.index', self::AUDIT_LOGS => 'audit-logs.index', self::LOGIN_LOGS => 'login-logs.index', self::NOTIFICATIONS => 'notifications.index', self::USERS => 'users.index', self::ROLES => 'roles.index', self::ACCESS_PERMISSIONS => 'permissions.index', default => abort(404)
         };
     }
 
     public function subject(string $tableId): string
     {
         return match ($tableId) {
-            self::MODULES => ModuleCatalog::class, self::IMPERSONATIONS => ImpersonationSession::class, self::AUDIT_LOGS => AuditLog::class, self::LOGIN_LOGS => LoginLog::class, self::NOTIFICATIONS => DatabaseNotification::class, self::USERS => User::class, self::ROLES => Role::class, self::ACCESS_PERMISSIONS => Permission::class, default => abort(404)
+            self::OPERATORS => Operator::class, self::MODULES => ModuleCatalog::class, self::IMPERSONATIONS => ImpersonationSession::class, self::AUDIT_LOGS => AuditLog::class, self::LOGIN_LOGS => LoginLog::class, self::NOTIFICATIONS => DatabaseNotification::class, self::USERS => User::class, self::ROLES => Role::class, self::ACCESS_PERMISSIONS => Permission::class, default => abort(404)
         };
     }
 }

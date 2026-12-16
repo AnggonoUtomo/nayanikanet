@@ -1,5 +1,10 @@
 # Catatan Serah Terima Sesi
 
+## Penyelesaian VS-006
+
+[REPORT](tasks/plans/TASK-NN-006/REPORT.md) mencatat pendaftaran pusat/Owner nyata, aktivasi, konteks/navigasi dan lifecycle. Skema 18; cadangan sebelum migrasi. Owner contoh aktif melalui email lokal dan simpan pengaturan lewat browser. Mailpit sempat berhenti, kini berjalan pada 1025/8025. SSR diperbarui; penunjuk privat through-vs008/ssr.pid. Kredensial privat through-vs008/accounts.json. Lanjut VS-007 lalu VS-008 tanpa meminta ulang otorisasi rutin, tanpa push.
+
+
 ## Penyelesaian VS-005
 
 Query pengaturan terikat operator, pemeriksaan rute/sesi/query/JSON dan middleware pekerjaan selesai. Sebanyak 16 tes/110 pemeriksaan lulus; skema tetap 17. Probe transport hanya di pengujian, belum ada API/antrean bisnis. Lanjut VS-006 dengan otorisasi pengguna yang sudah diberikan; tidak perlu meminta ulang. [REPORT](tasks/plans/TASK-NN-005/REPORT.md) menjadi acuan.

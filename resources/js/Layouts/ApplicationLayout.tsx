@@ -40,7 +40,7 @@ export default function ApplicationLayout({ children, title, commands }: { child
     const navigation = (mobile = false) => <>
         <div className="sidebar-brand"><Link className="brand" href={route('dashboard')} aria-label={`Beranda ${appName}`} onClick={() => setMobileOpen(false)}><span className="brand-mark" aria-hidden="true">N</span><span className="sidebar-wordmark">{appName}<small>PENGELOLAAN INTERNET RT/RW</small></span></Link>{mobile && <Dialog.Close asChild><button className="icon-button" aria-label="Tutup navigasi"><X size={19} /></button></Dialog.Close>}</div>
         <div className="sidebar-scroll">
-            <nav aria-label={mobile ? 'Navigasi utama seluler' : 'Navigasi utama'}>{['Ruang kerja', 'Sistem', 'Akun'].map(group => {
+            <nav aria-label={mobile ? 'Navigasi utama seluler' : 'Navigasi utama'}>{['Ruang kerja', 'Platform', 'Operator', 'Sistem', 'Akun'].map(group => {
                 const items = ui.navigation.filter(item => item.group === group && allowsPermissions(auth.permissions, item));
                 if (!items.length) return null;
                 const links = items.map(item => {
