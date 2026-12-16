@@ -16,7 +16,12 @@ class RequireOperatorContext
         $state = app(RequestOperatorContext::class);
         $state->current = null;
         try {
-            $context = app(ResolveOperatorContext::class)->resolve($request->user(), $request->session()->get('current_operator_id'));
+            $routeOperator = $request->route('operator');
+            $candidate = ($request->hasSession() ? $request->session()->get('current_operator_id') : null) ?? $routeOperator;
+            $context = app(ResolveOperatorContext::class)->resolve($request->user(), $candidate);
+            if ($routeOperator !== null && $routeOperator !== $context->operatorId) {
+                throw new AuthorizationException('Operator rute tidak sesuai konteks.');
+            }
             foreach (['operator_id', 'current_operator_id'] as $key) {
                 foreach ([$request->query(), $request->isJson() ? $request->json()->all() : $request->request->all()] as $input) {
                     if (array_key_exists($key, $input) && $input[$key] !== $context->operatorId) {

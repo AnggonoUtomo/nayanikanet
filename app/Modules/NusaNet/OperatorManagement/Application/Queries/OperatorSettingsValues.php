@@ -17,7 +17,7 @@ class OperatorSettingsValues
         $operator = Operator::findOrFail($context->operatorId);
         $definitions = app(OperatorSettingsRegistry::class)->definitions();
         $values = array_map(fn ($d) => $d['default'], $definitions);
-        $rows = OperatorSetting::where('operator_id', $context->operatorId)->orderBy('key')->get();
+        $rows = app(OperatorSettingsQuery::class)->for($actor, $context)->orderBy('key')->get();
         foreach ($rows as $row) {
             if (isset($definitions[$row->key]) && ! in_array($row->key, ['profile.name', 'profile.timezone'], true)) {
                 $values[$row->key] = $row->value;

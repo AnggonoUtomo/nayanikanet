@@ -1,5 +1,14 @@
 # Catatan Serah Terima Sesi
 
+## Penyelesaian VS-005
+
+Query pengaturan terikat operator, pemeriksaan rute/sesi/query/JSON dan middleware pekerjaan selesai. Sebanyak 16 tes/110 pemeriksaan lulus; skema tetap 17. Probe transport hanya di pengujian, belum ada API/antrean bisnis. Lanjut VS-006 dengan otorisasi pengguna yang sudah diberikan; tidak perlu meminta ulang. [REPORT](tasks/plans/TASK-NN-005/REPORT.md) menjadi acuan.
+
+## Otorisasi kelanjutan VS-005–008 — 16 Desember 2026
+
+Pengguna menyatakan "ok, sementara ini kamu lanjut saja. sampai vs-008 baru saya cek kondisi realnya" setelah dijelaskan belum ada akun operator/target impersonasi. Penundaan VS-005 dicabut. Lanjutkan empat VS berurutan sesuai spesifikasi, dengan PLAN/hash/APPROVAL/check-plan, pengujian terarah, REPORT/check-report dan commit lokal per VS. Jangan meminta ulang otorisasi rutin yang sudah diberikan. Pemeriksaan pengguna ditunda sampai VS-008; pemeriksaan internal tetap berjalan. Tidak ada otorisasi push, reset/destruksi data, dependensi baru atau perubahan cetak biru. Target akhir mencakup akun operator nyata dan target/sesi impersonasi yang dapat diperiksa; kredensial hanya di penyimpanan privat.
+
+
 ## Penyelesaian TASK-NN-004 / VS-004 — 16 Desember 2026
 
 - Persetujuan eksplisit "ok, disetujui bro." dicatat pada APPROVAL; hash PLAN `b7e035689ef7e0118b0c29310d2276a8af60abadeb60a9a0d4e418a38ee74b26` dipertahankan. check-plan lulus sebelum perubahan. [REPORT](tasks/plans/TASK-NN-004/REPORT.md) menjadi acuan penyelesaian.

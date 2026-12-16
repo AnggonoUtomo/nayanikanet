@@ -3,8 +3,8 @@
 - Cetak biru aktif: v1.2, acuan akhir MVP — paket kerja Codex yang diperluas.
 - Implementasi domain: berjalan (`IN_PROGRESS`); penyimpanan/pengaturan/konteks VS-004 selesai, akses tenant nyata menunggu keanggotaan.
 - Fondasi NusaCore: kode aktual commit `5a0f6f2` sudah diterima pada lingkungan lokal NusaNet melalui TASK-NN-001 / VS-001. PostgreSQL, dua akun admin, email lokal, 283 pengujian PHP, build klien/SSR dan penerimaan browser lulus.
-- Bagian fitur yang selesai: 4/24.
-- Tugas terakhir: TASK-NN-004 / VS-004 selesai sesuai batas PLAN; berikutnya persiapan VS-005. Hasil VS-004 menjadi commit lokal; push belum diotorisasi.
+- Bagian fitur yang selesai: 5/24.
+- Tugas aktif: kelanjutan berurutan VS-005–008 diotorisasi pengguna. VS-005 selesai; berikutnya pendaftaran operator/Owner VS-006. Hasil menjadi commit lokal tanpa push.
 - Rancangan tampilan baru: 29 ruang kerja pada mockup statis disetujui (`APPROVED`) melalui VS-003. Sebanyak 90 rancangan v1.0 tetap tidak berlaku.
 - Matriks pengujian laboratorium RouterOS 6/7: belum dijalankan (`NOT_RUN`).
 - Local Connector: belum dimulai (`NOT_STARTED`).
