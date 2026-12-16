@@ -6,7 +6,7 @@ VS adalah bagian fitur yang diselesaikan dari awal sampai akhir. PLAN adalah ren
 |---:|---|---|---|---|
 | 1 | VS-001 | Sinkronisasi NusaCore dan verifikasi kondisi awal | Penyalinan selesai; penerimaan penuh menunggu | [Persiapan](tasks/plans/TASK-NN-IMPORT-001/REPORT.md); [rencana penuh, draf](tasks/plans/TASK-NN-001/PLAN.md) |
 | 2 | VS-002 | Pembuatan basis proyek turunan NusaNet dan panduan integrasi | Belum dimulai (`NOT_STARTED`) | Belum tersedia |
-| 3 | VS-003 | Persetujuan rancangan tampilan dan navigasi seluruh aplikasi | Belum dimulai (`NOT_STARTED`) | Belum tersedia |
+| 3 | VS-003 | Persetujuan rancangan tampilan dan navigasi seluruh aplikasi | Mockup siap ditinjau; persetujuan visual `PENDING` | [Rencana](tasks/plans/TASK-NN-MOCKUP-001/PLAN.md); [persetujuan pembuatan](tasks/plans/TASK-NN-MOCKUP-001/APPROVAL.md); [laporan](tasks/plans/TASK-NN-MOCKUP-001/REPORT.md) |
 | 4 | VS-004 | Skema, pengaturan, dan konteks operator | Belum dimulai (`NOT_STARTED`) | Belum tersedia |
 | 5 | VS-005 | Isolasi tenant dan pengujian penolakan akses tanpa izin | Belum dimulai (`NOT_STARTED`) | Belum tersedia |
 | 6 | VS-006 | Pendaftaran awal melalui platform dan aktivasi Owner | Belum dimulai (`NOT_STARTED`) | Belum tersedia |

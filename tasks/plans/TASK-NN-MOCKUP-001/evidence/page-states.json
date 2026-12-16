@@ -1,0 +1,51 @@
+[
+  {
+    "label": "Sedang memuat",
+    "observed": {
+      "text": "NAYANIKANET / RUANG KERJA\n\nDasbor\n\nRingkasan pelanggan, penagihan, dan kondisi jaringan operator Anda.",
+      "status": "Sedang memuat halaman",
+      "width": 1430,
+      "scroll": 1430
+    }
+  },
+  {
+    "label": "Data kosong",
+    "observed": {
+      "text": "NAYANIKANET / RUANG KERJA\n\nDasbor\n\nRingkasan pelanggan, penagihan, dan kondisi jaringan operator Anda.\n\nBelum ada data pada halaman ini\n\nData akan tampil setelah pencatatan pertama. Ini contoh tampilan sebelum data tersedia.\n\nLihat data contoh",
+      "width": 1430,
+      "scroll": 1430
+    }
+  },
+  {
+    "label": "Terjadi kesalahan",
+    "observed": {
+      "text": "NAYANIKANET / RUANG KERJA\n\nDasbor\n\nRingkasan pelanggan, penagihan, dan kondisi jaringan operator Anda.\n\nData belum dapat dimuat\n\nKoneksi sementara bermasalah. Data terakhir tetap aman. Coba muat ulang halaman ini.\n\nCoba lagi",
+      "width": 1430,
+      "scroll": 1430
+    }
+  },
+  {
+    "label": "Data usang",
+    "observed": {
+      "text": "Data terakhir belum diperbarui. Ditampilkan dari pengamatan sebelumnya; keadaan jaringan terbaru belum diketahui. Muat ulang contoh\n\nNAYANIKANET / RUANG KERJA\n\nSelamat pagi, Arif\n\nBerikut keadaan NayanikaNet hari ini. Ada hal yang bisa Anda selesaikan.\n\nSelasa, 15 Desember 2026\nPelanggan aktif\n23\n\n19 langganan aktif\n\nTagihan Desember\nRp 4.400.000\n\n22 tagihan diterbitkan\n\nSudah diterima\nRp 1.750.00",
+      "width": 1430,
+      "scroll": 1430
+    }
+  },
+  {
+    "label": "Akses ditolak",
+    "observed": {
+      "text": "NAYANIKANET / RUANG KERJA\n\nDasbor\n\nRingkasan pelanggan, penagihan, dan kondisi jaringan operator Anda.\n\nAkses belum tersedia\n\nHalaman ini tidak tersedia bagi Owner. Pilih halaman lain melalui navigasi atau tinjau peran yang sesuai.\n\nKembali ke dasbor",
+      "width": 1430,
+      "scroll": 1430
+    }
+  },
+  {
+    "label": "Keadaan normal",
+    "observed": {
+      "text": "NAYANIKANET / RUANG KERJA\n\nSelamat pagi, Arif\n\nBerikut keadaan NayanikaNet hari ini. Ada hal yang bisa Anda selesaikan.\n\nSelasa, 15 Desember 2026\nPelanggan aktif\n23\n\n19 langganan aktif\n\nTagihan Desember\nRp 4.400.000\n\n22 tagihan diterbitkan\n\nSudah diterima\nRp 1.750.000\n\nPembayaran terkonfirmasi\n\nSisa tagihan\nRp 2.650.000\n\n15 tagihan belum selesai\n\nPenerimaan bulanan\n\nJuli – Desember 2026 · ilustras",
+      "width": 1430,
+      "scroll": 1430
+    }
+  }
+]

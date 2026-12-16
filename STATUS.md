@@ -4,12 +4,20 @@
 - Implementasi domain: belum dimulai (`NOT_STARTED`).
 - Fondasi NusaCore: kode aktual commit `5a0f6f2` telah disalin dan disesuaikan di tujuan. Build klien/SSR, TypeScript, dan 38 pengujian komponen lulus; penerimaan PostgreSQL/aplikasi penuh VS-001 belum dilakukan.
 - Bagian fitur yang selesai: 0/24.
-- Tugas aktif: TASK-NN-001 / VS-001, rencana penerimaan penuh masih draf (`DRAFT`). Penyalinan terbatas TASK-NN-IMPORT-001 diperintahkan eksplisit oleh pengguna dan selesai; bukan persetujuan implementasi domain.
-- Rancangan tampilan baru: menunggu (`PENDING`) VS-003; 90 rancangan v1.0 tidak berlaku.
+- Tugas aktif: TASK-NN-MOCKUP-001 / persiapan VS-003 selesai dibuat dan siap ditinjau pengguna. TASK-NN-001 / VS-001 untuk penerimaan penuh tetap draf (`DRAFT`).
+- Rancangan tampilan baru: 29 ruang kerja tersedia sebagai mockup statis; persetujuan visual VS-003 masih menunggu (`PENDING`). Sebanyak 90 rancangan v1.0 tetap tidak berlaku.
 - Matriks pengujian laboratorium RouterOS 6/7: belum dijalankan (`NOT_RUN`).
 - Local Connector: belum dimulai (`NOT_STARTED`).
 - Secure Tunnel / Direct API-SSL: belum dimulai (`NOT_STARTED`).
 - Penulisan ke jaringan dan penggunaan kredensial produksi dilarang sebelum pemeriksaan terkait lulus.
+
+## Pratinjau statis — 16 Desember 2026 — NUSANET-DOMAIN
+
+- [Buka mockup lokal](http://nayanikabillingnet.test/mockups/nusanet/). Seluruh 18 ruang kerja tenant dan 11 pusat tersedia, dengan enam peran, terang/gelap, 11 aksen, palet perintah, dan panduan halaman.
+- Sumber di `mockups/nusanet`; hasil build terpisah di `public/mockups/nusanet`. Semua transaksi simulasi di memori tab; tanggal data contoh 15 Desember 2026. Tidak ada API, basis data, email, atau router yang digunakan.
+- TypeScript/build lulus; 58 pemeriksaan halaman desktop/320 px, sepuluh pemeriksaan tablet, dan 22 kombinasi tema lulus. Alur pelanggan, pembayaran sebagian/pelunasan, serta kegagalan koneksi setelah permintaan manual diperiksa di browser nyata. Tidak ada kesalahan konsol atau permintaan fetch/XHR pada pemeriksaan akhir.
+- [Peta dan daftar tinjauan](docs/ui-ux/mockups/INDEX.md); [laporan](tasks/plans/TASK-NN-MOCKUP-001/REPORT.md). Persetujuan visual pengguna belum diberikan. Jumlah VS selesai tetap 0/24; penerimaan fondasi/domain tidak berubah.
+- Push impor NusaCore pada commit `8ab4b29` telah selesai sesuai perintah pengguna sebelumnya. Mockup disimpan sebagai commit lokal; tidak ada otorisasi push baru pada tugas ini.
 
 ## Dokumentasi awal — 15 Desember 2026
 

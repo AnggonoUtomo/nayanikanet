@@ -1,0 +1,79 @@
+{
+  "tanggal_pemeriksaan": "2026-12-16",
+  "tanggal_data_contoh": "2026-12-15",
+  "lingkungan": "Chrome nyata; berkas build statis melalui Laragon; tanpa basis data/API/router",
+  "pemeriksaan": [
+    {
+      "alur": "Pembayaran berlebih",
+      "target": "INV/NN/202612/0001",
+      "masukan_rupiah": 200000,
+      "sisa_awal_rupiah": 150000,
+      "hasil": "Ditolak; sisa tetap Rp150.000",
+      "status": "PASS"
+    },
+    {
+      "alur": "Pembayaran sebagian",
+      "masukan_rupiah": 50000,
+      "metode": "Transfer manual",
+      "hasil": "Terkonfirmasi; kuitansi tersedia; sisa Rp100.000; status Sebagian",
+      "status": "PASS"
+    },
+    {
+      "alur": "Pelunasan",
+      "masukan_rupiah": 100000,
+      "metode": "Tunai",
+      "hasil": "Pembayaran kedua terkonfirmasi; sisa nol; status Lunas",
+      "status": "PASS"
+    },
+    {
+      "alur": "Pemisahan pembayaran dan jaringan",
+      "target": "NN-0001 / budi.1",
+      "hasil": "Setelah pelunasan akun tetap dinonaktifkan; pemulihan diajukan manual oleh Admin Jaringan dengan alasan dan target tepat",
+      "status": "PASS"
+    },
+    {
+      "alur": "Batas waktu setelah penulisan",
+      "target": "Tugas restore contoh; revisi 4",
+      "hasil": "Tertunda lalu Menunggu koneksi / UNKNOWN; tidak diulang tanpa hasil; kembali ke tagihan tetap Lunas, dua pembayaran Rp150.000 terkonfirmasi",
+      "status": "PASS"
+    },
+    {
+      "alur": "Tambah pelanggan dan penahan perubahan",
+      "masukan": "Pelanggan Uji Pratinjau; telepon 080000009999; Jl Melati 99",
+      "hasil": "Batal membuka konfirmasi; Esc mempertahankan isian; simpan membuka NN-0025 dengan profil yang sesuai",
+      "status": "PASS"
+    },
+    {
+      "alur": "Impor contoh",
+      "hasil": "Tiga baris valid, nol kesalahan; simpan tiga pelanggan berhasil di memori",
+      "status": "PASS"
+    },
+    {
+      "alur": "Pencarian",
+      "hasil": "Budi menghasilkan satu baris; pencarian tanpa kecocokan menampilkan Tidak ada hasil",
+      "status": "PASS"
+    },
+    {
+      "alur": "Palet dan panduan",
+      "hasil": "Ctrl+K, ketik Tagihan, Enter membuka halaman; ? membuka panduan penagihan; Esc menutup panel",
+      "status": "PASS"
+    },
+    {
+      "alur": "Kuitansi untuk Admin",
+      "target": "KWT/NN/202612/0002",
+      "hasil": "Admin membaca kuitansi Rp200.000 milik Siti; akses daftar penerimaan tetap menampilkan Akses belum tersedia",
+      "status": "PASS"
+    },
+    {
+      "alur": "Pemisahan operator contoh",
+      "hasil": "BumiNet aktif; ID NN-0001 menampilkan Pelanggan tidak ditemukan",
+      "status": "PASS"
+    },
+    {
+      "alur": "Navigasi seluler 320 px",
+      "hasil": "Fokus awal Tutup navigasi; tombol 44 x 44 px; Esc menutup dan mengembalikan fokus ke Buka navigasi; tidak ada luapan halaman",
+      "status": "PASS"
+    }
+  ],
+  "batas": "Hasil hanya membuktikan simulasi UI; belum membuktikan Policy server, persistensi, isolasi database, atau perangkat RouterOS nyata."
+}

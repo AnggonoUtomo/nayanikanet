@@ -26,7 +26,7 @@
 - Checksum seluruh entri pada `MANIFEST.sha256` diperiksa setelah pembaruan. Tidak ada perubahan pada file di subfolder.
 - Pengujian aplikasi dan gerbang implementasi VS belum dijalankan karena pekerjaan sesi ini hanya penerjemahan dokumen root; TASK-NN-001 / VS-001 tetap menunggu persetujuan.
 
-## Pekerjaan berikutnya
+## Pekerjaan berikutnya pada sesi dokumentasi
 
 TASK-NN-001 / VS-001. Belum ada persetujuan implementasi. Paket dokumentasi ini tidak melakukan penulisan ke jaringan, migrasi tabel tenant, atau perubahan kode sumber aplikasi.
 
@@ -62,3 +62,14 @@ Hasil pemeriksaan penerjemahan: **LULUS**. Sebanyak 153 dokumen Markdown subfold
 - `agent/scripts/validate-blueprint` kini memeriksa dokumentasi milik proyek (root/docs/agent/tasks/diagrams), bukan dependensi atau arsip `docsNusacore` yang memakai riwayat sendiri. Tautan proyek menuju referensi sumber tetap diperiksa keberadaan tujuannya.
 - Repository tujuan dikonfirmasi private melalui metadata GitHub. Riwayat Git dan dokumen pengendali NusaNet dipertahankan; tidak ada push baru untuk penyalinan.
 - Lanjutkan penerimaan VS-001 dari hasil aktual pada `docs/foundation/NUSACORE_IMPORT_EVIDENCE.json` dan REPORT penyalinan. Jangan menyatakan seluruh VS-001/VS-002 atau produk billing selesai.
+
+## Penyimpanan impor dan mockup statis — 16 Desember 2026
+
+- Impor telah disimpan/didorong ke `origin/main` pada commit `8ab4b29` sesuai perintah pengguna. Repository tetap private. Otorisasi push sebelumnya telah dipenuhi; tugas mockup tidak mencakup push baru.
+- Pengguna meminta mockup statis seluruh aplikasi sebelum kode domain, kemudian dua kali meminta melanjutkan pekerjaan yang terinterupsi. Rencana/persetujuan terbatas ada di `tasks/plans/TASK-NN-MOCKUP-001`; hash rencana dan `check-plan` lulus sebelum implementasi. Persetujuan pembuatan bukan persetujuan visual akhir.
+- Mockup selesai dan dapat dibuka di [alamat lokal](http://nayanikabillingnet.test/mockups/nusanet/). Sumber `mockups/nusanet`, hasil build `public/mockups/nusanet`, [panduan](mockups/nusanet/README.md), [peta halaman](docs/ui-ux/mockups/INDEX.md), [REPORT](tasks/plans/TASK-NN-MOCKUP-001/REPORT.md).
+- Tersedia 18 ruang kerja tenant dan 11 pusat, enam peran, dua operator contoh yang dapat dipilih, terang/gelap, 11 aksen, palet, panduan, formulir/konfirmasi/notifikasi, serta keadaan memuat/kosong/gagal/usang/ditolak. Tampilan mengikuti komponen/CSS aktual NusaCore di tujuan.
+- TypeScript/build statis lulus. Browser nyata: 58 pemeriksaan halaman pada 1440/320 px, sepuluh pada 768/1024 px, 22 kombinasi tema/persistensi, enam navigasi peran, fokus/keyboard/formulir/impor, dan alur pembayaran/pemulihan manual lulus. Bukti ada di folder tugas dan enam tangkapan layar pada peta halaman. Konsol akhir bersih dan permintaan fetch/XHR nol.
+- Skenario Budi: kelebihan Rp200.000 ditolak; Rp50.000 lalu Rp100.000 melunasi Rp150.000. Akun tetap dinonaktifkan sampai tindakan manual. Simulasi batas waktu setelah penulisan menghasilkan UNKNOWN/menunggu koneksi, tanpa membatalkan pembayaran atau mengulang secara buta.
+- Semua transaksi hanya memori tab; muat ulang mengembalikan data bertanggal 15 Desember 2026. Peran/tema/aksen saja disimpan lokal. Tidak ada kode Laravel/domain, konfigurasi, migrasi, dependensi, sumber NusaCore, basis data, email, atau router yang diubah/digunakan untuk mockup.
+- **Berikutnya:** pengguna meninjau hasil dan memberi masukan/persetujuan visual. VS-003 tetap belum selesai seluruhnya; VS-001/VS-002 tetap memerlukan penerimaan fondasi. Simpan commit lokal mockup setelah pemeriksaan dokumen/manifest; push hanya atas otorisasi baru.

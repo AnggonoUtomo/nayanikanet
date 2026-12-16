@@ -1,0 +1,490 @@
+[
+  {
+    "id": "WS-T01",
+    "path": "/tenant/dashboard",
+    "role": "Owner",
+    "width": 1440,
+    "observed": {
+      "width": 1440,
+      "client": 1430,
+      "scroll": 1430,
+      "h1": [
+        "Selamat pagi, Arif"
+      ],
+      "forbidden": false,
+      "unfinished": false,
+      "controls": [],
+      "apiRequests": 0
+    },
+    "pass": true
+  },
+  {
+    "id": "WS-T02",
+    "path": "/tenant/customers",
+    "role": "Owner",
+    "width": 1440,
+    "observed": {
+      "width": 1440,
+      "client": 1430,
+      "scroll": 1430,
+      "h1": [
+        "Pelanggan"
+      ],
+      "forbidden": false,
+      "unfinished": false,
+      "controls": [
+        {
+          "height": 44,
+          "label": "Cari pelanggan"
+        },
+        {
+          "height": 40,
+          "label": "Saring pelanggan"
+        },
+        {
+          "height": 44,
+          "label": "Baris per halaman"
+        }
+      ],
+      "apiRequests": 0
+    },
+    "pass": true
+  },
+  {
+    "id": "WS-T03",
+    "path": "/tenant/customer",
+    "role": "Owner",
+    "width": 1440,
+    "observed": {
+      "width": 1440,
+      "client": 1430,
+      "scroll": 1430,
+      "h1": [
+        "Budi Santoso"
+      ],
+      "forbidden": false,
+      "unfinished": false,
+      "controls": [],
+      "apiRequests": 0
+    },
+    "pass": true
+  },
+  {
+    "id": "WS-T04",
+    "path": "/tenant/import",
+    "role": "Owner",
+    "width": 1440,
+    "observed": {
+      "width": 1440,
+      "client": 1430,
+      "scroll": 1430,
+      "h1": [
+        "Impor pelanggan"
+      ],
+      "forbidden": false,
+      "unfinished": false,
+      "controls": [
+        {
+          "height": 18,
+          "label": "import-csv"
+        }
+      ],
+      "apiRequests": 0
+    },
+    "pass": true
+  },
+  {
+    "id": "WS-T05",
+    "path": "/tenant/packages",
+    "role": "Owner",
+    "width": 1440,
+    "observed": {
+      "width": 1440,
+      "client": 1430,
+      "scroll": 1430,
+      "h1": [
+        "Paket internet"
+      ],
+      "forbidden": false,
+      "unfinished": false,
+      "controls": [
+        {
+          "height": 44,
+          "label": "Cari paket internet"
+        },
+        {
+          "height": 40,
+          "label": "Saring paket internet"
+        },
+        {
+          "height": 44,
+          "label": "Baris per halaman"
+        }
+      ],
+      "apiRequests": 0
+    },
+    "pass": true
+  },
+  {
+    "id": "WS-T06",
+    "path": "/tenant/subscriptions",
+    "role": "Owner",
+    "width": 1440,
+    "observed": {
+      "width": 1440,
+      "client": 1430,
+      "scroll": 1430,
+      "h1": [
+        "Langganan"
+      ],
+      "forbidden": false,
+      "unfinished": false,
+      "controls": [
+        {
+          "height": 44,
+          "label": "Cari langganan"
+        },
+        {
+          "height": 40,
+          "label": "Saring langganan"
+        },
+        {
+          "height": 44,
+          "label": "Baris per halaman"
+        }
+      ],
+      "apiRequests": 0
+    },
+    "pass": true
+  },
+  {
+    "id": "WS-T07",
+    "path": "/tenant/invoices",
+    "role": "Owner",
+    "width": 1440,
+    "observed": {
+      "width": 1440,
+      "client": 1430,
+      "scroll": 1430,
+      "h1": [
+        "Tagihan"
+      ],
+      "forbidden": false,
+      "unfinished": false,
+      "controls": [
+        {
+          "height": 36,
+          "label": "Periode tagihan"
+        },
+        {
+          "height": 44,
+          "label": "Cari tagihan"
+        },
+        {
+          "height": 40,
+          "label": "Saring tagihan"
+        },
+        {
+          "height": 44,
+          "label": "Baris per halaman"
+        }
+      ],
+      "apiRequests": 0
+    },
+    "pass": true
+  },
+  {
+    "id": "WS-T08",
+    "path": "/tenant/invoice",
+    "role": "Owner",
+    "width": 1440,
+    "observed": {
+      "width": 1440,
+      "client": 1430,
+      "scroll": 1430,
+      "h1": [
+        "INV/NN/202612/0001"
+      ],
+      "forbidden": false,
+      "unfinished": false,
+      "controls": [],
+      "apiRequests": 0
+    },
+    "pass": true
+  },
+  {
+    "id": "WS-T09",
+    "path": "/tenant/payments",
+    "role": "Owner",
+    "width": 1440,
+    "observed": {
+      "width": 1440,
+      "client": 1430,
+      "scroll": 1430,
+      "h1": [
+        "Pembayaran"
+      ],
+      "forbidden": false,
+      "unfinished": false,
+      "controls": [
+        {
+          "height": 44,
+          "label": "Cari pembayaran"
+        },
+        {
+          "height": 40,
+          "label": "Saring pembayaran"
+        },
+        {
+          "height": 44,
+          "label": "Baris per halaman"
+        }
+      ],
+      "apiRequests": 0
+    },
+    "pass": true
+  },
+  {
+    "id": "WS-T10",
+    "path": "/tenant/billing-report",
+    "role": "Owner",
+    "width": 1440,
+    "observed": {
+      "width": 1440,
+      "client": 1430,
+      "scroll": 1430,
+      "h1": [
+        "Laporan penagihan"
+      ],
+      "forbidden": false,
+      "unfinished": false,
+      "controls": [
+        {
+          "height": 36,
+          "label": "Periode laporan penagihan"
+        },
+        {
+          "height": 44,
+          "label": "Cari rincian laporan penagihan"
+        },
+        {
+          "height": 44,
+          "label": "Baris per halaman"
+        }
+      ],
+      "apiRequests": 0
+    },
+    "pass": true
+  },
+  {
+    "id": "WS-T11",
+    "path": "/tenant/connections",
+    "role": "Owner",
+    "width": 1440,
+    "observed": {
+      "width": 1440,
+      "client": 1430,
+      "scroll": 1430,
+      "h1": [
+        "Koneksi jaringan"
+      ],
+      "forbidden": false,
+      "unfinished": false,
+      "controls": [
+        {
+          "height": 44,
+          "label": "Cari profil koneksi"
+        },
+        {
+          "height": 40,
+          "label": "Saring profil koneksi"
+        },
+        {
+          "height": 44,
+          "label": "Baris per halaman"
+        }
+      ],
+      "apiRequests": 0
+    },
+    "pass": true
+  },
+  {
+    "id": "WS-T12",
+    "path": "/tenant/connector",
+    "role": "Owner",
+    "width": 1440,
+    "observed": {
+      "width": 1440,
+      "client": 1430,
+      "scroll": 1430,
+      "h1": [
+        "Pemasangan connector"
+      ],
+      "forbidden": false,
+      "unfinished": false,
+      "controls": [],
+      "apiRequests": 0
+    },
+    "pass": true
+  },
+  {
+    "id": "WS-T13",
+    "path": "/tenant/routers",
+    "role": "Owner",
+    "width": 1440,
+    "observed": {
+      "width": 1440,
+      "client": 1430,
+      "scroll": 1430,
+      "h1": [
+        "Router"
+      ],
+      "forbidden": false,
+      "unfinished": false,
+      "controls": [
+        {
+          "height": 44,
+          "label": "Cari router"
+        },
+        {
+          "height": 40,
+          "label": "Saring router"
+        },
+        {
+          "height": 44,
+          "label": "Baris per halaman"
+        }
+      ],
+      "apiRequests": 0
+    },
+    "pass": true
+  },
+  {
+    "id": "WS-T15",
+    "path": "/tenant/jobs",
+    "role": "Owner",
+    "width": 1440,
+    "observed": {
+      "width": 1440,
+      "client": 1430,
+      "scroll": 1430,
+      "h1": [
+        "Tugas jaringan"
+      ],
+      "forbidden": false,
+      "unfinished": false,
+      "controls": [
+        {
+          "height": 44,
+          "label": "Cari tugas jaringan"
+        },
+        {
+          "height": 40,
+          "label": "Saring tugas jaringan"
+        },
+        {
+          "height": 44,
+          "label": "Baris per halaman"
+        }
+      ],
+      "apiRequests": 0
+    },
+    "pass": true
+  },
+  {
+    "id": "WS-T16",
+    "path": "/tenant/settings",
+    "role": "Owner",
+    "width": 1440,
+    "observed": {
+      "width": 1440,
+      "client": 1430,
+      "scroll": 1430,
+      "h1": [
+        "Pengaturan operator"
+      ],
+      "forbidden": false,
+      "unfinished": false,
+      "controls": [
+        {
+          "height": 44,
+          "label": "setting-name"
+        },
+        {
+          "height": 44,
+          "label": "setting-phone"
+        },
+        {
+          "height": 44,
+          "label": "setting-timezone"
+        }
+      ],
+      "apiRequests": 0
+    },
+    "pass": true
+  },
+  {
+    "id": "WS-T17",
+    "path": "/tenant/members",
+    "role": "Owner",
+    "width": 1440,
+    "observed": {
+      "width": 1440,
+      "client": 1430,
+      "scroll": 1430,
+      "h1": [
+        "Pengguna tenant"
+      ],
+      "forbidden": false,
+      "unfinished": false,
+      "controls": [
+        {
+          "height": 44,
+          "label": "Cari pengguna tenant"
+        },
+        {
+          "height": 40,
+          "label": "Saring pengguna tenant"
+        },
+        {
+          "height": 44,
+          "label": "Baris per halaman"
+        }
+      ],
+      "apiRequests": 0
+    },
+    "pass": true
+  },
+  {
+    "id": "WS-T18",
+    "path": "/tenant/exports",
+    "role": "Owner",
+    "width": 1440,
+    "observed": {
+      "width": 1440,
+      "client": 1430,
+      "scroll": 1430,
+      "h1": [
+        "Laporan dan ekspor"
+      ],
+      "forbidden": false,
+      "unfinished": false,
+      "controls": [
+        {
+          "height": 44,
+          "label": "Cari laporan dan ekspor"
+        },
+        {
+          "height": 40,
+          "label": "Saring laporan dan ekspor"
+        },
+        {
+          "height": 44,
+          "label": "Baris per halaman"
+        }
+      ],
+      "apiRequests": 0
+    },
+    "pass": true
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "task": "TASK-NN-MOCKUP-001",
+  "tanggal": "2026-12-16",
+  "status": "PASS",
+  "persetujuan_visual": "PENDING",
+  "dasar_commit": "8ab4b2919008d3f48c0d80d5b639941e1d027ded",
+  "jenis": "Pratinjau statis terpisah",
+  "perintah_lulus": [
+    "python agent/scripts/check-plan tasks/plans/TASK-NN-MOCKUP-001",
+    "node_modules/.bin/tsc.cmd --project mockups/nusanet/tsconfig.json --noEmit",
+    "node_modules/.bin/vite.cmd build --config mockups/nusanet/vite.config.ts --emptyOutDir"
+  ],
+  "hasil": {
+    "ruang_kerja": 29,
+    "peran": 6,
+    "tagihan_contoh": 44,
+    "pembayaran_contoh": 29,
+    "halaman_desktop_dan_seluler": 58,
+    "halaman_tablet": 10,
+    "kombinasi_tema": 22,
+    "kesalahan_konsol_akhir": 0,
+    "peringatan_konsol_akhir": 0,
+    "issue_browser_akhir": 0,
+    "permintaan_fetch_xhr": 0
+  },
+  "artefak": "public/mockups/nusanet",
+  "sumber": "mockups/nusanet",
+  "belum_dibuktikan": [
+    "Persetujuan visual pengguna",
+    "Penerimaan penuh VS-001/VS-002",
+    "Kode domain dan otorisasi server",
+    "Penyimpanan basis data",
+    "Koneksi dan penulisan router nyata"
+  ]
+}

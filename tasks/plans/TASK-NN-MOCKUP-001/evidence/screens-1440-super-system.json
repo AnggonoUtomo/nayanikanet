@@ -1,0 +1,308 @@
+[
+  {
+    "id": "WS-P01",
+    "path": "/platform/dashboard",
+    "role": "Super System",
+    "width": 1440,
+    "observed": {
+      "width": 1440,
+      "client": 1430,
+      "scroll": 1430,
+      "h1": [
+        "Dasbor platform"
+      ],
+      "forbidden": false,
+      "unfinished": false,
+      "controls": [
+        {
+          "height": 44,
+          "label": "Cari ringkasan operator"
+        },
+        {
+          "height": 44,
+          "label": "Baris per halaman"
+        }
+      ],
+      "apiRequests": 0
+    },
+    "pass": true
+  },
+  {
+    "id": "WS-P02",
+    "path": "/platform/operators",
+    "role": "Super System",
+    "width": 1440,
+    "observed": {
+      "width": 1440,
+      "client": 1430,
+      "scroll": 1430,
+      "h1": [
+        "Operator"
+      ],
+      "forbidden": false,
+      "unfinished": false,
+      "controls": [
+        {
+          "height": 44,
+          "label": "Cari operator"
+        },
+        {
+          "height": 40,
+          "label": "Saring operator"
+        },
+        {
+          "height": 44,
+          "label": "Baris per halaman"
+        }
+      ],
+      "apiRequests": 0
+    },
+    "pass": true
+  },
+  {
+    "id": "WS-P03",
+    "path": "/platform/operator",
+    "role": "Super System",
+    "width": 1440,
+    "observed": {
+      "width": 1440,
+      "client": 1430,
+      "scroll": 1430,
+      "h1": [
+        "NayanikaNet"
+      ],
+      "forbidden": false,
+      "unfinished": false,
+      "controls": [],
+      "apiRequests": 0
+    },
+    "pass": true
+  },
+  {
+    "id": "WS-P04",
+    "path": "/platform/connections",
+    "role": "Super System",
+    "width": 1440,
+    "observed": {
+      "width": 1440,
+      "client": 1430,
+      "scroll": 1430,
+      "h1": [
+        "Koneksi jaringan"
+      ],
+      "forbidden": false,
+      "unfinished": false,
+      "controls": [
+        {
+          "height": 44,
+          "label": "Cari koneksi jaringan pusat"
+        },
+        {
+          "height": 40,
+          "label": "Saring koneksi jaringan pusat"
+        },
+        {
+          "height": 44,
+          "label": "Baris per halaman"
+        }
+      ],
+      "apiRequests": 0
+    },
+    "pass": true
+  },
+  {
+    "id": "WS-P05",
+    "path": "/platform/connectors",
+    "role": "Super System",
+    "width": 1440,
+    "observed": {
+      "width": 1440,
+      "client": 1430,
+      "scroll": 1430,
+      "h1": [
+        "Daftar connector"
+      ],
+      "forbidden": false,
+      "unfinished": false,
+      "controls": [
+        {
+          "height": 44,
+          "label": "Cari daftar connector"
+        },
+        {
+          "height": 40,
+          "label": "Saring daftar connector"
+        },
+        {
+          "height": 44,
+          "label": "Baris per halaman"
+        }
+      ],
+      "apiRequests": 0
+    },
+    "pass": true
+  },
+  {
+    "id": "WS-P06",
+    "path": "/platform/users",
+    "role": "Super System",
+    "width": 1440,
+    "observed": {
+      "width": 1440,
+      "client": 1430,
+      "scroll": 1430,
+      "h1": [
+        "Pengguna platform"
+      ],
+      "forbidden": false,
+      "unfinished": false,
+      "controls": [
+        {
+          "height": 44,
+          "label": "Cari pengguna platform"
+        },
+        {
+          "height": 40,
+          "label": "Saring pengguna platform"
+        },
+        {
+          "height": 44,
+          "label": "Baris per halaman"
+        }
+      ],
+      "apiRequests": 0
+    },
+    "pass": true
+  },
+  {
+    "id": "WS-P07",
+    "path": "/platform/access",
+    "role": "Super System",
+    "width": 1440,
+    "observed": {
+      "width": 1440,
+      "client": 1430,
+      "scroll": 1430,
+      "h1": [
+        "Kontrol akses"
+      ],
+      "forbidden": false,
+      "unfinished": false,
+      "controls": [
+        {
+          "height": 44,
+          "label": "access-role"
+        }
+      ],
+      "apiRequests": 0
+    },
+    "pass": true
+  },
+  {
+    "id": "WS-P08",
+    "path": "/platform/settings",
+    "role": "Super System",
+    "width": 1440,
+    "observed": {
+      "width": 1440,
+      "client": 1430,
+      "scroll": 1430,
+      "h1": [
+        "Pengaturan global & email"
+      ],
+      "forbidden": false,
+      "unfinished": false,
+      "controls": [
+        {
+          "height": 44,
+          "label": "global-name"
+        },
+        {
+          "height": 44,
+          "label": "global-timezone"
+        }
+      ],
+      "apiRequests": 0
+    },
+    "pass": true
+  },
+  {
+    "id": "WS-P09",
+    "path": "/platform/backups",
+    "role": "Super System",
+    "width": 1440,
+    "observed": {
+      "width": 1440,
+      "client": 1430,
+      "scroll": 1430,
+      "h1": [
+        "Pencadangan dan pemulihan"
+      ],
+      "forbidden": false,
+      "unfinished": false,
+      "controls": [
+        {
+          "height": 44,
+          "label": "Cari cadangan platform"
+        },
+        {
+          "height": 40,
+          "label": "Saring cadangan platform"
+        },
+        {
+          "height": 44,
+          "label": "Baris per halaman"
+        }
+      ],
+      "apiRequests": 0
+    },
+    "pass": true
+  },
+  {
+    "id": "WS-P10",
+    "path": "/platform/audit",
+    "role": "Super System",
+    "width": 1440,
+    "observed": {
+      "width": 1440,
+      "client": 1430,
+      "scroll": 1430,
+      "h1": [
+        "Catatan audit dan login"
+      ],
+      "forbidden": false,
+      "unfinished": false,
+      "controls": [
+        {
+          "height": 44,
+          "label": "Cari catatan audit"
+        },
+        {
+          "height": 44,
+          "label": "Baris per halaman"
+        }
+      ],
+      "apiRequests": 0
+    },
+    "pass": true
+  },
+  {
+    "id": "WS-P11",
+    "path": "/platform/health",
+    "role": "Super System",
+    "width": 1440,
+    "observed": {
+      "width": 1440,
+      "client": 1430,
+      "scroll": 1430,
+      "h1": [
+        "Kondisi sistem"
+      ],
+      "forbidden": false,
+      "unfinished": false,
+      "controls": [],
+      "apiRequests": 0
+    },
+    "pass": true
+  }
+]

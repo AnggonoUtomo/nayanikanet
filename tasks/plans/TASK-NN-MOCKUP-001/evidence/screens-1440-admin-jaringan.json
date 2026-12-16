@@ -1,0 +1,34 @@
+[
+  {
+    "id": "WS-T14",
+    "path": "/tenant/pppoe",
+    "role": "Admin Jaringan",
+    "width": 1440,
+    "observed": {
+      "width": 1440,
+      "client": 1430,
+      "scroll": 1430,
+      "h1": [
+        "Akun PPPoE"
+      ],
+      "forbidden": false,
+      "unfinished": false,
+      "controls": [
+        {
+          "height": 44,
+          "label": "Cari akun pppoe"
+        },
+        {
+          "height": 40,
+          "label": "Saring akun pppoe"
+        },
+        {
+          "height": 44,
+          "label": "Baris per halaman"
+        }
+      ],
+      "apiRequests": 0
+    },
+    "pass": true
+  }
+]

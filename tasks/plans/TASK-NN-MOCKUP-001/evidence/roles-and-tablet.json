@@ -1,0 +1,338 @@
+{
+  "roles": [
+    {
+      "role": "Owner",
+      "pass": true,
+      "links": [
+        {
+          "label": "Dasbor",
+          "url": "#/tenant/dashboard"
+        },
+        {
+          "label": "Pelanggan",
+          "url": "#/tenant/customers"
+        },
+        {
+          "label": "Paket internet",
+          "url": "#/tenant/packages"
+        },
+        {
+          "label": "Langganan",
+          "url": "#/tenant/subscriptions"
+        },
+        {
+          "label": "Tagihan\n15",
+          "url": "#/tenant/invoices"
+        },
+        {
+          "label": "Pembayaran",
+          "url": "#/tenant/payments"
+        },
+        {
+          "label": "Laporan penagihan",
+          "url": "#/tenant/billing-report"
+        },
+        {
+          "label": "Koneksi jaringan",
+          "url": "#/tenant/connections"
+        },
+        {
+          "label": "Local Connector",
+          "url": "#/tenant/connector"
+        },
+        {
+          "label": "Router",
+          "url": "#/tenant/routers"
+        },
+        {
+          "label": "Tugas jaringan",
+          "url": "#/tenant/jobs"
+        },
+        {
+          "label": "Pengaturan operator",
+          "url": "#/tenant/settings"
+        },
+        {
+          "label": "Pengguna tenant",
+          "url": "#/tenant/members"
+        },
+        {
+          "label": "Laporan dan ekspor",
+          "url": "#/tenant/exports"
+        }
+      ]
+    },
+    {
+      "role": "Admin",
+      "pass": true,
+      "links": [
+        {
+          "label": "Dasbor",
+          "url": "#/tenant/dashboard"
+        },
+        {
+          "label": "Pelanggan",
+          "url": "#/tenant/customers"
+        },
+        {
+          "label": "Paket internet",
+          "url": "#/tenant/packages"
+        },
+        {
+          "label": "Langganan",
+          "url": "#/tenant/subscriptions"
+        },
+        {
+          "label": "Tagihan\n15",
+          "url": "#/tenant/invoices"
+        },
+        {
+          "label": "Laporan penagihan",
+          "url": "#/tenant/billing-report"
+        },
+        {
+          "label": "Pengaturan operator",
+          "url": "#/tenant/settings"
+        },
+        {
+          "label": "Pengguna tenant",
+          "url": "#/tenant/members"
+        },
+        {
+          "label": "Laporan dan ekspor",
+          "url": "#/tenant/exports"
+        }
+      ]
+    },
+    {
+      "role": "Kasir",
+      "pass": true,
+      "links": [
+        {
+          "label": "Dasbor",
+          "url": "#/tenant/dashboard"
+        },
+        {
+          "label": "Tagihan\n15",
+          "url": "#/tenant/invoices"
+        },
+        {
+          "label": "Pembayaran",
+          "url": "#/tenant/payments"
+        },
+        {
+          "label": "Laporan penagihan",
+          "url": "#/tenant/billing-report"
+        },
+        {
+          "label": "Laporan dan ekspor",
+          "url": "#/tenant/exports"
+        }
+      ]
+    },
+    {
+      "role": "Admin Jaringan",
+      "pass": true,
+      "links": [
+        {
+          "label": "Dasbor",
+          "url": "#/tenant/dashboard"
+        },
+        {
+          "label": "Langganan",
+          "url": "#/tenant/subscriptions"
+        },
+        {
+          "label": "Koneksi jaringan",
+          "url": "#/tenant/connections"
+        },
+        {
+          "label": "Local Connector",
+          "url": "#/tenant/connector"
+        },
+        {
+          "label": "Router",
+          "url": "#/tenant/routers"
+        },
+        {
+          "label": "Akun PPPoE",
+          "url": "#/tenant/pppoe"
+        },
+        {
+          "label": "Tugas jaringan",
+          "url": "#/tenant/jobs"
+        },
+        {
+          "label": "Laporan dan ekspor",
+          "url": "#/tenant/exports"
+        }
+      ]
+    },
+    {
+      "role": "Super Admin",
+      "pass": true,
+      "links": [
+        {
+          "label": "Dasbor platform",
+          "url": "#/platform/dashboard"
+        },
+        {
+          "label": "Operator",
+          "url": "#/platform/operators"
+        },
+        {
+          "label": "Koneksi jaringan",
+          "url": "#/platform/connections"
+        },
+        {
+          "label": "Daftar connector",
+          "url": "#/platform/connectors"
+        },
+        {
+          "label": "Pengguna platform",
+          "url": "#/platform/users"
+        },
+        {
+          "label": "Pengaturan global",
+          "url": "#/platform/settings"
+        },
+        {
+          "label": "Audit & login",
+          "url": "#/platform/audit"
+        },
+        {
+          "label": "Kondisi sistem",
+          "url": "#/platform/health"
+        }
+      ]
+    },
+    {
+      "role": "Super System",
+      "pass": true,
+      "links": [
+        {
+          "label": "Dasbor platform",
+          "url": "#/platform/dashboard"
+        },
+        {
+          "label": "Operator",
+          "url": "#/platform/operators"
+        },
+        {
+          "label": "Koneksi jaringan",
+          "url": "#/platform/connections"
+        },
+        {
+          "label": "Daftar connector",
+          "url": "#/platform/connectors"
+        },
+        {
+          "label": "Pengguna platform",
+          "url": "#/platform/users"
+        },
+        {
+          "label": "Kontrol akses",
+          "url": "#/platform/access"
+        },
+        {
+          "label": "Pengaturan global",
+          "url": "#/platform/settings"
+        },
+        {
+          "label": "Cadangan & pemulihan",
+          "url": "#/platform/backups"
+        },
+        {
+          "label": "Audit & login",
+          "url": "#/platform/audit"
+        },
+        {
+          "label": "Kondisi sistem",
+          "url": "#/platform/health"
+        }
+      ]
+    }
+  ],
+  "sizes": [
+    {
+      "width": 768,
+      "path": "/platform/dashboard",
+      "pass": true,
+      "client": 758,
+      "scroll": 758,
+      "h1": "Dasbor platform"
+    },
+    {
+      "width": 768,
+      "path": "/platform/operators",
+      "pass": true,
+      "client": 758,
+      "scroll": 758,
+      "h1": "Operator"
+    },
+    {
+      "width": 768,
+      "path": "/platform/settings",
+      "pass": true,
+      "client": 758,
+      "scroll": 758,
+      "h1": "Pengaturan global & email"
+    },
+    {
+      "width": 768,
+      "path": "/platform/access",
+      "pass": true,
+      "client": 758,
+      "scroll": 758,
+      "h1": "Kontrol akses"
+    },
+    {
+      "width": 768,
+      "path": "/platform/backups",
+      "pass": true,
+      "client": 758,
+      "scroll": 758,
+      "h1": "Pencadangan dan pemulihan"
+    },
+    {
+      "width": 1024,
+      "path": "/platform/dashboard",
+      "pass": true,
+      "client": 1014,
+      "scroll": 1014,
+      "h1": "Dasbor platform"
+    },
+    {
+      "width": 1024,
+      "path": "/platform/operators",
+      "pass": true,
+      "client": 1014,
+      "scroll": 1014,
+      "h1": "Operator"
+    },
+    {
+      "width": 1024,
+      "path": "/platform/settings",
+      "pass": true,
+      "client": 1014,
+      "scroll": 1014,
+      "h1": "Pengaturan global & email"
+    },
+    {
+      "width": 1024,
+      "path": "/platform/access",
+      "pass": true,
+      "client": 1014,
+      "scroll": 1014,
+      "h1": "Kontrol akses"
+    },
+    {
+      "width": 1024,
+      "path": "/platform/backups",
+      "pass": true,
+      "client": 1014,
+      "scroll": 1014,
+      "h1": "Pencadangan dan pemulihan"
+    }
+  ]
+}

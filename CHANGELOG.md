@@ -1,5 +1,12 @@
 # Riwayat Perubahan
 
+## Pratinjau statis seluruh aplikasi — 16 Desember 2026 — NUSANET-DOMAIN
+
+- Menyediakan 29 ruang kerja dengan data contoh, enam peran, 11 aksen/terang/gelap, palet perintah, dan panduan NusaCore pada alamat lokal `/mockups/nusanet/`.
+- Membuat simulasi pelanggan, penagihan/pembayaran/kuitansi, koneksi/PPPoE/tugas manual, dan pengelolaan pusat tanpa memakai basis data atau router.
+- Memeriksa desktop/seluler/tablet, tema, keyboard/formulir, serta pemisahan pembayaran dari hasil jaringan. Menambahkan peta halaman, tangkapan layar, laporan, dan bukti pemeriksaan.
+- Persetujuan visual masih menunggu pengguna; penerimaan fondasi dan kode domain belum diselesaikan. Tidak ada push baru.
+
 ## Penyalinan NusaCore — 15 Desember 2026 — NUSACORE-DELTA
 
 - Menyalin kode aktual NusaCore commit `5a0f6f2` beserta pengujian dan dokumentasi fondasi ke workspace tujuan; sumber terverifikasi utuh.

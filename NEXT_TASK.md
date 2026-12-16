@@ -1,4 +1,12 @@
-# Tugas Berikutnya — TASK-NN-001 / VS-001
+# Tugas Berikutnya — Tinjauan mockup, lalu penerimaan fondasi
+
+## Prioritas saat ini: tinjau rancangan
+
+Mockup TASK-NN-MOCKUP-001 sudah siap: [buka pratinjau lokal](http://nayanikabillingnet.test/mockups/nusanet/). Pilih enam peran dan peta 29 ruang kerja untuk melihat keseluruhan aplikasi. Gunakan [peta/daftar tinjauan](docs/ui-ux/mockups/INDEX.md) dan [REPORT](tasks/plans/TASK-NN-MOCKUP-001/REPORT.md) untuk memberi masukan. Persetujuan visual VS-003 masih `PENDING`; jangan memulai kode domain sebelum rancangan disetujui.
+
+Permintaan mockup mengizinkan pratinjau statis lebih dahulu, tanpa menyelesaikan dependensi VS-001/VS-002. Sesudah tinjauan, lanjutkan pekerjaan fondasi di bawah dengan rencana dan persetujuannya sendiri.
+
+## TASK-NN-001 / VS-001
 
 **Judul:** Sinkronisasi NusaCore dan verifikasi kondisi awal  
 **Status:** penyalinan sumber selesai melalui TASK-NN-IMPORT-001; penerimaan penuh menunggu PLAN final dan APPROVAL eksplisit.

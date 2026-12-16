@@ -1,0 +1,163 @@
+{
+  "checks": [
+    {
+      "theme": "light",
+      "accent": "default",
+      "color": "#2563eb",
+      "background": "#fff",
+      "pass": true
+    },
+    {
+      "theme": "light",
+      "accent": "clean-default",
+      "color": "#0e7490",
+      "background": "#fff",
+      "pass": true
+    },
+    {
+      "theme": "light",
+      "accent": "grey",
+      "color": "#475569",
+      "background": "#fff",
+      "pass": true
+    },
+    {
+      "theme": "light",
+      "accent": "stone",
+      "color": "#57534e",
+      "background": "#fff",
+      "pass": true
+    },
+    {
+      "theme": "light",
+      "accent": "forest",
+      "color": "#15803d",
+      "background": "#fff",
+      "pass": true
+    },
+    {
+      "theme": "light",
+      "accent": "ruby",
+      "color": "#be123c",
+      "background": "#fff",
+      "pass": true
+    },
+    {
+      "theme": "light",
+      "accent": "quartz",
+      "color": "#7c3aed",
+      "background": "#fff",
+      "pass": true
+    },
+    {
+      "theme": "light",
+      "accent": "aurora",
+      "color": "#0f766e",
+      "background": "#fff",
+      "pass": true
+    },
+    {
+      "theme": "light",
+      "accent": "cooper",
+      "color": "#9a4510",
+      "background": "#fff",
+      "pass": true
+    },
+    {
+      "theme": "light",
+      "accent": "safron",
+      "color": "#a16207",
+      "background": "#fff",
+      "pass": true
+    },
+    {
+      "theme": "light",
+      "accent": "plum",
+      "color": "#a21caf",
+      "background": "#fff",
+      "pass": true
+    },
+    {
+      "theme": "dark",
+      "accent": "default",
+      "color": "#60a5fa",
+      "background": "#152238",
+      "pass": true
+    },
+    {
+      "theme": "dark",
+      "accent": "clean-default",
+      "color": "#67e8f9",
+      "background": "#152238",
+      "pass": true
+    },
+    {
+      "theme": "dark",
+      "accent": "grey",
+      "color": "#cbd5e1",
+      "background": "#152238",
+      "pass": true
+    },
+    {
+      "theme": "dark",
+      "accent": "stone",
+      "color": "#d6d3d1",
+      "background": "#152238",
+      "pass": true
+    },
+    {
+      "theme": "dark",
+      "accent": "forest",
+      "color": "#4ade80",
+      "background": "#152238",
+      "pass": true
+    },
+    {
+      "theme": "dark",
+      "accent": "ruby",
+      "color": "#fb7185",
+      "background": "#152238",
+      "pass": true
+    },
+    {
+      "theme": "dark",
+      "accent": "quartz",
+      "color": "#c4b5fd",
+      "background": "#152238",
+      "pass": true
+    },
+    {
+      "theme": "dark",
+      "accent": "aurora",
+      "color": "#5eead4",
+      "background": "#152238",
+      "pass": true
+    },
+    {
+      "theme": "dark",
+      "accent": "cooper",
+      "color": "#fdba74",
+      "background": "#152238",
+      "pass": true
+    },
+    {
+      "theme": "dark",
+      "accent": "safron",
+      "color": "#facc15",
+      "background": "#152238",
+      "pass": true
+    },
+    {
+      "theme": "dark",
+      "accent": "plum",
+      "color": "#f0abfc",
+      "background": "#152238",
+      "pass": true
+    }
+  ],
+  "reload": {
+    "theme": "dark",
+    "accent": "ruby"
+  },
+  "persistencePass": true
+}
