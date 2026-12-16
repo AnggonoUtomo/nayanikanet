@@ -10,7 +10,7 @@ Pemetaan dasar sebelumnya ada di [panduan integrasi](DERIVATIVE_INTEGRATION_GUID
 
 Istilah **tersedia** berarti mekanismenya ditemukan pada kode, bukan otomatis diterima di lingkungan NusaNet. Saat pemetaan pada commit `bb8b733`, penerimaan PostgreSQL/PHP/login/SSR belum selesai. Sesudahnya [TASK-NN-001](../../tasks/plans/TASK-NN-001/REPORT.md) menerima fondasi lokal dengan 283 pengujian PHP lulus, dua DB terpisah, akun/email lokal dan SSR/browser. Inventaris di atas tetap mencatat sumber pada waktu pemetaan; satu berkas regresi PHP ditambahkan di tujuan selama penerimaan.
 
-[TASK-NN-002](../../tasks/plans/TASK-NN-002/REPORT.md) melengkapi merek NusaNet dan panduan/pembuktian integrasi modul pada fondasi tersebut. Sebanyak 43 pengujian terarah, TypeScript/build klien/SSR dan penerimaan browser lulus. Belum ada modul domain atau skema operator baru; persetujuan visual VS-003 tetap menunggu pengguna.
+[TASK-NN-002](../../tasks/plans/TASK-NN-002/REPORT.md) melengkapi merek NusaNet dan panduan/pembuktian integrasi modul pada fondasi tersebut. Sebanyak 43 pengujian terarah, TypeScript/build klien/SSR dan penerimaan browser lulus. Belum ada modul domain atau skema operator baru. Persetujuan visual kini diterima melalui [TASK-NN-003](../../tasks/plans/TASK-NN-003/REPORT.md), dengan penegasan satu peran Super System dan impersonasi akun operator.
 
 ## Kemampuan fondasi yang dipakai kembali
 
@@ -81,7 +81,7 @@ Urutan resmi tetap [TASK_INDEX](../../TASK_INDEX.md) dan [katalog dependensi](..
 |---:|---|---|
 | 1 | VS-001 | DB aplikasi/pengujian terpisah, migrasi fondasi, akun privat, login dan SSR tujuan berjalan; hasil pengujian PHP/kondisi dicatat. Gunakan ulang bukti build/komponen yang masih sah. |
 | 2 | VS-002 | Aplikasi memakai merek NusaNet; fondasi tetap berfungsi; integrasi namespace/menu/izin/skema terdokumentasi. |
-| 3 | VS-003 | Persetujuan visual seluruh rancangan dicatat. Mockup tersedia, keputusan akhir masih PENDING. |
+| 3 | VS-003 | Persetujuan visual seluruh rancangan dicatat melalui TASK-NN-003; keputusan Super System/impersonasi diterima. |
 | 4 | VS-004 | Operator, pengaturan dan konteks memiliki penyimpanan nyata; konteks tidak sah ditolak server. |
 | 5 | VS-005 | Pengujian dua tenant menolak tebakan ID dan akses tanpa cakupan melalui query/URL/ekspor/tugas. |
 | 6 | VS-006 | **Alur bisnis pertama:** Super Admin membuat operator/Owner → aktivasi akun → Owner login ke ruang operator; data tersimpan dan diaudit. |
@@ -104,7 +104,7 @@ Urutan resmi tetap [TASK_INDEX](../../TASK_INDEX.md) dan [katalog dependensi](..
 | 23 | VS-023 | Suspend/restore manual per pelanggan dibuktikan dengan pembacaan ulang di laboratorium, termasuk hasil ambigu. |
 | 24 | VS-024 | Laporan/ekspor, pemulihan terisolasi, penguatan dan uji coba memenuhi bukti sebelum produksi. |
 
-Setiap VS tetap memerlukan PLAN, persetujuan eksplisit, pengujian terarah, REPORT yang lulus dan commit. [TASK-NN-001](../../tasks/plans/TASK-NN-001/REPORT.md) dan [TASK-NN-002](../../tasks/plans/TASK-NN-002/REPORT.md) selesai untuk lingkungan lokal. Berikutnya tinjauan/persetujuan visual VS-003; tidak memulai domain sebelum persetujuan tersebut dicatat.
+Setiap VS tetap memerlukan PLAN, persetujuan eksplisit, pengujian terarah, REPORT yang lulus dan commit. [TASK-NN-001](../../tasks/plans/TASK-NN-001/REPORT.md) dan [TASK-NN-002](../../tasks/plans/TASK-NN-002/REPORT.md) selesai untuk lingkungan lokal. VS-003 juga selesai melalui [laporan persetujuan](../../tasks/plans/TASK-NN-003/REPORT.md). Berikutnya persiapan PLAN VS-004; tidak memulai domain tanpa persetujuan rencananya.
 
 ## Batas selesai alur bisnis pertama
 
@@ -125,6 +125,6 @@ Tonggak ini belum berarti penagihan selesai. Penagihan manual pertama baru lengk
 - Penerimaan fondasi yang belum ada saat pemetaan sudah ditutup melalui TASK-NN-001, termasuk DB/role/akun dan SSR/browser aplikasi nyata. Modul bisnis tetap belum diimplementasikan.
 - Mockup statis tetap simulasi; keberadaannya tidak menjadi bukti transaksi domain persisten.
 - Catatan historis fixture keamanan Vite tidak dipakai sebagai pengecualian otomatis. Pemeriksaan PHP akhir di tujuan lulus 283/283 tanpa test yang dilewati; tiga acuan tests lama dan daftar Ziggy diperbaiki sesuai kontrak aktual, bukan melalui pembaruan paket.
-- PLAN TASK-NN-001 sudah disetujui eksplisit dan selesai dilaksanakan. Persetujuan visual tetap PENDING. Batas kesiapan produksi/operasi/pemulihan akhir tercatat pada REPORT dan tidak disamakan dengan penerimaan lokal.
+- PLAN TASK-NN-001 sudah disetujui eksplisit dan selesai dilaksanakan. Persetujuan visual VS-003 sudah dicatat; rencana domain tetap memerlukan persetujuan tersendiri. Batas kesiapan produksi/operasi/pemulihan akhir tercatat pada REPORT dan tidak disamakan dengan penerimaan lokal.
 
 Pekerjaan pemetaan ini hanya dokumentasi: tidak mengubah kode domain, basis data, rahasia atau folder sumber NusaCore.

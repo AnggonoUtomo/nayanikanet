@@ -3,13 +3,26 @@
 - Cetak biru aktif: v1.2, acuan akhir MVP — paket kerja Codex yang diperluas.
 - Implementasi domain: belum dimulai (`NOT_STARTED`).
 - Fondasi NusaCore: kode aktual commit `5a0f6f2` sudah diterima pada lingkungan lokal NusaNet melalui TASK-NN-001 / VS-001. PostgreSQL, dua akun admin, email lokal, 283 pengujian PHP, build klien/SSR dan penerimaan browser lulus.
-- Bagian fitur yang selesai: 2/24.
-- Tugas terakhir: TASK-NN-002 / VS-002 selesai; merek NusaNet dan integrasi proyek turunan diterima. Berikutnya tinjauan/persetujuan visual VS-003 yang masih PENDING. Hasil VS-002 disimpan sebagai commit lokal, tanpa push baru.
-- Rancangan tampilan baru: 29 ruang kerja tersedia sebagai mockup statis; persetujuan visual VS-003 masih menunggu (`PENDING`). Sebanyak 90 rancangan v1.0 tetap tidak berlaku.
+- Bagian fitur yang selesai: 3/24.
+- Tugas terakhir: TASK-NN-003 / VS-003 selesai; rancangan disetujui dengan penegasan Super System dan impersonasi. Berikutnya persiapan PLAN VS-004. Hasil VS-002 sudah di-push pada commit `4dc8cca`; hasil VS-003 menjadi commit lokal.
+- Rancangan tampilan baru: 29 ruang kerja pada mockup statis disetujui (`APPROVED`) melalui VS-003. Sebanyak 90 rancangan v1.0 tetap tidak berlaku.
 - Matriks pengujian laboratorium RouterOS 6/7: belum dijalankan (`NOT_RUN`).
 - Local Connector: belum dimulai (`NOT_STARTED`).
 - Secure Tunnel / Direct API-SSL: belum dimulai (`NOT_STARTED`).
 - Penulisan ke jaringan dan penggunaan kredensial produksi dilarang sebelum pemeriksaan terkait lulus.
+
+## Penutupan VS-003 — 16 Desember 2026
+
+- Pengguna mengikuti VS-003 sesuai mockup dan menegaskan satu peran Super System dengan seluruh izin sistem. [APPROVAL](tasks/plans/TASK-NN-003/APPROVAL.md) mencatat keputusan; [REPORT](tasks/plans/TASK-NN-003/REPORT.md) lulus `check-report`.
+- [Catatan keputusan](tasks/plans/TASK-NN-003/DECISIONS.md): akun Super System tidak ditempeli empat peran tenant. Akses sebagai pengguna operator melalui impersonasi terhadap akun aktif, dengan operator tujuan, alasan, durasi, banner dan audit pelaku asli/efektif. Tidak menambah jalur akses tenant langsung.
+- Contoh dukungan pada mockup tetap hanya baca dengan tampilan Owner. Pemilihan akun/peran tenant lengkap dan pengamanan sesi menjadi VS-008; bukan fitur yang diklaim selesai pada peninjauan visual ini.
+- Keenam berkas statis tetap sesuai snapshot; bukti browser/mockup yang masih sah digunakan kembali. Penutupan hanya dokumentasi/bukti/status/manifest, tanpa perubahan kode, DB, router atau sumber NusaCore. VS-004 belum dimulai dan push hasil VS-003 belum diotorisasi.
+
+## Persiapan peninjauan VS-003 — 16 Desember 2026
+
+- Pengguna meminta lanjut ke VS-003. [PLAN](tasks/plans/TASK-NN-003/PLAN.md), [paket tinjauan](tasks/plans/TASK-NN-003/REVIEW.md) dan [snapshot rancangan](tasks/plans/TASK-NN-003/DESIGN_SNAPSHOT.json) disiapkan. Pada saat persiapan APPROVAL masih PENDING; keputusan akhir kini tercatat pada bagian penutupan di atas.
+- Mockup lokal/peta 29 ruang kerja tersedia, konsol bersih dan tidak ada fetch/XHR pada pemeriksaan persiapan. Enam berkas hasil statis tetap sama sejak commit mockup `bb8b733`; bukti teknis sebelumnya dipakai ulang, bukan dijalankan ulang seluruhnya.
+- Pada sesi persiapan belum ada persetujuan visual/REPORT PASS. Tidak ada revisi mockup, kode domain, migrasi atau operasi router pada persiapan tersebut.
 
 ## Penerimaan TASK-NN-002 / VS-002 — 16 Desember 2026 — NUSACORE-DELTA
 

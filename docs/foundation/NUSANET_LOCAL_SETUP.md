@@ -63,7 +63,7 @@ Gunakan DB pengujian terpisah. PHPUnit memaksa `nayanikanet_testing` dan mengoso
 php artisan test
 ```
 
-[REPORT TASK-NN-001](../../tasks/plans/TASK-NN-001/REPORT.md) mencatat 283 pengujian PHP lulus dan penerimaan fondasi awal. [REPORT TASK-NN-002](../../tasks/plans/TASK-NN-002/REPORT.md) melengkapi identitas NusaNet dan panduan integrasi: 43 pengujian terarah, TypeScript/build klien/SSR, HTTP/SSR 12 halaman, serta 24 pemeriksaan browser. Pada tahap ini belum ada data operator/pelanggan/tagihan atau router. Pengguna dapat meninjau rancangan seluruh aplikasi pada [mockup](http://nayanikabillingnet.test/mockups/nusanet/); persetujuan visual VS-003 tetap diperlukan sebelum domain.
+[REPORT TASK-NN-001](../../tasks/plans/TASK-NN-001/REPORT.md) mencatat 283 pengujian PHP lulus dan penerimaan fondasi awal. [REPORT TASK-NN-002](../../tasks/plans/TASK-NN-002/REPORT.md) melengkapi identitas NusaNet dan panduan integrasi: 43 pengujian terarah, TypeScript/build klien/SSR, HTTP/SSR 12 halaman, serta 24 pemeriksaan browser. Pada tahap ini belum ada data operator/pelanggan/tagihan atau router. Pengguna dapat meninjau rancangan seluruh aplikasi pada [mockup](http://nayanikabillingnet.test/mockups/nusanet/); rancangan sudah disetujui melalui [REPORT VS-003](../../tasks/plans/TASK-NN-003/REPORT.md), sedangkan implementasi domain mengikuti rencana VS berikutnya.
 
 Doctor/readiness tidak mempunyai temuan kritis. Worker, penjadwal, pemulihan/konfigurasi produksi, pengawas/autostart dan cadangan otomatis belum diterima. Penerimaan lokal tidak berarti siap produksi; penerimaan operasi/pemulihan akhir mengikuti pekerjaan berikutnya dalam cetak biru.
 

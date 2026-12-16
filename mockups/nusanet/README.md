@@ -2,7 +2,7 @@
 
 Buka **[mockup NusaNet](http://nayanikabillingnet.test/mockups/nusanet/)** saat Laragon berjalan. Halaman ini langsung membaca berkas statis; basis data dan akun aplikasi belum diperlukan.
 
-Mockup adalah rancangan tampilan yang dapat diklik dengan data contoh. Ada 29 ruang kerja: 18 untuk operator pengguna aplikasi (tenant) dan 11 untuk pusat. Rancangan akhir masih menunggu persetujuan pengguna.
+Mockup adalah rancangan tampilan yang dapat diklik dengan data contoh. Ada 29 ruang kerja: 18 untuk operator pengguna aplikasi (tenant) dan 11 untuk pusat. Rancangan diterima melalui [VS-003](../../tasks/plans/TASK-NN-003/REPORT.md), dengan penegasan satu peran Super System memiliki seluruh izin sistem dan akses sebagai pengguna operator melalui impersonasi. Contoh dukungan pada mockup tetap hanya baca; implementasi akun/peran tenant lengkap mengikuti VS-008.
 
 ## Cara meninjau
 
@@ -25,7 +25,7 @@ Tanggal data contoh dibekukan pada **15 Desember 2026**. Muat ulang tab untuk me
 
 Semua perubahan hanya berada di memori tab. Tidak ada permintaan API, basis data, migrasi, pengiriman email, pencadangan sebenarnya, atau koneksi/perintah ke router. Berkas ekspor/kuitansi berisi contoh. Jangan mengisi data pelanggan atau kredensial asli. Pembatasan peran di sini hanya menunjukkan rancangan; Policy/Gate dan isolasi tenant produksi belum dibuat.
 
-Kode Laravel, konfigurasi aplikasi, dependensi terkunci, dan folder sumber NusaCore tidak diubah untuk mockup ini. Penerimaan penuh VS-001/VS-002 serta persetujuan visual VS-003 masih terpisah.
+Kode Laravel, konfigurasi aplikasi, dependensi terkunci, dan folder sumber NusaCore tidak diubah untuk mockup ini. VS-001/VS-002 sudah menerima fondasi lokal dan VS-003 menerima rancangan. Domain, transaksi persisten dan keselamatan router nyata tetap memerlukan implementasi/pengujian pada VS masing-masing.
 
 ## Sumber dan hasil build
 

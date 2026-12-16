@@ -1,0 +1,18 @@
+{
+  "task": "TASK-NN-003",
+  "date": "2026-12-16",
+  "plan_sha256": "e4bc5b23aee6eefb3a35d14027046af1d75b854eafe60036e1b4f2fd25b3a489",
+  "visual_approval": "APPROVED",
+  "artifact_sha256": "78f8574dd5610a86978a353571dda9b0fb3e2746a46504e0df1782f2b668798c",
+  "published_files_match": {
+    "public/mockups/nusanet/assets/index-BO6P-c1-.js": true,
+    "public/mockups/nusanet/assets/index-Yn26THMs.css": true,
+    "public/mockups/nusanet/assets/inertia-Cdy2azBO.js": true,
+    "public/mockups/nusanet/assets/overlays-coF0wvxN.js": true,
+    "public/mockups/nusanet/assets/rolldown-runtime-Dl_DZoUm.js": true,
+    "public/mockups/nusanet/index.html": true
+  },
+  "application_or_mockup_code_changes": [],
+  "browser_evidence": "Dipakai ulang dari persiapan dan TASK-NN-MOCKUP-001, bukan eksekusi baru",
+  "passed": true
+}

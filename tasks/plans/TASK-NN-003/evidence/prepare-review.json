@@ -1,0 +1,159 @@
+{
+  "scope": "Pembukaan ulang mockup dan peta saat persiapan VS-003; tidak menggantikan keputusan visual pengguna atau pengujian penuh sebelumnya.",
+  "date": "2026-12-16",
+  "title": "Dasbor · NusaNet Cloud · Pratinjau",
+  "catalogTitle": "Peta 29 ruang kerja",
+  "catalogCount": 29,
+  "workspaces": [
+    {
+      "code": "WS-T01",
+      "title": "Dasbor",
+      "roles": "Owner / Admin / Kasir / Admin Jaringan"
+    },
+    {
+      "code": "WS-T02",
+      "title": "Pelanggan",
+      "roles": "Owner / Admin"
+    },
+    {
+      "code": "WS-T03",
+      "title": "Rincian pelanggan",
+      "roles": "Owner / Admin / Kasir / Admin Jaringan"
+    },
+    {
+      "code": "WS-T04",
+      "title": "Impor pelanggan",
+      "roles": "Owner / Admin"
+    },
+    {
+      "code": "WS-T05",
+      "title": "Paket internet",
+      "roles": "Owner / Admin"
+    },
+    {
+      "code": "WS-T06",
+      "title": "Langganan",
+      "roles": "Owner / Admin / Admin Jaringan"
+    },
+    {
+      "code": "WS-T07",
+      "title": "Tagihan",
+      "roles": "Owner / Admin / Kasir"
+    },
+    {
+      "code": "WS-T08",
+      "title": "Rincian tagihan",
+      "roles": "Owner / Admin / Kasir"
+    },
+    {
+      "code": "WS-T09",
+      "title": "Pembayaran",
+      "roles": "Owner / Kasir"
+    },
+    {
+      "code": "WS-T10",
+      "title": "Laporan penagihan",
+      "roles": "Owner / Admin / Kasir"
+    },
+    {
+      "code": "WS-T11",
+      "title": "Koneksi jaringan",
+      "roles": "Owner / Admin Jaringan"
+    },
+    {
+      "code": "WS-T12",
+      "title": "Pemasangan connector",
+      "roles": "Owner / Admin Jaringan"
+    },
+    {
+      "code": "WS-T13",
+      "title": "Router",
+      "roles": "Owner / Admin Jaringan"
+    },
+    {
+      "code": "WS-T14",
+      "title": "Akun PPPoE",
+      "roles": "Admin Jaringan"
+    },
+    {
+      "code": "WS-T15",
+      "title": "Tugas jaringan",
+      "roles": "Owner / Admin Jaringan"
+    },
+    {
+      "code": "WS-T16",
+      "title": "Pengaturan operator",
+      "roles": "Owner / Admin"
+    },
+    {
+      "code": "WS-T17",
+      "title": "Pengguna tenant",
+      "roles": "Owner / Admin"
+    },
+    {
+      "code": "WS-T18",
+      "title": "Laporan dan ekspor",
+      "roles": "Owner / Admin / Kasir / Admin Jaringan"
+    },
+    {
+      "code": "WS-P01",
+      "title": "Dasbor platform",
+      "roles": "Super Admin / Super System"
+    },
+    {
+      "code": "WS-P02",
+      "title": "Operator",
+      "roles": "Super Admin / Super System"
+    },
+    {
+      "code": "WS-P03",
+      "title": "Rincian operator",
+      "roles": "Super Admin / Super System"
+    },
+    {
+      "code": "WS-P04",
+      "title": "Koneksi jaringan",
+      "roles": "Super Admin / Super System"
+    },
+    {
+      "code": "WS-P05",
+      "title": "Daftar connector",
+      "roles": "Super Admin / Super System"
+    },
+    {
+      "code": "WS-P06",
+      "title": "Pengguna platform",
+      "roles": "Super Admin / Super System"
+    },
+    {
+      "code": "WS-P07",
+      "title": "Kontrol akses",
+      "roles": "Super System"
+    },
+    {
+      "code": "WS-P08",
+      "title": "Pengaturan global & email",
+      "roles": "Super Admin / Super System"
+    },
+    {
+      "code": "WS-P09",
+      "title": "Pencadangan dan pemulihan",
+      "roles": "Super System"
+    },
+    {
+      "code": "WS-P10",
+      "title": "Catatan audit dan login",
+      "roles": "Super Admin / Super System"
+    },
+    {
+      "code": "WS-P11",
+      "title": "Kondisi sistem",
+      "roles": "Super Admin / Super System"
+    }
+  ],
+  "console_errors": 0,
+  "console_warnings": 0,
+  "console_issues": 0,
+  "fetch_xhr_requests": 0,
+  "visual_approval": "PENDING"
+}

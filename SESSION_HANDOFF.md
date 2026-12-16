@@ -1,5 +1,22 @@
 # Catatan Serah Terima Sesi
 
+## Penutupan TASK-NN-003 / VS-003 — 16 Desember 2026
+
+- Interupsi terjadi sesudah APPROVAL diubah menjadi APPROVED dan check-plan lulus. Persetujuan itu dipertahankan; tidak diminta ulang. Pengguna mengikuti rancangan VS-003 sesuai mockup lalu memperjelas "satu peran Super System dengan seluruh izin sistem"; empat peran tenant diakses melalui impersonasi akun.
+- [DECISIONS](tasks/plans/TASK-NN-003/DECISIONS.md), REVIEW dan [REPORT](tasks/plans/TASK-NN-003/REPORT.md) selesai. check-report lulus. PLAN tetap memiliki hash `e4bc5b23aee6eefb3a35d14027046af1d75b854eafe60036e1b4f2fd25b3a489`; snapshot enam berkas tetap `78f8574dd5610a86978a353571dda9b0fb3e2746a46504e0df1782f2b668798c`. Status rencana/visual APPROVED, VS-003 COMPLETE.
+- Super System tidak diberi empat role tenant sekaligus dan tidak mendapat jalur operasi tenant langsung tambahan. Izin terdaftar disinkronkan ke satu peran tertinggi; masuk sebagai pengguna operator melalui sesi dukungan dengan akun aktif, konteks tujuan, alasan, durasi, banner dan audit asli/efektif.
+- Mockup yang diterima tetap contoh dukungan hanya baca dengan tampilan Owner. Pemilihan akun Owner/Admin/Kasir/Admin Jaringan dan pengamanan impersonasi tenant lengkap tetap VS-008. Matriks Kontrol Akses awal meninjau Super Admin; memilih Super System memperlihatkan delapan izin contoh tercentang. Delapan izin itu tidak membatasi izin produk.
+- Berkas statis/kode aplikasi tidak berubah. Bukti sebelumnya (58 halaman desktop/320 px, sepuluh tablet, 22 tema, enam peran dan alur) digunakan kembali; bukan tes browser baru setelah interupsi. Tidak ada build/suite PHP/migrasi/seed/router atau perubahan sumber NusaCore pada penutupan dokumentasi.
+- Setelah validasi dokumen/hash/manifest/pemindaian rahasia lulus, simpan commit lokal; tidak ada otorisasi push. Berikutnya persiapan PLAN VS-004, bukan implementasi otomatis. Akun privat/SSR/batas operasi tetap mengikuti VS-001/VS-002.
+
+## Persiapan TASK-NN-003 / VS-003 — 16 Desember 2026
+
+- Hasil VS-002 sudah di-push atas perintah pengguna setelah penyelesaian tugas. `main`/`origin/main` sama pada `4dc8ccab6619f8248fd5b48b1cd03933cdd1317b`; worktree bersih sebelum persiapan VS-003.
+- Pengguna meminta "ok, lanjut ke VS-003". Disiapkan [PLAN](tasks/plans/TASK-NN-003/PLAN.md), [REVIEW](tasks/plans/TASK-NN-003/REVIEW.md), APPROVAL PENDING dan DESIGN_SNAPSHOT. Pesan mulai tugas tidak diubah menjadi persetujuan hasil visual. Satu jawaban eksplisit "setujui PLAN dan rancangan VS-003" dapat menyetujui rencana penutupan dan hasil sekaligus; jangan meminta keputusan yang sama dua kali.
+- Hash PLAN `e4bc5b23aee6eefb3a35d14027046af1d75b854eafe60036e1b4f2fd25b3a489`. Hash gabungan enam berkas statis `78f8574dd5610a86978a353571dda9b0fb3e2746a46504e0df1782f2b668798c`; berkas hasil tetap sama sejak mockup `bb8b733`. Bukti lama 58 pemeriksaan desktop/320 px, sepuluh tablet, 22 tema dan alur tetap dipakai ulang untuk artefak yang sama, bukan diklaim sebagai eksekusi baru.
+- Pemeriksaan persiapan: mockup lokal dan peta 29 ruang kerja terbuka, enam pilihan peran tersedia, tidak meluap pada desktop yang dibuka, konsol tanpa error/warning/issue dan fetch/XHR nol. Bukti peta aman disimpan pada folder tugas. Tidak ada build ulang, migrasi, data nyata, kode domain atau penulisan jaringan/sumber NusaCore.
+- Berikutnya tunggu keputusan pengguna. Jika setuju atas paket ini, catat kutipan/hash pada APPROVAL, verifikasi artefak, jalankan check-plan lalu tutup REPORT/check-report/status/commit lokal. Jika ada masukan, catat halaman/peran/perubahan konkret dan pertahankan status PENDING sampai butir wajib tuntas. VS-004 tidak otomatis dimulai; push hasil VS-003 belum diotorisasi.
+
 ## Penerimaan TASK-NN-002 / VS-002 — 16 Desember 2026
 
 - Pengguna menyetujui rencana konkret: "ok, lanjutkan task-nn-002". Hash PLAN tetap `25be5748228a6d5c147b8ddaa9d236899069c7552597f0c7697ca0606b9684b5`; APPROVAL dicatat dan `check-plan` lulus sebelum implementasi. [REPORT](tasks/plans/TASK-NN-002/REPORT.md) sudah lulus `check-report`.

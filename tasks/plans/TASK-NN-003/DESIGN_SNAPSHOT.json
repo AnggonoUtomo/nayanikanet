@@ -1,0 +1,23 @@
+{
+  "base_commit": "4dc8ccab6619f8248fd5b48b1cd03933cdd1317b",
+  "mockup_commit": "bb8b73379f025b1fd93d2943aed4a3d78a7f5327",
+  "review_url": "http://nayanikabillingnet.test/mockups/nusanet/",
+  "workspaces": 29,
+  "tenant_workspaces": 18,
+  "platform_workspaces": 11,
+  "roles": 6,
+  "published_files": {
+    "public/mockups/nusanet/assets/index-BO6P-c1-.js": "16f0035bffae91557ef7da4eb4fce06548aa7bcd4610514bcbc6cd9f90b43225",
+    "public/mockups/nusanet/assets/index-Yn26THMs.css": "c41592bc9cc752f628d31972e805d2e69351c7b7e0a590029ec797dad8cc66ee",
+    "public/mockups/nusanet/assets/inertia-Cdy2azBO.js": "942e2490ea570c0cc6babd59b4a024b0fa08c754c4b5e8905817f800b6b90981",
+    "public/mockups/nusanet/assets/overlays-coF0wvxN.js": "4abeedc77b2983d79d04d06075388a26d50d271f7b029f5c78bff234678407cd",
+    "public/mockups/nusanet/assets/rolldown-runtime-Dl_DZoUm.js": "7a1c0346b11423c38dcbc809c9d58e8fe4ec9729b5485a68ba43b83bcbff0a89",
+    "public/mockups/nusanet/index.html": "a6b8ab8de8618d242297b3c24449981d438c0b589ff0abacffa6b4dfbd277eeb"
+  },
+  "artifact_sha256": "78f8574dd5610a86978a353571dda9b0fb3e2746a46504e0df1782f2b668798c",
+  "published_artifacts_unchanged_since_mockup": true,
+  "visual_approval": "APPROVED",
+  "scope": "Hasil statis yang tersedia untuk keputusan visual; bukan bukti build baru atau implementasi domain.",
+  "approval_record": "APPROVAL.md",
+  "decisions_record": "DECISIONS.md"
+}

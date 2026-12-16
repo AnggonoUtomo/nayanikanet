@@ -1,6 +1,8 @@
 # Peta pratinjau UI/UX NusaNet
 
-**Status: siap ditinjau; persetujuan visual PENDING.**
+**Status: rancangan diterima; persetujuan visual APPROVED melalui TASK-NN-003.**
+
+[Paket tinjauan VS-003](../../../tasks/plans/TASK-NN-003/REVIEW.md), [persetujuan](../../../tasks/plans/TASK-NN-003/APPROVAL.md) dan [laporan](../../../tasks/plans/TASK-NN-003/REPORT.md) mencatat keputusan akhir. [Snapshot rancangan](../../../tasks/plans/TASK-NN-003/DESIGN_SNAPSHOT.json) mengikat persetujuan pada enam berkas statis yang sama. [Catatan Super System/impersonasi](../../../tasks/plans/TASK-NN-003/DECISIONS.md) menjadi pegangan implementasi tanpa mengubah mockup yang diterima.
 
 Buka [mockup lokal](http://nayanikabillingnet.test/mockups/nusanet/). Gunakan **Tinjau sebagai** atau **29 ruang kerja** di bilah atas. Peta di dalam mockup mengganti peran bila diperlukan; tautan langsung di bawah memakai peran yang sedang dipilih. [Panduan penggunaan](../../../mockups/nusanet/README.md) menjelaskan alur contoh dan batas simulasi.
 
@@ -62,12 +64,12 @@ Formulir tambah/ubah pelanggan, tab lokasi/langganan/tagihan/jaringan, impor CSV
 
 ## Daftar tinjauan pengguna
 
-- [ ] Susunan menu dan pembagian peran sesuai pekerjaan harian.
-- [ ] Dasbor menampilkan hal yang paling perlu ditindaklanjuti.
-- [ ] Alur pelanggan, tagihan, pembayaran, dan kuitansi mudah dipahami.
-- [ ] Status jaringan, tugas tertunda, dan hasil tidak diketahui cukup jelas.
-- [ ] Perbedaan pusat, operator, dan akses dukungan mudah dikenali.
-- [ ] Tampilan desktop/seluler, tema, formulir, dan istilah sudah sesuai.
-- [ ] Persetujuan visual akhir dicatat atau masukan per halaman disampaikan.
+- [x] Susunan menu dan pembagian peran diterima, dengan penegasan hak Super System.
+- [x] Dasbor diterima mengikuti mockup.
+- [x] Alur pelanggan, tagihan, pembayaran, dan kuitansi diterima mengikuti mockup.
+- [x] Status jaringan, tugas tertunda, dan hasil tidak diketahui diterima.
+- [x] Perbedaan pusat, operator, dan akses dukungan diterima.
+- [x] Tampilan desktop/seluler, tema, formulir, dan istilah diterima.
+- [x] Persetujuan visual akhir dan penegasan pengguna dicatat.
 
-Pemeriksaan teknis ada di [REPORT](../../../tasks/plans/TASK-NN-MOCKUP-001/REPORT.md). Daftar tinjauan pengguna tetap belum dicentang sampai ada keputusan eksplisit.
+Pemeriksaan teknis pembuatan ada di [REPORT mockup](../../../tasks/plans/TASK-NN-MOCKUP-001/REPORT.md); keputusan akhir ada di [REPORT VS-003](../../../tasks/plans/TASK-NN-003/REPORT.md). Laporan lama tetap mencatat keadaan saat mockup dibuat.
