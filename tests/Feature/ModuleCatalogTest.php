@@ -8,6 +8,26 @@ use Tests\TestCase;
 
 class ModuleCatalogTest extends TestCase
 {
+    public function test_nusanet_uses_the_existing_namespace_and_manifest_contract_without_runtime_modules(): void
+    {
+        $loader = require base_path('vendor/autoload.php');
+        $this->assertContains(base_path('app'), array_map(realpath(...), $loader->getPrefixesPsr4()['App\\']));
+
+        $catalog = app(ModuleCatalog::class);
+        $runtime = $catalog->all();
+        $definition = array_replace($this->manifest('nusanet.operator-management'), [
+            'namespace' => 'App\\Modules\\NusaNet\\OperatorManagement',
+            'dependencies' => ['system.user-management'],
+        ]);
+        $validated = $catalog->validate([...array_values($runtime), $definition]);
+
+        $this->assertSame($definition, $validated['nusanet.operator-management']);
+        $keys = array_keys($validated);
+        $this->assertLessThan(array_search('nusanet.operator-management', $keys), array_search('system.user-management', $keys));
+        $this->assertCount(11, $runtime);
+        $this->assertArrayNotHasKey('nusanet.operator-management', $catalog->all());
+    }
+
     private function manifest(string $key): array
     {
         return ['key' => $key, 'name' => 'Modul uji', 'namespace' => 'App\Modules\Testing\Example', 'version' => '1.0.0', 'enabled' => true, 'providers' => [], 'dependencies' => [], 'routes' => [], 'permissions' => [], 'navigation' => [], 'features' => [], 'health' => [], 'capabilities' => []];

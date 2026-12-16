@@ -53,7 +53,7 @@ Jika belum berjalan dan port tujuan tidak dipakai proses lain, jalankan dari roo
 node bootstrap/ssr/app.js
 ```
 
-Jangan menjalankan dua proses pada port yang sama. Setelah perubahan yang memerlukan build, jalankan `npm run build`, mulai ulang hanya proses SSR milik tujuan, lalu uji hasil akhirnya. Jangan menghentikan proses NusaCore atau aplikasi lain. PID proses yang dimulai pada tugas ini dicatat lokal di `storage/app/private/task-nn-001/ssr.pid`.
+Jangan menjalankan dua proses pada port yang sama. Setelah perubahan yang memerlukan build, jalankan `npm run build`, mulai ulang hanya proses SSR milik tujuan, lalu uji hasil akhirnya. Jangan menghentikan proses NusaCore atau aplikasi lain. PID proses terbaru VS-002 dicatat lokal di `storage/app/private/task-nn-002/ssr.pid`; penunjuk VS-001 diperbarui juga. Periksa jalur proses sebelum menghentikannya karena PID dapat dipakai ulang oleh OS.
 
 ## Pengujian dan status penerimaan
 
@@ -63,7 +63,7 @@ Gunakan DB pengujian terpisah. PHPUnit memaksa `nayanikanet_testing` dan mengoso
 php artisan test
 ```
 
-[REPORT TASK-NN-001](../../tasks/plans/TASK-NN-001/REPORT.md) mencatat 283 pengujian PHP lulus, build klien/SSR, pengujian UI terkait, SSR/HTTP empat halaman, dan penerimaan browser. Pada tahap ini tidak ada data operator/pelanggan/tagihan atau router. Beberapa label UI fondasi masih NusaCore; penyesuaian penuh termasuk VS-002.
+[REPORT TASK-NN-001](../../tasks/plans/TASK-NN-001/REPORT.md) mencatat 283 pengujian PHP lulus dan penerimaan fondasi awal. [REPORT TASK-NN-002](../../tasks/plans/TASK-NN-002/REPORT.md) melengkapi identitas NusaNet dan panduan integrasi: 43 pengujian terarah, TypeScript/build klien/SSR, HTTP/SSR 12 halaman, serta 24 pemeriksaan browser. Pada tahap ini belum ada data operator/pelanggan/tagihan atau router. Pengguna dapat meninjau rancangan seluruh aplikasi pada [mockup](http://nayanikabillingnet.test/mockups/nusanet/); persetujuan visual VS-003 tetap diperlukan sebelum domain.
 
 Doctor/readiness tidak mempunyai temuan kritis. Worker, penjadwal, pemulihan/konfigurasi produksi, pengawas/autostart dan cadangan otomatis belum diterima. Penerimaan lokal tidak berarti siap produksi; penerimaan operasi/pemulihan akhir mengikuti pekerjaan berikutnya dalam cetak biru.
 

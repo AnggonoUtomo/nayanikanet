@@ -3,13 +3,26 @@
 - Cetak biru aktif: v1.2, acuan akhir MVP — paket kerja Codex yang diperluas.
 - Implementasi domain: belum dimulai (`NOT_STARTED`).
 - Fondasi NusaCore: kode aktual commit `5a0f6f2` sudah diterima pada lingkungan lokal NusaNet melalui TASK-NN-001 / VS-001. PostgreSQL, dua akun admin, email lokal, 283 pengujian PHP, build klien/SSR dan penerimaan browser lulus.
-- Bagian fitur yang selesai: 1/24.
-- Tugas terakhir: TASK-NN-001 / VS-001 selesai. Berikutnya persiapan PLAN VS-002 untuk merek dan integrasi proyek turunan. Mockup tersedia; persetujuan visual VS-003 tetap PENDING.
+- Bagian fitur yang selesai: 2/24.
+- Tugas terakhir: TASK-NN-002 / VS-002 selesai; merek NusaNet dan integrasi proyek turunan diterima. Berikutnya tinjauan/persetujuan visual VS-003 yang masih PENDING. Hasil VS-002 disimpan sebagai commit lokal, tanpa push baru.
 - Rancangan tampilan baru: 29 ruang kerja tersedia sebagai mockup statis; persetujuan visual VS-003 masih menunggu (`PENDING`). Sebanyak 90 rancangan v1.0 tetap tidak berlaku.
 - Matriks pengujian laboratorium RouterOS 6/7: belum dijalankan (`NOT_RUN`).
 - Local Connector: belum dimulai (`NOT_STARTED`).
 - Secure Tunnel / Direct API-SSL: belum dimulai (`NOT_STARTED`).
 - Penulisan ke jaringan dan penggunaan kredensial produksi dilarang sebelum pemeriksaan terkait lulus.
+
+## Penerimaan TASK-NN-002 / VS-002 — 16 Desember 2026 — NUSACORE-DELTA
+
+- Pengguna menyetujui PLAN secara eksplisit melalui pesan "ok, lanjutkan task-nn-002". [APPROVAL](tasks/plans/TASK-NN-002/APPROVAL.md) dan hash PLAN cocok; [REPORT](tasks/plans/TASK-NN-002/REPORT.md) lulus `check-report`.
+- Merek/judul aplikasi nyata, halaman masuk/beranda/kesalahan, navigasi dan label sistem sudah NusaNet. Label Peran dan izin konsisten pada menu/palet/panduan/pratinjau/audit. Kasus 404 yang belum menerima nama aplikasi diperbaiki dengan regresi gagal sebelum perbaikan dan lulus sesudahnya.
+- 43 pengujian PHP/602 pemeriksaan, TypeScript, build klien/SSR dan Pint lulus. Sebanyak 12 halaman HTTP/SSR serta 24 pemeriksaan browser desktop/320 px lulus; palet, panduan, fokus, tema dan dua peran pusat diterima. Issue bawaan dua select pratinjau tanpa id/name dicatat, bukan diklaim bersih seluruhnya.
+- Panduan integrasi/konvensi modul lengkap; namespace NusaNet sudah didukung autoload/katalog tanpa modul kosong. Skema/ledger 15, modul runtime 11, izin 29, dua peran pusat dan empat pemeriksaan kompatibilitas tetap benar. Sumber 1.520 berkas/HEAD/Git/`.env` utuh.
+- Tidak ada dependensi/migrasi/tenant/router baru. SSR bundel akhir berjalan sebagai proses lokal tujuan; batas operasi produksi tetap. Persetujuan visual VS-003 diperlukan sebelum domain VS-004.
+
+## Push dan persiapan VS-002 — 16 Desember 2026
+
+- Pengguna mengotorisasi push sebelum VS-002. Commit mockup `bb8b733` dan penerimaan fondasi `76d2024` berhasil dikirim; `origin/main` terverifikasi sama dengan `main` pada `76d2024dcbb3ce5df3fcebd8fc1a2759eb833b82`.
+- [PLAN TASK-NN-002](tasks/plans/TASK-NN-002/PLAN.md) disiapkan untuk identitas UI dan panduan/pembuktian integrasi namespace NusaNet. Pada sesi persiapan APPROVAL masih PENDING dan kode belum berubah; persetujuan serta hasil pelaksanaannya dicatat pada bagian penerimaan di atas.
 
 ## Penerimaan fondasi lokal — 16 Desember 2026 — NUSACORE-DELTA
 

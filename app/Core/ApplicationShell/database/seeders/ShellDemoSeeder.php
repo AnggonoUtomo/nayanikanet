@@ -23,7 +23,7 @@ class ShellDemoSeeder extends Seeder
             }
             UserPreference::firstOrCreate(['user_id' => $user->id]);
             if (! $user->notifications()->where('type', WorkspaceNotice::class)->exists()) {
-                $user->notify(new WorkspaceNotice('Selamat datang di NusaCore', 'Ruang kerja Anda sudah tersedia. Atur tema dan warna melalui tombol tampilan di bilah atas.', 'success'));
+                $user->notify(new WorkspaceNotice('Selamat datang di '.config('app.name'), 'Ruang kerja Anda sudah tersedia. Atur tema dan warna melalui tombol tampilan di bilah atas.', 'success'));
                 $user->notify(new WorkspaceNotice('Jaga akses integrasi Anda', 'Gunakan kemampuan token seperlunya dan cabut token yang tidak lagi digunakan.'));
             }
         });

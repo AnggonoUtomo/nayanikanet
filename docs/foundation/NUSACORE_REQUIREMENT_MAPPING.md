@@ -10,6 +10,8 @@ Pemetaan dasar sebelumnya ada di [panduan integrasi](DERIVATIVE_INTEGRATION_GUID
 
 Istilah **tersedia** berarti mekanismenya ditemukan pada kode, bukan otomatis diterima di lingkungan NusaNet. Saat pemetaan pada commit `bb8b733`, penerimaan PostgreSQL/PHP/login/SSR belum selesai. Sesudahnya [TASK-NN-001](../../tasks/plans/TASK-NN-001/REPORT.md) menerima fondasi lokal dengan 283 pengujian PHP lulus, dua DB terpisah, akun/email lokal dan SSR/browser. Inventaris di atas tetap mencatat sumber pada waktu pemetaan; satu berkas regresi PHP ditambahkan di tujuan selama penerimaan.
 
+[TASK-NN-002](../../tasks/plans/TASK-NN-002/REPORT.md) melengkapi merek NusaNet dan panduan/pembuktian integrasi modul pada fondasi tersebut. Sebanyak 43 pengujian terarah, TypeScript/build klien/SSR dan penerimaan browser lulus. Belum ada modul domain atau skema operator baru; persetujuan visual VS-003 tetap menunggu pengguna.
+
 ## Kemampuan fondasi yang dipakai kembali
 
 | Kebutuhan | Bukti kode aktual | Keputusan dan penyesuaian |
@@ -29,7 +31,7 @@ Istilah **tersedia** berarti mekanismenya ditemukan pada kode, bukan otomatis di
 | Kondisi/kesiapan sistem | [SystemHealth](../../app/Modules/System/SystemHealth/module.php), [ReadinessCommand](../../app/Core/Console/Commands/ReadinessCommand.php) | Gunakan untuk cloud; tambahkan pengamatan connector/koneksi/router/tugas. Connector terhubung tidak membuktikan router terjangkau. |
 | Pencadangan/pemulihan | [PostgresBackup](../../app/Modules/System/GlobalSettings/Infrastructure/Backup/PostgresBackup.php) | Mekanisme tersedia; penerimaan pemulihan terisolasi tujuan belum dilakukan. Cadangan penuh hanya platform; tenant mendapat ekspor domain. |
 
-Sebagian teks fondasi masih menyebut NusaCore/satu organisasi. Penyesuaian VS-002 dilakukan hanya di tujuan, bukan folder sumber `C:\laragon\www\nusacore`. Perubahan umum fondasi berlabel `NUSACORE-DELTA`; kode bisnis berlabel `NUSANET-DOMAIN`.
+Penyesuaian merek VS-002 sudah dilakukan hanya di tujuan, bukan folder sumber `C:\laragon\www\nusacore`. Identitas kompatibilitas, identifier teknis dan arsip/ilustrasi fondasi tetap NusaCore. Perubahan umum fondasi berlabel `NUSACORE-DELTA`; kode bisnis berlabel `NUSANET-DOMAIN`.
 
 ## Pemetaan seluruh kebutuhan bisnis
 
@@ -37,9 +39,9 @@ Rentang berikut mencakup seluruh BR-001 sampai BR-080 pada [daftar kebutuhan](..
 
 | Kebutuhan | Kondisi aktual | Pekerjaan/VS |
 |---|---|---|
-| BR-001–BR-002 | Sebagian: sumber/repo/lockfile/konfigurasi tersedia; penerimaan lingkungan belum lengkap | Fondasi, VS-001 |
-| BR-003–BR-006 | Mekanisme login/verifikasi tersedia; perlu penerimaan tujuan dan hubungan ke operator | Identity, VS-002/VS-006 |
-| BR-007–BR-010 | Pengguna/izin platform tersedia; hak aplikasi perlu disesuaikan/diterima | UserManagement/AccessControl, VS-002 |
+| BR-001–BR-002 | Fondasi/repo/konfigurasi diterima lokal; operasi produksi belum diterima | Fondasi, VS-001 |
+| BR-003–BR-006 | Login/verifikasi lokal diterima; hubungan aktivasi ke operator belum ada | Identity, VS-002/VS-006 |
+| BR-007–BR-010 | Pengguna/izin platform diterima lokal; tidak membuat keanggotaan operator otomatis | UserManagement/AccessControl, VS-002 |
 | BR-011–BR-012 | Impersonasi umum tersedia; dukungan tenant belum ada | Adaptasi dukungan, VS-008 |
 | BR-013–BR-014 | Pengaturan global tersedia; pengaturan operator belum ada | GlobalSettings + OperatorManagement, VS-002/VS-004 |
 | BR-015–BR-016 | Mekanisme cadangan tersedia; pemulihan tujuan/validasi ulang jaringan belum dibuktikan | Operasi platform, VS-024 |
@@ -102,7 +104,7 @@ Urutan resmi tetap [TASK_INDEX](../../TASK_INDEX.md) dan [katalog dependensi](..
 | 23 | VS-023 | Suspend/restore manual per pelanggan dibuktikan dengan pembacaan ulang di laboratorium, termasuk hasil ambigu. |
 | 24 | VS-024 | Laporan/ekspor, pemulihan terisolasi, penguatan dan uji coba memenuhi bukti sebelum produksi. |
 
-Setiap VS tetap memerlukan PLAN, persetujuan eksplisit, pengujian terarah, REPORT yang lulus dan commit. [TASK-NN-001](../../tasks/plans/TASK-NN-001/REPORT.md) kini selesai untuk lingkungan lokal. Berikutnya persiapan PLAN VS-002; tidak memulai domain sebelum persetujuan visual VS-003.
+Setiap VS tetap memerlukan PLAN, persetujuan eksplisit, pengujian terarah, REPORT yang lulus dan commit. [TASK-NN-001](../../tasks/plans/TASK-NN-001/REPORT.md) dan [TASK-NN-002](../../tasks/plans/TASK-NN-002/REPORT.md) selesai untuk lingkungan lokal. Berikutnya tinjauan/persetujuan visual VS-003; tidak memulai domain sebelum persetujuan tersebut dicatat.
 
 ## Batas selesai alur bisnis pertama
 

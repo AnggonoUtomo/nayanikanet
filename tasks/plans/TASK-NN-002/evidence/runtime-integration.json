@@ -1,0 +1,17 @@
+{
+    "database": "nayanikanet",
+    "database_role": "nayanikanet",
+    "schema_version": 15,
+    "compatibility_product": "NusaCore",
+    "migration_files": 15,
+    "database_migrations": 15,
+    "runtime_modules": 11,
+    "nusanet_runtime_modules": 0,
+    "node_version": "24.12.0",
+    "compatibility_checks": 4,
+    "critical": 0,
+    "critical_keys": [],
+    "protected_roles": 2,
+    "permissions": 29,
+    "passed": true
+}

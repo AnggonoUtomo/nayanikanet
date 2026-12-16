@@ -8,7 +8,7 @@ use Illuminate\Support\Str;
 
 class AuditLogData
 {
-    public const MODULES = ['UserManagement' => 'Pengguna', 'AccessControl' => 'Role & permission', 'GlobalSettings' => 'Pengaturan Global', 'Identity' => 'Identitas', 'ApplicationShell' => 'Kerangka aplikasi', 'LoginLog' => 'Log Masuk', 'AuditLog' => 'Log Audit', 'Impersonation' => 'Impersonasi'];
+    public const MODULES = ['UserManagement' => 'Pengguna', 'AccessControl' => 'Peran dan izin', 'GlobalSettings' => 'Pengaturan Global', 'Identity' => 'Identitas', 'ApplicationShell' => 'Kerangka aplikasi', 'LoginLog' => 'Log Masuk', 'AuditLog' => 'Log Audit', 'Impersonation' => 'Impersonasi'];
 
     public const SUBJECTS = ['user' => 'Pengguna', 'role' => 'Peran', 'permission_registry' => 'Registri izin', 'global_settings' => 'Pengaturan global', 'backups' => 'Backup & Restore', 'personal_access_token' => 'Token API', 'notification' => 'Notifikasi', 'table_export' => 'Ekspor tabel', 'login_log_retention' => 'Retensi Log Masuk', 'audit_log_retention' => 'Retensi Log Audit', 'impersonation_session' => 'Sesi impersonasi'];
 

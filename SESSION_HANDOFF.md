@@ -1,5 +1,24 @@
 # Catatan Serah Terima Sesi
 
+## Penerimaan TASK-NN-002 / VS-002 — 16 Desember 2026
+
+- Pengguna menyetujui rencana konkret: "ok, lanjutkan task-nn-002". Hash PLAN tetap `25be5748228a6d5c147b8ddaa9d236899069c7552597f0c7697ca0606b9684b5`; APPROVAL dicatat dan `check-plan` lulus sebelum implementasi. [REPORT](tasks/plans/TASK-NN-002/REPORT.md) sudah lulus `check-report`.
+- Aplikasi nyata kini menggunakan NusaNet Cloud untuk judul klien/SSR, layout, beranda/masuk/kesalahan, menu seluler dan label bagian sistem. Peran dan izin konsisten pada menu, palet, panduan, pratinjau dan audit. Keterangan pengguna menjelaskan identitas global platform; lambang N/komponen/CSS/11 aksen dipertahankan.
+- Rute Web yang tidak terdaftar tidak membagikan `appName`; pengujian baru gagal sebelum props nama dari konfigurasi ditambahkan pada respons kesalahan. Status HTTP/Policy tetap. Pengujian katalog membuktikan namespace NusaNet lewat PSR-4 dan validasi murni tanpa menambah modul runtime kosong.
+- Hasil: 43 pengujian PHP/602 pemeriksaan, TypeScript akhir, build klien/SSR dan Pint lulus. Sebanyak 12 halaman HTTP/SSR, 24 pemeriksaan halaman browser 1440/320 px serta delapan interaksi/peran lulus. Hanya acuan Profil yang salah diperbaiki dan halaman itu diuji ulang; pemeriksa integrasi juga diperbaiki agar meneruskan versi Node aktual. Bukti awal/akhir dipertahankan.
+- Browser: menu Esc/fokus, Ctrl+K/pencarian Peran/Enter, panduan, tema gelap/persistensi/pemulihan terang, login/logout Super Admin dan penolakan URL peran terlindungi lulus. Dua select AccessPreview tanpa id/name memunculkan issue Chrome bawaan; berkasnya sama dengan commit dasar dan tidak diubah. Dasbor akhir konsol bersih/dokumen 200; 404 terencana dicatat sesuai harapan.
+- Integrasi: DB/role nayanikanet, 15 migrasi berkas/ledger/metadata, 11 modul, 29 izin, dua peran pusat, empat pemeriksaan kompatibilitas lulus dengan Node 24.12.0. Seluruh 1.520 berkas/HEAD/Git/`.env` sumber utuh. Paket/lockfile/metadata fondasi tetap; tanpa domain, migrasi atau router baru.
+- SSR tujuan dari bundel akhir berjalan pada port 13716, PID tercatat pada `storage/app/private/task-nn-002/ssr.pid`; penunjuk lama VS-001 juga diperbarui. Log kesalahan proses baru kosong. SSR masih proses sesi lokal, bukan autostart/penerimaan produksi.
+- Simpan commit lokal VS-002 setelah dokumen/manifest/pemindaian rahasia lulus; tidak ada push baru. Berikutnya VS-003 untuk persetujuan visual 29 ruang kerja, sebelum PLAN/domain VS-004. Akun tetap memakai pegangan privat VS-001; jangan mencetak kredensial atau mengulang setup/seed DB aplikasi.
+
+## Push dan PLAN TASK-NN-002 / VS-002 — 16 Desember 2026
+
+- Permintaan pengguna: "commit/push dulu bro lalu ke vs-002". Tidak ada perubahan tersisa sebelum push; commit mockup `bb8b733` dan fondasi `76d2024` dikirim ke `origin/main`. `git ls-remote` mengonfirmasi `76d2024dcbb3ce5df3fcebd8fc1a2759eb833b82`; selisih lokal/remote nol.
+- [PLAN TASK-NN-002](tasks/plans/TASK-NN-002/PLAN.md) sudah konkret: identitas NusaNet pada UI nyata, judul klien/SSR, pengenalan publik/keterangan pusat, panduan integrasi dan pembuktian namespace NusaNet. [APPROVAL](tasks/plans/TASK-NN-002/APPROVAL.md) PENDING; belum ada implementasi VS-002 atau persetujuan visual VS-003.
+- Kode aktual sudah mendukung `App\\Modules\\NusaNet\\<Module>` melalui PSR-4 `App\\`, penemuan manifest dua tingkat, pendaftaran provider dan penemuan migrasi. Jangan membuat namespace/provider/modul runtime kosong. Seeder folder huruf kecil memerlukan pemetaan khusus ketika benar-benar dibuat. Menu/palet/panduan/izin Super Admin/API tidak otomatis lengkap dari manifest.
+- `nusacore.json.product` tetap NusaCore untuk kompatibilitas; skema tetap 15 dan modul runtime 11. Perubahan merek tidak boleh mengganti identifier teknis atau membuat domain. Tidak ada perubahan kode aplikasi/data/dependensi/proses SSR/sumber NusaCore pada sesi persiapan.
+- Berikutnya: pengguna meninjau PLAN; catat persetujuan eksplisit/hash lalu `check-plan` sebelum implementasi. Bukti VS-001 yang masih cocok digunakan kembali; pengujian ulang hanya pada risiko perubahan. Tidak ada otorisasi push hasil VS-002 dari permintaan push sebelumnya.
+
 ## Keputusan akhir
 
 - `PROJECT-BLUEPRINT.md` v1.2 adalah sumber kebenaran aktif.

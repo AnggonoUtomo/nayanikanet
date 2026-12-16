@@ -1,0 +1,21 @@
+{
+  "source_commit": "5a0f6f20de673be60403d39ae0a3000bebe52329",
+  "source_tracked_files": 1520,
+  "source_changed_files": 0,
+  "source_head_unchanged": true,
+  "source_git_unchanged": true,
+  "source_env_unchanged": true,
+  "protected_target_files_unchanged": {
+    "composer.json": true,
+    "composer.lock": true,
+    "package.json": true,
+    "package-lock.json": true,
+    "nusacore.json": true,
+    "app/Core/Application/Queries/ApplicationVersion.php": true
+  },
+  "forbidden_dependencies": [],
+  "domain_directory_exists": false,
+  "ssr_stderr_bytes": 0,
+  "plan_sha256": "25be5748228a6d5c147b8ddaa9d236899069c7552597f0c7697ca0606b9684b5",
+  "passed": true
+}

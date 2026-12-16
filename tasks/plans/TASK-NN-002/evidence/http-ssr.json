@@ -1,0 +1,93 @@
+{
+  "scope": "HTTP tanpa JavaScript; hanya metadata aman disimpan, tanpa respons/cookie/kredensial.",
+  "pages": [
+    {
+      "path": "/",
+      "http": 200,
+      "server_heading": "Ruang kerja pengelolaan internet RT/RW.",
+      "server_title": "Selamat datang — NusaNet Cloud",
+      "passed": true
+    },
+    {
+      "path": "/login",
+      "http": 200,
+      "server_heading": "Selamat datang kembali.",
+      "server_title": "Masuk — NusaNet Cloud",
+      "passed": true
+    },
+    {
+      "path": "/halaman-yang-tidak-terdaftar",
+      "http": 404,
+      "server_heading": "Halaman tidak ditemukan",
+      "server_title": "Halaman tidak ditemukan — NusaNet Cloud",
+      "passed": true
+    },
+    {
+      "path": "/dashboard",
+      "http": 200,
+      "server_heading": "Dasbor",
+      "server_title": "Beranda — NusaNet Cloud",
+      "passed": true
+    },
+    {
+      "path": "/system/users",
+      "http": 200,
+      "server_heading": "Pengguna",
+      "server_title": "Pengguna — NusaNet Cloud",
+      "passed": true
+    },
+    {
+      "path": "/system/access/roles",
+      "http": 200,
+      "server_heading": "Peran dan izin",
+      "server_title": "Peran dan izin — NusaNet Cloud",
+      "passed": true
+    },
+    {
+      "path": "/system/settings",
+      "http": 200,
+      "server_heading": "Pengaturan Global",
+      "server_title": "Pengaturan Global — NusaNet Cloud",
+      "passed": true
+    },
+    {
+      "path": "/account/profile",
+      "http": 200,
+      "server_heading": "Profil saya",
+      "server_title": "Profil saya — NusaNet Cloud",
+      "passed": true
+    },
+    {
+      "path": "/system/modules",
+      "http": 200,
+      "server_heading": "Registri Modul",
+      "server_title": "Registri Modul — NusaNet Cloud",
+      "passed": true
+    },
+    {
+      "path": "/system/audit-logs",
+      "http": 200,
+      "server_heading": "Log Audit",
+      "server_title": "Log Audit — NusaNet Cloud",
+      "passed": true
+    },
+    {
+      "path": "/system/login-logs",
+      "http": 200,
+      "server_heading": "Log Masuk",
+      "server_title": "Log Masuk — NusaNet Cloud",
+      "passed": true
+    },
+    {
+      "path": "/system/health",
+      "http": 200,
+      "server_heading": "Kesehatan Sistem",
+      "server_title": "Kesehatan Sistem — NusaNet Cloud",
+      "passed": true
+    }
+  ],
+  "logout_redirect": true,
+  "guest_dashboard_redirect": true,
+  "passed": true,
+  "initial_failure": "Acuan pemeriksa menulis Profil; judul aplikasi sebenarnya Profil saya. Acuan diperbaiki tanpa perubahan kode produk; hanya halaman Profil diuji ulang."
+}

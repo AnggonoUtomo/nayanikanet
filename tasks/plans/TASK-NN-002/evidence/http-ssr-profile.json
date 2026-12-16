@@ -1,0 +1,15 @@
+{
+    "scope": "HTTP tanpa JavaScript; hanya metadata aman disimpan, tanpa respons/cookie/kredensial.",
+    "pages": [
+        {
+            "path": "/account/profile",
+            "http": 200,
+            "server_heading": "Profil saya",
+            "server_title": "Profil saya \u2014 NusaNet Cloud",
+            "passed": true
+        }
+    ],
+    "logout_redirect": true,
+    "guest_dashboard_redirect": true,
+    "passed": true
+}

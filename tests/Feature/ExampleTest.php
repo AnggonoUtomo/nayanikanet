@@ -8,6 +8,16 @@ use Tests\TestCase;
 
 class ExampleTest extends TestCase
 {
+    public function test_unmatched_web_route_shares_the_configured_application_name(): void
+    {
+        config(['app.name' => 'Aplikasi Uji Kesalahan']);
+
+        $this->get('/halaman-yang-tidak-terdaftar')
+            ->assertNotFound()
+            ->assertInertia(fn (Assert $page) => $page->component('System/Errors/Http')
+                ->where('status', 404)->where('appName', 'Aplikasi Uji Kesalahan'));
+    }
+
     public function test_the_initial_page_uses_a_named_route_and_indonesian_content(): void
     {
         config(['app.name' => 'Aplikasi Uji Turunan']);

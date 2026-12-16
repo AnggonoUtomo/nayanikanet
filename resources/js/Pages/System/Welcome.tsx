@@ -23,20 +23,20 @@ export default function Welcome() {
                 <main id="main-content">
                     <section className="welcome-hero" aria-labelledby="welcome-title">
                         <p className="eyebrow">Selamat datang di {appName}</p>
-                        <h1 id="welcome-title">Ruang kerja yang tumbuh bersama organisasi Anda.</h1>
-                        <p className="intro">Awal yang tertata untuk orang, akses, dan informasi yang saling terhubung.</p>
+                        <h1 id="welcome-title">Ruang kerja pengelolaan internet RT/RW.</h1>
+                        <p className="intro">Kelola akses dan pekerjaan dari ruang kerja yang jelas sesuai kewenangan Anda.</p>
                         <button type="button" className="about-button" aria-expanded={expanded} aria-controls="about-nusacore" onClick={() => setExpanded(!expanded)}>
-                            {expanded ? 'Tutup pengenalan' : 'Kenali NusaCore'}
+                            {expanded ? 'Tutup pengenalan' : `Kenali ${appName}`}
                             <span aria-hidden="true">{expanded ? '−' : '+'}</span>
                         </button>
                         <div id="about-nusacore" className="about-content" hidden={!expanded}>
-                            <h2>Fondasi bersama, arah yang jelas.</h2>
-                            <p>NusaCore dikembangkan untuk menyatukan pengelolaan organisasi dalam ruang kerja yang konsisten, mudah dipahami, dan dapat dikembangkan sesuai kebutuhan.</p>
+                            <h2>Pengelolaan yang tertata, akses yang terjaga.</h2>
+                            <p>{appName} dikembangkan untuk pengelolaan internet RT/RW. Fitur dibangun bertahap; halaman dan tindakan yang tersedia mengikuti hak akses akun Anda.</p>
                         </div>
                     </section>
 
-                    <section className="principles" aria-label="Prinsip NusaCore">
-                        <article><span className="principle-number">01</span><h2>Terarah</h2><p>Kebutuhan organisasi menjadi titik awal setiap pengembangan.</p></article>
+                    <section className="principles" aria-label={`Prinsip ${appName}`}>
+                        <article><span className="principle-number">01</span><h2>Terarah</h2><p>Kebutuhan pengelolaan internet menjadi titik awal setiap pengembangan.</p></article>
                         <article><span className="principle-number">02</span><h2>Terhubung</h2><p>Satu fondasi untuk membangun pengalaman kerja yang konsisten.</p></article>
                         <article><span className="principle-number">03</span><h2>Bertanggung jawab</h2><p>Akses dan perubahan dirancang agar dapat dipahami serta ditelusuri.</p></article>
                     </section>

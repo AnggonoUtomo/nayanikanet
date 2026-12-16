@@ -7,7 +7,7 @@ import IdentityLayout from '../../../Layouts/IdentityLayout';
 import type { FoundationPageProps } from '../../../Types';
 
 export default function Login() {
-    const { ziggy } = usePage<FoundationPageProps>().props;
+    const { appName, ziggy } = usePage<FoundationPageProps>().props;
     const route = useRoute({ ...ziggy, location: new URL(ziggy.location) });
     const form = useForm({ email: '', password: '', remember: false });
     const formRef = useRef<HTMLFormElement>(null);
@@ -19,9 +19,9 @@ export default function Login() {
     return <IdentityLayout>
         <Head title="Masuk" />
         <div className="login-grid">
-            <section className="login-intro"><p className="eyebrow">RUANG KERJA ORGANISASI</p><h1>Selamat datang{' '}<br />kembali.</h1><p className="intro">Masuk untuk melanjutkan pekerjaan Anda dengan akses yang aman dan tertata.</p><div className="login-note"><span aria-hidden="true">↗</span><p>Satu akun untuk terhubung dengan ruang kerja organisasi Anda.</p></div></section>
+            <section className="login-intro"><p className="eyebrow">PENGELOLAAN INTERNET RT/RW</p><h1>Selamat datang{' '}<br />kembali.</h1><p className="intro">Masuk untuk melanjutkan pekerjaan Anda dengan akses yang aman dan tertata.</p><div className="login-note"><span aria-hidden="true">↗</span><p>Ruang kerja dan tindakan yang tersedia mengikuti hak akses akun Anda.</p></div></section>
             <section className="identity-card login-card" aria-labelledby="login-heading">
-                <p className="eyebrow">AKUN ANDA</p><h2 id="login-heading">Masuk ke NusaCore</h2><p className="muted">Gunakan akun yang diberikan administrator.</p>
+                <p className="eyebrow">AKUN ANDA</p><h2 id="login-heading">Masuk ke {appName}</h2><p className="muted">Gunakan akun yang diberikan administrator.</p>
                 <form ref={formRef} method="post" action={route('login.store')} onSubmit={event => { event.preventDefault(); if (ready && !form.processing) form.post(route('login.store'), { onFinish: () => form.reset('password') }); }}>
                     <fieldset className="login-fields" disabled={!ready || form.processing}>
                     <NusaFormField id="email" label="Email" required error={form.errors.email}>{control => <input {...control} name="email" type="email" autoComplete="username" maxLength={255} value={form.data.email} onChange={event => form.setData('email', event.target.value)} placeholder="nama@organisasi.id" />}</NusaFormField>
@@ -31,7 +31,7 @@ export default function Login() {
                     </fieldset>
                     <noscript><p className="field-error">Aktifkan JavaScript untuk menggunakan formulir masuk.</p></noscript>
                 </form>
-                <p className="account-help">Belum memiliki akun atau kesulitan masuk? Hubungi administrator organisasi Anda.</p>
+                <p className="account-help">Belum memiliki akun atau kesulitan masuk? Hubungi administrator Anda.</p>
             </section>
         </div>
     </IdentityLayout>;

@@ -1,0 +1,452 @@
+{
+  "scope": "Pemeriksaan browser nyata melalui Chrome DevTools; hanya judul, ukuran, metadata dan konsol aman dicatat.",
+  "pages": [
+    {
+      "path": "/system/users",
+      "title": "Pengguna — NusaNet Cloud",
+      "heading": "Pengguna",
+      "oldBrandInUI": false,
+      "viewport": 1440,
+      "overflow": false,
+      "theme": "light",
+      "console": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Emulating viewport: {\"deviceScaleFactor\":1,\"isMobile\":false,\"hasTouch\":false,\"isLandscape\":false,\"width\":1440,\"height\":1000}\n## Console messages\n<no console messages found>"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/system/access/roles",
+      "title": "Peran dan izin — NusaNet Cloud",
+      "heading": "Peran dan izin",
+      "oldBrandInUI": false,
+      "viewport": 1440,
+      "overflow": false,
+      "theme": "light",
+      "console": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Emulating viewport: {\"deviceScaleFactor\":1,\"isMobile\":false,\"hasTouch\":false,\"isLandscape\":false,\"width\":1440,\"height\":1000}\n## Console messages\nShowing 1-1 of 1 (Page 1 of 1).\nmsgid=5 [issue] A form field element should have an id or name attribute (count: 2)"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/system/settings",
+      "title": "Pengaturan Global — NusaNet Cloud",
+      "heading": "Pengaturan Global",
+      "oldBrandInUI": false,
+      "viewport": 1440,
+      "overflow": false,
+      "theme": "light",
+      "console": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Emulating viewport: {\"deviceScaleFactor\":1,\"isMobile\":false,\"hasTouch\":false,\"isLandscape\":false,\"width\":1440,\"height\":1000}\n## Console messages\n<no console messages found>"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/account/profile",
+      "title": "Profil saya — NusaNet Cloud",
+      "heading": "Profil saya",
+      "oldBrandInUI": false,
+      "viewport": 1440,
+      "overflow": false,
+      "theme": "light",
+      "console": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Emulating viewport: {\"deviceScaleFactor\":1,\"isMobile\":false,\"hasTouch\":false,\"isLandscape\":false,\"width\":1440,\"height\":1000}\n## Console messages\n<no console messages found>"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/dashboard",
+      "title": "Beranda — NusaNet Cloud",
+      "heading": "Dasbor",
+      "oldBrandInUI": false,
+      "viewport": 1440,
+      "overflow": false,
+      "theme": "light",
+      "console": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Emulating viewport: {\"deviceScaleFactor\":1,\"isMobile\":false,\"hasTouch\":false,\"isLandscape\":false,\"width\":1440,\"height\":1000}\n## Console messages\n<no console messages found>"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/system/audit-logs",
+      "title": "Log Audit — NusaNet Cloud",
+      "heading": "Log Audit",
+      "oldBrandInUI": false,
+      "viewport": 1440,
+      "overflow": false,
+      "theme": "light",
+      "console": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Emulating viewport: {\"deviceScaleFactor\":1,\"isMobile\":false,\"hasTouch\":false,\"isLandscape\":false,\"width\":1440,\"height\":1000}\n## Console messages\n<no console messages found>"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/system/login-logs",
+      "title": "Log Masuk — NusaNet Cloud",
+      "heading": "Log Masuk",
+      "oldBrandInUI": false,
+      "viewport": 1440,
+      "overflow": false,
+      "theme": "light",
+      "console": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Emulating viewport: {\"deviceScaleFactor\":1,\"isMobile\":false,\"hasTouch\":false,\"isLandscape\":false,\"width\":1440,\"height\":1000}\n## Console messages\n<no console messages found>"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/system/modules",
+      "title": "Registri Modul — NusaNet Cloud",
+      "heading": "Registri Modul",
+      "oldBrandInUI": false,
+      "viewport": 1440,
+      "overflow": false,
+      "theme": "light",
+      "console": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Emulating viewport: {\"deviceScaleFactor\":1,\"isMobile\":false,\"hasTouch\":false,\"isLandscape\":false,\"width\":1440,\"height\":1000}\n## Console messages\n<no console messages found>"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/system/health",
+      "title": "Kesehatan Sistem — NusaNet Cloud",
+      "heading": "Kesehatan Sistem",
+      "oldBrandInUI": false,
+      "viewport": 1440,
+      "overflow": false,
+      "theme": "light",
+      "console": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Emulating viewport: {\"deviceScaleFactor\":1,\"isMobile\":false,\"hasTouch\":false,\"isLandscape\":false,\"width\":1440,\"height\":1000}\n## Console messages\n<no console messages found>"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/dashboard",
+      "title": "Beranda — NusaNet Cloud",
+      "heading": "Dasbor",
+      "oldBrandInUI": false,
+      "viewport": 320,
+      "overflow": false,
+      "theme": "light",
+      "console": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Emulating viewport: {\"deviceScaleFactor\":1,\"isMobile\":false,\"hasTouch\":false,\"isLandscape\":false,\"width\":320,\"height\":850}\n## Console messages\n<no console messages found>"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/system/users",
+      "title": "Pengguna — NusaNet Cloud",
+      "heading": "Pengguna",
+      "oldBrandInUI": false,
+      "viewport": 320,
+      "overflow": false,
+      "theme": "light",
+      "console": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Emulating viewport: {\"deviceScaleFactor\":1,\"isMobile\":false,\"hasTouch\":false,\"isLandscape\":false,\"width\":320,\"height\":850}\n## Console messages\n<no console messages found>"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/system/access/roles",
+      "title": "Peran dan izin — NusaNet Cloud",
+      "heading": "Peran dan izin",
+      "oldBrandInUI": false,
+      "viewport": 320,
+      "overflow": false,
+      "theme": "light",
+      "console": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Emulating viewport: {\"deviceScaleFactor\":1,\"isMobile\":false,\"hasTouch\":false,\"isLandscape\":false,\"width\":320,\"height\":850}\n## Console messages\nShowing 1-1 of 1 (Page 1 of 1).\nmsgid=7 [issue] A form field element should have an id or name attribute (count: 2)"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/system/settings",
+      "title": "Pengaturan Global — NusaNet Cloud",
+      "heading": "Pengaturan Global",
+      "oldBrandInUI": false,
+      "viewport": 320,
+      "overflow": false,
+      "theme": "light",
+      "console": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Emulating viewport: {\"deviceScaleFactor\":1,\"isMobile\":false,\"hasTouch\":false,\"isLandscape\":false,\"width\":320,\"height\":850}\n## Console messages\n<no console messages found>"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/account/profile",
+      "title": "Profil saya — NusaNet Cloud",
+      "heading": "Profil saya",
+      "oldBrandInUI": false,
+      "viewport": 320,
+      "overflow": false,
+      "theme": "light",
+      "console": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Emulating viewport: {\"deviceScaleFactor\":1,\"isMobile\":false,\"hasTouch\":false,\"isLandscape\":false,\"width\":320,\"height\":850}\n## Console messages\n<no console messages found>"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/system/audit-logs",
+      "title": "Log Audit — NusaNet Cloud",
+      "heading": "Log Audit",
+      "oldBrandInUI": false,
+      "viewport": 320,
+      "overflow": false,
+      "theme": "light",
+      "console": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Emulating viewport: {\"deviceScaleFactor\":1,\"isMobile\":false,\"hasTouch\":false,\"isLandscape\":false,\"width\":320,\"height\":850}\n## Console messages\n<no console messages found>"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/system/login-logs",
+      "title": "Log Masuk — NusaNet Cloud",
+      "heading": "Log Masuk",
+      "oldBrandInUI": false,
+      "viewport": 320,
+      "overflow": false,
+      "theme": "light",
+      "console": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Emulating viewport: {\"deviceScaleFactor\":1,\"isMobile\":false,\"hasTouch\":false,\"isLandscape\":false,\"width\":320,\"height\":850}\n## Console messages\n<no console messages found>"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/system/modules",
+      "title": "Registri Modul — NusaNet Cloud",
+      "heading": "Registri Modul",
+      "oldBrandInUI": false,
+      "viewport": 320,
+      "overflow": false,
+      "theme": "light",
+      "console": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Emulating viewport: {\"deviceScaleFactor\":1,\"isMobile\":false,\"hasTouch\":false,\"isLandscape\":false,\"width\":320,\"height\":850}\n## Console messages\n<no console messages found>"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/system/health",
+      "title": "Kesehatan Sistem — NusaNet Cloud",
+      "heading": "Kesehatan Sistem",
+      "oldBrandInUI": false,
+      "viewport": 320,
+      "overflow": false,
+      "theme": "light",
+      "console": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Emulating viewport: {\"deviceScaleFactor\":1,\"isMobile\":false,\"hasTouch\":false,\"isLandscape\":false,\"width\":320,\"height\":850}\n## Console messages\n<no console messages found>"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/",
+      "title": "Selamat datang — NusaNet Cloud",
+      "heading": "Ruang kerja pengelolaan internet RT/RW.",
+      "oldBrandInUI": false,
+      "viewport": 1440,
+      "overflow": false,
+      "theme": "",
+      "console": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Emulating viewport: {\"deviceScaleFactor\":1,\"isMobile\":false,\"hasTouch\":false,\"isLandscape\":false,\"width\":1440,\"height\":1000}\n## Console messages\n<no console messages found>"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/login",
+      "title": "Masuk — NusaNet Cloud",
+      "heading": "Selamat datang kembali.",
+      "oldBrandInUI": false,
+      "viewport": 1440,
+      "overflow": false,
+      "theme": "",
+      "console": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Emulating viewport: {\"deviceScaleFactor\":1,\"isMobile\":false,\"hasTouch\":false,\"isLandscape\":false,\"width\":1440,\"height\":1000}\n## Console messages\n<no console messages found>"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/halaman-yang-tidak-terdaftar",
+      "title": "Halaman tidak ditemukan — NusaNet Cloud",
+      "heading": "Halaman tidak ditemukan",
+      "oldBrandInUI": false,
+      "viewport": 1440,
+      "overflow": false,
+      "theme": "",
+      "console": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Emulating viewport: {\"deviceScaleFactor\":1,\"isMobile\":false,\"hasTouch\":false,\"isLandscape\":false,\"width\":1440,\"height\":1000}\n## Console messages\nShowing 1-1 of 1 (Page 1 of 1).\nmsgid=2 [error] Failed to load resource: the server responded with a status of 404 (Not Found) (0 args)"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/",
+      "title": "Selamat datang — NusaNet Cloud",
+      "heading": "Ruang kerja pengelolaan internet RT/RW.",
+      "oldBrandInUI": false,
+      "viewport": 320,
+      "overflow": false,
+      "theme": "",
+      "console": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Emulating viewport: {\"deviceScaleFactor\":1,\"isMobile\":false,\"hasTouch\":false,\"isLandscape\":false,\"width\":320,\"height\":850}\n## Console messages\n<no console messages found>"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/login",
+      "title": "Masuk — NusaNet Cloud",
+      "heading": "Selamat datang kembali.",
+      "oldBrandInUI": false,
+      "viewport": 320,
+      "overflow": false,
+      "theme": "",
+      "console": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Emulating viewport: {\"deviceScaleFactor\":1,\"isMobile\":false,\"hasTouch\":false,\"isLandscape\":false,\"width\":320,\"height\":850}\n## Console messages\n<no console messages found>"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/halaman-yang-tidak-terdaftar",
+      "title": "Halaman tidak ditemukan — NusaNet Cloud",
+      "heading": "Halaman tidak ditemukan",
+      "oldBrandInUI": false,
+      "viewport": 320,
+      "overflow": false,
+      "theme": "",
+      "console": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Emulating viewport: {\"deviceScaleFactor\":1,\"isMobile\":false,\"hasTouch\":false,\"isLandscape\":false,\"width\":320,\"height\":850}\n## Console messages\nShowing 1-1 of 1 (Page 1 of 1).\nmsgid=3 [error] Failed to load resource: the server responded with a status of 404 (Not Found) (0 args)"
+          }
+        ]
+      }
+    }
+  ],
+  "manual_checks": [
+    {
+      "check": "Pengenalan beranda terbuka melalui tombol",
+      "passed": true
+    },
+    {
+      "check": "Navigasi seluler memakai judul Navigasi NusaNet Cloud; Esc menutup dan mengembalikan fokus",
+      "passed": true
+    },
+    {
+      "check": "Ctrl+K, pencarian Peran, Enter membuka /system/access/roles dengan judul Peran dan izin — NusaNet Cloud",
+      "passed": true
+    },
+    {
+      "check": "Panduan Peran dan izin terbuka; Esc menutup dan mengembalikan fokus",
+      "passed": true
+    },
+    {
+      "check": "Tema gelap tersimpan setelah muat ulang; dikembalikan ke terang",
+      "passed": true
+    },
+    {
+      "check": "Super System dapat melihat dua peran pusat terlindungi",
+      "passed": true
+    },
+    {
+      "check": "Super Admin login, dua peran pusat tidak terlihat; akses URL peran terlindungi menghasilkan 404",
+      "passed": true
+    },
+    {
+      "check": "Super Admin keluar melalui menu akun dan kembali ke halaman masuk",
+      "passed": true
+    }
+  ],
+  "limits": [
+    "Issue Chrome bawaan pada dua select AccessPreview tanpa id/name; berkas tersebut tidak berubah dibanding HEAD. Bukan error JavaScript baru.",
+    "Console 404 pada halaman yang sengaja tidak ditemukan adalah hasil yang diharapkan.",
+    "Gambar panduan historis fondasi dipertahankan; 11 aksen memakai bukti VS-001 karena CSS/tema tidak diubah."
+  ]
+}

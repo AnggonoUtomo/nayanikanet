@@ -13,5 +13,5 @@ createInertiaApp({
     nonce,
     pages: { path: './Pages', extension: '.tsx' },
     withApp: app => <UiPreferencesProvider>{app}</UiPreferencesProvider>,
-    title: (title) => title ? `${title} — NusaCore` : 'NusaCore',
+    title: (title, page) => title ? `${title} — ${page.props.appName}` : `${page.props.appName}`,
 }).then(result => { privacyReady?.(); return result; });

@@ -1,4 +1,5 @@
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, usePage } from '@inertiajs/react';
+import type { FoundationPageProps } from '../../../Types';
 
 const messages: Record<number, [string, string]> = {
     403: ['Akses tidak diizinkan', 'Akun Anda belum memiliki izin untuk membuka halaman ini.'],
@@ -9,6 +10,7 @@ const messages: Record<number, [string, string]> = {
 };
 
 export default function HttpError({ status, homeUrl }: { status: number; homeUrl: string }) {
+    const { appName } = usePage<FoundationPageProps>().props;
     const [title, description] = messages[status] ?? messages[500];
-    return <div className="identity-shell"><Head title={title} /><header className="identity-header"><Link className="brand" href={homeUrl}><span className="brand-mark" aria-hidden="true">N</span>NusaCore</Link></header><main className="identity-main"><section className="page-heading"><p className="eyebrow">{status}</p><h1>{title}</h1><p className="intro">{description}</p></section><Link className="primary-button" href={homeUrl}>Kembali ke beranda</Link></main></div>;
+    return <div className="identity-shell"><Head title={title} /><header className="identity-header"><Link className="brand" href={homeUrl}><span className="brand-mark" aria-hidden="true">N</span>{appName}</Link></header><main className="identity-main"><section className="page-heading"><p className="eyebrow">{status}</p><h1>{title}</h1><p className="intro">{description}</p></section><Link className="primary-button" href={homeUrl}>Kembali ke beranda</Link></main></div>;
 }

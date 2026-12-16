@@ -19,6 +19,6 @@ export default function IdentityLayout({ children }: { children: ReactNode }) {
             </nav>}
         </header>
         <main id="main-content" className="identity-main">{children}</main>
-        <footer className="identity-footer"><span>NusaCore</span><span>Akses yang terjaga. Pekerjaan yang terarah.</span></footer>
+        <footer className="identity-footer"><span>{appName}</span><span>Akses yang terjaga. Pekerjaan yang terarah.</span></footer>
     </div>;
 }
