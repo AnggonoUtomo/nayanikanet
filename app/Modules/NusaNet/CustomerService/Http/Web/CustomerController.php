@@ -6,6 +6,7 @@ use App\Modules\NusaNet\CustomerService\Application\Actions\CommitCustomerImport
 use App\Modules\NusaNet\CustomerService\Application\Actions\ManageCustomer;
 use App\Modules\NusaNet\CustomerService\Application\Queries\CustomerCsv;
 use App\Modules\NusaNet\CustomerService\Application\Queries\CustomersTable;
+use App\Modules\NusaNet\CustomerService\Application\Queries\SubscriptionData;
 use App\Modules\NusaNet\CustomerService\Infrastructure\Persistence\Models\Customer;
 use App\Modules\NusaNet\CustomerService\Infrastructure\Persistence\Models\ServiceLocation;
 use App\Modules\NusaNet\OperatorManagement\Domain\RequestOperatorContext;
@@ -42,7 +43,11 @@ class CustomerController
         Gate::authorize('tenant.locations.view');
         $locations = ServiceLocation::where('operator_id', $this->context()->operatorId)->where('customer_id', $model->id)->orderBy('created_at')->orderBy('id')->get(['id', 'address', 'notes', 'revision']);
 
-        return Inertia::render('NusaNet/Customers/Show', [...$this->shared(), 'customer' => $model->only('id', 'customer_number', 'name', 'phone', 'notes', 'status', 'revision'), 'locations' => $locations]);
+        $services = app(SubscriptionData::class);
+
+        return Inertia::render('NusaNet/Customers/Show', [...$this->shared(), 'customer' => $model->only('id', 'customer_number', 'name', 'phone', 'notes', 'status', 'revision'), 'locations' => $locations,
+            'subscriptions' => $services->forCustomer($request->user(), $this->context(), $model),
+            'subscriptionOptions' => Gate::allows('tenant.subscriptions.create') && $model->status === 'ACTIVE' ? $services->options($request->user(), $this->context(), $model->id) : null]);
     }
 
     private function mutate(Request $request, \Closure $callback)

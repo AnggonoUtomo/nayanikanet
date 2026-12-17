@@ -2,7 +2,19 @@
 
 ## Keadaan terkini dan otorisasi kelanjutan — 17 Desember 2026
 
-Commit VS-010 223a08e sudah di-push atas perintah pengguna; HEAD/remote terverifikasi sama. Instruksi terbaru mengotorisasi perapian status dokumen lalu VS-011. Catatan PENDING dan belum di-push pada bagian lama merupakan riwayat yang sudah diatasi keputusan/pengiriman berikutnya. PLAN lama tidak diubah karena hash persetujuan harus utuh. Lihat [panduan status](docs/development/DOCUMENT_STATUS.md) dan tugas perbaikan TASK-NN-DOC-001. Tidak ada otorisasi push hasil baru.
+Commit terakhir yang dikirim tetap VS-010 223a08e. Instruksi pengguna mengotorisasi perapian status dokumen lalu VS-011; keduanya sudah selesai, dengan perapian pada commit lokal 3c98ed3. Hasil VS-011 menjadi commit lokal setelah pemeriksaan penutupan. Catatan PENDING dan penundaan lama di bawah merupakan riwayat. PLAN lama tidak diubah karena hash persetujuan harus utuh. Lihat [panduan status](docs/development/DOCUMENT_STATUS.md). Tidak ada otorisasi push hasil baru atau pembukaan VS-012 otomatis.
+
+## Penyelesaian VS-011 — 17 Desember 2026
+
+[REPORT](tasks/plans/TASK-NN-011/REPORT.md) mencatat beberapa langganan per pelanggan/lokasi, salinan harga paket, awal penagihan dan matriks status bisnis. Owner/Admin mengelola lewat popup; Admin Jaringan membaca tanpa nominal/alasan, Kasir ditolak. Dukungan pusat membaca sesuai target tanpa menulis. Policy segar, kunci operator/layanan, versi, kunci permintaan unik dan audit wajib melindungi penulisan. Layanan belum diakhiri menghalangi arsip pelanggan; semua riwayat menghalangi hapus pelanggan/lokasi. Impor CSV tetap khusus pelanggan, package_code kosong dan pengaitan dilakukan eksplisit sesudah lokasi dicatat.
+
+Integrasi 63 tes/967 pemeriksaan, komponen/panduan 13 tes lulus. Browser menemukan crypto.randomUUID tidak tersedia pada HTTP lokal; regresi gagal direkam, UUID dipindahkan ke server, enam tes komponen terdampak dan satu tes empat peran/53 pemeriksaan lulus. TypeScript/build klien/SSR akhir dan Pint lulus. Tidak mengulang kelompok lain yang tidak terdampak. Browser Owner membuktikan tambah, edit lokasi/paket, aktivasi, tangguh, pulih, akhiri dan muat ulang. Admin Jaringan nyata tanpa harga/tombol tulis; rincian Tertunda diperiksa agar batas peran tidak tertutup status terminal. Panduan/gambar termuat, desktop 1440/seluler 320 tanpa pelebaran; konsol akhir bersih.
+
+Cadangan privat sebelum migrasi aditif, belum diuji pemulihan. Skema 22, modul 13, izin 57, empat pemeriksaan kompatibilitas aktual lulus. Delapan akun/dua peran global tetap; Super System satu peran/57 izin. Lima layanan: dua Aktif, dua Tertunda, satu Diakhiri; dua layanan operator pembanding tetap. Layanan uji browser berakhir pada revision 6, paket CONTOH-50, Rp250.000, Januari 2027, lokasi Jalan Contoh Lokal 2, enam audit. Pelanggan tetap enam/lokasi lima/paket lima; sesi dukungan aktif nol. Tidak ada tabel tagihan/router. SSR memakai build akhir; akun, cadangan, PID/log privat through-vs008. Sumber nusacore tidak diedit.
+
+Tugas berikut VS-012 menunggu instruksi baru. Jangan push hasil baru otomatis. Bukti rinci dan pemeriksa aktual tersimpan; jangan jalankan lagi skrip migrasi apply-011.php karena prasyarat skema 21 sudah berubah. Langganan dapat diperiksa melalui menu **Langganan** atau **Pelanggan → rincian → Langganan pelanggan**. Panduan: docs/user-guides/SUBSCRIPTIONS.md.
+
+Bagian berikut adalah riwayat tahap sebelumnya.
 
 ## Penyelesaian VS-010 — 17 Desember 2026
 

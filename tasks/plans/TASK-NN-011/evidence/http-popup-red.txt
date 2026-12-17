@@ -1,0 +1,105 @@
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Index`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Index`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Index`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Import`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Import`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Index`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Index`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Index`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Index`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+✔ daftar dan rincian baca saja tidak merender tombol perubahan atau impor (27.9737ms)
+✔ formulir impor dan panduan tidak ditawarkan tanpa izin; batas berkas dijelaskan (6.0548ms)
+✔ paket dan lokasi hanya merender tindakan yang diizinkan dan teks tetap aman (5.8713ms)
+✔ panduan paket mengikuti izin efektif (0.3256ms)
+✔ langganan baca jaringan menyembunyikan nominal, alasan dan tindakan meskipun props berisi nilai (269.6218ms)
+✖ popup langganan dapat dibuka pada HTTP lokal tanpa crypto.randomUUID (66.5215ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2063.416
+
+✖ failing tests:
+
+test at tests\Unit\CustomerComponents.test.mjs:130:1
+✖ popup langganan dapat dibuka pada HTTP lokal tanpa crypto.randomUUID (66.5215ms)
+  AssertionError [ERR_ASSERTION]: Got unwanted exception.
+  Actual message: "crypto.randomUUID is not a function"
+      at TestContext.<anonymous> (file:///C:/laragon/www/nayanikabillingnet/tests/Unit/CustomerComponents.test.mjs:135:16)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: TypeError: crypto.randomUUID is not a function
+        at file:///C:/laragon/www/nayanikabillingnet/node_modules/.cache/nusanet-customers-V3FuZx/14.mjs:16:45
+        at useReducer (C:\laragon\www\nayanikabillingnet\node_modules\react-dom\cjs\react-dom-server-legacy.node.development.js:4086:15)
+        at Object.useState (C:\laragon\www\nayanikabillingnet\node_modules\react-dom\cjs\react-dom-server-legacy.node.development.js:10277:18)
+        at process.env.NODE_ENV.exports.useState (C:\laragon\www\nayanikabillingnet\node_modules\react\cjs\react.development.js:1309:34)
+        at SubscriptionEditor (file:///C:/laragon/www/nayanikabillingnet/node_modules/.cache/nusanet-customers-V3FuZx/14.mjs:16:23)
+        at Object.react_stack_bottom_frame (C:\laragon\www\nayanikabillingnet\node_modules\react-dom\cjs\react-dom-server-legacy.node.development.js:10371:18)
+        at renderWithHooks (C:\laragon\www\nayanikabillingnet\node_modules\react-dom\cjs\react-dom-server-legacy.node.development.js:5361:19)
+        at renderElement (C:\laragon\www\nayanikabillingnet\node_modules\react-dom\cjs\react-dom-server-legacy.node.development.js:5796:23)
+        at retryNode (C:\laragon\www\nayanikabillingnet\node_modules\react-dom\cjs\react-dom-server-legacy.node.development.js:6772:31)
+        at performWork (C:\laragon\www\nayanikabillingnet\node_modules\react-dom\cjs\react-dom-server-legacy.node.development.js:7919:19),
+    expected: undefined,
+    operator: 'doesNotThrow',
+    diff: 'simple'
+  }

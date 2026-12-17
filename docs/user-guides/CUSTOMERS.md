@@ -4,9 +4,9 @@ Masuk sebagai Owner atau Admin, pilih operator, lalu buka **Pelanggan**. Daftar,
 
 Pilih **Tambah pelanggan** untuk membuka dialog popup di tengah layar dan mengisi nomor, nama, telepon, catatan dan status. Nomor diubah menjadi huruf besar dan harus unik pada operator tersebut. Nomor yang sudah dihapus tetap dicadangkan. Telepon memuat 7–15 angka; tanda tambah awal, spasi, kurung dan tanda hubung boleh digunakan. Jangan memasukkan kredensial perangkat ke catatan.
 
-Buka nomor atau nama untuk melihat rincian. **Ubah pelanggan** membuka dialog popup untuk mengedit data dan menyimpan perubahan, sedangkan **Arsipkan** mempertahankan pelanggan di daftar dengan status Diarsipkan. Arsip tidak memutus router dan ditolak bila masih ada layanan aktif. **Hapus pelanggan** memerlukan konfirmasi dan hanya menyembunyikan data dari daftar, tanpa penghapusan fisik. Pelanggan yang mempunyai riwayat layanan, lokasi atau tagihan tidak dapat dihapus. Jika muncul pesan data berubah, muat ulang rincian sebelum mengulang perubahan.
+Buka nomor atau nama untuk melihat rincian. **Ubah pelanggan** membuka dialog popup untuk mengedit data dan menyimpan perubahan, sedangkan **Arsipkan** mempertahankan pelanggan di daftar dengan status Diarsipkan. Arsip tidak memutus router dan ditolak bila masih ada layanan yang belum diakhiri. **Hapus pelanggan** memerlukan konfirmasi dan hanya menyembunyikan data dari daftar, tanpa penghapusan fisik. Pelanggan yang mempunyai riwayat layanan, lokasi atau tagihan tidak dapat dihapus. Jika muncul pesan data berubah, muat ulang rincian sebelum mengulang perubahan.
 
-Lokasi pemasangan dan katalog paket tersedia; lihat [panduan lokasi dan paket](SERVICE_CATALOG.md). Pembuatan langganan, tagihan dan pengelolaan jaringan mengikuti tahap berikutnya.
+Lokasi pemasangan dan katalog paket tersedia; lihat [panduan lokasi dan paket](SERVICE_CATALOG.md). Layanan dapat dibuat melalui [popup langganan](SUBSCRIPTIONS.md); tagihan dan pengelolaan jaringan mengikuti tahap berikutnya.
 
 ## Mengimpor pelanggan
 

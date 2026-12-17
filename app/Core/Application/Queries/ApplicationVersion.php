@@ -12,7 +12,7 @@ class ApplicationVersion
 
     public const BLUEPRINT = '1.0.2';
 
-    public const SCHEMA = 21;
+    public const SCHEMA = 22;
 
     public function read(?string $root = null): array
     {

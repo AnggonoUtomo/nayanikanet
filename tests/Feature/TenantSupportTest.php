@@ -191,6 +191,9 @@ class TenantSupportTest extends TestCase
         $this->get('/tenant/customers/import')->assertForbidden();
         $this->get('/tenant/packages')->assertOk()->assertInertia(fn (Assert $page) => $page->where('auth.permissions', fn ($permissions) => collect($permissions)->contains('tenant.packages.view') && collect($permissions)->contains('tenant.locations.view') && ! collect($permissions)->contains('tenant.packages.update') && ! collect($permissions)->contains('tenant.locations.create')));
         $this->post('/tenant/packages', [])->assertForbidden();
+        $this->get('/tenant/subscriptions')->assertOk()->assertInertia(fn (Assert $page) => $page->where('auth.permissions', fn ($permissions) => collect($permissions)->contains('tenant.subscriptions.view') && collect($permissions)->contains('tenant.subscriptions.view_sensitive') && ! collect($permissions)->contains('tenant.subscriptions.create')));
+        $this->post('/tenant/subscriptions', [])->assertForbidden();
+        $this->post('/tenant/subscriptions/'.(string) Str::ulid().'/status', [])->assertForbidden();
         $this->post('/tenant/customers/'.(string) Str::ulid().'/locations', [])->assertForbidden();
         $this->post('/system/impersonation/stop')->assertRedirect();
     }

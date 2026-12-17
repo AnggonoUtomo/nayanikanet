@@ -1,0 +1,42 @@
+{
+    "status": "PASS",
+    "subscriptions": 5,
+    "other_subscriptions": 2,
+    "customers": 6,
+    "retained_locations": 5,
+    "packages": 5,
+    "users": 8,
+    "global_roles": 2,
+    "permissions": 57,
+    "schema": 22,
+    "modules": 13,
+    "active_support_sessions": 0,
+    "super_system_roles": 1,
+    "super_system_permissions": 57,
+    "qa_service": {
+        "status": "TERMINATED",
+        "revision": 6,
+        "package_code": "CONTOH-50",
+        "monthly_price": 250000,
+        "billing_start_at": "2027-01-01",
+        "location": "Jalan Contoh Lokal 2",
+        "audit_events": 6
+    },
+    "subscription_status_counts": [
+        {
+            "status": "ACTIVE",
+            "total": 2
+        },
+        {
+            "status": "PENDING",
+            "total": 2
+        },
+        {
+            "status": "TERMINATED",
+            "total": 1
+        }
+    ],
+    "compatibility_checks_passed": 4,
+    "invoice_table_present": false,
+    "router_table_present": false
+}

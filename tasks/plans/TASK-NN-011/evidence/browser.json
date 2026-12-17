@@ -1,0 +1,101 @@
+{
+  "status": "PASS",
+  "date": "2026-12-17",
+  "host": "http://nayanikabillingnet.test",
+  "accounts": "Akun contoh Owner dan Admin Jaringan pada konteks terpisah.",
+  "owner_actions": [
+    "Tambah layanan Tertunda melalui popup, lokasi 1, CONTOH-20, Januari 2027",
+    "Perbaiki lokasi menjadi Jalan Contoh Lokal 2 dan paket CONTOH-50; harga Rp250.000 dan bulan awal bertahan setelah muat ulang",
+    "Aktifkan bisnis",
+    "Tangguhkan bisnis dengan alasan",
+    "Pulihkan bisnis dengan alasan",
+    "Akhiri bisnis dengan alasan; muat ulang memperlihatkan Diakhiri dan tanpa tindakan"
+  ],
+  "qa_subscription": "01ma2a13wd1n9htqpr9k2hh24y",
+  "notes": [
+    "Kesalahan crypto.randomUUID pada HTTP direproduksi lalu diperbaiki dengan UUID dari server; regresi komponen dan browser akhir lulus.",
+    "Alat pengisian bulan tidak mengubah nilai native; validasi menolak bulan kosong. Bulan kemudian diisi melalui papan ketik dan hasil Januari 2027 tersimpan."
+  ],
+  "results": {
+    "subMobile": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Script ran on page and returned:\n```json\n{\"clientWidth\":320,\"scrollWidth\":320,\"status\":\"Aktif\"}\n```"
+        }
+      ]
+    },
+    "subDialogMobile": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Script ran on page and returned:\n```json\n{\"presentation\":\"dialog\",\"clientWidth\":320,\"scrollWidth\":320,\"bounds\":{\"x\":8,\"y\":73.5078125,\"width\":304,\"height\":702.984375},\"centered\":true,\"focus\":true}\n```"
+        }
+      ]
+    },
+    "subFinal": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Script ran on page and returned:\n```json\n{\"status\":\"Diakhiri\",\"actionButtons\":[],\"clientWidth\":320,\"scrollWidth\":320}\n```"
+        }
+      ]
+    },
+    "networkList": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Script ran on page and returned:\n```json\n{\"hasPrice\":false,\"hasCreate\":false,\"headers\":[\"Nomor layanan\",\"Pelanggan\",\"Lokasi\",\"Paket\",\"Status bisnis\",\"Awal penagihan\"],\"customerNavigation\":false,\"packageNavigation\":false}\n```"
+        }
+      ]
+    },
+    "networkDetail": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Script ran on page and returned:\n```json\n{\"status\":true,\"hasPrice\":false,\"buttons\":[],\"hasReason\":false}\n```"
+        }
+      ]
+    },
+    "networkMobile": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Script ran on page and returned:\n```json\n{\"clientWidth\":320,\"scrollWidth\":320}\n```"
+        }
+      ]
+    },
+    "networkMobileList": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Script ran on page and returned:\n```json\n{\"clientWidth\":320,\"scrollWidth\":320,\"hasPrice\":false}\n```"
+        }
+      ]
+    },
+    "guideMobile": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Script ran on page and returned:\n```json\n{\"clientWidth\":320,\"scrollWidth\":320,\"imageLoaded\":true,\"imageCount\":1}\n```"
+        }
+      ]
+    },
+    "console2": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Emulating viewport: {\"deviceScaleFactor\":1,\"isMobile\":true,\"hasTouch\":true,\"isLandscape\":false,\"width\":320,\"height\":850}\n## Console messages\n<no console messages found>"
+        }
+      ]
+    },
+    "console3": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Emulating viewport: {\"deviceScaleFactor\":1,\"isMobile\":true,\"hasTouch\":true,\"isLandscape\":false,\"width\":320,\"height\":850}\n## Console messages\n<no console messages found>"
+        }
+      ]
+    }
+  }
+}

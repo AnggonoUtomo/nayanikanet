@@ -38,6 +38,14 @@ const { default: LocationPanel } = await import(locationModule);
 common['./LocationPanel'] = locationModule;
 const packageEditor = await load('resources/js/Pages/NusaNet/Packages/PackageEditor.tsx', catalogCommon);
 const { default: Packages } = await import(await load('resources/js/Pages/NusaNet/Packages/Index.tsx', { ...common, '../../../Components/NusaDataTable': hidden, './PackageEditor': packageEditor }));
+const subscriptionTypes = await load('resources/js/Pages/NusaNet/Subscriptions/SubscriptionTypes.ts');
+const subscriptionCommon = { ...common, './SubscriptionTypes': subscriptionTypes, './SubscriptionEditor': hidden, './SubscriptionStatusDialog': hidden };
+const { default: RealSubscriptionEditor } = await import(await load('resources/js/Pages/NusaNet/Subscriptions/SubscriptionEditor.tsx', { ...catalogCommon, './SubscriptionTypes': subscriptionTypes }));
+const subscriptionPanel = await load('resources/js/Pages/NusaNet/Subscriptions/SubscriptionPanel.tsx', subscriptionCommon);
+common['../Subscriptions/SubscriptionPanel'] = subscriptionPanel;
+const { default: SubscriptionPanel } = await import(subscriptionPanel);
+const { default: SubscriptionIndex } = await import(await load('resources/js/Pages/NusaNet/Subscriptions/Index.tsx', { ...subscriptionCommon, '../../../Components/NusaDataTable': hidden }));
+const { default: SubscriptionShow } = await import(await load('resources/js/Pages/NusaNet/Subscriptions/Show.tsx', subscriptionCommon));
 const { default: Show } = await import(await load('resources/js/Pages/NusaNet/Customers/Show.tsx', { ...common, '../../../Components/NusaConfirmDialog': hidden }));
 const { default: Import } = await import(await load('resources/js/Pages/NusaNet/Customers/Import.tsx', common));
 const { workspaceGuide } = await import(await load('resources/js/Support/WorkspaceGuides.ts', { './Permissions': permissions }));
@@ -96,4 +104,37 @@ test('panduan paket mengikuti izin efektif', () => {
     assert.ok(read);
     assert.equal(read.steps.length, 1);
     assert.equal(workspaceGuide('NusaNet/Packages/Index', ['tenant.packages.view', 'tenant.packages.create', 'tenant.packages.update']).steps.length, 3);
+});
+
+test('langganan baca jaringan menyembunyikan nominal, alasan dan tindakan meskipun props berisi nilai', () => {
+    const service = { id: 'sub', number: 'LAY-SUB', customer_id: 'c', customer_number: 'PLG-001', customer_name: '<script>nama</script>', location_id: 'l', location_address: '<b>alamat</b>', package_id: 'p', package_code: 'NET20', package_name: 'Rumah', speed_label: '20 Mbps', status: 'PENDING', billing_start_at: '2026-12-01', revision: 1, transitions: ['ACTIVE', 'TERMINATED'], monthly_price: 987654, status_reason: 'ALASAN-PRIVAT' };
+    const options = { locations: [], packages: [] };
+    const html = () => renderToStaticMarkup(createElement(SubscriptionShow, { operator: props.operator, subscription: service, options }));
+    actor(['tenant.subscriptions.view']);
+    assert.doesNotMatch(html(), /Rp|987|ALASAN-PRIVAT|Perbaiki data awal|Aktifkan bisnis|Akhiri layanan/);
+    assert.match(html(), /&lt;script&gt;nama/);
+    assert.match(html(), /&lt;b&gt;alamat/);
+    assert.doesNotMatch(render(SubscriptionIndex), /Tambah langganan/);
+    actor(['tenant.subscriptions.view', 'tenant.subscriptions.view_sensitive', 'tenant.subscriptions.create', 'tenant.subscriptions.update', 'tenant.subscriptions.change_status']);
+    assert.match(html(), /Harga bulanan tersalin/);
+    assert.match(html(), /ALASAN-PRIVAT/);
+    assert.match(html(), /Perbaiki data awal/);
+    assert.match(html(), /Aktifkan bisnis/);
+    assert.match(render(SubscriptionIndex), /Tambah langganan/);
+    const terminal = renderToStaticMarkup(createElement(SubscriptionShow, { operator: props.operator, subscription: { ...service, status: 'TERMINATED', transitions: [] }, options }));
+    assert.doesNotMatch(terminal, /Perbaiki data awal|Aktifkan bisnis|Tangguhkan bisnis|Akhiri layanan/);
+    assert.equal(workspaceGuide('NusaNet/Subscriptions/Index', []), null);
+    assert.equal(workspaceGuide('NusaNet/Subscriptions/Show', ['tenant.subscriptions.view']).steps.length, 1);
+});
+
+test('popup langganan dapat dibuka pada HTTP lokal tanpa crypto.randomUUID', () => {
+    actor(['tenant.subscriptions.create']);
+    const descriptor = Object.getOwnPropertyDescriptor(globalThis, 'crypto');
+    try {
+        Object.defineProperty(globalThis, 'crypto', { configurable: true, value: {} });
+        assert.doesNotThrow(() => renderToStaticMarkup(createElement(RealSubscriptionEditor, { customer: props.customer, subscription: null, options: { locations: [], packages: [], request_key: '00000000-0000-4000-8000-000000000001' }, onClose: () => {} })));
+    } finally {
+        if (descriptor) Object.defineProperty(globalThis, 'crypto', descriptor);
+        else delete globalThis.crypto;
+    }
 });

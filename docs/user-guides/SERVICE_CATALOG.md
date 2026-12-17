@@ -14,8 +14,8 @@ Buka **Paket internet**, lalu **Tambah paket** atau tekan **N**. Isi kode unik p
 
 Pilih **Ubah** pada baris paket untuk memperbarui data atau mengganti status Aktif/Nonaktif, lalu **Simpan paket**. Paket yang masih dipakai layanan dapat dinonaktifkan; layanan lama tetap tercatat tanpa perubahan status, harga tersalin atau konfigurasi jaringan. Paket nonaktif dipertahankan untuk riwayat dan tidak dapat dipilih untuk layanan baru. Paket tidak dihapus.
 
-Perubahan harga tidak mengubah salinan harga yang telah disimpan sebelumnya. Pada tahap ini kontrak salinan harga sudah tersedia; pembuatan langganan dan tagihan belum termasuk VS-010. Label kecepatan hanya keterangan, tidak mengatur atau menjamin kecepatan router. Tabel menyediakan pencarian minimal tiga karakter, penyaring status, pengurutan, paginasi dan tampilan pribadi.
+Perubahan harga tidak mengubah salinan harga yang telah disimpan sebelumnya. Layanan berlangganan memakai salinan harga tersebut; lihat [panduan langganan](SUBSCRIPTIONS.md). Penerbitan tagihan mengikuti tahap berikutnya. Label kecepatan hanya keterangan, tidak mengatur atau menjamin kecepatan router. Tabel menyediakan pencarian minimal tiga karakter, penyaring status, pengurutan, paginasi dan tampilan pribadi.
 
-Impor CSV pelanggan masih mewajibkan **package_code kosong**, karena pengaitan paket memerlukan alur langganan. Paket dicatat terpisah melalui katalog. Tidak ada lokasi, langganan atau pemetaan router yang dibuat otomatis oleh impor pelanggan.
+Impor CSV pelanggan masih mewajibkan **package_code kosong**, karena impor hanya membuat pelanggan; paket dipilih pada popup langganan setelah lokasi dicatat. Paket dicatat terpisah melalui katalog. Tidak ada lokasi, langganan atau pemetaan router yang dibuat otomatis oleh impor pelanggan.
 
 Perubahan lokasi dan paket dicatat dalam audit. Alamat, catatan lokasi dan deskripsi bebas tidak disimpan dalam audit. Jangan memasukkan kredensial perangkat ke isian tersebut.

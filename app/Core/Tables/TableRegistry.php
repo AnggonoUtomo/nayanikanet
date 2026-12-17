@@ -5,8 +5,10 @@ namespace App\Core\Tables;
 use App\Core\Modules\ModuleCatalog;
 use App\Modules\NusaNet\CustomerService\Application\Queries\CustomersTable;
 use App\Modules\NusaNet\CustomerService\Application\Queries\PackagesTable;
+use App\Modules\NusaNet\CustomerService\Application\Queries\SubscriptionsTable;
 use App\Modules\NusaNet\CustomerService\Infrastructure\Persistence\Models\Customer;
 use App\Modules\NusaNet\CustomerService\Infrastructure\Persistence\Models\InternetPackage;
+use App\Modules\NusaNet\CustomerService\Infrastructure\Persistence\Models\Subscription;
 use App\Modules\NusaNet\OperatorManagement\Application\Queries\MembershipsTable;
 use App\Modules\NusaNet\OperatorManagement\Infrastructure\Persistence\Models\Operator;
 use App\Modules\NusaNet\OperatorManagement\Infrastructure\Persistence\Models\OperatorMembership;
@@ -47,6 +49,9 @@ class TableRegistry
 
     public function definition(string $tableId, User $actor): TableDefinition
     {
+        if (str_starts_with($tableId, 'tenant.subscriptions.')) {
+            return app(SubscriptionsTable::class)->definition($actor, $tableId);
+        }
         if (str_starts_with($tableId, 'tenant.packages.')) {
             return app(PackagesTable::class)->definition($actor, $tableId);
         }
@@ -120,6 +125,9 @@ class TableRegistry
 
     public function indexRoute(string $tableId): string
     {
+        if (str_starts_with($tableId, 'tenant.subscriptions.')) {
+            return 'tenant.subscriptions.index';
+        }
         if (str_starts_with($tableId, 'tenant.packages.')) {
             return 'tenant.packages.index';
         }
@@ -137,6 +145,9 @@ class TableRegistry
 
     public function subject(string $tableId): string
     {
+        if (str_starts_with($tableId, 'tenant.subscriptions.')) {
+            return Subscription::class;
+        }
         if (str_starts_with($tableId, 'tenant.packages.')) {
             return InternetPackage::class;
         }

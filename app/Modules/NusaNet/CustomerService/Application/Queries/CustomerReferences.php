@@ -10,7 +10,7 @@ class CustomerReferences
 {
     public function active(Customer $customer): bool
     {
-        return Schema::hasTable('subscriptions') && DB::table('subscriptions')->where('operator_id', $customer->operator_id)->where('customer_id', $customer->id)->where('status', 'ACTIVE')->exists();
+        return Schema::hasTable('subscriptions') && DB::table('subscriptions')->where('operator_id', $customer->operator_id)->where('customer_id', $customer->id)->where('status', '!=', 'TERMINATED')->exists();
     }
 
     public function any(Customer $customer): bool

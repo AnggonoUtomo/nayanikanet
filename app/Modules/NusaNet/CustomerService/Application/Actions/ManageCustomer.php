@@ -43,7 +43,7 @@ class ManageCustomer
             $this->revision($customer, $data['revision']);
             $this->unique($context, $data['number'], $id);
             if ($data['status'] === 'ARCHIVED' && $customer->status !== 'ARCHIVED' && app(CustomerReferences::class)->active($customer)) {
-                throw ValidationException::withMessages(['status' => 'Pelanggan masih mempunyai layanan aktif. Selesaikan layanan terlebih dahulu.']);
+                throw ValidationException::withMessages(['status' => 'Pelanggan masih mempunyai layanan yang belum diakhiri. Akhiri layanan terlebih dahulu.']);
             }
             $customer->fill(['customer_number' => $data['number'], ...array_diff_key($data, ['number' => true, 'revision' => true])]);
             $changed = array_keys($customer->getDirty());
