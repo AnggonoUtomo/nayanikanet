@@ -1,5 +1,7 @@
 # CHANGE REQUEST — CR-ID
 
+> Ini template kosong permintaan perubahan. DRAFT bukan perubahan yang sudah berlaku. Keputusan aktual harus dicatat pada permintaan terkait. Lihat [panduan status](DOCUMENT_STATUS.md).
+
 Status: DRAFT
 Requested-By:
 Date:

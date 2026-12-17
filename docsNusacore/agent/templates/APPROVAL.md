@@ -1,5 +1,7 @@
 # APPROVAL — Persetujuan TASK-NNN
 
+> Ini template kosong bawaan fondasi. PENDING adalah nilai awal, bukan persetujuan tugas aktif NusaNet. Lihat [panduan status proyek turunan](../../../docs/development/DOCUMENT_STATUS.md).
+
 Decision: PENDING
 Task ID: TASK-NNN
 Versi/hash PLAN yang ditinjau:

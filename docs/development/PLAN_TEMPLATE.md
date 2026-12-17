@@ -1,5 +1,7 @@
 # PLAN — TASK-ID / VS-ID
 
+> Ini template kosong. DRAFT adalah nilai awal rencana. Rencana yang sudah diikat hash dapat tetap bertuliskan DRAFT; baca APPROVAL dan REPORT tugas untuk hasil terkini. Lihat [panduan status](DOCUMENT_STATUS.md).
+
 Status: DRAFT
 Task-ID: TASK-NN-XXX
 VS: VS-XXX

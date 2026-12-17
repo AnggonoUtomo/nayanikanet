@@ -1,5 +1,7 @@
 # REPORT — Pratinjau statis seluruh ruang kerja NusaNet
 
+> Catatan riwayat: PENDING di bawah adalah kondisi saat mockup pertama diserahkan. Persetujuan visual kemudian selesai melalui [APPROVAL TASK-NN-003](../TASK-NN-003/APPROVAL.md) dan [laporan penutupan](../TASK-NN-003/REPORT.md). Tidak ada persetujuan visual yang masih menunggu untuk rancangan tersebut.
+
 Status: PASS
 Task-ID: TASK-NN-MOCKUP-001
 VS: VS-003

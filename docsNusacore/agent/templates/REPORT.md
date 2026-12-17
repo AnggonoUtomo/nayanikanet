@@ -1,5 +1,7 @@
 # REPORT — Laporan TASK-NNN
 
+> Ini template kosong bawaan fondasi. DRAFT adalah nilai awal, bukan pekerjaan fondasi yang tertunda. Lihat [panduan status proyek turunan](../../../docs/development/DOCUMENT_STATUS.md).
+
 Status: DRAFT
 Task ID: TASK-NNN
 Vertical Slice: VS-NNN

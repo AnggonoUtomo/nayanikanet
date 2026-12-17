@@ -1,5 +1,7 @@
 # REPORT — TASK-ID / VS-ID
 
+> Ini template kosong. BLOCKED mencegah contoh dianggap sebagai laporan berhasil; bukan hambatan proyek yang sedang aktif. Isi hasil dan bukti tugas sebelum menetapkan PASS. Lihat [panduan status](DOCUMENT_STATUS.md).
+
 Status: BLOCKED
 Task-ID: TASK-NN-XXX
 VS: VS-XXX

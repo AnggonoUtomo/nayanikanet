@@ -1,5 +1,9 @@
 # Status — NusaNet Cloud
 
+## Ringkasan terkini — 17 Desember 2026
+
+VS-001–010 selesai (10/24); commit 223a08e sudah di-push dan lokal/remote terverifikasi sama. Pengguna mengotorisasi perapian dokumentasi lalu VS-011. Tidak ada persetujuan tugas selesai yang masih pending. PLAN beku dan template tetap memakai penanda awal sesuai [panduan status](docs/development/DOCUMENT_STATUS.md). Catatan sebelum pengiriman/persetujuan di bawah dipertahankan sebagai riwayat.
+
 ## Penyelesaian VS-010 — 17 Desember 2026
 
 - [Laporan TASK-NN-010](tasks/plans/TASK-NN-010/REPORT.md) lulus: beberapa lokasi pelanggan serta katalog paket/harga rupiah/status tersedia untuk Owner/Admin, dengan popup, izin, audit, contoh dan panduan.

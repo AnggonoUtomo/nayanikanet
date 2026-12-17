@@ -2,6 +2,8 @@
 
 VS adalah bagian fitur yang diselesaikan dari awal sampai akhir. PLAN adalah rencana, APPROVAL adalah persetujuan, dan REPORT adalah laporan hasil.
 
+Perapian status dokumen: [TASK-NN-DOC-001](tasks/plans/TASK-NN-DOC-001/REPORT.md). Arti DRAFT pada rencana beku, status contoh dan riwayat dijelaskan pada [panduan status](docs/development/DOCUMENT_STATUS.md). Pengguna sudah mengotorisasi kelanjutan VS-011 setelah perapian ditutup.
+
 VS-010 selesai; jumlah bagian fitur selesai 10/24. Lokasi pelanggan dan paket dapat diperiksa sebagai Owner/Admin. VS-011 belum dimulai.
 
 Perbaikan tampilan VS-009: [TASK-NN-UI-002](tasks/plans/TASK-NN-UI-002/REPORT.md), dialog popup tambah/edit pelanggan, selesai dengan pemeriksaan desktop dan ponsel.

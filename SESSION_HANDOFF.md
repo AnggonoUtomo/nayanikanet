@@ -1,5 +1,9 @@
 # Catatan Serah Terima Sesi
 
+## Keadaan terkini dan otorisasi kelanjutan — 17 Desember 2026
+
+Commit VS-010 223a08e sudah di-push atas perintah pengguna; HEAD/remote terverifikasi sama. Instruksi terbaru mengotorisasi perapian status dokumen lalu VS-011. Catatan PENDING dan belum di-push pada bagian lama merupakan riwayat yang sudah diatasi keputusan/pengiriman berikutnya. PLAN lama tidak diubah karena hash persetujuan harus utuh. Lihat [panduan status](docs/development/DOCUMENT_STATUS.md) dan tugas perbaikan TASK-NN-DOC-001. Tidak ada otorisasi push hasil baru.
+
 ## Penyelesaian VS-010 — 17 Desember 2026
 
 Pengguna meminta "lanjutkan ke step berikutnya." setelah push c286702 terverifikasi; instruksi ini mengotorisasi VS-010 pada NEXT_TASK. PLAN/hash/APPROVAL dan [REPORT](tasks/plans/TASK-NN-010/REPORT.md) tersedia. ADDENDUM mengikuti rincian mockup yang disetujui: nonaktifkan paket tetap mempertahankan layanan lama, hanya pemilihan baru ditutup; menggantikan penolakan pada rancangan awal tanpa mengubah PLAN asli.

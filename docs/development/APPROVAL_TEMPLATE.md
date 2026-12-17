@@ -1,5 +1,7 @@
 # APPROVAL — TASK-ID
 
+> Ini template kosong untuk tugas baru, bukan status persetujuan proyek. PENDING adalah nilai awal. Persetujuan aktual berada pada APPROVAL tugas terkait. Lihat [panduan status](DOCUMENT_STATUS.md).
+
 Status: PENDING
 Task-ID: TASK-NN-XXX
 VS: VS-XXX
