@@ -1,0 +1,20 @@
+{
+    "status": "PASS",
+    "browser_customer_audit_events": 4,
+    "browser_import_audit_events": 1,
+    "super_system_roles": 1,
+    "super_system_permissions": 45,
+    "compatibility_checks_passed": 4,
+    "schema": 20,
+    "modules": 13,
+    "permissions": 45,
+    "users": 8,
+    "roles": 2,
+    "customers_visible": 5,
+    "customers_retained": 6,
+    "imports": 1,
+    "browser_crud_archive_soft_delete": true,
+    "browser_partial_import_and_retry": true,
+    "other_operator_unchanged": true,
+    "active_support_sessions": 0
+}

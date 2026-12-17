@@ -1,5 +1,18 @@
 # Catatan Serah Terima Sesi
 
+## Penyelesaian VS-009 — 17 Desember 2026
+
+Pengguna menginstruksikan commit/push terlebih dahulu lalu langkah berikutnya. Enam commit lokal sebelumnya berhasil di-push ke origin/main sampai fe32c2984302c225e6858027dc9bd547b753e215, lokal/remote sama sebelum implementasi. PLAN/hash/APPROVAL VS-009 merekam instruksi langsung; check-plan lulus sebelum kode. [REPORT VS-009](tasks/plans/TASK-NN-009/REPORT.md) mencatat hasil dan batas bukti. Simpan hasil sebagai commit lokal sesudah pemeriksaan laporan/manifest/rahasia; jangan push hasil baru atau membuka VS-010 otomatis.
+
+Modul CustomerService menyediakan pelanggan tenant, nomor unik/versi, arsip/hapus lunak, tabel pribadi yang dibatasi operator, audit serta impor. Pratinjau tanpa penulisan, token terikat aktor/operator/isi/waktu hanya pada memori React; transport JSON ber-CSRF dan no-store. Penulis memakai kunci operator + batas unik. Hasil per baris dan unggah ulang memakai catatan impor yang sama. Paket terisi ditolak sampai VS-010; tidak membuat lokasi, langganan atau pemetaan. Pemeriksa referensi arsip/hapus tersedia, tetapi layanan aktif nyata belum ada; tes penghalang layanan memakai simulasi.
+
+Bukti terarah lulus: CRUD/impor awal 10/57, konkurensi dua proses/dukungan 10/174, integrasi registri/otorisasi/peran 29/467, komponen/panduan 10 tes. Temuan Unicode mendekati batas ukuran direproduksi; kelompok impor/konkurensi terdampak diulang 8/40. Temuan hasil unggah ulang diperbaiki dan tes terkait diulang 1/12. Pint, TypeScript/build klien/SSR terakhir lulus. Tidak mengklaim seluruh suite.
+
+Browser Owner membuktikan tambah/ubah/muat ulang/arsip/hapus lunak, pratinjau satu sah/satu salah, simpan, periksa ulang dan unggah ulang setelah muat ulang. UI Kasir tidak menampilkan pelanggan. Desktop 1440/seluler 320 serta konsol akhir lulus. Pelebaran judul CSV diperbaiki; unggah MCP ditolak karena batas jalur alat, sehingga pemilih Windows dipakai hanya pada anak Chrome profil pengujian yang terverifikasi. Chrome pengguna tidak disentuh. Gambar panduan berasal dari data contoh browser.
+
+Aplikasi tujuan: cadangan privat dibuat sebelum migrasi, belum diuji pemulihan. Skema 20, modul 13, izin 45; empat pemeriksaan kompatibilitas aktual lulus dengan versi Node yang dibaca langsung. Akun tetap delapan/peran global dua; Super System satu peran dan 45 izin. Lima pelanggan terlihat, enam dipertahankan termasuk satu uji terhapus lunak, satu catatan impor; operator pembanding dua pelanggan tetap sama. Empat audit pelanggan uji dan satu audit impor, sesi dukungan aktif nol. Data contoh bukan pelanggan nyata. Kredensial tidak berubah, tetap privat through-vs008. SSR memakai build terakhir; PID/log pada folder privat yang sama. Sumber nusacore Git bersih dan tidak diedit. Tidak ada reset/dependensi/router atau penghapusan fisik data aplikasi.
+
+
 ## Perbaikan komponen berdasarkan izin — 17 Desember 2026
 
 Pengguna meminta menu, tombol dan komponen tanpa hak akses disembunyikan. [TASK-NN-UI-001](tasks/plans/TASK-NN-UI-001/REPORT.md) adalah perbaikan penerimaan VS-008; instruksi langsung dicatat sebagai persetujuan dan check-plan lulus sebelum kode. Tombol simpan tanpa izin, panel aktivitas terlarang, tombol masuk operator tidak aktif, kontrol penugasan di luar wewenang dan simpan tampilan saat dukungan tidak dirender. Pengaturan baca saja menampilkan teks. Tautan cepat mengikuti izin masing-masing; sidebar/palet yang sudah menyaring izin dipertahankan dan diverifikasi.

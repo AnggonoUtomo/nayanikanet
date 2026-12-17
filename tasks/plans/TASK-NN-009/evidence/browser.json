@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "checks": [
+    "Owner membuat pelanggan, mengubah nama/telepon, memuat ulang, mengarsipkan dan menghapus lunak lewat UI",
+    "Pratinjau dua baris: empat pelanggan terlihat dan nol impor, belum ada perubahan data",
+    "Penyimpanan: satu baris dibuat dan satu baris telepon tidak sah dilaporkan",
+    "Periksa ulang dan unggah ulang sesudah muat ulang: satu pelanggan dan satu hasil impor",
+    "Kasir tidak mempunyai menu atau tautan pelanggan",
+    "Desktop 1440 dan seluler 320; judul CSV diperbaiki sehingga lebar dokumen akhir 320",
+    "Konsol akhir Owner dan Kasir tanpa kesalahan atau peringatan",
+    "Pemilih berkas Windows hanya pada anak proses Chrome profil khusus pengujian; Chrome pengguna tidak disentuh"
+  ],
+  "secrets_recorded": false,
+  "screenshots": ["customers-desktop.png", "import-320.png"]
+}

@@ -2,7 +2,7 @@
 
 VS adalah bagian fitur yang diselesaikan dari awal sampai akhir. PLAN adalah rencana, APPROVAL adalah persetujuan, dan REPORT adalah laporan hasil.
 
-Perbaikan penerimaan VS-008: [TASK-NN-UI-001](tasks/plans/TASK-NN-UI-001/REPORT.md), penyembunyian komponen tanpa hak akses, selesai. Jumlah VS tetap 8/24; tidak membuka VS-009.
+Perbaikan penerimaan VS-008: [TASK-NN-UI-001](tasks/plans/TASK-NN-UI-001/REPORT.md), penyembunyian komponen tanpa hak akses, selesai. Perbaikan tetap dipertahankan pada VS-009. Jumlah VS kini 9/24.
 
 [Pemetaan kebutuhan terhadap kode aktual](docs/foundation/NUSACORE_REQUIREMENT_MAPPING.md) menjelaskan bagian yang diwarisi/disesuaikan/dibuat baru dan hasil konkret setiap tahap. Alur bisnis pertama dituju pada VS-006; penagihan manual lengkap pada VS-013. Urutan dan dependensi resmi tetap.
 
@@ -16,7 +16,7 @@ Perbaikan penerimaan VS-008: [TASK-NN-UI-001](tasks/plans/TASK-NN-UI-001/REPORT.
 | 6 | VS-006 | Pendaftaran awal melalui platform dan aktivasi Owner | Selesai (`COMPLETE`) | [Rencana](tasks/plans/TASK-NN-006/PLAN.md); [persetujuan](tasks/plans/TASK-NN-006/APPROVAL.md); [laporan](tasks/plans/TASK-NN-006/REPORT.md) |
 | 7 | VS-007 | Keanggotaan tenant dan peran tetap | Selesai (`COMPLETE`) | [Rencana](tasks/plans/TASK-NN-007/PLAN.md); [persetujuan](tasks/plans/TASK-NN-007/APPROVAL.md); [laporan](tasks/plans/TASK-NN-007/REPORT.md) |
 | 8 | VS-008 | Penyesuaian akses dukungan yang terkontrol | Selesai (`COMPLETE`); pemeriksaan pengguna | [Rencana](tasks/plans/TASK-NN-008/PLAN.md); [persetujuan](tasks/plans/TASK-NN-008/APPROVAL.md); [laporan](tasks/plans/TASK-NN-008/REPORT.md) |
-| 9 | VS-009 | Tambah, baca, ubah, hapus pelanggan dan impor CSV | Belum dimulai (`NOT_STARTED`) | Belum tersedia |
+| 9 | VS-009 | Tambah, baca, ubah, hapus pelanggan dan impor CSV | Selesai (`COMPLETE`), penerimaan lokal | [Rencana](tasks/plans/TASK-NN-009/PLAN.md); [persetujuan](tasks/plans/TASK-NN-009/APPROVAL.md); [laporan](tasks/plans/TASK-NN-009/REPORT.md) |
 | 10 | VS-010 | Lokasi layanan dan paket internet | Belum dimulai (`NOT_STARTED`) | Belum tersedia |
 | 11 | VS-011 | Siklus hidup layanan berlangganan | Belum dimulai (`NOT_STARTED`) | Belum tersedia |
 | 12 | VS-012 | Pengaturan penagihan dan tagihan bulanan | Belum dimulai (`NOT_STARTED`) | Belum tersedia |

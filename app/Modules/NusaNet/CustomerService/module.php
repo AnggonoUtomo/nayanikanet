@@ -1,0 +1,11 @@
+<?php
+
+use App\Modules\NusaNet\CustomerService\Policies\CustomerPolicy;
+use App\Modules\NusaNet\CustomerService\Providers\CustomerServiceProvider;
+
+return [
+    'key' => 'nusanet.customer-service', 'namespace' => 'App\\Modules\\NusaNet\\CustomerService', 'name' => 'Pelanggan dan Layanan', 'version' => '1.0.0', 'enabled' => true,
+    'providers' => [CustomerServiceProvider::class], 'dependencies' => ['nusanet.operator-management', 'system.audit-log'], 'routes' => ['Routes/web.php'], 'permissions' => CustomerPolicy::PERMISSIONS,
+    'navigation' => [['route' => 'tenant.customers.index', 'label' => 'Pelanggan', 'icon' => 'users', 'group' => 'Operator', 'permission' => 'tenant.customers.view', 'order' => 20]],
+    'capabilities' => [], 'features' => [], 'health' => [],
+];

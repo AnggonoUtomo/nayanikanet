@@ -177,6 +177,20 @@ class TenantSupportTest extends TestCase
         $this->assertSame('access_revoked', $session->fresh()->ended_reason);
     }
 
+    public function test_customer_support_is_read_only_even_in_controlled_write_mode(): void
+    {
+        $actor = $this->actor();
+        [$operator, $target] = $this->target();
+        $this->start($actor, $operator, $target, 'controlled_write');
+        $this->get('/tenant/customers')->assertOk()->assertInertia(fn (Assert $page) => $page
+            ->where('auth.permissions', fn ($permissions) => collect($permissions)->contains('tenant.customers.view') && ! collect($permissions)->contains('tenant.customers.create')));
+        $this->post('/tenant/customers', [])->assertForbidden();
+        $this->post('/tenant/customers/preview', [])->assertForbidden();
+        $this->post('/tenant/customers/commit', [])->assertForbidden();
+        $this->get('/tenant/customers/import')->assertForbidden();
+        $this->post('/system/impersonation/stop')->assertRedirect();
+    }
+
     public function test_cli_promotion_cannot_remove_last_owner_access(): void
     {
         [$operator,$owner] = $this->target();

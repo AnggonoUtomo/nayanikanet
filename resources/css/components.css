@@ -397,6 +397,12 @@ button.user-table-identity { padding: 0; border: 0; background: transparent; fon
 .settings-fields .field { margin:0; min-width:0; }
 .settings-fields .operator-settings-textarea { width:100%; max-width:32rem; min-height:6rem; border:1px solid var(--app-border); border-radius:var(--nusa-radius-control); padding:10px 12px; background:var(--app-card); color:var(--app-text); font:inherit; font-size:16px; resize:vertical; }
 .settings-fields .operator-settings-textarea[aria-invalid=true] { border-color:var(--app-danger); }
+.customer-import-scroll { max-width:100%; overflow-x:auto; margin:1rem 0; }
+.customer-import-scroll table { min-width:36rem; }
+.customer-import-scroll td { white-space:normal; overflow-wrap:anywhere; }
+.customer-notes { white-space:pre-wrap; overflow-wrap:anywhere; }
+.customer-import code { overflow-wrap:anywhere; }
+.customer-import input[type=file] { max-width:100%; }
 .settings-fields input:not([type=checkbox]),.settings-fields select { width:100%; max-width:32rem; font-size:16px; min-height:44px; }
 .settings-toggle input[type=checkbox] { min-height:0; width:var(--nusa-check-size); height:var(--nusa-check-size); margin:0; padding:0; accent-color:var(--app-accent); }
 .settings-toggle { display:flex; align-items:center; gap:.75rem; font-size: var(--nusa-font-body); min-height:44px; width:fit-content; max-width:100%; margin:0; font-weight:400; line-height:1.5; cursor:pointer; }

@@ -1,9 +1,9 @@
-# Tugas berikutnya — Pemeriksaan pengguna setelah VS-008
+# Tugas berikutnya — VS-010, lokasi layanan dan paket internet
 
-VS-005–008 selesai sesuai otorisasi; lihat [REPORT VS-008](tasks/plans/TASK-NN-008/REPORT.md) dan [panduan pemeriksaan](tasks/plans/TASK-NN-008/REVIEW.md). Berhenti sampai pengguna selesai memeriksa kondisi nyata. Jangan membuka VS-009 atau push otomatis.
+VS-009 selesai sesuai instruksi pengguna; lihat [REPORT](tasks/plans/TASK-NN-009/REPORT.md) dan [panduan pelanggan](docs/user-guides/CUSTOMERS.md). Jangan membuka VS-010 otomatis sebelum instruksi berikutnya.
 
-Perbaikan tampilan berdasarkan izin selesai pada [TASK-NN-UI-001](tasks/plans/TASK-NN-UI-001/REPORT.md). Muat ulang halaman untuk memakai aset terbaru. Menu/tindakan yang tidak diizinkan tidak ditampilkan; informasi baca tetap tersedia.
+Hasil sebelumnya sampai fe32c29 sudah di-push; hasil VS-009 menjadi commit lokal dan belum di-push. Aplikasi tersedia di http://nayanikabillingnet.test/tenant/customers untuk Owner/Admin. Kredensial tetap privat melalui storage/app/private/through-vs008/AKUN_OPERATOR.txt.
 
-Buka http://nayanikabillingnet.test/login. Akun operator aktif berada pada `storage/app/private/through-vs008/AKUN_OPERATOR.txt`; akun pusat tetap pada berkas privat VS-001. Delapan akun, dua operator, enam keanggotaan aktif; skema 19, 40 izin terdaftar, satu peran Super System dengan seluruh izin dan nol keanggotaan pusat. Seluruh sesi dukungan pengujian sudah ditutup.
+VS-010 mengikuti DOM-003, CT-016/017 dan rancangan yang sudah diterima. Paket/lokasi/langganan belum dibuat oleh VS-009. CSV saat ini mewajibkan package_code kosong. Skema 20, modul 13, izin 45; Super System tetap satu peran dengan seluruh izin, tanpa keanggotaan tenant.
 
-Lanjut hanya setelah instruksi berikutnya. Sumber nusacore tidak boleh diedit; bukti yang tidak terdampak tetap digunakan. Hasil tahap ini berupa commit lokal, belum di-push.
+Gunakan kembali bukti yang tidak terdampak. Sumber nusacore tidak boleh diedit; jangan reset, menghapus data fisik, menambah dependensi atau push tanpa otorisasi terkait.

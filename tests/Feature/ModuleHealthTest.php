@@ -87,7 +87,7 @@ class ModuleHealthTest extends TestCase
     public function test_registry_is_filtered_paginated_and_omits_internal_metadata(): void
     {
         $u = $this->actor();
-        $this->actingAs($u)->get('/system/modules')->assertInertia(fn (Assert $p) => $p->component('System/Modules/Index')->where('summary.modules', 12)->where('table.meta.total', 12)->has('table.data', 10)->where('table.can.export', false)->missing('table.data.0.providers')->missing('table.data.0.routes'));
+        $this->actingAs($u)->get('/system/modules')->assertInertia(fn (Assert $p) => $p->component('System/Modules/Index')->where('summary.modules', 13)->where('table.meta.total', 13)->has('table.data', 10)->where('table.can.export', false)->missing('table.data.0.providers')->missing('table.data.0.routes'));
         $this->get('/system/modules?search=Pengguna')->assertInertia(fn (Assert $p) => $p->where('table.meta.total', 1)->where('table.data.0.key', 'system.user-management'));
         $this->get('/system/modules?filters[namespace]=Core')->assertInertia(fn (Assert $p) => $p->where('table.meta.total', 2));
         $this->getJson('/system/modules?search=aa')->assertUnprocessable();

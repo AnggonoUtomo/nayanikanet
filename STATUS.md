@@ -1,15 +1,22 @@
 # Status — NusaNet Cloud
 
 - Cetak biru aktif: v1.2, acuan akhir MVP — paket kerja Codex yang diperluas.
-- Implementasi domain: berjalan (`IN_PROGRESS`); VS-004–008 selesai, akun empat peran dan dukungan terikat operator dapat digunakan.
+- Implementasi domain: berjalan (`IN_PROGRESS`); VS-004–009 selesai; pengelolaan pelanggan dan impor CSV dapat digunakan.
 - Fondasi NusaCore: kode aktual commit `5a0f6f2` sudah diterima pada lingkungan lokal NusaNet melalui TASK-NN-001 / VS-001. PostgreSQL, dua akun admin, email lokal, 283 pengujian PHP, build klien/SSR dan penerimaan browser lulus.
-- Bagian fitur yang selesai: 8/24.
-- Tugas aktif: kelanjutan berurutan VS-005–008 diotorisasi pengguna. VS-008 selesai; berhenti untuk pemeriksaan pengguna. VS-009 belum diotorisasi. Hasil menjadi commit lokal tanpa push.
+- Bagian fitur yang selesai: 9/24.
+- Tugas aktif: VS-009 diotorisasi melalui instruksi langkah berikutnya dan telah selesai. Hasil sebelumnya sampai fe32c29 sudah di-push. Hasil VS-009 menjadi commit lokal; VS-010 menunggu instruksi baru.
 - Rancangan tampilan baru: 29 ruang kerja pada mockup statis disetujui (`APPROVED`) melalui VS-003. Sebanyak 90 rancangan v1.0 tetap tidak berlaku.
 - Matriks pengujian laboratorium RouterOS 6/7: belum dijalankan (`NOT_RUN`).
 - Local Connector: belum dimulai (`NOT_STARTED`).
 - Secure Tunnel / Direct API-SSL: belum dimulai (`NOT_STARTED`).
 - Penulisan ke jaringan dan penggunaan kredensial produksi dilarang sebelum pemeriksaan terkait lulus.
+
+## Penyelesaian VS-009 — 17 Desember 2026
+
+- [REPORT](tasks/plans/TASK-NN-009/REPORT.md): pelanggan, rincian/formulir, arsip/hapus lunak, tabel server serta impor CSV dengan pratinjau dan hasil per baris selesai. Owner/Admin mengelola; dukungan hanya membaca. Komponen tanpa izin disembunyikan.
+- Percobaan ulang, unggah ulang dan dua proses bersamaan tidak menggandakan pelanggan. Isolasi operator, versi, validasi, audit wajib dan UI/browser terarah lulus; empat pemeriksaan kompatibilitas aktual lulus.
+- Migrasi aditif setelah cadangan: skema 20, modul 13, izin 45; akun tetap delapan/peran global dua. Super System satu peran dengan seluruh izin. Lima pelanggan terlihat, enam dipertahankan termasuk pelanggan uji terhapus lunak; satu hasil impor. Tidak ada paket/langganan/pemetaan/router baru.
+- Hasil sebelumnya sudah di-push sampai fe32c29. VS-009 disimpan sebagai commit lokal tanpa push otomatis; berikutnya VS-010 setelah instruksi baru. Sumber nusacore tetap tidak diubah.
 
 ## Penyelesaian VS-005–008 — 17 Desember 2026
 

@@ -1,0 +1,25 @@
+# Pelanggan dan impor CSV
+
+Masuk sebagai Owner atau Admin, pilih operator, lalu buka **Pelanggan**. Daftar, pencarian dan penyaring hanya memuat pelanggan operator aktif. Kasir dan Admin Jaringan belum mempunyai akses pengelolaan pelanggan pada tahap ini. Pada sesi dukungan, pengguna pusat hanya boleh membaca sesuai peran target; tombol perubahan dan impor tidak ditampilkan.
+
+Pilih **Tambah pelanggan** untuk mengisi nomor, nama, telepon, catatan dan status. Nomor diubah menjadi huruf besar dan harus unik pada operator tersebut. Nomor yang sudah dihapus tetap dicadangkan. Telepon memuat 7–15 angka; tanda tambah awal, spasi, kurung dan tanda hubung boleh digunakan. Jangan memasukkan kredensial perangkat ke catatan.
+
+Buka nomor atau nama untuk melihat rincian. **Ubah pelanggan** menyimpan perubahan, sedangkan **Arsipkan** mempertahankan pelanggan di daftar dengan status Diarsipkan. Arsip tidak memutus router dan ditolak bila masih ada layanan aktif. **Hapus pelanggan** memerlukan konfirmasi dan hanya menyembunyikan data dari daftar, tanpa penghapusan fisik. Pelanggan yang mempunyai riwayat layanan, lokasi atau tagihan tidak dapat dihapus. Jika muncul pesan data berubah, muat ulang rincian sebelum mengulang perubahan.
+
+Lokasi pemasangan, paket, langganan, tagihan dan jaringan belum dibuat oleh fitur ini. Lokasi/paket mengikuti VS-010 dan langganan mengikuti VS-011.
+
+## Mengimpor pelanggan
+
+1. Pilih **Impor CSV**, lalu **Unduh format contoh**. CSV adalah berkas teks bertabel yang dipisahkan koma. Gunakan UTF-8, maksimal 1 MiB dan 1.000 baris data.
+2. Pertahankan judul kolom berikut beserta urutannya. `number` adalah nomor pelanggan, `name` nama, `phone` telepon, `notes` catatan, `status` status, dan `package_code` kode paket. Status memakai `ACTIVE` untuk Aktif atau `ARCHIVED` untuk Diarsipkan. **Kosongkan package_code** karena paket belum tersedia pada tahap ini. Nilai paket terisi akan ditolak, bukan diabaikan.
+3. Pilih berkas dan **Pratinjau berkas**. Periksa hasil setiap baris. Pratinjau belum membuat pelanggan; konfirmasinya berlaku 15 menit dan hanya berada di memori halaman. Memuat ulang halaman menghapus pratinjau.
+4. Pilih **Simpan … pelanggan yang sah**. Hanya baris valid yang dibuat. Hasil menampilkan nomor baris, nomor pelanggan dan pesan berhasil/gagal. Tidak ada pembuatan layanan atau pemetaan router.
+
+```csv
+number,name,phone,notes,status,package_code
+PLG-001,Nama Contoh,081234567890,Contoh lokal,ACTIVE,
+```
+
+**Periksa ulang hasil penyimpanan** aman digunakan setelah koneksi terganggu. Mengunggah ulang berkas yang sama pada operator yang sama juga menampilkan hasil penyimpanan sebelumnya; pelanggan tidak dibuat dua kali. Untuk memperbaiki kegagalan, buat berkas baru berisi baris yang gagal saja. Pelanggan yang sudah dibuat tidak perlu disertakan kembali.
+
+Perubahan dan penyimpanan impor dicatat di audit dengan operator serta pelaku. Berkas CSV mentah, token konfirmasi, telepon dan isi catatan bebas tidak dimasukkan ke audit pelanggan.

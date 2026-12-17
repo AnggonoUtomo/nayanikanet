@@ -3,6 +3,8 @@
 namespace App\Core\Tables;
 
 use App\Core\Modules\ModuleCatalog;
+use App\Modules\NusaNet\CustomerService\Application\Queries\CustomersTable;
+use App\Modules\NusaNet\CustomerService\Infrastructure\Persistence\Models\Customer;
 use App\Modules\NusaNet\OperatorManagement\Application\Queries\MembershipsTable;
 use App\Modules\NusaNet\OperatorManagement\Infrastructure\Persistence\Models\Operator;
 use App\Modules\NusaNet\OperatorManagement\Infrastructure\Persistence\Models\OperatorMembership;
@@ -43,6 +45,9 @@ class TableRegistry
 
     public function definition(string $tableId, User $actor): TableDefinition
     {
+        if (str_starts_with($tableId, 'tenant.customers.')) {
+            return app(CustomersTable::class)->definition($actor, $tableId);
+        }
         if (str_starts_with($tableId, 'tenant.members.')) {
             return app(MembershipsTable::class)->definition($actor, $tableId);
         }
@@ -110,6 +115,9 @@ class TableRegistry
 
     public function indexRoute(string $tableId): string
     {
+        if (str_starts_with($tableId, 'tenant.customers.')) {
+            return 'tenant.customers.index';
+        }
         if (str_starts_with($tableId, 'tenant.members.')) {
             return 'tenant.members.index';
         }
@@ -121,6 +129,9 @@ class TableRegistry
 
     public function subject(string $tableId): string
     {
+        if (str_starts_with($tableId, 'tenant.customers.')) {
+            return Customer::class;
+        }
         if (str_starts_with($tableId, 'tenant.members.')) {
             return OperatorMembership::class;
         }
