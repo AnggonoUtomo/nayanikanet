@@ -5,6 +5,7 @@ namespace App\Modules\System\Impersonation\Http\Middleware;
 use App\Modules\System\Impersonation\Application\Actions\EndImpersonation;
 use App\Modules\System\Impersonation\Application\Actions\StartImpersonation;
 use App\Modules\System\Impersonation\Domain\ImpersonationContext;
+use App\Modules\System\Impersonation\Domain\ImpersonationScope;
 use App\Modules\System\Impersonation\Infrastructure\ImpersonationSession;
 use App\Modules\System\Impersonation\Policies\ImpersonationPolicy;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
@@ -41,11 +42,11 @@ class ResolveImpersonation
         $target = User::withTrashed()->find($session->target_user_id);
         $valid = ! $session->ended_at && $session->expires_at->isFuture() && $session->expires_at->lte($session->started_at->addMinutes(15))
             && in_array($session->client_context['mode'] ?? '', ['read_only', 'controlled_write'], true)
-            && $target && app(ImpersonationPolicy::class)->eligible($original, $target);
+            && $target && app(ImpersonationPolicy::class)->eligible($original, $target) && app(ImpersonationScope::class)->valid($original, $target, $session->client_context);
         $stop = $request->routeIs('impersonation.stop', 'logout');
         if (! $valid || $stop) {
             app(EndImpersonation::class)->execute($session->id, $request->routeIs('logout') ? 'logout' : ($valid ? 'manual' : 'access_revoked'));
-            $request->session()->forget(StartImpersonation::MARKER);
+            $request->session()->forget([StartImpersonation::MARKER, 'current_operator_id']);
             $request->session()->regenerate(true);
             $request->session()->regenerateToken();
             Inertia::clearHistory();
@@ -61,9 +62,9 @@ class ResolveImpersonation
         $context->session = $session;
         $guard->setUser($target);
         try {
-            abort_if($request->routeIs('tokens.*', 'verification.*', 'users.create', 'users.edit', 'table-exports.*', 'impersonation.*'), 403);
+            abort_if($request->routeIs('tokens.*', 'verification.*', 'users.create', 'users.edit', 'table-exports.*', 'impersonation.*', 'tenant.select'), 403);
             if (! $request->isMethodSafe()) {
-                abort_unless($request->routeIs('notifications.bulk-read') && $context->writableNotifications(), 403);
+                abort_unless(($request->routeIs('notifications.bulk-read') && $context->writableNotifications()) || ($request->routeIs('tenant.settings.update') && $context->allowsWrite('tenant.settings.update')), 403);
             }
 
             return $next($request);

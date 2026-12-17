@@ -9,5 +9,6 @@ Route::middleware(['web', 'auth:web', 'throttle:application-shell'])->prefix('sy
     Route::middleware('can:viewAny,'.ImpersonationSession::class)->group(function (): void {
         Route::get('/', [ImpersonationController::class, 'index'])->name('index');
         Route::post('/', [ImpersonationController::class, 'store'])->name('store');
+        Route::post('/{session}/end', [ImpersonationController::class, 'forceEnd'])->whereUlid('session')->name('end');
     });
 });

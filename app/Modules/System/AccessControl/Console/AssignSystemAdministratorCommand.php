@@ -5,6 +5,7 @@ namespace App\Modules\System\AccessControl\Console;
 use App\Modules\System\AccessControl\Application\Actions\EnsureSystemRoles;
 use App\Modules\System\AccessControl\Application\Actions\RecordAccessAudit;
 use App\Modules\System\AccessControl\Domain\AccessRules;
+use App\Modules\System\UserManagement\Domain\BeforeUserAccessChange;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
@@ -38,6 +39,7 @@ class AssignSystemAdministratorCommand extends Command
                     return;
                 }
                 $before = $target->roles->pluck('id')->sort()->values()->all();
+                event(new BeforeUserAccessChange($target));
                 $target->assignRole(AccessRules::SYSTEM);
                 $after = $target->unsetRelation('roles')->roles->pluck('id')->sort()->values()->all();
                 app(RecordAccessAudit::class)->execute(null, 'roles.assigned', $target->id, ['role_ids' => $before], ['role_ids' => $after], 'console');

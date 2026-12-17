@@ -12,9 +12,12 @@ use App\Modules\System\Impersonation\Infrastructure\ImpersonationSession;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
 use Illuminate\Support\Facades\DB;
 use Tests\Support\SystemApiTestCase;
+use Tests\Support\TenantSupportFixtures;
 
 class IntegratedAcceptanceTest extends SystemApiTestCase
 {
+    use TenantSupportFixtures;
+
     protected function prepareCookiesForRequest(): array
     {
         // Klien pengujian perlu mengikuti pergantian cookie sesi Web secara eksplisit.
@@ -108,20 +111,22 @@ class IntegratedAcceptanceTest extends SystemApiTestCase
     public function test_bearer_identity_is_independent_of_active_web_impersonation(): void
     {
         $operator = $this->operator();
+        Role::findOrCreate('super-admin', 'web');
+        $operator->assignRole('super-admin');
         $target = $this->actor(['system.roles.view']);
         $integration = $this->actor(['system.roles.view', 'system.permissions.view']);
         $token = $this->token($integration, ['profile:read', 'roles:read', 'permissions:read']);
         $this->actingAs($operator, 'web')->post('/system/impersonation', [
-            'target_user_id' => $target->id, 'reason' => 'Memeriksa pemisahan identitas Web dan API', 'mode' => 'read_only',
+            ...$this->tenantSupportInput($target), 'target_user_id' => $target->id, 'reason' => 'Memeriksa pemisahan identitas Web dan API', 'mode' => 'read_only',
         ])->assertRedirect('/dashboard')->assertSessionHasNoErrors();
         $session = ImpersonationSession::findOrFail(session(StartImpersonation::MARKER));
-        $this->get('/dashboard')->assertOk()->assertInertia(fn ($page) => $page->where('auth.user.id', $target->id)->where('impersonation.id', $session->id));
+        $this->get('/tenant')->assertOk()->assertInertia(fn ($page) => $page->where('auth.user.id', $target->id)->where('impersonation.id', $session->id));
         $this->api('/me', $token)->assertOk()->assertJsonPath('data.id', $integration->id);
         $this->api('/permissions/effective', $token)->assertOk()->assertJsonPath('data.user.id', $integration->id);
         $this->api('/roles', $token)->assertOk();
         $this->api('/roles')->assertUnauthorized();
         $this->assertNull($session->fresh()->ended_at);
-        $this->actingAs($operator->fresh(), 'web')->get('/dashboard')->assertOk()
+        $this->actingAs($operator->fresh(), 'web')->get('/tenant')->assertOk()
             ->assertInertia(fn ($page) => $page->where('auth.user.id', $target->id)->where('impersonation.id', $session->id));
         $this->post('/system/impersonation/stop')->assertRedirect('/dashboard');
         $this->assertNotNull($session->fresh()->ended_at);

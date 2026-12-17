@@ -8,6 +8,7 @@ use App\Modules\NusaNet\OperatorManagement\Domain\OperatorSettingsRegistry;
 use App\Modules\NusaNet\OperatorManagement\Domain\RequestOperatorContext;
 use App\Modules\NusaNet\OperatorManagement\Infrastructure\Persistence\Models\Operator;
 use App\Modules\NusaNet\OperatorManagement\Infrastructure\Persistence\Models\OperatorSetting;
+use App\Modules\System\Impersonation\Domain\ImpersonationContext;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -27,6 +28,7 @@ class OperatorSettingsController
             'operator' => Operator::findOrFail($context->operatorId)->only('id', 'code', 'name'),
             'settings' => [...$snapshot, 'groups' => OperatorSettingsRegistry::GROUPS,
                 'definitions' => array_values(app(OperatorSettingsRegistry::class)->definitions()),
+                'allowedGroups' => app(ImpersonationContext::class)->session ? ['profile', 'billing'] : array_keys(OperatorSettingsRegistry::GROUPS),
                 'canUpdate' => Gate::allows('update', [OperatorSetting::class, $context]),
                 'canUpdatePaymentMethods' => Gate::allows('updatePaymentMethods', [OperatorSetting::class, $context])],
         ]);

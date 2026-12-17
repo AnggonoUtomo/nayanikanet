@@ -18,11 +18,13 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Inertia\Testing\AssertableInertia as Assert;
+use Tests\Support\TenantSupportFixtures;
 use Tests\TestCase;
 
 class ImpersonationTest extends TestCase
 {
     use DatabaseTransactions;
+    use TenantSupportFixtures;
 
     protected function prepareCookiesForRequest(): array
     {
@@ -41,14 +43,14 @@ class ImpersonationTest extends TestCase
     private function actor(): User
     {
         $u = User::factory()->create();
-        $u->givePermissionTo('system.impersonation.start');
+        $u->assignRole('super-admin');
 
         return $u;
     }
 
     private function start(User $operator, User $target, string $mode = 'read_only'): ImpersonationSession
     {
-        $this->actingAs($operator)->post('/system/impersonation', ['target_user_id' => $target->id, 'reason' => 'Meninjau kendala akses pengguna', 'mode' => $mode])->assertRedirect('/dashboard')->assertSessionHasNoErrors();
+        $this->actingAs($operator)->post('/system/impersonation', [...$this->tenantSupportInput($target), 'target_user_id' => $target->id, 'reason' => 'Meninjau kendala akses pengguna', 'mode' => $mode])->assertRedirect('/dashboard')->assertSessionHasNoErrors();
 
         return ImpersonationSession::findOrFail(session(StartImpersonation::MARKER));
     }
@@ -71,7 +73,7 @@ class ImpersonationTest extends TestCase
         $this->assertSame($o->id, session(Auth::guard('web')->getName()));
         $this->assertSame(900, $s->expires_at->timestamp - $s->started_at->timestamp);
         $this->assertNotSame('Meninjau kendala akses pengguna', DB::table('impersonation_sessions')->where('id', $s->id)->value('reason'));
-        $this->get('/dashboard')->assertInertia(fn (Assert $p) => $p->where('auth.user.id', $t->id)->where('impersonation.id', $s->id)->where('impersonation.target_name', $t->name)->where('auth.canManageTokens', false));
+        $this->get('/tenant')->assertInertia(fn (Assert $p) => $p->where('auth.user.id', $t->id)->where('impersonation.id', $s->id)->where('impersonation.target_name', $t->name)->where('auth.canManageTokens', false));
         $this->assertSame($o->id, Auth::id());
         $this->assertNull(app(ImpersonationContext::class)->session);
         $this->assertSame(0, DB::table('login_logs')->count());
@@ -91,15 +93,15 @@ class ImpersonationTest extends TestCase
         $super->assignRole('super-admin');
         $this->actingAs($o);
         foreach ([$o, $higher, $inactive, $deleted, $super] as $bad) {
-            $this->post('/system/impersonation', ['target_user_id' => $bad->id, 'reason' => 'Meninjau target tidak sah', 'mode' => 'read_only'])->assertForbidden();
+            $this->post('/system/impersonation', [...$this->tenantSupportInput($bad), 'target_user_id' => $bad->id, 'reason' => 'Meninjau target tidak sah', 'mode' => 'read_only'])->assertForbidden();
         }
         foreach (['   abc   ', '123456789012', ''] as $bad) {
-            $this->postJson('/system/impersonation', ['target_user_id' => $t->id, 'reason' => $bad, 'mode' => 'read_only'])->assertUnprocessable();
+            $this->postJson('/system/impersonation', [...$this->tenantSupportInput($t), 'target_user_id' => $t->id, 'reason' => $bad, 'mode' => 'read_only'])->assertUnprocessable();
         }
         $this->assertSame(0, ImpersonationSession::count());
         $this->assertSame(5, DB::table('audit_logs')->where('event', 'impersonation.denied')->count());
         $s = $this->start($o, $t);
-        $this->post('/system/impersonation', ['target_user_id' => $higher->id, 'reason' => 'Mencoba sesi bertingkat', 'mode' => 'read_only'])->assertForbidden();
+        $this->post('/system/impersonation', [...$this->tenantSupportInput($higher), 'target_user_id' => $higher->id, 'reason' => 'Mencoba sesi bertingkat', 'mode' => 'read_only'])->assertForbidden();
         $this->assertSame(1, ImpersonationSession::count());
     }
 
@@ -142,7 +144,7 @@ class ImpersonationTest extends TestCase
         $this->get('/dashboard')->assertInertia(fn (Assert $p) => $p->where('auth.user.id', $o->id));
         $t->revokePermissionTo('system.users.update');
         $s2 = $this->start($o, $t);
-        $o->revokePermissionTo('system.impersonation.start');
+        $o->roles->first()->revokePermissionTo('system.impersonation.start');
         $this->post('/account/notifications/read-all')->assertForbidden();
         $this->assertSame('access_revoked', $s2->fresh()->ended_reason);
     }
@@ -236,7 +238,7 @@ class ImpersonationTest extends TestCase
         });
         $this->withoutExceptionHandling();
         try {
-            $this->actingAs($o)->post('/system/impersonation', ['target_user_id' => $t->id, 'reason' => 'Menguji pembatalan transaksi', 'mode' => 'read_only']);
+            $this->actingAs($o)->post('/system/impersonation', [...$this->tenantSupportInput($t), 'target_user_id' => $t->id, 'reason' => 'Menguji pembatalan transaksi', 'mode' => 'read_only']);
             $this->fail('Harus membatalkan sesi');
         } catch (\RuntimeException $e) {
             $this->assertSame('Simulasi audit gagal', $e->getMessage());
@@ -318,7 +320,7 @@ class ImpersonationTest extends TestCase
         $o->givePermissionTo('system.tokens.view');
         $t->givePermissionTo('system.tokens.view');
         $this->start($o, $t);
-        $this->get('/dashboard')->assertInertia(fn (Assert $p) => $p->where('auth.canManageTokens', false)->where('summary.active_tokens', null)->where('auth.permissions', []));
+        $this->get('/tenant')->assertInertia(fn (Assert $p) => $p->where('auth.canManageTokens', false)->missing('summary')->where('auth.permissions', ['tenant.workspace.view']));
         $this->get('/account/tokens')->assertForbidden();
     }
 }

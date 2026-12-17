@@ -23,11 +23,13 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Process;
 use Inertia\Testing\AssertableInertia as Assert;
+use Tests\Support\TenantSupportFixtures;
 use Tests\TestCase;
 
 class ModuleHealthTest extends TestCase
 {
     use DatabaseTransactions;
+    use TenantSupportFixtures;
 
     protected function setUp(): void
     {
@@ -85,7 +87,7 @@ class ModuleHealthTest extends TestCase
     public function test_registry_is_filtered_paginated_and_omits_internal_metadata(): void
     {
         $u = $this->actor();
-        $this->actingAs($u)->get('/system/modules')->assertInertia(fn (Assert $p) => $p->component('System/Modules/Index')->where('summary.modules', 11)->where('table.meta.total', 11)->has('table.data', 10)->where('table.can.export', false)->missing('table.data.0.providers')->missing('table.data.0.routes'));
+        $this->actingAs($u)->get('/system/modules')->assertInertia(fn (Assert $p) => $p->component('System/Modules/Index')->where('summary.modules', 12)->where('table.meta.total', 12)->has('table.data', 10)->where('table.can.export', false)->missing('table.data.0.providers')->missing('table.data.0.routes'));
         $this->get('/system/modules?search=Pengguna')->assertInertia(fn (Assert $p) => $p->where('table.meta.total', 1)->where('table.data.0.key', 'system.user-management'));
         $this->get('/system/modules?filters[namespace]=Core')->assertInertia(fn (Assert $p) => $p->where('table.meta.total', 2));
         $this->getJson('/system/modules?search=aa')->assertUnprocessable();
@@ -236,7 +238,8 @@ class ModuleHealthTest extends TestCase
     {
         $o = $this->actor(['system.impersonation.start', 'system.health.view', 'system.modules.view']);
         $t = $this->actor();
-        $this->actingAs($o)->withSession([Auth::guard('web')->getName() => $o->id])->post('/system/impersonation', ['target_user_id' => $t->id, 'reason' => 'Menguji pembatasan diagnostik', 'mode' => 'read_only'])->assertRedirect('/dashboard');
+        $o->assignRole('super-admin');
+        $this->actingAs($o)->withSession([Auth::guard('web')->getName() => $o->id])->post('/system/impersonation', [...$this->tenantSupportInput($t), 'target_user_id' => $t->id, 'reason' => 'Menguji pembatasan diagnostik', 'mode' => 'read_only'])->assertRedirect('/dashboard');
         $this->get('/system/health')->assertForbidden();
         $this->get('/system/modules')->assertInertia(fn (Assert $p) => $p->where('auth.user.id', $t->id)->where('auth.permissions', ['system.modules.view'])->where('ui.navigation', fn ($items) => ! collect($items)->contains('route', 'health.index')));
     }
@@ -245,7 +248,8 @@ class ModuleHealthTest extends TestCase
     {
         $o = $this->actor(['system.impersonation.start']);
         $t = User::factory()->create();
-        $this->actingAs($o)->withSession([Auth::guard('web')->getName() => $o->id])->post('/system/impersonation', ['target_user_id' => $t->id, 'reason' => 'Menguji penghentian saat modul ditutup', 'mode' => 'read_only'])->assertRedirect('/dashboard');
+        $o->assignRole('super-admin');
+        $this->actingAs($o)->withSession([Auth::guard('web')->getName() => $o->id])->post('/system/impersonation', [...$this->tenantSupportInput($t), 'target_user_id' => $t->id, 'reason' => 'Menguji penghentian saat modul ditutup', 'mode' => 'read_only'])->assertRedirect('/dashboard');
         app()->instance(ModuleAvailability::class, new class extends ModuleAvailability
         {
             public function active(string $key, array $visited = []): bool

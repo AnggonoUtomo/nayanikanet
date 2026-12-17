@@ -26,9 +26,14 @@ class ImpersonationContext
             && $this->original?->can('system.notifications.bulk_read') && $this->target?->can('system.notifications.bulk_read');
     }
 
+    public function allowsWrite(string $ability, array $arguments = []): bool
+    {
+        return $this->session && $this->original && $this->target && app(ImpersonationScope::class)->allowsWrite($this->original, $this->target, $this->session->client_context, $ability, $arguments);
+    }
+
     public function share(): ?array
     {
         return $this->session ? ['id' => $this->session->id, 'original_name' => $this->original->name, 'target_name' => $this->target->name,
-            'expires_at' => $this->session->expires_at->utc()->toIso8601String(), 'server_now' => now()->utc()->toIso8601String(), 'mode' => $this->session->client_context['mode']] : null;
+            'expires_at' => $this->session->expires_at->utc()->toIso8601String(), 'server_now' => now()->utc()->toIso8601String(), 'mode' => $this->session->client_context['mode'], 'reason' => $this->session->reason, ...app(ImpersonationScope::class)->details($this->session->client_context)] : null;
     }
 }

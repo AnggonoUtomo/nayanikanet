@@ -19,7 +19,7 @@ function Editor({ settings, group, onGroupChange, formRef }: { settings: Operato
     const route = useRoute({ ...ziggy, location: new URL(ziggy.location) });
     const form = useForm({ group, version: settings.version, values: operatorGroupValues(settings.definitions, group, settings.values) as Record<string, OperatorValue> });
     const [mounted, setMounted] = useState(false), [message, setMessage] = useState('');
-    const canUpdate = settings.canUpdate && (group !== 'methods' || settings.canUpdatePaymentMethods);
+    const canUpdate = settings.canUpdate && (!settings.allowedGroups || settings.allowedGroups.includes(group)) && (group !== 'methods' || settings.canUpdatePaymentMethods);
     const ownSubmit = useUnsavedChanges(form.isDirty, form.processing);
     useEffect(() => setMounted(true), []);
     useEffect(() => { if (Object.keys(form.errors).length) focusFirstInvalid(formRef.current); }, [form.errors, formRef]);
@@ -47,7 +47,7 @@ function Editor({ settings, group, onGroupChange, formRef }: { settings: Operato
                 {group === 'billing' && <div className="settings-preview" aria-label="Pratinjau pengaturan tagihan"><strong>Contoh pengaturan, belum menerbitkan tagihan</strong><span>Terbit tanggal {String(draft['billing.issue_day'])}; jatuh tempo tanggal {String(draft['billing.due_day'])} setiap bulan.</span><span>Awalan tagihan: {String(draft['billing.invoice_prefix'])} · kuitansi: {String(draft['billing.receipt_prefix'])}</span><span>Siklus bulanan tetap · Rupiah bulat</span></div>}
                 {group === 'connection' && <p className="settings-preview">Mengubah pilihan bawaan tidak memindahkan koneksi aktif. Perpindahan mode diajukan dan diverifikasi terpisah.</p>}
                 {group === 'methods' && !canUpdate && <p className="settings-readonly">Metode pembayaran hanya dapat diubah oleh Owner.</p>}
-                {message && <p role="alert" className="field-error">{message}</p>}
+                {!canUpdate && group !== 'methods' && <p className="settings-readonly">Kelompok ini hanya dapat dibaca pada sesi atau peran Anda saat ini.</p>}{message && <p role="alert" className="field-error">{message}</p>}
                 <div className="settings-footer"><span className="field-description" role="status">{form.processing ? 'Menyimpan…' : form.isDirty ? 'Ada perubahan belum disimpan' : 'Tidak ada perubahan'}</span><button type="submit" className="primary-button" disabled={!mounted || !canUpdate || !form.isDirty || form.processing}><Save size={16} />Simpan pengaturan</button></div>
                 <noscript>Aktifkan JavaScript untuk mengubah pengaturan.</noscript>
             </form>
@@ -57,7 +57,7 @@ function Editor({ settings, group, onGroupChange, formRef }: { settings: Operato
 export default function Settings({ operator, settings }: Props) {
     const [group, setGroup] = useState('profile');
     const formRef = useRef<HTMLFormElement>(null);
-    return <ApplicationLayout title="Pengaturan Operator" commands={[{ id: 'operator-settings.save', label: 'Simpan pengaturan operator', group: 'Halaman ini', icon: 'settings', shortcut: 'ctrl+s', available: settings.canUpdate && (group !== 'methods' || settings.canUpdatePaymentMethods), run: () => formRef.current?.requestSubmit() }]}><Head title="Pengaturan Operator" />
+    return <ApplicationLayout title="Pengaturan Operator" commands={[{ id: 'operator-settings.save', label: 'Simpan pengaturan operator', group: 'Halaman ini', icon: 'settings', shortcut: 'ctrl+s', available: settings.canUpdate && (!settings.allowedGroups || settings.allowedGroups.includes(group)) && (group !== 'methods' || settings.canUpdatePaymentMethods), run: () => formRef.current?.requestSubmit() }]}><Head title="Pengaturan Operator" />
         <NusaPageHeader title="Pengaturan Operator" description={`${operator.name} · ${operator.code}`} eyebrow="NUSANET / OPERATOR" icon="settings" />
         <p className="settings-preview">Pengaturan Operator terpisah dari Pengaturan Global pusat. Jangan memasukkan kata sandi, token, atau kredensial koneksi ke formulir ini.</p>
         <Editor key={`${group}:${settings.version}`} settings={settings} group={group} onGroupChange={setGroup} formRef={formRef} />

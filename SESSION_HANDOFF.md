@@ -1,5 +1,18 @@
 # Catatan Serah Terima Sesi
 
+## Penyelesaian VS-008 — 17 Desember 2026
+
+[REPORT](tasks/plans/TASK-NN-008/REPORT.md) mencatat target nyata terikat tenant, alasan/durasi/banner, daftar penulisan profil/penagihan yang diizinkan, dua pelaku audit, expiry/stop/penghentian paksa, dan penolakan tindakan sensitif/lintas tenant. Pengguna meminta menyelesaikan pekerjaan yang terinterupsi; otorisasi sampai VS-008 dipertahankan. Seluruh tahap VS-005–008 selesai dan harus menjadi commit lokal per tahap; tidak ada push. Berhenti untuk pemeriksaan pengguna, jangan memulai VS-009.
+
+Bukti yang lulus dipakai ulang. Fixture fondasi diperbarui untuk operator wajib, jumlah modul 12 dan semua izin registri, tanpa membuang perlindungan. Temuan versi pengaturan bolak-balik dalam detik sama direproduksi dan diperbaiki dengan revision operator yang sudah tersedia; 18 tes pengaturan/dukungan akhir lulus. Kelompok dukungan/API/kesehatan 24/470 lulus; CLI/peran lainnya lulus dan satu harapan jumlah izin diperbaiki lalu tesnya lulus 1/45. Tidak mengklaim suite penuh.
+
+Browser final: Owner tulis terbatas menyimpan catatan penagihan; koneksi hanya baca; Super System menghentikan sesi Admin pusat; Kasir baca saja lalu berhenti manual; akun pusat dipulihkan dan konsol akhir bersih, 1440/320. Browser alat sempat macet akibat dialog aset lama; hanya proses dengan profil chrome-devtools-mcp dipulihkan, Chrome pengguna tidak disentuh. Bukti akhir memakai aset final dan sesi baru. Tidak ada transaksi DB tertahan.
+
+Runtime: delapan akun, dua operator aktif, enam keanggotaan aktif, dua peran platform, 40 izin. Super System satu peran dengan seluruh izin, pusat nol keanggotaan, sesi dukungan aktif nol. Hash kata sandi empat akun contoh cocok dengan kredensial privat dan semuanya terverifikasi. Akun pada storage/app/private/through-vs008/AKUN_OPERATOR.txt; jangan mencetak isinya. Folder dibatasi pengguna Windows saat ini dan SYSTEM. Akun pusat tetap privat VS-001.
+
+Skema tetap 19 pada VS-008. Sumber nusacore 1.520 hash bita asli/HEAD/Git utuh. Cadangan VS-006/007 belum diuji pemulihan. SSR port 13716, PID/log through-vs008; Mailpit 1025/8025. Proses lokal belum autostart setelah restart OS. Tidak ada pelanggan/tagihan/pembayaran/router, dependensi baru atau destruksi data.
+
+
 ## Penyelesaian VS-007
 
 [REPORT](tasks/plans/TASK-NN-007/REPORT.md) lulus: empat peran, pengelolaan anggota, Owner terakhir termasuk jalur global, isolasi/tampilan pribadi, audit dan UI. Tambahan rencana menyelesaikan presisi/versi dengan migrasi aditif 19 dan cadangan. Delapan akun, dua operator, enam keanggotaan aktif, 38 izin/dua peran platform; pusat bukan anggota. Browser aktivasi/login semua staf, penambahan akun terverifikasi serta suspend/pulih A tanpa memutus B. Lanjut VS-008 sesuai otorisasi; tanpa push. Kredensial privat through-vs008.

@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "checks": [
+    "Super Admin melihat dua operator dan empat target peran nyata pada operator utama",
+    "Owner baca saja: banner/pelaku/operator/alasan/durasi terlihat, tombol simpan dibatasi",
+    "Mode tulis terbatas Owner menyimpan billing.footer melalui UI; runtime mengonfirmasi data dan audit dua pelaku/sesi/operator",
+    "Koneksi bawaan pada sesi tulis terbatas tetap hanya baca; seluruh kontrol dan simpan dinonaktifkan",
+    "Super System menghentikan sesi Super Admin dari riwayat; permintaan berikutnya kembali ke akun pusat tanpa banner",
+    "Kasir baca saja tidak melihat pengaturan atau pemilih operator; berhenti memulihkan akun pusat",
+    "1440 dan 320 px tanpa overflow dokumen; konsol akhir bersih"
+  ],
+  "recovery": "Dialog muat ulang akibat perubahan aset saat pengujian menahan browser alat. Hanya proses Chrome profil chrome-devtools-mcp yang dipulihkan, Chrome pengguna tidak disentuh. Pengujian dilanjutkan pada aset final dan sesi baru.",
+  "secrets_recorded": false,
+  "screenshots": ["support-connection-320.png"]
+}

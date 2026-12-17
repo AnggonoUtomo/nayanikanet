@@ -1,15 +1,23 @@
 # Status — NusaNet Cloud
 
 - Cetak biru aktif: v1.2, acuan akhir MVP — paket kerja Codex yang diperluas.
-- Implementasi domain: berjalan (`IN_PROGRESS`); penyimpanan/pengaturan/konteks VS-004 selesai, Owner nyata sudah aktif melalui verifikasi email.
+- Implementasi domain: berjalan (`IN_PROGRESS`); VS-004–008 selesai, akun empat peran dan dukungan terikat operator dapat digunakan.
 - Fondasi NusaCore: kode aktual commit `5a0f6f2` sudah diterima pada lingkungan lokal NusaNet melalui TASK-NN-001 / VS-001. PostgreSQL, dua akun admin, email lokal, 283 pengujian PHP, build klien/SSR dan penerimaan browser lulus.
-- Bagian fitur yang selesai: 7/24.
-- Tugas aktif: kelanjutan berurutan VS-005–008 diotorisasi pengguna. VS-007 selesai; berikutnya dukungan terkontrol VS-008. Hasil menjadi commit lokal tanpa push.
+- Bagian fitur yang selesai: 8/24.
+- Tugas aktif: kelanjutan berurutan VS-005–008 diotorisasi pengguna. VS-008 selesai; berhenti untuk pemeriksaan pengguna. VS-009 belum diotorisasi. Hasil menjadi commit lokal tanpa push.
 - Rancangan tampilan baru: 29 ruang kerja pada mockup statis disetujui (`APPROVED`) melalui VS-003. Sebanyak 90 rancangan v1.0 tetap tidak berlaku.
 - Matriks pengujian laboratorium RouterOS 6/7: belum dijalankan (`NOT_RUN`).
 - Local Connector: belum dimulai (`NOT_STARTED`).
 - Secure Tunnel / Direct API-SSL: belum dimulai (`NOT_STARTED`).
 - Penulisan ke jaringan dan penggunaan kredensial produksi dilarang sebelum pemeriksaan terkait lulus.
+
+## Penyelesaian VS-005–008 — 17 Desember 2026
+
+- [REPORT VS-008](tasks/plans/TASK-NN-008/REPORT.md) mencatat pengujian terarah, browser nyata, batas bukti dan panduan pemeriksaan. Laporan tiap VS tetap terpisah; commit lokal per tahap, tanpa push.
+- Pendaftaran/aktivasi Owner, empat peran tetap, perlindungan Owner terakhir, isolasi dan dukungan terkontrol tersedia. Delapan akun, dua operator, enam keanggotaan aktif; satu Super System memegang 40 izin terdaftar dan nol keanggotaan pusat.
+- Akun privat: storage/app/private/through-vs008/AKUN_OPERATOR.txt. Browser membuktikan simpan, batas peran, audit dua pelaku, penghentian paksa/manual serta 1440/320. Seluruh sesi dukungan ditutup setelah pemeriksaan.
+- Skema 19; cadangan sebelum migrasi aditif, belum diuji pemulihan. Sumber NusaCore 1.520 hash/HEAD/Git tetap utuh. Tidak ada pelanggan/penagihan/jaringan atau penulisan router.
+- Berhenti di VS-008 untuk pemeriksaan pengguna. [Panduan pemeriksaan](tasks/plans/TASK-NN-008/REVIEW.md). VS-009 dan push menunggu instruksi berikutnya.
 
 ## Penyelesaian TASK-NN-004 / VS-004 — 16 Desember 2026
 

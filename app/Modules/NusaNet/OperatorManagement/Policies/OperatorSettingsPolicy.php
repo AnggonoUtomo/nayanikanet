@@ -5,6 +5,7 @@ namespace App\Modules\NusaNet\OperatorManagement\Policies;
 use App\Modules\NusaNet\OperatorManagement\Application\Queries\ResolveOperatorContext;
 use App\Modules\NusaNet\OperatorManagement\Domain\OperatorContext;
 use App\Modules\NusaNet\OperatorManagement\Domain\RequestOperatorContext;
+use App\Modules\System\Impersonation\Domain\ImpersonationContext;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
 use Illuminate\Auth\Access\AuthorizationException;
 
@@ -36,6 +37,6 @@ class OperatorSettingsPolicy
     {
         $context ??= app(RequestOperatorContext::class)->current;
 
-        return $context?->roleKey === 'owner' && $this->viewAny($actor, $context);
+        return ! app(ImpersonationContext::class)->session && $context?->roleKey === 'owner' && $this->viewAny($actor, $context);
     }
 }

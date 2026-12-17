@@ -10,9 +10,11 @@ class ImpersonationPolicy
 {
     public const PERMISSION = 'system.impersonation.start';
 
+    public const STOP_ANY = 'system.impersonation.stop_any';
+
     public function viewAny(User $actor): bool
     {
-        return $actor->is_active && ! $actor->trashed() && app(ModuleAvailability::class)->active('system.impersonation') && $actor->can(self::PERMISSION);
+        return $actor->is_active && ! $actor->trashed() && ! $actor->needsEmailVerification() && $actor->hasAnyRole(AccessRules::RESERVED) && app(ModuleAvailability::class)->active('system.impersonation') && $actor->can(self::PERMISSION);
     }
 
     public function eligible(User $actor, User $target): bool

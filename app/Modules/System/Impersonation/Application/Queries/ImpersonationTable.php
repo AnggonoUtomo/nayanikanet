@@ -9,6 +9,7 @@ use App\Core\Tables\TableRegistry;
 use App\Core\Tables\TableSettings;
 use App\Core\Tables\TableState;
 use App\Core\Tables\TableValidation;
+use App\Modules\System\Impersonation\Domain\ImpersonationScope;
 use App\Modules\System\Impersonation\Infrastructure\ImpersonationSession;
 use App\Modules\System\Impersonation\Policies\ImpersonationPolicy;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
@@ -22,7 +23,7 @@ class ImpersonationTable
     {
         Gate::forUser($actor)->authorize('viewAny', ImpersonationSession::class);
 
-        return User::with(['roles.permissions', 'permissions'])->where('is_active', true)->where('id', '!=', $actor->id)->orderBy('name')->limit(200)->get()->filter(fn ($u) => app(ImpersonationPolicy::class)->eligible($actor, $u))->take(100)->map(fn ($u) => ['id' => $u->id, 'name' => $u->name])->values()->all();
+        return app(ImpersonationScope::class)->targets($actor);
     }
 
     public function definition(User $actor): TableDefinition
@@ -30,7 +31,7 @@ class ImpersonationTable
         Gate::forUser($actor)->authorize('viewAny', ImpersonationSession::class);
 
         return new TableDefinition(TableRegistry::IMPERSONATIONS, [
-            ['key' => 'started_at', 'label' => 'Mulai (WIB)', 'sortable' => true, 'required' => true], ['key' => 'original_actor', 'label' => 'Operator', 'sortable' => false], ['key' => 'target', 'label' => 'Target', 'sortable' => false, 'required' => true], ['key' => 'reason', 'label' => 'Alasan', 'sortable' => false], ['key' => 'mode', 'label' => 'Mode', 'sortable' => false], ['key' => 'status', 'label' => 'Status', 'sortable' => false], ['key' => 'ended_at', 'label' => 'Selesai (WIB)', 'sortable' => false],
+            ['key' => 'started_at', 'label' => 'Mulai (WIB)', 'sortable' => true, 'required' => true], ['key' => 'original_actor', 'label' => 'Pelaku pusat', 'sortable' => false], ['key' => 'operator', 'label' => 'Operator tujuan', 'sortable' => false], ['key' => 'target', 'label' => 'Target', 'sortable' => false, 'required' => true], ['key' => 'reason', 'label' => 'Alasan', 'sortable' => false], ['key' => 'mode', 'label' => 'Mode', 'sortable' => false], ['key' => 'status', 'label' => 'Status', 'sortable' => false], ['key' => 'ended_at', 'label' => 'Selesai (WIB)', 'sortable' => false],
         ], [['key' => 'period', 'label' => 'Periode', 'options' => ['all' => '30 hari terakhir', '7' => '7 hari terakhir', '90' => '90 hari terakhir', '365' => '365 hari terakhir']], ['key' => 'status', 'label' => 'Status', 'options' => ['all' => 'Semua status', 'active' => 'Aktif', 'ended' => 'Selesai', 'expired' => 'Kedaluwarsa']]], 'started_at');
     }
 
@@ -38,7 +39,7 @@ class ImpersonationTable
     {
         Gate::forUser($actor)->authorize('viewAny', ImpersonationSession::class);
         $days = ['all' => 30, '7' => 7, '90' => 90, '365' => 365][$state['filters']['period'] ?? 'all'] ?? 30;
-        $q = ImpersonationSession::query()->leftJoin('users as original', 'original.id', '=', 'impersonation_sessions.original_actor_id')->leftJoin('users as target', 'target.id', '=', 'impersonation_sessions.target_user_id')->where('original_actor_id', $actor->id)->whereBetween('started_at', [now()->subDays($days)->utc()->toIso8601String(), now()->utc()->toIso8601String()])->select(['impersonation_sessions.*', 'original.name as original_name', 'target.name as target_name']);
+        $q = ImpersonationSession::query()->leftJoin('users as original', 'original.id', '=', 'impersonation_sessions.original_actor_id')->leftJoin('users as target', 'target.id', '=', 'impersonation_sessions.target_user_id')->when(! $actor->can(ImpersonationPolicy::STOP_ANY), fn ($q) => $q->where('original_actor_id', $actor->id))->whereBetween('started_at', [now()->subDays($days)->utc()->toIso8601String(), now()->utc()->toIso8601String()])->select(['impersonation_sessions.*', 'original.name as original_name', 'target.name as target_name']);
         $status = $state['filters']['status'] ?? 'all';
         if ($status === 'active') {
             $q->whereNull('ended_at')->where('expires_at', '>', now()->utc()->toIso8601String());
@@ -59,7 +60,7 @@ class ImpersonationTable
 
     public function data(ImpersonationSession $s): array
     {
-        return ['id' => $s->id, 'original_actor' => $s->original_name ?? 'Operator tidak tersedia', 'target' => $s->target_name ?? 'Target tidak tersedia', 'reason' => $s->reason, 'started_at' => $s->started_at->utc()->toIso8601String(), 'ended_at' => $s->ended_at?->utc()->toIso8601String(), 'mode' => ($s->client_context['mode'] ?? '') === 'controlled_write' ? 'Tulis terbatas' : 'Baca saja', 'status' => $s->ended_reason === 'expired' || (! $s->ended_at && $s->expires_at->isPast()) ? 'Kedaluwarsa' : ($s->ended_at ? 'Selesai' : 'Aktif')];
+        return ['id' => $s->id, 'original_actor' => $s->original_name ?? 'Operator tidak tersedia', 'operator' => app(ImpersonationScope::class)->details($s->client_context)['operator']['name'] ?? 'Tidak tersedia', 'role' => app(ImpersonationScope::class)->details($s->client_context)['role'] ?? 'Tidak tersedia', 'canStop' => ! $s->ended_at && $s->expires_at->isFuture(), 'target' => $s->target_name ?? 'Target tidak tersedia', 'reason' => $s->reason, 'started_at' => $s->started_at->utc()->toIso8601String(), 'ended_at' => $s->ended_at?->utc()->toIso8601String(), 'mode' => ($s->client_context['mode'] ?? '') === 'controlled_write' ? 'Tulis terbatas' : 'Baca saja', 'status' => $s->ended_reason === 'expired' || (! $s->ended_at && $s->expires_at->isPast()) ? 'Kedaluwarsa' : ($s->ended_at ? 'Selesai' : 'Aktif')];
     }
 
     public function summary(User $actor): array

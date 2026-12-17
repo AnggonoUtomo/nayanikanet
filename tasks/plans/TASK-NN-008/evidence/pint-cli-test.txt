@@ -1,0 +1,1 @@
+{"tool":"pint","result":"fixed","files":[{"path":"tests\\Feature\\TenantSupportTest.php","fixers":["class_attributes_separation","single_space_around_construct","method_argument_space","whitespace_after_comma_in_array","binary_operator_spaces"]}]}

@@ -78,3 +78,11 @@ Skema aplikasi/pengujian kini 17 migrasi, 12 modul dan 32 izin terdaftar. Akun/p
 ## Operator lokal
 
 Pendaftaran dan aktivasi Owner tersedia sejak VS-006. Akun contoh tersimpan hanya di `storage/app/private/through-vs008/accounts.json`. Gunakan tautan aktivasi dari Mailpit; data contoh tidak melewati verifikasi. Panduan ada pada `docs/user-guides/OPERATOR_ONBOARDING.md`.
+
+## Hasil sampai VS-008
+
+Buka `storage/app/private/through-vs008/AKUN_OPERATOR.txt` untuk akun Owner, Admin, Kasir, Admin Jaringan dan Owner pembanding yang sudah aktif/terverifikasi. File ini privat dan tidak ikut Git. Operator utama DEMO-NUSANET; Kasir juga memiliki keanggotaan operator pembanding untuk pemeriksaan isolasi.
+
+Akun pusat tetap memakai berkas VS-001. Buka Impersonasi, pilih operator lalu target nyata dan perannya. Baca saja menjadi bawaan. Panduan tersedia di `docs/user-guides/SUPPORT_ACCESS.md` dan `tasks/plans/TASK-NN-008/REVIEW.md`. Sumber NusaCore tidak diedit.
+
+PID SSR terbaru dicatat pada `storage/app/private/through-vs008/ssr.pid`; log ada di folder yang sama. Server memakai build klien/SSR final dan port 13716. Mailpit tetap lokal 1025/8025. Setelah restart OS, hidupkan kembali layanan lokal sesuai petunjuk; proses ini belum autostart.

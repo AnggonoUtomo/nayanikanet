@@ -201,4 +201,21 @@ class OperatorSettingsTest extends TestCase
         $this->assertNotEmpty($data['changes']);
         $this->assertStringNotContainsString('Alamat Privat Uji', json_encode($data));
     }
+
+    public function test_old_settings_version_is_rejected_after_values_return_to_original_in_same_second(): void
+    {
+        $this->freezeTime(function (): void {
+            $this->change('billing', ['billing.issue_day' => 2]);
+            $old = $this->snapshot()['version'];
+            $this->change('billing', ['billing.issue_day' => 3]);
+            $this->change('billing', ['billing.issue_day' => 2]);
+            $this->assertNotSame($old, $this->snapshot()['version']);
+            try {
+                app(UpdateOperatorSettings::class)->execute($this->actor, $this->context, ['group' => 'billing', 'version' => $old, 'values' => ['billing.due_day' => 15]]);
+                $this->fail('Formulir lama tidak boleh menimpa perubahan.');
+            } catch (ValidationException $e) {
+                $this->assertArrayHasKey('version', $e->errors());
+            }
+        });
+    }
 }

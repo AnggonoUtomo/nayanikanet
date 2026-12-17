@@ -4,6 +4,8 @@ namespace App\Modules\System\Impersonation\Providers;
 
 use App\Modules\System\Impersonation\Console\ExpireImpersonation;
 use App\Modules\System\Impersonation\Domain\ImpersonationContext;
+use App\Modules\System\Impersonation\Domain\ImpersonationScope;
+use App\Modules\System\Impersonation\Infrastructure\DenyImpersonationScope;
 use App\Modules\System\Impersonation\Infrastructure\ImpersonationSession;
 use App\Modules\System\Impersonation\Policies\ImpersonationPolicy;
 use Illuminate\Console\Scheduling\Schedule;
@@ -16,19 +18,20 @@ class ImpersonationServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
+        $this->app->bindIf(ImpersonationScope::class, DenyImpersonationScope::class);
         $this->app->scoped(ImpersonationContext::class);
     }
 
     public function boot(): void
     {
         Gate::policy(ImpersonationSession::class, ImpersonationPolicy::class);
-        Gate::before(function ($user, string $ability) {
+        Gate::before(function ($user, string $ability, array $arguments) {
             $context = app(ImpersonationContext::class);
             if (! $context->session || $user->id !== $context->target?->id) {
                 return null;
             }
             if (in_array($ability, ['create', 'update', 'delete', 'restore', 'export', 'bulkUpdate', 'updateProfile', 'updateMedia', 'updateFeatures', 'access.assignRoles'], true)) {
-                return false;
+                return $context->allowsWrite($ability, $arguments) ? null : false;
             }
             if (in_array($ability, ['markRead', 'bulkRead'], true) && (! request()->routeIs('notifications.bulk-read') || ! $context->writableNotifications())) {
                 return false;

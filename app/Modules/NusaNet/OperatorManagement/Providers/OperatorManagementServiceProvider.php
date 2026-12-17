@@ -5,6 +5,7 @@ namespace App\Modules\NusaNet\OperatorManagement\Providers;
 use App\Modules\NusaNet\OperatorManagement\Application\Actions\ActivateOperatorMemberships;
 use App\Modules\NusaNet\OperatorManagement\Application\Actions\ProtectOperatorOwners;
 use App\Modules\NusaNet\OperatorManagement\Application\Queries\ResolveOperatorContext;
+use App\Modules\NusaNet\OperatorManagement\Application\Queries\TenantSupportScope;
 use App\Modules\NusaNet\OperatorManagement\Domain\Contracts\OperatorAccess;
 use App\Modules\NusaNet\OperatorManagement\Domain\RequestOperatorContext;
 use App\Modules\NusaNet\OperatorManagement\Infrastructure\MembershipOperatorAccess;
@@ -14,6 +15,7 @@ use App\Modules\NusaNet\OperatorManagement\Infrastructure\Persistence\Models\Ope
 use App\Modules\NusaNet\OperatorManagement\Policies\OperatorMembershipPolicy;
 use App\Modules\NusaNet\OperatorManagement\Policies\OperatorPolicy;
 use App\Modules\NusaNet\OperatorManagement\Policies\OperatorSettingsPolicy;
+use App\Modules\System\Impersonation\Domain\ImpersonationScope;
 use App\Modules\System\UserManagement\Domain\BeforeUserAccessChange;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
 use Illuminate\Auth\Access\AuthorizationException;
@@ -26,6 +28,7 @@ class OperatorManagementServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
+        $this->app->bind(ImpersonationScope::class, TenantSupportScope::class);
         $this->app->bind(OperatorAccess::class, MembershipOperatorAccess::class);
         $this->app->scoped(RequestOperatorContext::class);
     }

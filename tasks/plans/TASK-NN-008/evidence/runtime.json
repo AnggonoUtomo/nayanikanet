@@ -1,0 +1,16 @@
+{
+    "status": "PASS",
+    "schema": 19,
+    "users": 8,
+    "active_operators": 2,
+    "active_memberships": 6,
+    "platform_roles": 2,
+    "registered_permissions": 40,
+    "super_system_roles": 1,
+    "super_system_permissions": 40,
+    "platform_memberships": 0,
+    "active_support_sessions": 0,
+    "four_accounts_active_verified_and_credentials_match": true,
+    "browser_saved_setting_and_two_actor_audit": true,
+    "browser_session_force_stopped_with_stopper_audit": true
+}

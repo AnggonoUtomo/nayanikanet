@@ -25,7 +25,7 @@ class OperatorSettingsValues
         }
         $values['profile.name'] = $operator->name;
         $values['profile.timezone'] = $operator->timezone;
-        $version = hash('sha256', json_encode([$operator->id, $operator->updated_at, $values, $rows->map->only(['id', 'key', 'type', 'updated_at'])->all()], JSON_THROW_ON_ERROR));
+        $version = hash('sha256', json_encode([$operator->id, (int) $operator->revision, $operator->updated_at, $values, $rows->map->only(['id', 'key', 'type', 'updated_at'])->all()], JSON_THROW_ON_ERROR));
 
         return ['values' => $values, 'version' => $version];
     }

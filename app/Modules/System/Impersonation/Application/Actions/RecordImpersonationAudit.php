@@ -14,6 +14,6 @@ class RecordImpersonationAudit
             'impersonation_session_id' => $session->id, 'source' => 'web', 'module' => 'Impersonation', 'event' => $event,
             'subject_type' => 'impersonation_session', 'subject_id' => $session->id, 'old_values' => null,
             'new_values' => json_encode(['mode' => $session->client_context['mode'], 'expires_at' => $session->expires_at->utc()->toIso8601String(), 'ended_reason' => $session->ended_reason]),
-            'context' => json_encode(['critical' => true]), 'created_at' => now()->utc()->toIso8601String()]);
+            'context' => json_encode(['critical' => true, 'operator_id' => $session->client_context['operator_id'] ?? null, 'membership_id' => $session->client_context['membership_id'] ?? null, 'role_key' => $session->client_context['role_key'] ?? null]), 'created_at' => now()->utc()->toIso8601String()]);
     }
 }

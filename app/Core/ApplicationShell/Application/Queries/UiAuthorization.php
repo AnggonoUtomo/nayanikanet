@@ -27,7 +27,7 @@ class UiAuthorization
 
         $context = app(ImpersonationContext::class);
 
-        return collect($permissions)->unique()->filter(fn (string $permission) => (! $context->session || ($permission !== 'system.tokens.view' && (str_ends_with($permission, '.view') || str_ends_with($permission, '.view_sensitive') || ($permission === 'system.notifications.bulk_read' && $context->writableNotifications())))) && Gate::forUser($actor)->allows($permission)
+        return collect($permissions)->unique()->filter(fn (string $permission) => (! $context->session || ($permission !== 'system.tokens.view' && (str_ends_with($permission, '.view') || str_ends_with($permission, '.view_sensitive') || ($permission === 'tenant.settings.update' && $context->allowsWrite('tenant.settings.update')) || ($permission === 'system.notifications.bulk_read' && $context->writableNotifications())))) && Gate::forUser($actor)->allows($permission)
                 && match ($permission) {
                     'system.modules.view' => Gate::forUser($actor)->allows('viewAny', ModuleCatalog::class),
                     'system.health.view' => Gate::forUser($actor)->allows('viewAny', SystemDiagnostics::class),

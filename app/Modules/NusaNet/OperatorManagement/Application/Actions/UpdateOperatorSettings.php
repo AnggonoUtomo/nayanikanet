@@ -7,7 +7,10 @@ use App\Modules\NusaNet\OperatorManagement\Domain\OperatorContext;
 use App\Modules\NusaNet\OperatorManagement\Domain\OperatorSettingsRegistry;
 use App\Modules\NusaNet\OperatorManagement\Infrastructure\Persistence\Models\Operator;
 use App\Modules\NusaNet\OperatorManagement\Infrastructure\Persistence\Models\OperatorSetting;
+use App\Modules\System\Impersonation\Domain\ImpersonationContext;
+use App\Modules\System\Impersonation\Infrastructure\ImpersonationSession;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\ValidationException;
@@ -22,6 +25,14 @@ class UpdateOperatorSettings
             throw ValidationException::withMessages(['group' => 'Atribut permintaan tidak dikenal.']);
         }
         DB::transaction(function () use ($actor, $context, $input): void {
+            $support = app(ImpersonationContext::class);
+            if ($support->session) {
+                // Akhir sesi dan penulisan berserial pada baris sesi yang sama.
+                ImpersonationSession::whereKey($support->session->id)->lockForUpdate()->firstOrFail();
+                if (! in_array($input['group'], ['profile', 'billing'], true)) {
+                    throw new AuthorizationException('Kelompok ini tidak dapat ditulis selama dukungan.');
+                }
+            }
             $lockedActor = User::whereKey($actor->id)->lockForUpdate()->firstOrFail();
             $operator = Operator::whereKey($context->operatorId)->lockForUpdate()->firstOrFail();
             Gate::forUser($lockedActor)->authorize('update', [OperatorSetting::class, $context]);
@@ -48,7 +59,7 @@ class UpdateOperatorSettings
                 $changes[$key] = $value;
             }
             if ($changes) {
-                $operator->save();
+                $operator->forceFill(['revision' => (int) $operator->revision + 1])->save();
                 app(RecordOperatorSettingsAudit::class)->execute($lockedActor, $context, array_intersect_key($snapshot['values'], $changes), $changes);
             }
         });
