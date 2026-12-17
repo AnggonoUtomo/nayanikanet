@@ -1,8 +1,24 @@
 # Catatan Serah Terima Sesi
 
-## Keadaan terkini dan otorisasi kelanjutan — 17 Desember 2026
+## Keadaan terkini dan otorisasi kelanjutan — 18 Desember 2026
 
-Hasil sampai VS-011 sudah di-push pada 8539115. VS-012 selesai pada commit lokal ac87010; pengguna kemudian menginstruksikan "ok, lanjutkan" untuk VS-013 yang disebut pada NEXT_TASK. PLAN/hash dan APPROVAL tersedia; check-plan lulus sebelum implementasi. VS-013 kini selesai dan disimpan sebagai commit lokal setelah pemeriksaan penutupan. Tidak ada otorisasi push hasil baru atau membuka VS-014 otomatis. PLAN beku/riwayat tidak diubah.
+Pengguna menginstruksikan "commit/push dulu bo. kemudian lanjut ke task berikutnya." Push VS-012/013 selesai pada 6ca6e23, HEAD/remote main terverifikasi sama sebelum implementasi VS-014. PLAN satu tahap dan APPROVAL/hash tersedia; check-plan lulus sebelum implementasi. VS-014 kini selesai dan dibuat sebagai commit lokal setelah pemeriksaan. Tidak ada otorisasi push hasil baru atau membuka VS-015 otomatis. PLAN lama tetap beku.
+
+## Penyelesaian VS-014 — 18 Desember 2026
+
+[REPORT](tasks/plans/TASK-NN-014/REPORT.md) dan [panduan](docs/user-guides/BILLING_REPORTS.md) mencatat laporan Billing berpaginasi/penyaring/kolom/tampilan pribadi, ringkasan seluruh hasil, umur dan CSV langsung maksimal 10.000. Token terenkripsi terikat pelaku/operator/penyaring/isi/sepuluh menit; pembacaan laporan/ekspor REPEATABLE READ, audit wajib, unduhan privat/no-store/nosniff dan pelindung rumus. DRAFT/VOID/VOIDED tidak dihitung. Tanggal acuan hanya umur; saldo saat dimuat bukan saldo historis.
+
+Dasbor membaca data CustomerService/Billing, ringkasan dan tren enam periode tagihan dengan semua tanggal pembayaran. Lima layanan terbaru mendapat indikator seluruh kewajiban lintas periode, bukan hanya periode dasbor. Tidak ada tagihan berbeda dari tanpa sisa; ketidaksesuaian saldo menjadi CHECK. Status bisnis terpisah dan router UNKNOWN. Jaringan tanpa nominal di props/UI serta gambar panduan khusus; dukungan membaca tanpa ekspor. Tidak ada perubahan uang/status, operasi router atau dependensi baru.
+
+Integrasi 59 tes/935 pemeriksaan, pemeriksaan akhir ekspor/akses 2/18, komponen 12 tes, TypeScript/build klien/SSR/Pint lulus. Hasil awal gagal pada kelas/registrasi Policy/rute sebelum diperbaiki. Ekspektasi CSV HTML diubah ke teks mentah; enum REVOKED pada data uji diperbaiki menjadi SUSPENDED. Paginasi memakai salinan query agar ringkasan tetap seluruh hasil; tiga belas baris dibuktikan pada halaman 10 dan 3 serta ekspor 13. Batas ekspor diuji pada cabang 10.001, bukan uji beban 10.000 baris nyata. Bukti yang masih sah tidak diulang.
+
+Browser Owner/Kasir mengunduh CSV 197 bita, penyaring lewat tempo kosong lalu kembali berisi lewat kontrol UI. Admin melihat dasbor Februari/tren; jaringan tanpa angka/menu laporan. Data setelah lebih lima menit menjadi usang, lalu tombol muat ulang HTTP 200 memperbarui waktu. Tab lama saat pergantian build sempat 409; muat ulang penuh memuat build terbaru. Chrome memperingatkan unduhan blob HTTP lokal; CSV berhasil. Konsol akhir empat akun bersih; bidang 46 piksel, 1440/320 tanpa pelebaran, gambar panduan sesuai peran termuat. Perbaikan encoding pemisah teks dan kisi/warna tren diverifikasi pada build penerimaan akhir.
+
+Tanpa migrasi; sinkronisasi tiga izin dan contoh dua kali mempertahankan hash data dasar. Skema 24/modul 14/izin 69, delapan akun/dua peran global, Super System satu peran/69 izin, empat pemeriksaan kompatibilitas aktual lulus. Empat invoice/empat pembayaran/lima langganan/enam pelanggan/lima lokasi/lima paket tetap. Sisa utama 50 ribu/pembanding 125 ribu, tiga audit ekspor browser, sesi dukungan aktif nol dan tabel router tidak ada. Cadangan VS-013 tetap privat/belum diuji pemulihan. Sumber nusacore Git bersih.
+
+Berikutnya VS-015 siklus hidup profil koneksi setelah instruksi baru; jangan membuka mode aktif tanpa verifikasi atau mulai menulis router. Akun/cadangan/PID/log/alat tetap privat through-vs008. SSR memakai build penerimaan, belum otomatis mulai setelah Windows menyala. Jangan menjalankan ulang apply-013.php karena prasyarat skema telah berubah; apply-014.php hanya sinkronisasi izin/contoh. Hasil baru commit lokal, tanpa push.
+
+Bagian berikut merupakan riwayat tahap sebelumnya.
 
 ## Penyelesaian VS-013 — 17 Desember 2026
 

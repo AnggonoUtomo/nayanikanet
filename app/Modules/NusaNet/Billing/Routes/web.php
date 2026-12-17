@@ -1,6 +1,7 @@
 <?php
 
 use App\Core\Modules\EnsureModuleActive;
+use App\Modules\NusaNet\Billing\Http\Web\BillingReportController;
 use App\Modules\NusaNet\Billing\Http\Web\InvoiceController;
 use App\Modules\NusaNet\Billing\Http\Web\PaymentController;
 use App\Modules\NusaNet\OperatorManagement\Http\Middleware\RequireOperatorContext;
@@ -15,6 +16,8 @@ Route::middleware(['web', 'auth', 'throttle:application-shell', RequireOperatorC
 });
 
 Route::middleware(['web', 'auth', 'throttle:application-shell', RequireOperatorContext::class, EnsureModuleActive::class])->group(function () {
+    Route::get('/tenant/billing-report', [BillingReportController::class, 'index'])->name('tenant.billing-report.index');
+    Route::post('/tenant/billing-report/export', [BillingReportController::class, 'export'])->name('tenant.billing-report.export');
     $controller = PaymentController::class;
     Route::get('/tenant/payments', [$controller, 'index'])->name('tenant.payments.index');
     Route::get('/tenant/payments/{payment}', [$controller, 'show'])->whereUlid('payment')->name('tenant.payments.show');

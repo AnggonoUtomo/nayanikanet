@@ -1,0 +1,144 @@
+{
+  "status": "PASS",
+  "date": "2026-12-18",
+  "owner_export": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Script ran on page and returned:\n```json\n{\"text\":\"\\\"Nomor tagihan\\\",Pelanggan,Periode,\\\"Jatuh tempo\\\",Total,Terkonfirmasi,Sisa,\\\"Lewat tempo (hari)\\\",Status\\r\\nINV/202702/000001,\\\"Pelanggan Contoh Satu\\\",2027-02,2027-02-10,150000,100000,50000,0,PARTIAL\\r\\n\",\"bytes\":197,\"type\":\"text/csv; charset=utf-8\"}\n```"
+      }
+    ]
+  },
+  "cashier_export": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Script ran on page and returned:\n```json\n{\"text\":\"\\\"Nomor tagihan\\\",Pelanggan,Periode,\\\"Jatuh tempo\\\",Total,Terkonfirmasi,Sisa,\\\"Lewat tempo (hari)\\\",Status\\r\\nINV/202702/000001,\\\"Pelanggan Contoh Satu\\\",2027-02,2027-02-10,150000,100000,50000,0,PARTIAL\\r\\n\",\"bytes\":197}\n```"
+      }
+    ]
+  },
+  "network_dashboard": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Script ran on page and returned:\n```json\n{\"width\":320,\"scrollWidth\":320,\"hasMoney\":false,\"hasReportLink\":false,\"hasEligibility\":true,\"text\":\"Langsung ke isi\\nBeranda Operator\\nAC\\n\\nNUSANET / OPERATOR\\n\\nOperator Contoh NusaNet\\n\\nDEMO-NUSANET Ãƒâ€šÃ‚Â· Admin Jaringan\\n\\nPilih operator\\nPintasan\\nCtrl K Palet perintah\\nG → D Beranda\\n? Panduan halaman ini\\nData saat halaman dimuat\\n\\nDiamati: 2026-12-17 17:03:46+00:00. Muat ulang untuk keputusan terbaru.\\n\\nMuat ulang\\nPelanggan aktif\\n3\\n\\nProfil pelanggan pada operator ini\\n\\nLangganan aktif\\n1\\n\\nStatus bisnis, bukan keadaan router\\n\\nKeadaan jaringan\\n\\nBelum tersedia\\n\\nBelum ada pengamatan router terverifikasi\\n\\nKelayakan penagihan layanan\\n\\nLima layanan terbaru. Seluruh tagihan terbit setiap layanan diperiksa lintas periode; penyaring dasbor tidak membatasi pemeriksaan ini.\\n\\nPelanggan Contoh Satu\\n\\nLAY-01ma2a13wd1n9htqpr9k2hh24y\\n\\nStatus bisnis: Diakhiri\\n\\nBelum ada tagihan terbit\\n\\nSeluruh tagihan terbit layanan diperiksa lintas periode. Keadaan router belum diketahui. Tinjau status layanan dan target terkelola sebelum pemulihan manual; pembayaran tidak menjalankan pemulihan.\\n\\nPelanggan Contoh Satu\\n\\nLAY-01ma29s306xpkpdsjy1cseym10\\n\\nStatus bisnis: Tertunda\\n\\nBelum ada tagihan terbit\\n\\nSeluruh tagihan terbit layanan diperiksa lintas periode. Keadaan router belum diketahui. Tinjau status layanan dan target terkelola sebelum pemulihan manual; pembayaran tidak menjalankan pemulihan.\\n\\nPelanggan Contoh Satu\\n\\nLAY-01ma29s2ybry1q9rqngqpb4wr5\\n\\nStatus bisnis: Aktif\\n\\nMasih memiliki sisa tagihan\\n\\nSeluruh tagihan terbit layanan diperiksa lintas periode. Keadaan router belum diketahui. Tinjau status layanan dan target terkelola sebelum pemulihan manual; pembayaran tidak menjalankan pemulihan.\\n\\nRuang operator siap digunakan\\n\\nAnda masuk sebagai Admin Jaringan. Akses dibatasi pada Operator Contoh NusaNet.\\n\\nGunakan menu yang tersedia sesuai peran dan izin Anda.\\n\\nNusaNet Cloud\\nRuang kerja pengelolaan internet RT/RW.\\n?\",\"financialProps\":false}\n```"
+        }
+      ]
+    }
+  },
+  "cashier_empty_filter": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Script ran on page and returned:\n```json\n{\"empty\":false,\"text\":\"lewat tempo\\n0\\n\\nDihitung pada 2026-12-18\\n\\nUmur tunggakan\\nBelum lewat tempo\\nRp 0\\n1-7 hari\\nRp 0\\n8-30 hari\\nRp 0\\nLebih dari 30 hari\\nRp 0\\n\\nRingkasan mengikuti seluruh hasil penyaring, termasuk halaman lainnya. Pembayaran batal tetap menjadi riwayat dan tidak dihitung.\\n\\nRincian laporan penagihan\\n\\nCari, saring dan atur data sesuai kebutuhan.\\n\\nKolom\\nTampilan tersimpan\\nSemua tagihan terbit\\nSimpan tampilan\\nPribadi · hanya akun Anda\\nCari data tabel\\nCari nomor tagihan atau pelanggan · minimal 3 karakter\\nPeriode tagihan\\nSemua periode\\n2027-02\\n2027-01\\n2026-12\\nKeadaan\\nSemua tagihan terbit\\nMasih bersisa\\nLewat jatuh tempo\\nLunas\\nAtur ulang\\nRincian laporan penagihan. Pilih judul kolom untuk mengurutkan.\\nNomor tagihan\\n\\tPelanggan\\n\\tPeriode\\n\\tJatuh tempo\\n\\tTotal\\n\\tTerkonfirmasi\\n\\tSisa\\n\\tLewat tempo (hari)\\n\\tStatus\\nTidak ada hasil yang sesuai\\n\\nCoba ubah pencarian atau penyaring. Data yang tersedia akan muncul di sini.\\n\\n0–0 dari 0 baris\\nPer halaman\\n10\\n25\\n50\\n100\\n1\\nNusaNet Cloud\\nRuang kerja pengelolaan internet RT/RW.\\n?\",\"selects\":[{\"label\":\"Tampilan tersimpan\",\"name\":\"view\",\"value\":\"\"},{\"label\":\"Saring periode tagihan\",\"name\":\"filters[period]\",\"value\":\"all\"},{\"label\":\"Saring keadaan\",\"name\":\"filters[balance]\",\"value\":\"overdue\"},{\"label\":\"Baris per halaman\",\"name\":\"per_page\",\"value\":\"10\"}],\"width\":320,\"scrollWidth\":320}\n```"
+        }
+      ]
+    }
+  },
+  "admin_dashboard": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Script ran on page and returned:\n```json\n{\"finance\":true,\"hasReport\":true,\"hasTrend\":true,\"hasEligibility\":true}\n```"
+        }
+      ]
+    }
+  },
+  "stale": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Script ran on page and returned:\n```json\n{\"stale\":true,\"observed\":\"2026-12-17T17:04:16+00:00\",\"now\":\"2026-12-17T17:10:02.493Z\"}\n```"
+      }
+    ]
+  },
+  "refreshed": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Script ran on page and returned:\n```json\n{\"fresh\":true,\"observed\":\"2026-12-17T17:11:20+00:00\",\"inputHeight\":46}\n```"
+      }
+    ]
+  },
+  "cashier_320": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Script ran on page and returned:\n```json\n{\"row\":true,\"width\":320,\"scrollWidth\":320,\"inputHeight\":46}\n```"
+      }
+    ]
+  },
+  "report_guide": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Script ran on page and returned:\n```json\n{\"images\":[{\"src\":\"/guides/laporan-penagihan.png\",\"loaded\":true}],\"hasExportStep\":true}\n```"
+      }
+    ]
+  },
+  "network_guide": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Script ran on page and returned:\n```json\n{\"image\":\"/guides/dasbor-jaringan.png\",\"loaded\":true,\"noFinanceSteps\":true}\n```"
+      }
+    ]
+  },
+  "final_consoles": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Emulating viewport: {\"isMobile\":false,\"hasTouch\":false,\"isLandscape\":false,\"width\":1440,\"height\":1000}\n## Console messages\n<no console messages found>"
+          }
+        ]
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Emulating viewport: {\"isMobile\":false,\"hasTouch\":false,\"isLandscape\":false,\"width\":1440,\"height\":1000}\n## Console messages\n<no console messages found>"
+          }
+        ]
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Emulating viewport: {\"deviceScaleFactor\":1,\"isMobile\":true,\"hasTouch\":true,\"isLandscape\":false,\"width\":320,\"height\":850}\n## Console messages\n<no console messages found>"
+          }
+        ]
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Emulating viewport: {\"isMobile\":false,\"hasTouch\":false,\"isLandscape\":false,\"width\":1440,\"height\":1000}\n## Console messages\n<no console messages found>"
+          }
+        ]
+      }
+    }
+  ],
+  "notes": [
+    "Tab lama setelah pergantian build menerima 409; muat ulang penuh memakai build baru lalu tombol Muat ulang memberi HTTP 200 dan waktu baru.",
+    "Chrome memberi peringatan unduhan blob melalui HTTP lokal; CSV 197 bita tetap berhasil untuk Owner dan Kasir. Konsol setelah muat ulang akhir bersih.",
+    "Pemeriksaan isi CSV dibatasi data contoh; tidak ada bukti transfer, jalur privat, token atau kredensial dicatat."
+  ]
+}

@@ -492,3 +492,20 @@ button.user-table-identity { padding: 0; border: 0; background: transparent; fon
 }
 
 .subscription-number { overflow-wrap:anywhere; white-space:normal; }
+/* Ringkasan penagihan dan kelayakan layanan. */
+.report-freshness,.report-date-form { display:flex; flex-wrap:wrap; align-items:center; gap:1rem; margin-bottom:1.25rem; }
+.report-freshness > div { flex:1; min-width:0; overflow-wrap:anywhere; }
+.report-date-form label { display:grid; gap:.5rem; min-width:0; }
+.report-date-form .field { min-width:0; margin:0; }
+.report-date-form p { flex-basis:100%; margin:0; }
+.report-date-form input { max-width:100%; min-height:44px; }
+.report-trend { display:grid; gap:1rem; }
+.report-trend > div { display:grid; grid-template-columns:5rem minmax(0,1fr) auto; gap:1rem; align-items:center; }
+.report-trend meter { width:100%; accent-color:var(--primary); }
+.report-trend meter::-webkit-meter-optimum-value { background:var(--app-accent); }
+.report-trend meter::-moz-meter-bar { background:var(--app-accent); }
+.report-dashboard-stats { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.report-service-list { list-style:none; padding:0; display:grid; gap:1rem; }
+.report-service-list li { border-top:1px solid var(--app-border); padding-top:1rem; overflow-wrap:anywhere; }
+@media(max-width:900px) { .report-dashboard-stats { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:600px) { .report-dashboard-stats { grid-template-columns:minmax(0,1fr); } .report-trend > div { grid-template-columns:5rem minmax(0,1fr); gap:.5rem; } .report-trend strong { grid-column:2; } .report-date-form { align-items:stretch; } .report-date-form label,.report-date-form .field { width:100%; } }

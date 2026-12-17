@@ -2,11 +2,13 @@
 
 namespace App\Modules\NusaNet\OperatorManagement\Http\Web;
 
+use App\Modules\NusaNet\Billing\Application\Queries\BillingDashboard;
 use App\Modules\NusaNet\OperatorManagement\Application\Queries\ResolveOperatorContext;
 use App\Modules\NusaNet\OperatorManagement\Domain\RequestOperatorContext;
 use App\Modules\NusaNet\OperatorManagement\Infrastructure\Persistence\Models\Operator;
 use App\Modules\NusaNet\OperatorManagement\Infrastructure\Persistence\Models\OperatorMembership;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Inertia\Inertia;
 
 class TenantWorkspaceController
@@ -39,6 +41,6 @@ class TenantWorkspaceController
     {
         $context = app(RequestOperatorContext::class)->current;
 
-        return Inertia::render('NusaNet/OperatorManagement/Dashboard', ['operator' => Operator::findOrFail($context->operatorId)->only('id', 'name', 'code', 'status', 'timezone'), 'role' => OperatorMembership::ROLES[$context->roleKey], 'canSettings' => in_array($context->roleKey, ['owner', 'admin'], true)]);
+        return Inertia::render('NusaNet/OperatorManagement/Dashboard', ['operator' => Operator::findOrFail($context->operatorId)->only('id', 'name', 'code', 'status', 'timezone'), 'role' => OperatorMembership::ROLES[$context->roleKey], 'overview' => Gate::allows('tenant.billing.eligibility') ? app(BillingDashboard::class)->read($request->user(), $context, $request->all()) : null, 'canSettings' => in_array($context->roleKey, ['owner', 'admin'], true)]);
     }
 }

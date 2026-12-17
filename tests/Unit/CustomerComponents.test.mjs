@@ -21,7 +21,7 @@ async function load(path, replacements = {}) {
     for (const [from, to] of Object.entries(replacements)) source = source.replaceAll(from, to);
     return file((await transformWithOxc(source, path, { jsx: { runtime: 'automatic' } })).code);
 }
-const inertia = await file(`import {createElement} from 'react'; export const usePage=()=>globalThis.__customerPage; export const useForm=data=>({data,errors:{},processing:false}); export const Head=()=>null; export const Link=({children,href})=>createElement('a',{href},children);`);
+const inertia = await file(`import {createElement} from 'react'; export const router={}; export const usePage=()=>globalThis.__customerPage; export const useForm=data=>({data,errors:{},processing:false}); export const Head=()=>null; export const Link=({children,href})=>createElement('a',{href},children);`);
 const route = await file(`export const useRoute=()=>name=>'/'+name;`);
 const layout = await file(`export default ({children})=>children;`);
 const header = await file(`export default ({title,actions})=>[title,actions];`);
@@ -55,7 +55,8 @@ const render = Component => renderToStaticMarkup(createElement(Component, props)
 
 
 const invoiceTypes = await load('resources/js/Pages/NusaNet/Invoices/InvoiceTypes.ts');
-const invoiceCommon = { ...common, './InvoiceTypes': invoiceTypes, './GenerateDialog': hidden, '../Payments/PaymentEditor': hidden, './InvoiceActionDialog': hidden, '../../../Components/NusaDataTable': hidden };
+const eligibilityNotice = await load('resources/js/Pages/NusaNet/Reports/EligibilityNotice.tsx', { '../../../Components/NusaStatusBadge': badge });
+const invoiceCommon = { '../Reports/EligibilityNotice': eligibilityNotice, ...common, './InvoiceTypes': invoiceTypes, './GenerateDialog': hidden, '../Payments/PaymentEditor': hidden, './InvoiceActionDialog': hidden, '../../../Components/NusaDataTable': hidden };
 const { default: InvoiceIndex } = await import(await load('resources/js/Pages/NusaNet/Invoices/Index.tsx', invoiceCommon));
 const { default: InvoiceShow } = await import(await load('resources/js/Pages/NusaNet/Invoices/Show.tsx', invoiceCommon));
 const invoice = { id: 'invoice', number: 'INV/202612/000001', status: 'DRAFT', period: '2026-12', due_at: '2026-12-10', issue_at: '2026-12-01', grace_until: '2026-12-10', timezone: 'Asia/Jakarta', total: 150000, outstanding: 150000, snapshot: { operator_name: 'Operator contoh', customer_name: '<script>Pelanggan</script>', customer_number: 'PLG-001' } };
@@ -69,6 +70,13 @@ const { default: PaymentIndex } = await import(await load('resources/js/Pages/Nu
 const { default: PaymentShow } = await import(await load('resources/js/Pages/NusaNet/Payments/Show.tsx', paymentCommon));
 const { default: Receipt } = await import(await load('resources/js/Pages/NusaNet/Payments/Receipt.tsx', paymentCommon));
 const { default: RealPaymentEditor } = await import(await load('resources/js/Pages/NusaNet/Payments/PaymentEditor.tsx', { ...catalogCommon, './PaymentTypes': paymentTypes, '../Invoices/InvoiceTypes': invoiceTypes, '../../../Components/NusaFormSheet': invoiceSheet }));
+
+const statCard = await load('resources/js/Components/NusaStatCard.tsx');
+const snapshotNotice = await load('resources/js/Pages/NusaNet/Reports/SnapshotNotice.tsx', {'@inertiajs/react':inertia});
+const reportField = await load('resources/js/Components/NusaFormField.tsx');
+const reportCommon = {...common, '../../../Components/NusaFormField':reportField, '../../../Components/NusaStatCard': statCard, '../Invoices/InvoiceTypes':invoiceTypes, './SnapshotNotice':snapshotNotice, '../../../Components/NusaDataTable':hidden};
+const {default:ReportIndex} = await import(await load('resources/js/Pages/NusaNet/Reports/Index.tsx', reportCommon));
+const {default:TenantDashboard} = await import(await load('resources/js/Pages/NusaNet/OperatorManagement/Dashboard.tsx', {...reportCommon, '../Reports/SnapshotNotice':snapshotNotice, '../Reports/EligibilityNotice':eligibilityNotice, '../Subscriptions/SubscriptionTypes':subscriptionTypes}));
 
 test('daftar dan rincian baca saja tidak merender tombol perubahan atau impor', () => {
     actor(['tenant.customers.view']);
@@ -202,4 +210,23 @@ test('popup pembayaran memakai UUID server dan dapat diisi pada HTTP', () => {
     const original = globalThis.crypto.randomUUID;
     try { globalThis.crypto.randomUUID = undefined; renderToStaticMarkup(createElement(RealPaymentEditor, { invoice, options: { idempotency_key: 'server-key', today: '2026-12-17', methods: ['cash'] }, onClose() {} })); assert.notEqual(globalThis.__invoiceSheetProps.disabled, true); assert.equal(globalThis.__invoiceSheetProps.submitDisabled, true); }
     finally { globalThis.crypto.randomUUID = original; delete globalThis.__invoiceSheetProps; }
+});
+
+test('laporan menyembunyikan ekspor dan panduan mengikuti izin', () => {
+    const table = { summary: { total:150000, paid:100000, outstanding:50000, count:1, overdue:1, inconsistent:0, aging:[] }, as_of:'2026-12-17', observed_at:'2026-12-17T10:00:00+07:00', stale_at:'2026-12-17T10:05:00+07:00' };
+    actor(['tenant.reports.billing']);
+    assert.doesNotMatch(renderToStaticMarkup(createElement(ReportIndex, { table, exportToken:'contoh' })), /Ekspor CSV/);
+    actor(['tenant.reports.billing','tenant.reports.export']);
+    assert.match(renderToStaticMarkup(createElement(ReportIndex, { table, exportToken:'contoh' })), /Ekspor CSV/);
+    assert.equal(workspaceGuide('NusaNet/Reports/Index', []), null);
+    assert.equal(workspaceGuide('NusaNet/Reports/Index', ['tenant.reports.billing']).steps.some(s => s.title === 'Unduh CSV'), false);
+});
+
+test('dasbor jaringan tidak merender nominal atau penyaring keuangan meski props salah berisi angka', () => {
+    actor(['tenant.workspace.view','tenant.billing.eligibility']);
+    const overview = { customers:1, subscriptions:1, period:'2026-12', observed_at:'2026-12-17T10:00:00+07:00', stale_at:'2026-12-17T10:05:00+07:00', finance:{total:998877,paid:0,outstanding:998877,overdue:1}, trend:[{period:'2026-12',amount:998877}], services:[] };
+    const html = renderToStaticMarkup(createElement(TenantDashboard,{...props,role:'Admin Jaringan',overview}));
+    assert.doesNotMatch(html, /998|Periode tagihan|Pembayaran terkonfirmasi|Lihat laporan/);
+    assert.match(html, /Belum tersedia/);
+    assert.match(html, /Kelayakan penagihan layanan/);
 });

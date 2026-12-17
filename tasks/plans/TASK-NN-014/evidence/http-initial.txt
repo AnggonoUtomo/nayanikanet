@@ -1,0 +1,21 @@
+
+   LogicException
+
+  Rute navigasi manifest tidak terdaftar.
+
+  at app\Core\Modules\ModuleCatalog.php:139
+    135▕                 continue;
+    136▕             }
+    137▕             foreach ($d['navigation'] as $nav) {
+    138▕                 if (! $hasRoute($nav['route'])) {
+  ➜ 139▕                     throw new LogicException('Rute navigasi manifest tidak terdaftar.');
+    140▕                 }
+    141▕             }
+    142▕         }
+    143▕     }
+
+  1   app\Core\Providers\FoundationServiceProvider.php:69
+      App\Core\Modules\ModuleCatalog::validateNavigation(Object(Closure))
+
+  2   vendor\laravel\framework\src\Illuminate\Events\Dispatcher.php:500
+      App\Core\Providers\FoundationServiceProvider::{closure:App\Core\Providers\FoundationServiceProvider::boot():67}(Object(Illuminate\Console\Events\CommandStarting))

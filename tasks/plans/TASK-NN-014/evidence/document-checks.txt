@@ -1,0 +1,9 @@
+python agent/scripts/check-report tasks\plans\TASK-NN-014
+PASS structural; human must verify approval, scope, dependencies, contracts, and risk.
+PASS structural; human must inspect evidence and actual source diff.
+
+python agent/scripts/validate-blueprint
+PASS: blueprint structure, counts, links, traceability, and scripts validated.
+
+git diff --check
+PASS

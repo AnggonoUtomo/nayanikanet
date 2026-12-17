@@ -6,11 +6,13 @@ import NusaPermissionGuard from '../../../Components/NusaPermissionGuard';
 import NusaStatusBadge from '../../../Components/NusaStatusBadge';
 import ApplicationLayout from '../../../Layouts/ApplicationLayout';
 import type { FoundationPageProps } from '../../../Types';
+import EligibilityNotice from '../Reports/EligibilityNotice';
+import type { Eligibility } from '../Reports/ReportTypes';
 import InvoiceActionDialog from './InvoiceActionDialog';
 import PaymentEditor from '../Payments/PaymentEditor';
 import type { Payment, PaymentOptions } from '../Payments/PaymentTypes';
 import { invoiceStatus, money, type Invoice } from './InvoiceTypes';
-export default function Show({ invoice, items, payments = [], paymentOptions = null }: { invoice: Invoice; items: { description: string; amount: number }[]; payments?: Payment[]; paymentOptions?: PaymentOptions | null }) {
+export default function Show({ invoice, items, payments = [], paymentOptions = null, eligibility = null }: { invoice: Invoice; items: { description: string; amount: number }[]; payments?: Payment[]; paymentOptions?: PaymentOptions | null; eligibility?: Eligibility | null }) {
     const { ziggy } = usePage<FoundationPageProps>().props;
     const route = useRoute({ ...ziggy, location: new URL(ziggy.location) });
     const [action, setAction] = useState<'publish' | 'void' | null>(null);
@@ -18,6 +20,7 @@ export default function Show({ invoice, items, payments = [], paymentOptions = n
     const s = invoice.snapshot;
     return <ApplicationLayout title="Rincian tagihan"><Head title={invoice.number} /><NusaPageHeader title={invoice.number} eyebrow="NUSANET / TAGIHAN" icon="receipt" description={`${s.customer_name} · Periode ${invoice.period}`} actions={<>{paymentOptions && ['UNPAID', 'PARTIAL'].includes(invoice.status) && <NusaPermissionGuard permission="tenant.payments.create"><button className="primary-button" onClick={() => setPaying(true)}>Catat pembayaran</button></NusaPermissionGuard>}{invoice.status === 'DRAFT' && <NusaPermissionGuard permission="tenant.invoices.publish"><button className="primary-button" onClick={() => setAction('publish')}>Terbitkan tagihan</button></NusaPermissionGuard>}{['DRAFT', 'UNPAID'].includes(invoice.status) && <NusaPermissionGuard permission="tenant.invoices.void"><button className="secondary-button danger-text" onClick={() => setAction('void')}>Batalkan tagihan</button></NusaPermissionGuard>}</>} />
         <Link className="text-button" href={route('tenant.invoices.index')}>Kembali ke tagihan</Link>
+        {eligibility && <NusaPermissionGuard permission="tenant.billing.eligibility"><section className="shell-card settings-editor"><h2>Kelayakan pemulihan layanan</h2><EligibilityNotice eligibility={eligibility} /></section></NusaPermissionGuard>}
         <section className="shell-card settings-editor invoice-document"><div className="catalog-section-header"><div><h2>{s.operator_name}</h2><p className="customer-notes">{s.operator_address}</p><p>{s.operator_phone}</p></div><div><NusaStatusBadge tone={invoice.status === 'PAID' ? 'success' : 'neutral'}>{invoiceStatus(invoice.status)}</NusaStatusBadge>{invoice.overdue && <p className="danger-text">Lewat jatuh tempo</p>}</div></div>
             <h3>Ditagihkan kepada</h3><p>{s.customer_number} · {s.customer_name}</p><p className="customer-notes">{s.location_address}</p>
             <dl className="settings-fields"><div><dt>Periode</dt><dd>{invoice.period} · bulanan penuh</dd></div><div><dt>Tanggal terbit</dt><dd>{invoice.issue_at}{invoice.status === 'DRAFT' ? ' (rencana)' : ''}</dd></div><div><dt>Jatuh tempo</dt><dd>{invoice.due_at}</dd></div><div><dt>Akhir masa tenggang</dt><dd>{invoice.grace_until}</dd></div><div><dt>Zona waktu</dt><dd>{invoice.timezone}</dd></div><div><dt>Layanan</dt><dd className="subscription-number">LAY-{invoice.subscription_id}</dd></div></dl>
