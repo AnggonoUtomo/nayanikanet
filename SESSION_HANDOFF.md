@@ -1,5 +1,9 @@
 # Catatan Serah Terima Sesi
 
+## Dialog pelanggan — 17 Desember 2026
+
+Instruksi pengguna "tambah dan edit pelanggan gunakan poup bro, jangan sheet." diterapkan pada CustomerEditor bersama dengan presentation="dialog". PLAN/hash/APPROVAL dan laporan [TASK-NN-UI-002](tasks/plans/TASK-NN-UI-002/REPORT.md) tersedia. TypeScript/build klien/SSR lulus; SSR diperbarui. Browser Owner memeriksa tambah/edit pada desktop 1440 dan seluler 320 piksel: terpusat, fokus awal, Escape, gulir serta tanpa pelebaran/kesalahan konsol. Tidak menyimpan perubahan data. Bukti domain VS-009 tetap sah; tidak diulang. Commit lokal setelah pemeriksaan, tanpa push; VS-010 menunggu instruksi baru.
+
 ## Penyelesaian VS-009 — 17 Desember 2026
 
 Pengguna menginstruksikan commit/push terlebih dahulu lalu langkah berikutnya. Enam commit lokal sebelumnya berhasil di-push ke origin/main sampai fe32c2984302c225e6858027dc9bd547b753e215, lokal/remote sama sebelum implementasi. PLAN/hash/APPROVAL VS-009 merekam instruksi langsung; check-plan lulus sebelum kode. [REPORT VS-009](tasks/plans/TASK-NN-009/REPORT.md) mencatat hasil dan batas bukti. Simpan hasil sebagai commit lokal sesudah pemeriksaan laporan/manifest/rahasia; jangan push hasil baru atau membuka VS-010 otomatis.

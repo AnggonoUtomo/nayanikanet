@@ -1,5 +1,7 @@
 # Status — NusaNet Cloud
 
+- Perbaikan tampilan VS-009: tambah dan edit pelanggan kini memakai dialog popup di tengah layar. [Laporan TASK-NN-UI-002](tasks/plans/TASK-NN-UI-002/REPORT.md) lulus; browser desktop/320 piksel dan build terarah lulus. Commit lokal, tanpa push; VS-010 tetap menunggu instruksi.
+
 - Cetak biru aktif: v1.2, acuan akhir MVP — paket kerja Codex yang diperluas.
 - Implementasi domain: berjalan (`IN_PROGRESS`); VS-004–009 selesai; pengelolaan pelanggan dan impor CSV dapat digunakan.
 - Fondasi NusaCore: kode aktual commit `5a0f6f2` sudah diterima pada lingkungan lokal NusaNet melalui TASK-NN-001 / VS-001. PostgreSQL, dua akun admin, email lokal, 283 pengujian PHP, build klien/SSR dan penerimaan browser lulus.

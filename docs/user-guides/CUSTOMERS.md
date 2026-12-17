@@ -2,9 +2,9 @@
 
 Masuk sebagai Owner atau Admin, pilih operator, lalu buka **Pelanggan**. Daftar, pencarian dan penyaring hanya memuat pelanggan operator aktif. Kasir dan Admin Jaringan belum mempunyai akses pengelolaan pelanggan pada tahap ini. Pada sesi dukungan, pengguna pusat hanya boleh membaca sesuai peran target; tombol perubahan dan impor tidak ditampilkan.
 
-Pilih **Tambah pelanggan** untuk mengisi nomor, nama, telepon, catatan dan status. Nomor diubah menjadi huruf besar dan harus unik pada operator tersebut. Nomor yang sudah dihapus tetap dicadangkan. Telepon memuat 7–15 angka; tanda tambah awal, spasi, kurung dan tanda hubung boleh digunakan. Jangan memasukkan kredensial perangkat ke catatan.
+Pilih **Tambah pelanggan** untuk membuka dialog popup di tengah layar dan mengisi nomor, nama, telepon, catatan dan status. Nomor diubah menjadi huruf besar dan harus unik pada operator tersebut. Nomor yang sudah dihapus tetap dicadangkan. Telepon memuat 7–15 angka; tanda tambah awal, spasi, kurung dan tanda hubung boleh digunakan. Jangan memasukkan kredensial perangkat ke catatan.
 
-Buka nomor atau nama untuk melihat rincian. **Ubah pelanggan** menyimpan perubahan, sedangkan **Arsipkan** mempertahankan pelanggan di daftar dengan status Diarsipkan. Arsip tidak memutus router dan ditolak bila masih ada layanan aktif. **Hapus pelanggan** memerlukan konfirmasi dan hanya menyembunyikan data dari daftar, tanpa penghapusan fisik. Pelanggan yang mempunyai riwayat layanan, lokasi atau tagihan tidak dapat dihapus. Jika muncul pesan data berubah, muat ulang rincian sebelum mengulang perubahan.
+Buka nomor atau nama untuk melihat rincian. **Ubah pelanggan** membuka dialog popup untuk mengedit data dan menyimpan perubahan, sedangkan **Arsipkan** mempertahankan pelanggan di daftar dengan status Diarsipkan. Arsip tidak memutus router dan ditolak bila masih ada layanan aktif. **Hapus pelanggan** memerlukan konfirmasi dan hanya menyembunyikan data dari daftar, tanpa penghapusan fisik. Pelanggan yang mempunyai riwayat layanan, lokasi atau tagihan tidak dapat dihapus. Jika muncul pesan data berubah, muat ulang rincian sebelum mengulang perubahan.
 
 Lokasi pemasangan, paket, langganan, tagihan dan jaringan belum dibuat oleh fitur ini. Lokasi/paket mengikuti VS-010 dan langganan mengikuti VS-011.
 

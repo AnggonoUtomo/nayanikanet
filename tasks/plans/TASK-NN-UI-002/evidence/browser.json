@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "date": "2026-12-17",
+  "account": "Owner contoh lokal",
+  "createDesktop": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Script ran on page and returned:\n```json\n{\"presentation\":\"dialog\",\"mode\":\"create\",\"viewport\":{\"width\":1440,\"height\":1000,\"scrollWidth\":1440},\"bounds\":{\"x\":368,\"y\":42.8125,\"width\":704,\"height\":914.375},\"centered\":true,\"overflow\":false,\"focusInDialog\":true,\"title\":\"Tambah pelanggan\"}\n```"
+      }
+    ]
+  },
+  "createMobile": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Script ran on page and returned:\n```json\n{\"presentation\":\"dialog\",\"mode\":\"create\",\"viewport\":{\"width\":320,\"height\":850,\"scrollWidth\":320},\"bounds\":{\"x\":8,\"y\":8,\"width\":304,\"height\":834},\"centered\":true,\"overflow\":false,\"focusInDialog\":true,\"title\":\"Tambah pelanggan\"}\n```"
+      }
+    ]
+  },
+  "editDesktop": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Script ran on page and returned:\n```json\n{\"presentation\":\"dialog\",\"mode\":\"edit\",\"viewport\":{\"width\":1440,\"height\":1000,\"scrollWidth\":1440},\"bounds\":{\"x\":368,\"y\":42.8125,\"width\":704,\"height\":914.375},\"centered\":true,\"overflow\":false,\"focusInDialog\":true,\"title\":\"Ubah Pelanggan Contoh Satu\"}\n```"
+      }
+    ]
+  },
+  "editMobile": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Script ran on page and returned:\n```json\n{\"presentation\":\"dialog\",\"mode\":\"edit\",\"viewport\":{\"width\":320,\"height\":850,\"scrollWidth\":320},\"bounds\":{\"x\":8,\"y\":8,\"width\":304,\"height\":834},\"centered\":true,\"overflow\":false,\"focusInDialog\":true,\"title\":\"Ubah Pelanggan Contoh Satu\"}\n```"
+      }
+    ]
+  },
+  "console": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Emulating viewport: {\"deviceScaleFactor\":1,\"isMobile\":false,\"hasTouch\":false,\"isLandscape\":false,\"width\":1440,\"height\":1000}\n## Console messages\n<no console messages found>"
+      }
+    ]
+  },
+  "notes": "Tambah dan edit terpusat pada 1440/320 px, fokus di dialog, Escape menutup. Layar 320: badan formulir bergulir, footer terlihat. Tidak mengirim perubahan data."
+}
