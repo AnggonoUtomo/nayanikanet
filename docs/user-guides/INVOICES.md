@@ -26,4 +26,4 @@ Penanda **Lewat jatuh tempo** dihitung ketika sisa positif dan tanggal setempat 
 
 ## Batas tahap ini
 
-Belum ada penjadwalan penerbitan otomatis. Pembayaran manual dan kuitansi menjadi VS-013; laporan/ekspor dan kelayakan pemulihan menjadi VS-014. Pembuatan, penerbitan dan pembatalan tagihan tidak mengubah status langganan atau router. Tidak ada perubahan nominal atau penghapusan tagihan melalui aplikasi.
+Belum ada penjadwalan penerbitan otomatis. [Pembayaran manual dan kuitansi](PAYMENTS.md) tersedia melalui rincian tagihan; laporan/ekspor dan kelayakan pemulihan menjadi VS-014. Pembuatan, penerbitan dan pembatalan tagihan tidak mengubah status langganan atau router. Tidak ada perubahan nominal atau penghapusan tagihan melalui aplikasi.

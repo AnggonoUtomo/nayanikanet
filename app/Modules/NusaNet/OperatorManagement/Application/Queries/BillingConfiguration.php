@@ -18,7 +18,7 @@ class BillingConfiguration
         $defs = app(OperatorSettingsRegistry::class)->definitions();
         $values = [];
         foreach ($defs as $key => $d) {
-            if (in_array($d['group'], ['profile', 'billing'], true)) {
+            if (in_array($d['group'], ['profile', 'billing', 'methods'], true)) {
                 $values[$key] = $d['default'];
             }
         }

@@ -2,7 +2,14 @@
 
 ## Ringkasan terkini — 17 Desember 2026
 
-VS-001–012 selesai (12/24). [Laporan VS-012](tasks/plans/TASK-NN-012/REPORT.md) mencatat penagihan bulanan yang sudah dapat digunakan. Hasil sampai VS-011/perapian dokumentasi sudah di-push pada 8539115 dan lokal/remote terverifikasi sama sebelum tahap ini. Hasil baru disimpan sebagai commit lokal tanpa push otomatis. Tidak ada persetujuan tugas selesai yang masih pending. PLAN beku dan template tetap memakai penanda awal sesuai [panduan status](docs/development/DOCUMENT_STATUS.md). Catatan lama di bawah dipertahankan sebagai riwayat.
+VS-001–013 selesai (13/24). [Laporan VS-013](tasks/plans/TASK-NN-013/REPORT.md) mencatat pembayaran manual dan kuitansi yang sudah dapat digunakan. Hasil sampai VS-011 sudah di-push pada 8539115; VS-012 pada ac87010 dan hasil VS-013 disimpan lokal tanpa push otomatis. VS-014 menunggu instruksi baru. Tidak ada persetujuan tugas selesai yang masih pending; penanda pada PLAN beku/template mengikuti [panduan status](docs/development/DOCUMENT_STATUS.md).
+
+## Penyelesaian VS-013 — 17 Desember 2026
+
+- Owner/Kasir mencatat pembayaran tunai/transfer sebagian atau penuh lewat popup. Sisa dan status tagihan dihitung ulang dalam transaksi; kunci/referensi unik dan dua proses tidak menggandakan pembayaran atau menerima kelebihan. Owner membatalkan dengan alasan/versi; fakta dan nomor tetap menjadi riwayat.
+- Admin membaca kuitansi/bukti privat; Admin Jaringan tanpa menu/nominal, dukungan hanya membaca sesuai target. Kontrol tanpa izin tidak dirender. Kuitansi CONFIRMED dapat dicetak melalui browser atau diunduh HTML; VOIDED menolak penerbitan baru. Bukti opsional privat diperiksa jenis/ukuran server. Tidak ada pemulihan router otomatis.
+- Integrasi 54 tes/858 pemeriksaan, tambahan HTTP multipart 1/8, komponen 10 tes, TypeScript/build klien/SSR/Pint lulus. Browser membuktikan sebagian/penuh/pembatalan tersimpan, empat peran, 1440/320, panduan dan konsol bersih. Unggah lewat pemilih berkas browser belum terverifikasi karena alat menolak jalur lokal; HTTP unggah/unduh lulus. Ekspor PDF aktual belum diuji.
+- Cadangan privat sebelum migrasi aditif, belum diuji pemulihan. Skema 24, modul 14, izin 66; delapan akun/dua peran global tetap, Super System satu peran/seluruh izin. Empat pemeriksaan kompatibilitas aktual lulus. Empat pembayaran (tiga terkonfirmasi/satu batal); tagihan utama sisa Rp50.000, pembanding Rp125.000. Pelanggan/lokasi/paket/langganan tetap dan sesi dukungan aktif nol. Sumber nusacore bersih/tidak diedit.
 
 ## Penyelesaian VS-012 — 17 Desember 2026
 
@@ -26,15 +33,15 @@ VS-001–012 selesai (12/24). [Laporan VS-012](tasks/plans/TASK-NN-012/REPORT.md
 - Bagian fitur selesai: 10/24. Skema 21, modul 13, izin 52; akun delapan/peran global dua, Super System satu peran dengan seluruh izin. Paket nonaktif mempertahankan layanan lama dan ditolak untuk pemilihan baru, sesuai mockup. Pengujian layanan memakai tabel sementara, belum implementasi VS-011.
 - Commit sebelumnya sampai c286702 sudah di-push dan lokal/remote terverifikasi sama sebelum tahap ini. Hasil VS-010 disimpan sebagai commit lokal tanpa push baru; VS-011 menunggu instruksi berikutnya. Sumber nusacore tidak diedit.
 
-Catatan berikut mempertahankan riwayat tahap sebelumnya; keadaan terbaru mengacu pada penyelesaian VS-012 di atas.
+Catatan berikut mempertahankan riwayat tahap sebelumnya; keadaan terbaru mengacu pada penyelesaian VS-013 di atas.
 
 - Perbaikan tampilan VS-009: tambah dan edit pelanggan kini memakai dialog popup di tengah layar. [Laporan TASK-NN-UI-002](tasks/plans/TASK-NN-UI-002/REPORT.md) lulus; browser desktop/320 piksel dan build terarah lulus. Commit lokal, tanpa push; VS-010 tetap menunggu instruksi.
 
 - Cetak biru aktif: v1.2, acuan akhir MVP — paket kerja Codex yang diperluas.
-- Implementasi domain: berjalan (`IN_PROGRESS`); VS-004–012 selesai; pelanggan, lokasi pemasangan, katalog paket, langganan dan tagihan dapat digunakan.
+- Implementasi domain: berjalan (`IN_PROGRESS`); VS-004–013 selesai; pelanggan, lokasi, paket, langganan, tagihan, pembayaran dan kuitansi dapat digunakan.
 - Fondasi NusaCore: kode aktual commit `5a0f6f2` sudah diterima pada lingkungan lokal NusaNet melalui TASK-NN-001 / VS-001. PostgreSQL, dua akun admin, email lokal, 283 pengujian PHP, build klien/SSR dan penerimaan browser lulus.
-- Bagian fitur yang selesai: 12/24.
-- Tugas aktif: VS-012 selesai. Hasil sampai 8539115 sudah di-push; hasil VS-012 disimpan lokal. VS-013 menunggu instruksi baru.
+- Bagian fitur yang selesai: 13/24.
+- Tugas aktif: VS-013 selesai. Hasil sampai 8539115 sudah di-push; VS-012/013 disimpan lokal. VS-014 menunggu instruksi baru.
 - Rancangan tampilan baru: 29 ruang kerja pada mockup statis disetujui (`APPROVED`) melalui VS-003. Sebanyak 90 rancangan v1.0 tetap tidak berlaku.
 - Matriks pengujian laboratorium RouterOS 6/7: belum dijalankan (`NOT_RUN`).
 - Local Connector: belum dimulai (`NOT_STARTED`).

@@ -5,7 +5,9 @@ namespace App\Modules\NusaNet\Billing\Http\Web;
 use App\Modules\NusaNet\Billing\Application\Actions\ManageInvoices;
 use App\Modules\NusaNet\Billing\Application\Queries\InvoiceData;
 use App\Modules\NusaNet\Billing\Application\Queries\InvoicesTable;
+use App\Modules\NusaNet\Billing\Application\Queries\PaymentData;
 use App\Modules\NusaNet\Billing\Infrastructure\Persistence\Models\Invoice;
+use App\Modules\NusaNet\Billing\Infrastructure\Persistence\Models\Payment;
 use App\Modules\NusaNet\OperatorManagement\Domain\RequestOperatorContext;
 use App\Modules\NusaNet\OperatorManagement\Infrastructure\Persistence\Models\Operator;
 use Illuminate\Http\Request;
@@ -33,7 +35,7 @@ class InvoiceController
         Gate::authorize('viewAny', [Invoice::class, $this->ctx()]);
         $model = Invoice::where('operator_id', $this->ctx()->operatorId)->findOrFail($invoice);
 
-        return Inertia::render('NusaNet/Invoices/Show', ['invoice' => $data->present($request->user(), $this->ctx(), $model), 'items' => DB::table('invoice_items')->where('operator_id', $this->ctx()->operatorId)->where('invoice_id', $model->id)->orderBy('position')->get(['description', 'amount'])]);
+        return Inertia::render('NusaNet/Invoices/Show', ['invoice' => $data->present($request->user(), $this->ctx(), $model), 'payments' => app(PaymentData::class)->forInvoice($request->user(), $this->ctx(), $model->id), 'paymentOptions' => Gate::allows('create', [Payment::class, $this->ctx()]) && in_array($model->status, ['UNPAID', 'PARTIAL'], true) ? app(PaymentData::class)->options($request->user(), $this->ctx()) : null, 'items' => DB::table('invoice_items')->where('operator_id', $this->ctx()->operatorId)->where('invoice_id', $model->id)->orderBy('position')->get(['description', 'amount'])]);
     }
 
     public function preview(Request $request, ManageInvoices $action)
@@ -62,6 +64,6 @@ class InvoiceController
             throw $e;
         }
 
-        return to_route('tenant.invoices.show',$invoice,303);
+        return to_route('tenant.invoices.show', $invoice, 303);
     }
 }

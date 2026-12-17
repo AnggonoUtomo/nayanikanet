@@ -1,0 +1,125 @@
+{
+  "status": "PASS",
+  "date": "2026-12-17",
+  "cases": {
+    "receiptPartial013": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Script ran on page and returned:\n```json\n{\"receiptVisible\":true,\"remainingSnapshot\":true,\"buttons\":[\"Cetak / Simpan PDF\"]}\n```"
+        }
+      ]
+    },
+    "paymentDialog320": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Script ran on page and returned:\n```json\n{\"clientWidth\":320,\"scrollWidth\":320,\"dialog\":{\"x\":8,\"width\":304,\"height\":834},\"focusInside\":true}\n```"
+        }
+      ]
+    },
+    "invoicePaid013": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Script ran on page and returned:\n```json\n{\"paid\":true,\"paymentButton\":false,\"clientWidth\":320,\"scrollWidth\":320}\n```"
+        }
+      ]
+    },
+    "adminPayment013": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Script ran on page and returned:\n```json\n{\"hasReceipt\":true,\"buttons\":[],\"hasAmount\":true}\n```"
+        }
+      ]
+    },
+    "networkPayments013": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Script ran on page and returned:\n```json\n{\"invoiceMenu\":false,\"paymentMenu\":false}\n```"
+        }
+      ]
+    },
+    "paymentVoided013": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Script ran on page and returned:\n```json\n{\"voided\":true,\"receiptLink\":false,\"buttons\":[],\"clientWidth\":320,\"scrollWidth\":320}\n```"
+        }
+      ]
+    },
+    "invoiceAfterVoid013": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Script ran on page and returned:\n```json\n{\"partial\":true,\"hasRemaining50000\":true,\"paymentButton\":true}\n```"
+        }
+      ]
+    }
+  },
+  "final_checks": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Script ran on page and returned:\n```json\n{\"imageLoaded\":true,\"steps\":[\"Langkah penggunaan\",\"Pintasan papan ketik\"],\"writeInstructions\":false}\n```"
+          }
+        ]
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Script ran on page and returned:\n```json\n{\"partial\":true,\"remaining\":true,\"width\":320,\"scrollWidth\":320,\"historySeparator\":true}\n```"
+          }
+        ]
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Emulating viewport: {\"deviceScaleFactor\":1,\"isMobile\":true,\"hasTouch\":true,\"isLandscape\":false,\"width\":320,\"height\":850}\n## Console messages\n<no console messages found>"
+          }
+        ]
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Emulating viewport: {\"deviceScaleFactor\":1,\"isMobile\":true,\"hasTouch\":true,\"isLandscape\":false,\"width\":320,\"height\":850}\n## Console messages\n<no console messages found>"
+          }
+        ]
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Emulating viewport: {\"deviceScaleFactor\":1,\"isMobile\":true,\"hasTouch\":true,\"isLandscape\":false,\"width\":320,\"height\":850}\n## Console messages\n<no console messages found>"
+          }
+        ]
+      }
+    }
+  ],
+  "console_admin": "Tidak ada error/warn pada halaman pembayaran dan panduan.",
+  "limits": [
+    "Pemilih berkas browser menolak jalur lokal; unggah tidak diklaim lulus lewat browser. Pengujian HTTP multipart/unduh privat lulus.",
+    "Tombol Cetak / Simpan PDF diperiksa; dialog cetak dan berkas PDF hasil ekspor belum diuji.",
+    "Satu pembacaan browser mengalami batas waktu tinjauan izin otomatis; pembatalan dan pemeriksaan hasil berikutnya berhasil."
+  ]
+}

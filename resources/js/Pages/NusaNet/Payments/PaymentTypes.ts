@@ -1,0 +1,4 @@
+export type Payment = { id: string; invoice_id: string; receipt_number: string; customer_name: string; invoice_number: string; method: string; amount: number; paid_at: string; reference: string | null; status: string; revision: number; void_reason: string | null; has_proof: boolean; receipt_snapshot: { operator_name: string; operator_address: string; operator_phone: string; customer_name: string; customer_number: string; location_address: string; package_name: string; invoice_number: string; period: string; received_by: string; outstanding_after: number; footer: string } };
+export type PaymentOptions = { idempotency_key: string; today: string; methods: string[] };
+export const methodLabel = (method: string) => method === 'cash' ? 'Tunai' : 'Transfer manual';
+export const paymentStatus = (status: string) => status === 'CONFIRMED' ? 'Terkonfirmasi' : 'Dibatalkan';

@@ -1,0 +1,43 @@
+{
+    "status": "PASS",
+    "payments": 4,
+    "confirmed": 3,
+    "voided": 1,
+    "other_payments": 1,
+    "invoices": 4,
+    "subscriptions": 5,
+    "customers": 6,
+    "locations": 5,
+    "packages": 5,
+    "users": 8,
+    "global_roles": 2,
+    "permissions": 66,
+    "schema": 24,
+    "modules": 14,
+    "active_support_sessions": 0,
+    "super_system_roles": 1,
+    "super_system_permissions": 66,
+    "qa_invoice": {
+        "status": "PARTIAL",
+        "total": 150000,
+        "confirmed_amount": 100000,
+        "outstanding": 50000,
+        "revision": 5
+    },
+    "qa_payments": [
+        {
+            "number": "KWT\/202612\/000002",
+            "status": "VOIDED",
+            "amount": 50000,
+            "audit_events": 2
+        },
+        {
+            "number": "KWT\/202612\/000003",
+            "status": "CONFIRMED",
+            "amount": 75000,
+            "audit_events": 1
+        }
+    ],
+    "compatibility_checks_passed": 4,
+    "router_table_present": false
+}

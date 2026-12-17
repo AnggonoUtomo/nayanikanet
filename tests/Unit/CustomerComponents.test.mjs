@@ -55,13 +55,20 @@ const render = Component => renderToStaticMarkup(createElement(Component, props)
 
 
 const invoiceTypes = await load('resources/js/Pages/NusaNet/Invoices/InvoiceTypes.ts');
-const invoiceCommon = { ...common, './InvoiceTypes': invoiceTypes, './GenerateDialog': hidden, './InvoiceActionDialog': hidden, '../../../Components/NusaDataTable': hidden };
+const invoiceCommon = { ...common, './InvoiceTypes': invoiceTypes, './GenerateDialog': hidden, '../Payments/PaymentEditor': hidden, './InvoiceActionDialog': hidden, '../../../Components/NusaDataTable': hidden };
 const { default: InvoiceIndex } = await import(await load('resources/js/Pages/NusaNet/Invoices/Index.tsx', invoiceCommon));
 const { default: InvoiceShow } = await import(await load('resources/js/Pages/NusaNet/Invoices/Show.tsx', invoiceCommon));
 const invoice = { id: 'invoice', number: 'INV/202612/000001', status: 'DRAFT', period: '2026-12', due_at: '2026-12-10', issue_at: '2026-12-01', grace_until: '2026-12-10', timezone: 'Asia/Jakarta', total: 150000, outstanding: 150000, snapshot: { operator_name: 'Operator contoh', customer_name: '<script>Pelanggan</script>', customer_number: 'PLG-001' } };
 
 const invoiceSheet = await file(`export default props => { globalThis.__invoiceSheetProps=props; return null; };`);
 const { default: RealGenerateDialog } = await import(await load('resources/js/Pages/NusaNet/Invoices/GenerateDialog.tsx', { ...catalogCommon, './InvoiceTypes': invoiceTypes, '../../../Components/NusaFormSheet': invoiceSheet }));
+
+const paymentTypes = await load('resources/js/Pages/NusaNet/Payments/PaymentTypes.ts');
+const paymentCommon = { ...common, './PaymentTypes': paymentTypes, '../Invoices/InvoiceTypes': invoiceTypes, './PaymentVoidDialog': hidden, '../../../Components/NusaDataTable': hidden };
+const { default: PaymentIndex } = await import(await load('resources/js/Pages/NusaNet/Payments/Index.tsx', paymentCommon));
+const { default: PaymentShow } = await import(await load('resources/js/Pages/NusaNet/Payments/Show.tsx', paymentCommon));
+const { default: Receipt } = await import(await load('resources/js/Pages/NusaNet/Payments/Receipt.tsx', paymentCommon));
+const { default: RealPaymentEditor } = await import(await load('resources/js/Pages/NusaNet/Payments/PaymentEditor.tsx', { ...catalogCommon, './PaymentTypes': paymentTypes, '../Invoices/InvoiceTypes': invoiceTypes, '../../../Components/NusaFormSheet': invoiceSheet }));
 
 test('daftar dan rincian baca saja tidak merender tombol perubahan atau impor', () => {
     actor(['tenant.customers.view']);
@@ -172,4 +179,27 @@ test('generator tetap dapat diisi sebelum simulasi sementara tombol simpan ditah
     assert.notEqual(globalThis.__invoiceSheetProps.disabled, true);
     assert.equal(globalThis.__invoiceSheetProps.submitDisabled, true);
     delete globalThis.__invoiceSheetProps;
+});
+
+test('pembayaran menyembunyikan kontrol tanpa izin dan pembatalan menutup kuitansi baru', () => {
+    const payment = { id: 'pay', status: 'CONFIRMED', amount: 50000, has_proof: true, receipt_number: 'KWT/202612/000001', receipt_snapshot: { customer_name: '<script>Nama</script>', outstanding_after: 100000 } };
+    actor(['tenant.payments.view']);
+    assert.doesNotMatch(renderToStaticMarkup(createElement(PaymentShow, { payment })), /Batalkan pembayaran|Lihat kuitansi|Unduh bukti privat/);
+    assert.doesNotMatch(renderToStaticMarkup(createElement(PaymentIndex, { table: {} })), /Catat pembayaran/);
+    actor(['tenant.payments.view', 'tenant.payments.create', 'tenant.payments.receipt', 'tenant.payments.proof']);
+    assert.match(renderToStaticMarkup(createElement(PaymentIndex, { table: {} })), /Catat pembayaran/);
+    const cashier = renderToStaticMarkup(createElement(PaymentShow, { payment }));
+    assert.match(cashier, /Lihat kuitansi/); assert.match(cashier, /Unduh bukti privat/); assert.doesNotMatch(cashier, /Batalkan pembayaran/);
+    actor(['tenant.payments.view', 'tenant.payments.void', 'tenant.payments.receipt']);
+    assert.match(renderToStaticMarkup(createElement(PaymentShow, { payment })), /Batalkan pembayaran/);
+    assert.doesNotMatch(renderToStaticMarkup(createElement(PaymentShow, { payment: { ...payment, status: 'VOIDED' } })), /<button|Lihat kuitansi/);
+    assert.match(renderToStaticMarkup(createElement(Receipt, { payment })), /Cetak|Unduh HTML/);
+    assert.equal(workspaceGuide('NusaNet/Payments/Index', []), null);
+    assert.equal(workspaceGuide('NusaNet/Payments/Index', ['tenant.payments.view']).steps.length, 1);
+});
+test('popup pembayaran memakai UUID server dan dapat diisi pada HTTP', () => {
+    actor(['tenant.payments.create']);
+    const original = globalThis.crypto.randomUUID;
+    try { globalThis.crypto.randomUUID = undefined; renderToStaticMarkup(createElement(RealPaymentEditor, { invoice, options: { idempotency_key: 'server-key', today: '2026-12-17', methods: ['cash'] }, onClose() {} })); assert.notEqual(globalThis.__invoiceSheetProps.disabled, true); assert.equal(globalThis.__invoiceSheetProps.submitDisabled, true); }
+    finally { globalThis.crypto.randomUUID = original; delete globalThis.__invoiceSheetProps; }
 });

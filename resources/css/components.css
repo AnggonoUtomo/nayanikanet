@@ -485,5 +485,10 @@ button.user-table-identity { padding: 0; border: 0; background: transparent; fon
 .catalog-description { display:block; white-space:normal; overflow-wrap:anywhere; max-width:22rem; margin-top:.25rem; color:var(--app-muted); }
 .nusa-form-field textarea.catalog-textarea { display:block; width:100%; min-height:6rem; border:1px solid var(--app-border); border-radius:var(--nusa-radius-control); padding:10px 12px; background:var(--app-card); color:var(--app-text); font:inherit; font-size:16px; resize:vertical; }
 .nusa-form-field textarea.catalog-textarea[aria-invalid=true] { border-color:var(--app-danger); }
+@media print {
+    body:has(.receipt-document) * { visibility:hidden; }
+    body:has(.receipt-document) .receipt-document, body:has(.receipt-document) .receipt-document * { visibility:visible; }
+    body:has(.receipt-document) .receipt-document { position:absolute; inset:0 auto auto 0; width:100%; margin:0; padding:12mm; border:0; box-shadow:none; background:white; color:black; }
+}
 
 .subscription-number { overflow-wrap:anywhere; white-space:normal; }

@@ -4,7 +4,9 @@ namespace App\Core\Tables;
 
 use App\Core\Modules\ModuleCatalog;
 use App\Modules\NusaNet\Billing\Application\Queries\InvoicesTable;
+use App\Modules\NusaNet\Billing\Application\Queries\PaymentsTable;
 use App\Modules\NusaNet\Billing\Infrastructure\Persistence\Models\Invoice;
+use App\Modules\NusaNet\Billing\Infrastructure\Persistence\Models\Payment;
 use App\Modules\NusaNet\CustomerService\Application\Queries\CustomersTable;
 use App\Modules\NusaNet\CustomerService\Application\Queries\PackagesTable;
 use App\Modules\NusaNet\CustomerService\Application\Queries\SubscriptionsTable;
@@ -51,6 +53,9 @@ class TableRegistry
 
     public function definition(string $tableId, User $actor): TableDefinition
     {
+        if (str_starts_with($tableId, 'tenant.payments.')) {
+            return app(PaymentsTable::class)->definition($actor, $tableId);
+        }
         if (str_starts_with($tableId, 'tenant.invoices.')) {
             return app(InvoicesTable::class)->definition($actor, $tableId);
         }
@@ -130,6 +135,9 @@ class TableRegistry
 
     public function indexRoute(string $tableId): string
     {
+        if (str_starts_with($tableId, 'tenant.payments.')) {
+            return 'tenant.payments.index';
+        }
         if (str_starts_with($tableId, 'tenant.invoices.')) {
             return 'tenant.invoices.index';
         }
@@ -153,6 +161,9 @@ class TableRegistry
 
     public function subject(string $tableId): string
     {
+        if (str_starts_with($tableId, 'tenant.payments.')) {
+            return Payment::class;
+        }
         if (str_starts_with($tableId, 'tenant.invoices.')) {
             return Invoice::class;
         }

@@ -2,7 +2,21 @@
 
 ## Keadaan terkini dan otorisasi kelanjutan — 17 Desember 2026
 
-VS-011 dan perapian dokumentasi sudah di-push atas instruksi pengguna; HEAD/remote terverifikasi sama pada 8539115 sebelum tahap ini. Pengguna kemudian menginstruksikan "lanjut ke step berikutnya", mengotorisasi VS-012 pada NEXT_TASK. Tahap tersebut selesai; hasil dibuat sebagai commit lokal setelah pemeriksaan penutupan. Tidak ada otorisasi push hasil baru atau pembukaan VS-013 otomatis. PLAN lama tidak diubah; catatan PENDING/penundaan lama merupakan riwayat. Lihat [panduan status](docs/development/DOCUMENT_STATUS.md).
+Hasil sampai VS-011 sudah di-push pada 8539115. VS-012 selesai pada commit lokal ac87010; pengguna kemudian menginstruksikan "ok, lanjutkan" untuk VS-013 yang disebut pada NEXT_TASK. PLAN/hash dan APPROVAL tersedia; check-plan lulus sebelum implementasi. VS-013 kini selesai dan disimpan sebagai commit lokal setelah pemeriksaan penutupan. Tidak ada otorisasi push hasil baru atau membuka VS-014 otomatis. PLAN beku/riwayat tidak diubah.
+
+## Penyelesaian VS-013 — 17 Desember 2026
+
+[REPORT](tasks/plans/TASK-NN-013/REPORT.md) dan [panduan](docs/user-guides/PAYMENTS.md) mencatat alur manual tunai/transfer dari rincian tagihan, sebagian/penuh, pembatalan Owner, tabel pembayaran, kuitansi dan bukti privat opsional. Owner/Kasir mencatat, Admin membaca, Owner membatalkan, jaringan tanpa nominal/menu, dukungan hanya membaca sesuai target. Kontrol tanpa izin tidak dirender. Kuitansi hanya CONFIRMED, unduh HTML/cetak browser; VOIDED tetap riwayat dan menolak kuitansi baru. Tidak ada perubahan router, saldo kredit atau dependensi baru.
+
+Kunci operator kemudian tagihan, konteks segar, sisa dari jumlah CONFIRMED, UUID permintaan, referensi unik ternormalisasi dan audit wajib menjaga transaksi. Pengulangan isi sama termasuk VOIDED mengembalikan hasil lama; isi berbeda ditolak. Dua proses nyata membuktikan satu transaksi/nomor/audit dan penolakan kelebihan sisa. Pelindung DB menjaga fakta dan riwayat. Bukti diperiksa MIME/2 MiB, disimpan privat bernama server; rollback hanya membersihkan berkas baru transaksi, unduh tenant selalu lampiran/no-store/nosniff.
+
+Integrasi 54 tes/858 pemeriksaan, tambahan HTTP multipart 1/8, komponen 10 tes, TypeScript/build klien/SSR/Pint lulus. Satu ekspektasi Cache-Control awal diperbaiki agar menerima perlindungan tambahan middleware. Peringatan React perangkat tes berasal dari stub, browser aktual bersih. Formatter akhir hanya tata letak PHP; bukti perilaku yang masih sah tidak diulang. Browser Kasir mencatat 50 ribu lalu 75 ribu, invoice lunas setelah muat ulang; Owner membatalkan 50 ribu, invoice kembali PARTIAL/sisa 50 ribu. Admin hanya baca, jaringan tanpa menu, 1440/320 tanpa pelebaran, popup terpusat/fokus dan panduan sesuai izin. Pemilih berkas browser ditolak alat; HTTP unggah/unduh positif lulus. Dialog cetak/berkas PDF aktual belum diuji. Satu pembacaan browser mengalami batas waktu tinjauan izin otomatis; tindakan/pemeriksaan berikutnya berhasil.
+
+Cadangan privat 109.117 bita sebelum migrasi aditif, belum diuji pemulihan. Skema 24, modul 14, izin 66; delapan akun/dua peran global tetap dan Super System satu peran/66 izin. Empat pemeriksaan kompatibilitas aktual lulus. Empat pembayaran (tiga CONFIRMED/satu VOIDED), empat invoice (satu DRAFT/satu VOID/dua PARTIAL). Invoice utama total 150 ribu/CONFIRMED 100 ribu/sisa 50 ribu/revision 5; pembanding satu pembayaran 25 ribu/sisa 125 ribu. Enam pelanggan/lima lokasi/lima paket/lima langganan tetap, sesi dukungan aktif nol, tabel router tidak ada. Pengisi contoh dua kali idempoten. Sumber nusacore Git bersih/tidak diedit.
+
+SSR memuat build akhir, belum otomatis mulai setelah Windows dihidupkan ulang. Akun/cadangan/PID/log/alat tetap privat through-vs008. Jangan jalankan ulang apply-013.php: prasyarat skema 23 sudah berubah. VS-014 laporan/kelayakan berikutnya setelah instruksi baru; gunakan pembayaran terkonfirmasi dan sisa terbaru, pisahkan indikator bisnis dari keadaan router. Tidak ada push/reset/penghapusan fisik aplikasi.
+
+Bagian berikut merupakan riwayat VS sebelumnya.
 
 ## Penyelesaian VS-012 — 17 Desember 2026
 
