@@ -32,6 +32,12 @@ const badge = await load('resources/js/Components/NusaStatusBadge.tsx');
 const types = await load('resources/js/Pages/NusaNet/Customers/CustomerTypes.ts');
 const common = { '@inertiajs/react': inertia, 'ziggy-js': route, '../../../Layouts/ApplicationLayout': layout, '../../../Components/NusaPageHeader': header, '../../../Components/NusaPermissionGuard': guard, '../../../Components/NusaStatusBadge': badge, './CustomerEditor': hidden, './CustomerTypes': types };
 const { default: Index } = await import(await load('resources/js/Pages/NusaNet/Customers/Index.tsx', { ...common, '../../../Components/NusaDataTable': hidden }));
+const catalogCommon = { ...common, '../../../Components/NusaConfirmDialog': hidden, '../../../Components/NusaFormField': hidden, '../../../Components/NusaFormSheet': hidden, '../../../Hooks/useUnsavedChanges': hidden };
+const locationModule = await load('resources/js/Pages/NusaNet/Customers/LocationPanel.tsx', catalogCommon);
+const { default: LocationPanel } = await import(locationModule);
+common['./LocationPanel'] = locationModule;
+const packageEditor = await load('resources/js/Pages/NusaNet/Packages/PackageEditor.tsx', catalogCommon);
+const { default: Packages } = await import(await load('resources/js/Pages/NusaNet/Packages/Index.tsx', { ...common, '../../../Components/NusaDataTable': hidden, './PackageEditor': packageEditor }));
 const { default: Show } = await import(await load('resources/js/Pages/NusaNet/Customers/Show.tsx', { ...common, '../../../Components/NusaConfirmDialog': hidden }));
 const { default: Import } = await import(await load('resources/js/Pages/NusaNet/Customers/Import.tsx', common));
 const { workspaceGuide } = await import(await load('resources/js/Support/WorkspaceGuides.ts', { './Permissions': permissions }));
@@ -63,4 +69,31 @@ test('formulir impor dan panduan tidak ditawarkan tanpa izin; batas berkas dijel
         assert.equal(workspaceGuide(`NusaNet/Customers/${page}`, []), null);
         assert.ok(workspaceGuide(`NusaNet/Customers/${page}`, ['tenant.customers.view', 'tenant.customers.import']));
     }
+});
+
+test('paket dan lokasi hanya merender tindakan yang diizinkan dan teks tetap aman', () => {
+    const locations = [{ id: 'location', address: '<script>alamat</script>', notes: 'Catatan <b>lokasi</b>', revision: 1 }];
+    const renderLocations = customer => renderToStaticMarkup(createElement(LocationPanel, { customer, locations }));
+    actor(['tenant.packages.view', 'tenant.locations.view']);
+    assert.doesNotMatch(render(Packages), /Tambah paket/);
+    let html = renderLocations(props.customer);
+    assert.doesNotMatch(html, /Tambah lokasi|Ubah lokasi|Hapus lokasi/);
+    assert.match(html, /&lt;script&gt;alamat/);
+    actor(['tenant.packages.view', 'tenant.packages.create', 'tenant.locations.view', 'tenant.locations.create', 'tenant.locations.update', 'tenant.locations.delete']);
+    assert.match(render(Packages), /Tambah paket/);
+    html = renderLocations(props.customer);
+    assert.match(html, /Tambah lokasi/);
+    assert.match(html, /Ubah lokasi 1/);
+    assert.match(html, /Hapus lokasi 1/);
+    html = renderLocations({ ...props.customer, status: 'ARCHIVED' });
+    assert.doesNotMatch(html, /Tambah lokasi|Ubah lokasi/);
+    assert.match(html, /Aktifkan pelanggan/);
+});
+
+test('panduan paket mengikuti izin efektif', () => {
+    assert.equal(workspaceGuide('NusaNet/Packages/Index', []), null);
+    const read = workspaceGuide('NusaNet/Packages/Index', ['tenant.packages.view']);
+    assert.ok(read);
+    assert.equal(read.steps.length, 1);
+    assert.equal(workspaceGuide('NusaNet/Packages/Index', ['tenant.packages.view', 'tenant.packages.create', 'tenant.packages.update']).steps.length, 3);
 });

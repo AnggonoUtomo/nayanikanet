@@ -1,5 +1,17 @@
 # Catatan Serah Terima Sesi
 
+## Penyelesaian VS-010 — 17 Desember 2026
+
+Pengguna meminta "lanjutkan ke step berikutnya." setelah push c286702 terverifikasi; instruksi ini mengotorisasi VS-010 pada NEXT_TASK. PLAN/hash/APPROVAL dan [REPORT](tasks/plans/TASK-NN-010/REPORT.md) tersedia. ADDENDUM mengikuti rincian mockup yang disetujui: nonaktifkan paket tetap mempertahankan layanan lama, hanya pemilihan baru ditutup; menggantikan penolakan pada rancangan awal tanpa mengubah PLAN asli.
+
+Lokasi beberapa alamat melalui rincian pelanggan, popup tambah/edit, hapus lunak/versi/referensi, serta paket dengan tabel server dan editor status sudah tersedia. Owner/Admin mengelola; dukungan hanya baca, peran lain tanpa pengelolaan. Audit bebas alamat/catatan/deskripsi. Salinan harga siap disambungkan, tetapi belum ada langganan/tagihan nyata. CSV pelanggan masih mewajibkan package_code kosong sampai pengaitan melalui langganan.
+
+Katalog/dukungan awal 18/305, integrasi 42/548, katalog/status operator akhir 14/155, serta tes tambahan paket terpakai 1/8 lulus. Tes tambahan menggunakan tabel sementara pada database pengujian, bukan modul langganan. Komponen/panduan 12 tes, empat komponen terdampak sesudah penjelasan status diulang dan lulus. TypeScript/build akhir/Pint lulus. Browser Owner membuktikan simpan/edit/nonaktif paket dan tambah/edit/hapus lunak lokasi, muat ulang, 1440/320 serta konsol bersih. Kasir nyata pada operator contoh tanpa menu pelanggan/paket.
+
+Cadangan privat sebelum migrasi aditif, belum diuji pemulihan. Aplikasi skema 21, modul 13, izin 52; akun delapan/peran global dua. Super System satu peran/52 izin, empat pemeriksaan kompatibilitas aktual lulus. Empat lokasi terlihat/lima dipertahankan, lima paket termasuk satu paket uji nonaktif. Pelanggan tetap enam termasuk satu terhapus lunak dari VS-009. Operator pembanding tetap dua lokasi/dua paket. Audit paket uji tiga dan lokasi uji tiga; sesi dukungan aktif nol. Sumber nusacore Git bersih, tidak diedit. SSR memakai build akhir; PID/log/kredensial tetap privat through-vs008. Tidak ada dependensi/reset/router/penghapusan fisik.
+
+Setelah pemeriksaan laporan/manifest/rahasia lulus, buat commit lokal tahap ini tanpa push otomatis. VS-011 menunggu instruksi berikutnya; lanjutkan relasi tenant, kunci operator dan salinan harga dalam transaksi. Panduan: docs/user-guides/SERVICE_CATALOG.md.
+
 ## Dialog pelanggan — 17 Desember 2026
 
 Instruksi pengguna "tambah dan edit pelanggan gunakan poup bro, jangan sheet." diterapkan pada CustomerEditor bersama dengan presentation="dialog". PLAN/hash/APPROVAL dan laporan [TASK-NN-UI-002](tasks/plans/TASK-NN-UI-002/REPORT.md) tersedia. TypeScript/build klien/SSR lulus; SSR diperbarui. Browser Owner memeriksa tambah/edit pada desktop 1440 dan seluler 320 piksel: terpusat, fokus awal, Escape, gulir serta tanpa pelebaran/kesalahan konsol. Tidak menyimpan perubahan data. Bukti domain VS-009 tetap sah; tidak diulang. Commit lokal setelah pemeriksaan, tanpa push; VS-010 menunggu instruksi baru.

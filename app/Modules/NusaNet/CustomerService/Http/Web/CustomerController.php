@@ -7,6 +7,7 @@ use App\Modules\NusaNet\CustomerService\Application\Actions\ManageCustomer;
 use App\Modules\NusaNet\CustomerService\Application\Queries\CustomerCsv;
 use App\Modules\NusaNet\CustomerService\Application\Queries\CustomersTable;
 use App\Modules\NusaNet\CustomerService\Infrastructure\Persistence\Models\Customer;
+use App\Modules\NusaNet\CustomerService\Infrastructure\Persistence\Models\ServiceLocation;
 use App\Modules\NusaNet\OperatorManagement\Domain\RequestOperatorContext;
 use App\Modules\NusaNet\OperatorManagement\Infrastructure\Persistence\Models\Operator;
 use Illuminate\Http\Request;
@@ -38,7 +39,10 @@ class CustomerController
         Gate::authorize('viewAny', [Customer::class, $this->context()]);
         $model = Customer::where('operator_id', $this->context()->operatorId)->findOrFail($customer);
 
-        return Inertia::render('NusaNet/Customers/Show', [...$this->shared(), 'customer' => $model->only('id', 'customer_number', 'name', 'phone', 'notes', 'status', 'revision')]);
+        Gate::authorize('tenant.locations.view');
+        $locations = ServiceLocation::where('operator_id', $this->context()->operatorId)->where('customer_id', $model->id)->orderBy('created_at')->orderBy('id')->get(['id', 'address', 'notes', 'revision']);
+
+        return Inertia::render('NusaNet/Customers/Show', [...$this->shared(), 'customer' => $model->only('id', 'customer_number', 'name', 'phone', 'notes', 'status', 'revision'), 'locations' => $locations]);
     }
 
     private function mutate(Request $request, \Closure $callback)

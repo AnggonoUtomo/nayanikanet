@@ -69,7 +69,7 @@ class CustomerCsv
             } else {
                 $input = array_combine(self::HEADER, array_map(fn ($value) => trim((string) $value), $row['cells']));
                 if ($input['package_code'] !== '') {
-                    $errors[] = 'Paket tersedia pada tahap berikutnya. Kosongkan package_code; impor ini hanya membuat pelanggan.';
+                    $errors[] = 'Kosongkan package_code; impor ini hanya membuat pelanggan. Pengaitan paket memerlukan alur langganan.';
                 }
                 unset($input['package_code']);
                 try {

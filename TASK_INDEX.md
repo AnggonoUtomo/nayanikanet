@@ -2,9 +2,11 @@
 
 VS adalah bagian fitur yang diselesaikan dari awal sampai akhir. PLAN adalah rencana, APPROVAL adalah persetujuan, dan REPORT adalah laporan hasil.
 
+VS-010 selesai; jumlah bagian fitur selesai 10/24. Lokasi pelanggan dan paket dapat diperiksa sebagai Owner/Admin. VS-011 belum dimulai.
+
 Perbaikan tampilan VS-009: [TASK-NN-UI-002](tasks/plans/TASK-NN-UI-002/REPORT.md), dialog popup tambah/edit pelanggan, selesai dengan pemeriksaan desktop dan ponsel.
 
-Perbaikan penerimaan VS-008: [TASK-NN-UI-001](tasks/plans/TASK-NN-UI-001/REPORT.md), penyembunyian komponen tanpa hak akses, selesai. Perbaikan tetap dipertahankan pada VS-009. Jumlah VS kini 9/24.
+Perbaikan penerimaan VS-008: [TASK-NN-UI-001](tasks/plans/TASK-NN-UI-001/REPORT.md), penyembunyian komponen tanpa hak akses, selesai. Perbaikan tetap dipertahankan pada VS-009. Jumlah VS kini 10/24.
 
 [Pemetaan kebutuhan terhadap kode aktual](docs/foundation/NUSACORE_REQUIREMENT_MAPPING.md) menjelaskan bagian yang diwarisi/disesuaikan/dibuat baru dan hasil konkret setiap tahap. Alur bisnis pertama dituju pada VS-006; penagihan manual lengkap pada VS-013. Urutan dan dependensi resmi tetap.
 
@@ -19,7 +21,7 @@ Perbaikan penerimaan VS-008: [TASK-NN-UI-001](tasks/plans/TASK-NN-UI-001/REPORT.
 | 7 | VS-007 | Keanggotaan tenant dan peran tetap | Selesai (`COMPLETE`) | [Rencana](tasks/plans/TASK-NN-007/PLAN.md); [persetujuan](tasks/plans/TASK-NN-007/APPROVAL.md); [laporan](tasks/plans/TASK-NN-007/REPORT.md) |
 | 8 | VS-008 | Penyesuaian akses dukungan yang terkontrol | Selesai (`COMPLETE`); pemeriksaan pengguna | [Rencana](tasks/plans/TASK-NN-008/PLAN.md); [persetujuan](tasks/plans/TASK-NN-008/APPROVAL.md); [laporan](tasks/plans/TASK-NN-008/REPORT.md) |
 | 9 | VS-009 | Tambah, baca, ubah, hapus pelanggan dan impor CSV | Selesai (`COMPLETE`), penerimaan lokal | [Rencana](tasks/plans/TASK-NN-009/PLAN.md); [persetujuan](tasks/plans/TASK-NN-009/APPROVAL.md); [laporan](tasks/plans/TASK-NN-009/REPORT.md) |
-| 10 | VS-010 | Lokasi layanan dan paket internet | Belum dimulai (`NOT_STARTED`) | Belum tersedia |
+| 10 | VS-010 | Lokasi layanan dan paket internet | Selesai (`COMPLETE`), penerimaan lokal | [Rencana](tasks/plans/TASK-NN-010/PLAN.md); [persetujuan](tasks/plans/TASK-NN-010/APPROVAL.md); [penyesuaian](tasks/plans/TASK-NN-010/ADDENDUM.md); [laporan](tasks/plans/TASK-NN-010/REPORT.md) |
 | 11 | VS-011 | Siklus hidup layanan berlangganan | Belum dimulai (`NOT_STARTED`) | Belum tersedia |
 | 12 | VS-012 | Pengaturan penagihan dan tagihan bulanan | Belum dimulai (`NOT_STARTED`) | Belum tersedia |
 | 13 | VS-013 | Pembayaran manual dan kuitansi | Belum dimulai (`NOT_STARTED`) | Belum tersedia |

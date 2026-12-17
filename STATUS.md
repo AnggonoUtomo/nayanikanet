@@ -1,12 +1,20 @@
 # Status — NusaNet Cloud
 
+## Penyelesaian VS-010 — 17 Desember 2026
+
+- [Laporan TASK-NN-010](tasks/plans/TASK-NN-010/REPORT.md) lulus: beberapa lokasi pelanggan serta katalog paket/harga rupiah/status tersedia untuk Owner/Admin, dengan popup, izin, audit, contoh dan panduan.
+- Bagian fitur selesai: 10/24. Skema 21, modul 13, izin 52; akun delapan/peran global dua, Super System satu peran dengan seluruh izin. Paket nonaktif mempertahankan layanan lama dan ditolak untuk pemilihan baru, sesuai mockup. Pengujian layanan memakai tabel sementara, belum implementasi VS-011.
+- Commit sebelumnya sampai c286702 sudah di-push dan lokal/remote terverifikasi sama sebelum tahap ini. Hasil VS-010 disimpan sebagai commit lokal tanpa push baru; VS-011 menunggu instruksi berikutnya. Sumber nusacore tidak diedit.
+
+Catatan berikut mempertahankan riwayat tahap sebelumnya; keadaan terbaru mengacu pada penyelesaian VS-010 di atas.
+
 - Perbaikan tampilan VS-009: tambah dan edit pelanggan kini memakai dialog popup di tengah layar. [Laporan TASK-NN-UI-002](tasks/plans/TASK-NN-UI-002/REPORT.md) lulus; browser desktop/320 piksel dan build terarah lulus. Commit lokal, tanpa push; VS-010 tetap menunggu instruksi.
 
 - Cetak biru aktif: v1.2, acuan akhir MVP — paket kerja Codex yang diperluas.
-- Implementasi domain: berjalan (`IN_PROGRESS`); VS-004–009 selesai; pengelolaan pelanggan dan impor CSV dapat digunakan.
+- Implementasi domain: berjalan (`IN_PROGRESS`); VS-004–010 selesai; pelanggan, lokasi pemasangan dan katalog paket dapat digunakan.
 - Fondasi NusaCore: kode aktual commit `5a0f6f2` sudah diterima pada lingkungan lokal NusaNet melalui TASK-NN-001 / VS-001. PostgreSQL, dua akun admin, email lokal, 283 pengujian PHP, build klien/SSR dan penerimaan browser lulus.
-- Bagian fitur yang selesai: 9/24.
-- Tugas aktif: VS-009 diotorisasi melalui instruksi langkah berikutnya dan telah selesai. Hasil sebelumnya sampai fe32c29 sudah di-push. Hasil VS-009 menjadi commit lokal; VS-010 menunggu instruksi baru.
+- Bagian fitur yang selesai: 10/24.
+- Tugas aktif: VS-010 selesai. Hasil sebelumnya sampai c286702 sudah di-push; hasil VS-010 disimpan lokal. VS-011 menunggu instruksi baru.
 - Rancangan tampilan baru: 29 ruang kerja pada mockup statis disetujui (`APPROVED`) melalui VS-003. Sebanyak 90 rancangan v1.0 tetap tidak berlaku.
 - Matriks pengujian laboratorium RouterOS 6/7: belum dijalankan (`NOT_RUN`).
 - Local Connector: belum dimulai (`NOT_STARTED`).

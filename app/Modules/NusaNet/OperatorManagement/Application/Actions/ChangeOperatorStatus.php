@@ -40,7 +40,7 @@ class ChangeOperatorStatus
             }
             if ($data['status'] === 'CLOSED') {
                 // Daftar diperluas bersama domain operasional; penutupan tidak menghapus data.
-                foreach (['customers', 'subscriptions', 'invoices', 'payments', 'routers', 'connection_profiles'] as $table) {
+                foreach (['customers', 'service_locations', 'internet_packages', 'subscriptions', 'invoices', 'payments', 'routers', 'connection_profiles'] as $table) {
                     if (Schema::hasTable($table) && (! Schema::hasColumn($table, 'operator_id') || DB::table($table)->where('operator_id', $id)->exists())) {
                         throw ValidationException::withMessages(['status' => 'Penutupan memerlukan pemeriksaan retensi data operasional.']);
                     }

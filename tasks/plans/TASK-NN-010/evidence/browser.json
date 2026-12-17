@@ -1,0 +1,67 @@
+{
+  "status": "PASS",
+  "date": "2026-12-17",
+  "owner": "Akun Owner contoh lokal",
+  "package": {
+    "created": true,
+    "priceEdited": true,
+    "deactivated": true,
+    "reloaded": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Script ran on page and returned:\n```json\n{\"row\":\"QA-VS010Paket Uji VS010Data contoh pemeriksaan lokal.30 MbpsRp 185.000NonaktifBelum digunakan layanan berjalanUbah\",\"overflow\":false}\n```"
+        }
+      ]
+    }
+  },
+  "locations": {
+    "created": true,
+    "edited": true,
+    "softDeleted": true,
+    "reloaded": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Script ran on page and returned:\n```json\n{\"clientWidth\":320,\"scrollWidth\":320,\"locations\":2,\"removed\":true}\n```"
+        }
+      ]
+    }
+  },
+  "mobile": {
+    "packages": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Script ran on page and returned:\n```json\n{\"clientWidth\":320,\"scrollWidth\":320,\"hasGuide\":true}\n```"
+        }
+      ]
+    },
+    "locationDialog": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Script ran on page and returned:\n```json\n{\"presentation\":\"dialog\",\"mode\":\"create\",\"viewport\":{\"width\":320,\"height\":850,\"scrollWidth\":320},\"bounds\":{\"x\":8,\"y\":53.8046875,\"width\":304,\"height\":742.390625},\"centered\":true,\"overflow\":false,\"focusInDialog\":true,\"title\":\"Tambah lokasi pemasangan\"}\n```"
+        }
+      ]
+    },
+    "packageDialog": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Script ran on page and returned:\n```json\n{\"presentation\":\"dialog\",\"mode\":\"edit\",\"viewport\":{\"width\":320,\"height\":850,\"scrollWidth\":320},\"bounds\":{\"x\":8,\"y\":8,\"width\":304,\"height\":834},\"centered\":true,\"overflow\":false,\"focusInDialog\":true,\"title\":\"Ubah QA-VS010\"}\n```"
+        }
+      ]
+    }
+  },
+  "cashier": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Script ran on page and returned:\n```json\n{\"customerLink\":false,\"packageLink\":false,\"title\":\"Operator Contoh NusaNet\",\"role\":true}\n```"
+      }
+    ]
+  },
+  "console": "Tanpa error/warn pada halaman paket, rincian pelanggan dan beranda Kasir setelah pemeriksaan.",
+  "notes": "Akun/peran dan pelanggan lama tidak diubah. Satu paket uji disimpan nonaktif; satu lokasi uji terhapus lunak. Semua data adalah contoh lokal."
+}

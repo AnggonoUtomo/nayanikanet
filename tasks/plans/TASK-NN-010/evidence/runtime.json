@@ -1,0 +1,23 @@
+{
+    "status": "PASS",
+    "schema": 21,
+    "modules": 13,
+    "permissions": 52,
+    "users": 8,
+    "global_roles": 2,
+    "super_system_roles": 1,
+    "super_system_permissions": 52,
+    "visible_locations": 4,
+    "retained_locations": 5,
+    "packages": 5,
+    "customers_unchanged": true,
+    "qa_package_audit_events": 3,
+    "qa_location_audit_events": 3,
+    "other_operator_counts": [
+        2,
+        2
+    ],
+    "compatibility_checks_passed": 4,
+    "subscription_table_present": false,
+    "active_support_sessions": 0
+}

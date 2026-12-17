@@ -12,6 +12,7 @@ use App\Modules\System\Impersonation\Infrastructure\ImpersonationSession;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
@@ -188,6 +189,9 @@ class TenantSupportTest extends TestCase
         $this->post('/tenant/customers/preview', [])->assertForbidden();
         $this->post('/tenant/customers/commit', [])->assertForbidden();
         $this->get('/tenant/customers/import')->assertForbidden();
+        $this->get('/tenant/packages')->assertOk()->assertInertia(fn (Assert $page) => $page->where('auth.permissions', fn ($permissions) => collect($permissions)->contains('tenant.packages.view') && collect($permissions)->contains('tenant.locations.view') && ! collect($permissions)->contains('tenant.packages.update') && ! collect($permissions)->contains('tenant.locations.create')));
+        $this->post('/tenant/packages', [])->assertForbidden();
+        $this->post('/tenant/customers/'.(string) Str::ulid().'/locations', [])->assertForbidden();
         $this->post('/system/impersonation/stop')->assertRedirect();
     }
 
