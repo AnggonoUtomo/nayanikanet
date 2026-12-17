@@ -1,0 +1,16 @@
+✔ tombol simpan tersembunyi tanpa hak ubah dan tetap tersedia bagi pengguna berhak (20.8344ms)
+✔ nilai pengaturan baca saja tampil tanpa kotak centang atau kontrol perubahan (1.2039ms)
+✔ tautan cepat mengikuti izin masing-masing walaupun penanda lama mengizinkan pengaturan (3.57ms)
+✔ operator atau keanggotaan tidak aktif tidak mempunyai tombol masuk (3.2367ms)
+✔ panel aktivitas tidak dirender tanpa akses dan keadaan kosong yang sah tetap terlihat (2.3562ms)
+✔ matriks tetap menampilkan status baca tanpa kontrol penugasan di luar wewenang (6.2582ms)
+✔ simpan tampilan pribadi tersembunyi selama dukungan dan ekspor mengikuti izin tabel (17.2925ms)
+✔ pengaturan global baca saja tidak merender editor dan peran terlarang tidak mempunyai kotak penugasan (9.6387ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1052.6639

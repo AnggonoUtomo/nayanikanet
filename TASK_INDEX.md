@@ -2,6 +2,8 @@
 
 VS adalah bagian fitur yang diselesaikan dari awal sampai akhir. PLAN adalah rencana, APPROVAL adalah persetujuan, dan REPORT adalah laporan hasil.
 
+Perbaikan penerimaan VS-008: [TASK-NN-UI-001](tasks/plans/TASK-NN-UI-001/REPORT.md), penyembunyian komponen tanpa hak akses, selesai. Jumlah VS tetap 8/24; tidak membuka VS-009.
+
 [Pemetaan kebutuhan terhadap kode aktual](docs/foundation/NUSACORE_REQUIREMENT_MAPPING.md) menjelaskan bagian yang diwarisi/disesuaikan/dibuat baru dan hasil konkret setiap tahap. Alur bisnis pertama dituju pada VS-006; penagihan manual lengkap pada VS-013. Urutan dan dependensi resmi tetap.
 
 | Urutan | VS | Judul | Status | PLAN/APPROVAL/REPORT |

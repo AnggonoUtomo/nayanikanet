@@ -1,0 +1,120 @@
+✖ tombol simpan tersembunyi tanpa hak ubah dan tetap tersedia bagi pengguna berhak (33.0568ms)
+✖ tautan cepat mengikuti izin masing-masing walaupun penanda lama mengizinkan pengaturan (1.6991ms)
+✖ operator atau keanggotaan tidak aktif tidak mempunyai tombol masuk (1.4119ms)
+✖ panel aktivitas tidak dirender tanpa akses dan keadaan kosong yang sah tetap terlihat (2.5938ms)
+✖ matriks tetap menampilkan status baca tanpa kontrol penugasan di luar wewenang (9.3287ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 0
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4737.7142
+
+✖ failing tests:
+
+test at tests\Unit\PermissionVisibility.test.mjs:56:1
+✖ tombol simpan tersembunyi tanpa hak ubah dan tetap tersedia bagi pengguna berhak (33.0568ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /<button[^>]*type="submit"/. Input:
+
+  '<p class="settings-preview">Pengaturan Operator terpisah dari Pengaturan Global pusat. Jangan memasukkan kata sandi, token, atau kredensial koneksi ke formulir ini.</p><div class="settings-workspace"><nav class="shell-card settings-groups" aria-label="Kelompok pengaturan operator"><button type="button" aria-current="page" disabled=""><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sliders-horizontal" aria-hidden="true"><path d="M10 5H3"></path><path d="M12 19H3"></path><path d="M14 3v4"></path><path d="M16 17v4"></path><path d="M21 12h-9"></path><path d="M21 19h-5"></path><path d="M21 5h-7"></path><path d="M8 10v4"></path><path d="M8 12H3"></path></svg><span>Profil usaha</span></button></nav><section class="shell-card settings-editor"><div class="access-section-heading"><h2>Profil usaha</h2><span class="nusa-status-badge" data-tone="neutral"><span aria-hidden="true"></span>Hanya baca</span></div><p class="field-description">Pengaturan hanya berlaku pada operator ini. Perubahan yang disimpan dicatat pada log audit.</p><form aria-busy="false"><fieldset class="settings-fields" disabled=""><legend class="sr-only">Isian pengaturan</legend></fieldset><p class="settings-readonly">Kelompok ini hanya dapat dibaca pada sesi atau peran Anda saat ini.</p><div class="settings-footer"><span class="field-description" role="status">Ada perubahan belum disimpan</span><button type="submit" class="primary-button" disabled=""><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-save" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"></path><path d="M7 3v4a1 1 0 0 0 1 1h7"></path></svg>Simpan pengaturan</button></div><noscript>Aktifkan JavaScript untuk mengubah pengaturan.</noscript></form></section></div>'
+
+      at TestContext.<anonymous> (file:///C:/laragon/www/nayanikabillingnet/tests/Unit/PermissionVisibility.test.mjs:59:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.start (node:internal/test_runner/test:1003:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '<p class="settings-preview">Pengaturan Operator terpisah dari Pengaturan Global pusat. Jangan memasukkan kata sandi, token, atau kredensial koneksi ke formulir ini.</p><div class="settings-workspace"><nav class="shell-card settings-groups" aria-label="Kelompok pengaturan operator"><button type="button" aria-current="page" disabled=""><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sliders-horizontal" aria-hidden="true"><path d="M10 5H3"></path><path d="M12 19H3"></path><path d="M14 3v4"></path><path d="M16 17v4"></path><path d="M21 12h-9"></path><path d="M21 19h-5"></path><path d="M21 5h-7"></path><path d="M8 10v4"></path><path d="M8 12H3"></path></svg><span>Profil usaha</span></button></nav><section class="shell-card settings-editor"><div class="access-section-heading"><h2>Profil usaha</h2><span class="nusa-status-badge" data-tone="neutral"><span aria-hidden="true"></span>Hanya baca</span></div><p class="field-description">Pengaturan hanya berlaku pada operator ini. Perubahan yang disimpan dicatat pada log audit.</p><form aria-busy="false"><fieldset class="settings-fields" disabled=""><legend class="sr-only">Isian pengaturan</legend></fieldset><p class="settings-readonly">Kelompok ini hanya dapat dibaca pada sesi atau peran Anda saat ini.</p><div class="settings-footer"><span class="field-description" role="status">Ada perubahan belum disimpan</span><button type="submit" class="primary-button" disabled=""><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-save" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"></path><path d="M7 3v4a1 1 0 0 0 1 1h7"></path></svg>Simpan pengaturan</button></div><noscript>Aktifkan JavaScript untuk mengubah pengaturan.</noscript></form></section></div>',
+    expected: /<button[^>]*type="submit"/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+
+test at tests\Unit\PermissionVisibility.test.mjs:64:1
+✖ tautan cepat mengikuti izin masing-masing walaupun penanda lama mengizinkan pengaturan (1.6991ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /href="\/tenant\.(members|settings)\.index"/. Input:
+
+  '<a class="secondary-button" href="/tenant.select">Pilih operator</a><section class="shell-card settings-editor"><h2>Ruang operator siap digunakan</h2><p>Anda masuk sebagai Owner. Akses dibatasi pada Operator.</p><div class="page-actions"><a class="secondary-button" href="/tenant.members.index">Pengguna Operator</a><a class="primary-button" href="/tenant.settings.index">Buka Pengaturan Operator</a></div><p class="field-description">Modul pelanggan, tagihan dan jaringan akan tersedia pada tahap berikutnya.</p></section>'
+
+      at TestContext.<anonymous> (file:///C:/laragon/www/nayanikabillingnet/tests/Unit/PermissionVisibility.test.mjs:67:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '<a class="secondary-button" href="/tenant.select">Pilih operator</a><section class="shell-card settings-editor"><h2>Ruang operator siap digunakan</h2><p>Anda masuk sebagai Owner. Akses dibatasi pada Operator.</p><div class="page-actions"><a class="secondary-button" href="/tenant.members.index">Pengguna Operator</a><a class="primary-button" href="/tenant.settings.index">Buka Pengaturan Operator</a></div><p class="field-description">Modul pelanggan, tagihan dan jaringan akan tersedia pada tahap berikutnya.</p></section>',
+    expected: /href="\/tenant\.(members|settings)\.index"/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+
+test at tests\Unit\PermissionVisibility.test.mjs:76:1
+✖ operator atau keanggotaan tidak aktif tidak mempunyai tombol masuk (1.4119ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /<button/. Input:
+
+  '<section class="shell-card settings-editor"><div class="settings-preview"><strong>Operator · OP</strong><span>Kasir · Akses operator dibatasi</span><button class="primary-button" disabled="">Masuk ruang operator</button></div></section>'
+
+      at TestContext.<anonymous> (file:///C:/laragon/www/nayanikabillingnet/tests/Unit/PermissionVisibility.test.mjs:83:16)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '<section class="shell-card settings-editor"><div class="settings-preview"><strong>Operator · OP</strong><span>Kasir · Akses operator dibatasi</span><button class="primary-button" disabled="">Masuk ruang operator</button></div></section>',
+    expected: /<button/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+
+test at tests\Unit\PermissionVisibility.test.mjs:87:1
+✖ panel aktivitas tidak dirender tanpa akses dan keadaan kosong yang sah tetap terlihat (2.5938ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + '<section class="shell-card activity-timeline" aria-label="Aktivitas akun" aria-busy="false"><header class="activity-heading"><div><h2><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-activity" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"></path></svg>Aktivitas akun</h2><p>Kejadian terbaru yang melibatkan akun Anda. Waktu dalam WIB.</p></div></header><section class="nusa-empty-state" data-variant="forbidden" aria-labelledby="_R_2_"><span class="empty-state-symbol" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-x lucide-shield-close" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m14.5 9.5-5 5"></path><path d="m9.5 9.5 5 5"></path></svg></span><h3 id="_R_2_">Akses belum tersedia</h3><p>Riwayat aktivitas memerlukan izin melihat audit. Hubungi administrator bila memerlukan akses.</p></section></section>'
+  - ''
+
+      at TestContext.<anonymous> (file:///C:/laragon/www/nayanikabillingnet/tests/Unit/PermissionVisibility.test.mjs:88:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '<section class="shell-card activity-timeline" aria-label="Aktivitas akun" aria-busy="false"><header class="activity-heading"><div><h2><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-activity" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"></path></svg>Aktivitas akun</h2><p>Kejadian terbaru yang melibatkan akun Anda. Waktu dalam WIB.</p></div></header><section class="nusa-empty-state" data-variant="forbidden" aria-labelledby="_R_2_"><span class="empty-state-symbol" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-x lucide-shield-close" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m14.5 9.5-5 5"></path><path d="m9.5 9.5 5 5"></path></svg></span><h3 id="_R_2_">Akses belum tersedia</h3><p>Riwayat aktivitas memerlukan izin melihat audit. Hubungi administrator bila memerlukan akses.</p></section></section>',
+    expected: '',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\Unit\PermissionVisibility.test.mjs:92:1
+✖ matriks tetap menampilkan status baca tanpa kontrol penugasan di luar wewenang (9.3287ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /<input/. Input:
+
+  '<div class="access-matrix-scroll" tabindex="0" role="region" aria-label="Matriks izin, gulir mendatar bila diperlukan"><table class="access-matrix-table"><caption class="sr-only">Izin terdaftar menurut sumber daya dan tindakan. Tanda pisah berarti tindakan tidak tersedia.</caption><thead><tr><th scope="col">Sumber daya</th><th scope="col">Lihat</th><th scope="col">Buat</th><th scope="col">Ubah</th><th scope="col">Hapus</th><th scope="col">Lainnya</th></tr></thead><tbody><tr><th scope="row">Pengguna</th><td><label class="matrix-choice"><input type="checkbox" aria-label="Pengguna: Lihat pengguna" title="system.users.view" checked=""/></label></td><td><span aria-label="Tidak tersedia">—</span></td><td><span aria-label="Tidak tersedia">—</span></td><td><span aria-label="Tidak tersedia">—</span></td><td class="access-extra-actions"><span aria-label="Tidak tersedia">—</span></td></tr></tbody></table></div>'
+
+      at TestContext.<anonymous> (file:///C:/laragon/www/nayanikabillingnet/tests/Unit/PermissionVisibility.test.mjs:95:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '<div class="access-matrix-scroll" tabindex="0" role="region" aria-label="Matriks izin, gulir mendatar bila diperlukan"><table class="access-matrix-table"><caption class="sr-only">Izin terdaftar menurut sumber daya dan tindakan. Tanda pisah berarti tindakan tidak tersedia.</caption><thead><tr><th scope="col">Sumber daya</th><th scope="col">Lihat</th><th scope="col">Buat</th><th scope="col">Ubah</th><th scope="col">Hapus</th><th scope="col">Lainnya</th></tr></thead><tbody><tr><th scope="row">Pengguna</th><td><label class="matrix-choice"><input type="checkbox" aria-label="Pengguna: Lihat pengguna" title="system.users.view" checked=""/></label></td><td><span aria-label="Tidak tersedia">—</span></td><td><span aria-label="Tidak tersedia">—</span></td><td><span aria-label="Tidak tersedia">—</span></td><td class="access-extra-actions"><span aria-label="Tidak tersedia">—</span></td></tr></tbody></table></div>',
+    expected: /<input/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }

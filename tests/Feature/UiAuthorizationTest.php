@@ -4,6 +4,9 @@ namespace Tests\Feature;
 
 use App\Core\ApplicationShell\Application\Queries\UiAuthorization;
 use App\Http\Middleware\HandleInertiaRequests;
+use App\Modules\NusaNet\OperatorManagement\Infrastructure\Persistence\Models\Operator;
+use App\Modules\NusaNet\OperatorManagement\Infrastructure\Persistence\Models\OperatorMembership;
+use App\Modules\System\AccessControl\Application\Actions\SyncPermissionRegistry;
 use App\Modules\System\AccessControl\Infrastructure\Persistence\Models\Permission;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
@@ -60,5 +63,44 @@ class UiAuthorizationTest extends TestCase
         $user->givePermissionTo(Permission::findOrCreate('system.tokens.view', 'web'));
         Gate::define('system.tokens.create', fn (User $actor) => $actor->id === $user->id);
         $this->assertContains('system.tokens.create', app(UiAuthorization::class)->for($user));
+    }
+
+    public function test_four_operator_roles_receive_matching_navigation_and_direct_requests_remain_protected(): void
+    {
+        app(SyncPermissionRegistry::class)->execute();
+        $operator = Operator::factory()->create(['status' => 'ACTIVE']);
+        foreach (['owner', 'admin', 'cashier', 'network-admin'] as $role) {
+            $actor = User::factory()->create();
+            OperatorMembership::create(['operator_id' => $operator->id, 'user_id' => $actor->id, 'role_key' => $role, 'status' => 'ACTIVE']);
+            $canManage = in_array($role, ['owner', 'admin'], true);
+            $this->flushSession();
+            $this->actingAs($actor)->withSession(['current_operator_id' => $operator->id])->get('/tenant')
+                ->assertOk()->assertInertia(fn (Assert $page) => $page
+                ->where('auth.permissions', function ($permissions) use ($canManage, $role) {
+                    $permissions = collect($permissions)->all();
+                    $this->assertContains('tenant.workspace.view', $permissions);
+                    foreach (['tenant.members.view', 'tenant.members.manage', 'tenant.settings.view', 'tenant.settings.update'] as $permission) {
+                        $this->assertSame($canManage, in_array($permission, $permissions, true), $role.': '.$permission);
+                    }
+                    $this->assertSame($role === 'owner', in_array('tenant.settings.update_payment_methods', $permissions, true));
+
+                    return true;
+                })
+                ->where('ui.navigation', function ($items) use ($canManage) {
+                    $routes = collect($items)->pluck('route')->all();
+                    $this->assertContains('tenant.dashboard', $routes);
+                    $this->assertSame($canManage, in_array('tenant.settings.index', $routes, true));
+                    $this->assertSame($canManage, in_array('tenant.members.index', $routes, true));
+                    $this->assertNotContains('operators.index', $routes);
+                    $this->assertNotContains('users.index', $routes);
+
+                    return true;
+                }));
+            if (! $canManage) {
+                $this->get('/tenant/settings')->assertForbidden();
+                $this->get('/tenant/members')->assertForbidden();
+                $this->put('/tenant/settings', [])->assertForbidden();
+            }
+        }
     }
 }

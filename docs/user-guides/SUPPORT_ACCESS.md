@@ -13,6 +13,8 @@ Banner memperlihatkan pelaku pusat, pengguna target, operator/peran, alasan, mod
 
 Akun/kata sandi/token, peran/keanggotaan, metode pembayaran, koneksi, siklus hidup operator, penghapusan dan ekspor tidak dapat diubah selama dukungan. UI dan server sama-sama membatasi tindakan. Pembaruan pengaturan dicatat dengan operator, pelaku asli, pelaku efektif dan sesi dukungan.
 
+Menu, tombol dan pintasan tindakan di luar hak akses tidak ditampilkan. Kelompok pengaturan yang hanya boleh dibaca menampilkan nilai sebagai teks tanpa kontrol ubah atau simpan. Tombol simpan tampilan pribadi dan pengelolaan anggota juga disembunyikan selama dukungan. Tombol yang sah dapat sementara nonaktif saat sedang memproses atau belum ada perubahan isian.
+
 Pilih **Berhenti dan kembali** untuk memulihkan akun pusat. Keluar akun juga menutup sesi. Sesi yang kedaluwarsa, operator ditangguhkan, atau keanggotaan berubah dihentikan sebelum permintaan berikutnya diproses. Riwayat tersimpan; alasan dienkripsi pada penyimpanan.
 
 Pelaku pusat dapat menghentikan sesi miliknya lewat riwayat. Super System dengan izin menghentikan sesi lain dapat memilih **Hentikan sesi** pada riwayat seluruh sesi. Akun yang sedang membantu akan kembali ke pusat pada permintaan berikutnya; penghenti juga dicatat di audit.

@@ -13,6 +13,8 @@
 
 ## Penyelesaian VS-005–008 — 17 Desember 2026
 
+- Perbaikan penerimaan [TASK-NN-UI-001](tasks/plans/TASK-NN-UI-001/REPORT.md): komponen tindakan tanpa hak akses disembunyikan; informasi baca tetap tersedia sebagai teks. Sidebar/palet mengikuti izin efektif, termasuk empat peran dan sesi dukungan. Tidak membuka VS-009; commit lokal tanpa push.
+
 - [REPORT VS-008](tasks/plans/TASK-NN-008/REPORT.md) mencatat pengujian terarah, browser nyata, batas bukti dan panduan pemeriksaan. Laporan tiap VS tetap terpisah; commit lokal per tahap, tanpa push.
 - Pendaftaran/aktivasi Owner, empat peran tetap, perlindungan Owner terakhir, isolasi dan dukungan terkontrol tersedia. Delapan akun, dua operator, enam keanggotaan aktif; satu Super System memegang 40 izin terdaftar dan nol keanggotaan pusat.
 - Akun privat: storage/app/private/through-vs008/AKUN_OPERATOR.txt. Browser membuktikan simpan, batas peran, audit dua pelaku, penghentian paksa/manual serta 1440/320. Seluruh sesi dukungan ditutup setelah pemeriksaan.

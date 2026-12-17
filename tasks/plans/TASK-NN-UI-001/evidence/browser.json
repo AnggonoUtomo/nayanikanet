@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "checks": [
+    "Owner baca saja: simpan pengaturan, pengelolaan anggota dan simpan tampilan tidak dirender",
+    "Admin biasa: simpan profil usaha tersedia; metode pembayaran tanpa simpan atau kontrol perubahan",
+    "Profil Admin tanpa panel aktivitas audit yang dilarang",
+    "Kasir dan Admin Jaringan: sidebar serta tautan cepat mengikuti izin",
+    "Palet Kasir tanpa anggota, pengaturan, token atau tindakan pusat",
+    "Super System: matriks peran dilindungi tanpa kotak centang atau simpan izin",
+    "Halaman metode pembayaran akhir pada 320 px tanpa pelebaran dokumen",
+    "Konsol akhir bersih; sesi dukungan pemeriksaan ditutup"
+  ],
+  "business_data_changed": false,
+  "secrets_recorded": false,
+  "screenshots": ["admin-methods-320.png"]
+}

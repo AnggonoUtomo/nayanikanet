@@ -80,6 +80,7 @@ Dilarang menambahkan RouterOS 5, Hotspot, FreeRADIUS, OLT/ONT, gerbang pembayara
 - Gunakan komponen NusaCore, 11 tema, palet perintah, Sonner, tabel/paginasi bersama, dan panduan mengambang.
 - Bagian fitur yang selesai mencakup sisi server, UI, izin akses, audit, pengisi data contoh, panduan pengguna, pengujian terarah, dan REPORT.
 - Pembatasan pada antarmuka tidak menggantikan Policy/Gate.
+- Menu, tombol, pintasan, dan komponen tindakan yang tidak diizinkan bagi akun/konteks aktif wajib disembunyikan dengan tidak merendernya. Jangan hanya menonaktifkan kontrol karena kekurangan hak akses. Informasi yang boleh dibaca tetap ditampilkan sebagai teks; kontrol boleh nonaktif selama proses atau ketika isian belum valid.
 
 ## Git
 

@@ -1,0 +1,18 @@
+✔ hanya kelompok aktif dikirim dan angka yang tidak sah tidak diam-diam dibulatkan (3.2752ms)
+✔ SSR bidang tanggal mempunyai batas, label, wajib dan pesan kesalahan yang terhubung (12.4986ms)
+✔ kelompok metode terkunci bagi Admin dan pilihan metode mempunyai nama yang dapat dibaca (1.4783ms)
+✔ tombol simpan tersembunyi tanpa hak ubah dan tetap tersedia bagi pengguna berhak (18.3056ms)
+✔ nilai pengaturan baca saja tampil tanpa kotak centang atau kontrol perubahan (1.1354ms)
+✔ tautan cepat mengikuti izin masing-masing walaupun penanda lama mengizinkan pengaturan (2.6859ms)
+✔ operator atau keanggotaan tidak aktif tidak mempunyai tombol masuk (2.121ms)
+✔ panel aktivitas tidak dirender tanpa akses dan keadaan kosong yang sah tetap terlihat (2.2802ms)
+✔ matriks tetap menampilkan status baca tanpa kontrol penugasan di luar wewenang (5.4634ms)
+✔ simpan tampilan pribadi tersembunyi selama dukungan dan ekspor mengikuti izin tabel (16.1833ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1011.3636

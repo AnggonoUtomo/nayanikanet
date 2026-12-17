@@ -1,0 +1,30 @@
+✖ nilai pengaturan baca saja tampil tanpa kotak centang atau kontrol perubahan (12.3336ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 960.5287
+
+✖ failing tests:
+
+test at tests\Unit\PermissionVisibility.test.mjs:69:1
+✖ nilai pengaturan baca saja tampil tanpa kotak centang atau kontrol perubahan (12.3336ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /<input|<select|<textarea/. Input:
+
+  '<fieldset class="settings-fields"><legend class="sr-only">Isian pengaturan</legend><fieldset class="field nusa-form-field field-group" aria-describedby="operator-payment-methods-description"><legend>Metode pembayaran</legend><p id="operator-payment-methods-description" class="field-description">Seorang Owner dapat mengubah metode pembayaran manual yang ditampilkan.</p><div id="operator-payment-methods"><label class="settings-toggle"><input id="operator-payment-methods-cash" type="checkbox" aria-describedby="operator-payment-methods-description" name="payment.methods" checked=""/>Tunai</label><label class="settings-toggle"><input id="operator-payment-methods-bank" type="checkbox" aria-describedby="operator-payment-methods-description" name="payment.methods"/>Transfer manual</label></div></fieldset></fieldset>'
+
+      at TestContext.<anonymous> (file:///C:/laragon/www/nayanikabillingnet/tests/Unit/PermissionVisibility.test.mjs:71:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.start (node:internal/test_runner/test:1003:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '<fieldset class="settings-fields"><legend class="sr-only">Isian pengaturan</legend><fieldset class="field nusa-form-field field-group" aria-describedby="operator-payment-methods-description"><legend>Metode pembayaran</legend><p id="operator-payment-methods-description" class="field-description">Seorang Owner dapat mengubah metode pembayaran manual yang ditampilkan.</p><div id="operator-payment-methods"><label class="settings-toggle"><input id="operator-payment-methods-cash" type="checkbox" aria-describedby="operator-payment-methods-description" name="payment.methods" checked=""/>Tunai</label><label class="settings-toggle"><input id="operator-payment-methods-bank" type="checkbox" aria-describedby="operator-payment-methods-description" name="payment.methods"/>Transfer manual</label></div></fieldset></fieldset>',
+    expected: /<input|<select|<textarea/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }

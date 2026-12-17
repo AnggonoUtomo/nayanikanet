@@ -1,5 +1,11 @@
 # Catatan Serah Terima Sesi
 
+## Perbaikan komponen berdasarkan izin — 17 Desember 2026
+
+Pengguna meminta menu, tombol dan komponen tanpa hak akses disembunyikan. [TASK-NN-UI-001](tasks/plans/TASK-NN-UI-001/REPORT.md) adalah perbaikan penerimaan VS-008; instruksi langsung dicatat sebagai persetujuan dan check-plan lulus sebelum kode. Tombol simpan tanpa izin, panel aktivitas terlarang, tombol masuk operator tidak aktif, kontrol penugasan di luar wewenang dan simpan tampilan saat dukungan tidak dirender. Pengaturan baca saja menampilkan teks. Tautan cepat mengikuti izin masing-masing; sidebar/palet yang sudah menyaring izin dipertahankan dan diverifikasi.
+
+Tes awal gagal sesuai laporan pengguna; tes tampilan akhir, TypeScript/build klien/SSR dan tes PHP terarah lulus. Satu tes PHP baru sempat memakai array untuk Collection dari Inertia, diperbaiki tanpa perubahan kewenangan aplikasi; hanya tes itu diulang. Browser: Owner baca saja, Admin biasa, Kasir/Admin Jaringan melalui dukungan, Super System pada matriks dilindungi, palet serta 1440/320 px. Konsol akhir bersih; sesi dukungan pemeriksaan ditutup. SSR memakai aset akhir; akun privat tidak berubah. Tidak ada migrasi, perubahan data bisnis, dependensi, router atau perubahan sumber nusacore. Commit lokal sesudah pemeriksaan laporan/manifest/rahasia; tanpa push. Tetap berhenti sebelum VS-009.
+
 ## Penyelesaian VS-008 — 17 Desember 2026
 
 [REPORT](tasks/plans/TASK-NN-008/REPORT.md) mencatat target nyata terikat tenant, alasan/durasi/banner, daftar penulisan profil/penagihan yang diizinkan, dua pelaku audit, expiry/stop/penghentian paksa, dan penolakan tindakan sensitif/lintas tenant. Pengguna meminta menyelesaikan pekerjaan yang terinterupsi; otorisasi sampai VS-008 dipertahankan. Seluruh tahap VS-005–008 selesai dan harus menjadi commit lokal per tahap; tidak ada push. Berhenti untuk pemeriksaan pengguna, jangan memulai VS-009.

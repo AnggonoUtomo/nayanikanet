@@ -1,0 +1,33 @@
+✔ panduan setiap halaman memiliki gambar/keterangan/contoh dan hanya langkah yang diizinkan (1.7551ms)
+✔ linimasa SSR menyatakan kedua aktor, waktu, sumber, perubahan dan konteks tanpa HTML tersisip (121.1888ms)
+✔ keadaan tanpa akses, kosong, memuat dan gagal tetap dapat dipahami saat SSR (6.6188ms)
+✔ panduan pengaturan memisahkan izin baca, ubah dan penanda fitur (0.2283ms)
+✔ panduan Log Masuk menyaring halaman dan ekspor sesuai izin (0.3071ms)
+✔ panduan Log Audit membatasi akses dan langkah ekspor (0.217ms)
+✔ panduan impersonasi hanya tersedia untuk operator berizin (0.1837ms)
+✔ panduan registri dan kesehatan mengikuti izin dan menjelaskan bukti belum tersedia (0.2302ms)
+✔ tombol simpan tersembunyi tanpa hak ubah dan tetap tersedia bagi pengguna berhak (18.286ms)
+✔ tautan cepat mengikuti izin masing-masing walaupun penanda lama mengizinkan pengaturan (3.8744ms)
+✔ operator atau keanggotaan tidak aktif tidak mempunyai tombol masuk (3.5686ms)
+✔ panel aktivitas tidak dirender tanpa akses dan keadaan kosong yang sah tetap terlihat (3.0344ms)
+✔ matriks tetap menampilkan status baca tanpa kontrol penugasan di luar wewenang (9.0332ms)
+✔ simpan tampilan pribadi tersembunyi selama dukungan dan ekspor mengikuti izin tabel (27.4962ms)
+✔ SSR paginasi menyediakan navigasi lengkap, total, ukuran dan keadaan batas tanpa API browser (131.7722ms)
+✔ nomor/elipsis menyertakan halaman aktif dan batas tanpa nomor ganda (1.528ms)
+✔ masukan baru membatalkan kunjungan lama; callback dan pendaftaran token lama ditolak (0.3024ms)
+✔ hasil parsial hanya mempertahankan pilihan gagal, termasuk baris di luar halaman (0.2793ms)
+✔ SSR toolbar menautkan petunjuk pencarian dan label penyaring dengan nilai awal server (3.8149ms)
+✔ izin tunggal, salah satu, seluruh dan gabungan menolak aturan kosong atau hak yang kurang (1.3695ms)
+✔ registri menyaring tamu, izin, konteks dan tindakan nonaktif; pintasan tidak ganda (1.5619ms)
+✔ urutan berlaku 900 ms, membaca perintah terbaru dan tidak mengambil kombinasi peramban/editor/dialog (0.5196ms)
+✔ SSR penjaga tidak merender isi terlarang; pengganti aman dan gabungan aturan konsisten (14.4246ms)
+✔ Ctrl S hanya berlaku bila perintah simpan tersedia dan tidak saat komposisi atau overlay (0.3443ms)
+✔ Alt R diagnostik tersedia sesuai konteks tanpa mengambil Ctrl R atau editor (0.265ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1130.0451
