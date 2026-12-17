@@ -15,6 +15,8 @@ use App\Modules\NusaNet\CustomerService\Application\Queries\SubscriptionsTable;
 use App\Modules\NusaNet\CustomerService\Infrastructure\Persistence\Models\Customer;
 use App\Modules\NusaNet\CustomerService\Infrastructure\Persistence\Models\InternetPackage;
 use App\Modules\NusaNet\CustomerService\Infrastructure\Persistence\Models\Subscription;
+use App\Modules\NusaNet\NetworkConnection\Application\Queries\ConnectionsTable;
+use App\Modules\NusaNet\NetworkConnection\Infrastructure\Persistence\Models\NetworkConnection;
 use App\Modules\NusaNet\OperatorManagement\Application\Queries\MembershipsTable;
 use App\Modules\NusaNet\OperatorManagement\Infrastructure\Persistence\Models\Operator;
 use App\Modules\NusaNet\OperatorManagement\Infrastructure\Persistence\Models\OperatorMembership;
@@ -57,6 +59,9 @@ class TableRegistry
     {
         if (str_starts_with($tableId, 'tenant.billing-report.')) {
             return app(BillingReportsTable::class)->definition($actor, $tableId);
+        }
+        if (str_starts_with($tableId, 'tenant.network-connections.') || $tableId === 'platform.network-connections') {
+            return app(ConnectionsTable::class)->definition($actor, $tableId);
         }
         if (str_starts_with($tableId, 'tenant.payments.')) {
             return app(PaymentsTable::class)->definition($actor, $tableId);
@@ -143,6 +148,9 @@ class TableRegistry
         if (str_starts_with($tableId, 'tenant.billing-report.')) {
             return 'tenant.billing-report.index';
         }
+        if (str_starts_with($tableId, 'tenant.network-connections.') || $tableId === 'platform.network-connections') {
+            return $tableId === 'platform.network-connections' ? 'platform.network-connections.index' : 'tenant.network-connections.index';
+        }
         if (str_starts_with($tableId, 'tenant.payments.')) {
             return 'tenant.payments.index';
         }
@@ -171,6 +179,9 @@ class TableRegistry
     {
         if (str_starts_with($tableId, 'tenant.billing-report.')) {
             return BillingReportPolicy::class;
+        }
+        if (str_starts_with($tableId, 'tenant.network-connections.') || $tableId === 'platform.network-connections') {
+            return NetworkConnection::class;
         }
         if (str_starts_with($tableId, 'tenant.payments.')) {
             return Payment::class;

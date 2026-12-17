@@ -1,0 +1,1 @@
+{"database":"nayanikanet_testing","schema":25,"connections_table":true,"status":"PASS"}

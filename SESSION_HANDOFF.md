@@ -1,5 +1,19 @@
 # Catatan Serah Terima Sesi
 
+## Keadaan terkini — VS-015 selesai lokal
+
+Pengguna meminta "push dulu bro, lalu lanjut ke step berikutnya". VS-014 di-push pada fbadafc, lokal/remote main sama sebelum implementasi. PLAN/APPROVAL/hash VS-015 lulus check-plan sebelum kode. [REPORT VS-015](tasks/plans/TASK-NN-015/REPORT.md) menjadi acuan terkini; bagian lama di bawah merupakan riwayat. Tidak ada otorisasi push VS-015 atau membuka VS-016 otomatis.
+
+Modul NetworkConnection menyelesaikan draf tiga mode, pengajuan, keputusan pusat, daftar periksa, pemeriksa hanya baca dan nonaktif beralasan. Owner/Admin Jaringan menulis draf, Admin membaca, Kasir ditolak, dukungan hanya baca sesuai target. Pusat berizin terpisah tanpa impersonasi. Aktivasi membutuhkan bukti sah/segar; pemeriksa aplikasi UNKNOWN/ADAPTER_UNAVAILABLE tanpa jaringan. Aktivasi positif hanya diuji melalui pemeriksa pengujian. Mode tetap, riwayat tidak dihapus dan hasil lama ditolak melalui versi/ID percobaan.
+
+Browser membuat/mengubah/mengajukan profil, pusat menyetujui/menyiapkan/verifikasi UNKNOWN lalu menonaktifkan. Profil uji DISABLED versi 8 setelah muat ulang. Lima profil/13 peristiwa/satu hasil UNKNOWN. Integrasi 49/50 lulus; satu ekspektasi jumlah modul diperbaiki dan lulus 1/38, tidak diklaim satu eksekusi seluruhnya hijau. Dua proses, regresi Ziggy 1/7, komponen 14, TypeScript/build/Pint serta browser lima akun/1440/320 lulus. Textarea akhir memakai kelas bersama, panduan kedua konteks termuat dan konsol akhir bersih.
+
+Aplikasi skema 25/modul 15/izin 79, Super System satu peran/79 izin. Delapan akun/dua peran global, empat tagihan/empat pembayaran/lima langganan tetap; sisa utama 50 ribu/pembanding 125 ribu. Empat pemeriksaan kompatibilitas lulus, dukungan aktif nol, tabel router belum ada. Sumber nusacore tidak diedit. Perubahan fondasi diberi NUSACORE-DELTA.
+
+**Penyimpangan wajib dipertahankan:** migrate --env=testing memasang migrasi aditif pada aplikasi karena tidak ada .env.testing. Cadangan sebelum migrasi VS-015 terlewati; pengguna sudah diberi tahu. Cadangan privat 134.286 bita dibuat sesudah migrasi, SHA256 9962733dbc6c16f5ebccee63c848ccde34af83ec43d125818cffc21a77cc4f6e, pemulihan belum diuji. Nilai/status/data bisnis lama tetap. Jangan menyebutnya cadangan pra-migrasi. Migrasi testing selanjutnya memakai koneksi eksplisit dan assertion current_database(); lihat migration-deviation.json.
+
+Berikutnya VS-016 setelah instruksi baru. Akun/cadangan/PID/log/alat tetap privat through-vs008; verify-015.php hanya membaca dan apply-015.php hanya sinkronisasi/contoh. Jangan ulangi apply-013.php atau menganggap artisan --env=testing memakai phpunit.xml. SSR memakai build penerimaan, belum otomatis mulai setelah Windows menyala. PLAN beku dan bukti sah dipertahankan; commit lokal sesudah check-report/manifest/rahasia tanpa push otomatis.
+
 ## Keadaan terkini dan otorisasi kelanjutan — 18 Desember 2026
 
 Pengguna menginstruksikan "commit/push dulu bo. kemudian lanjut ke task berikutnya." Push VS-012/013 selesai pada 6ca6e23, HEAD/remote main terverifikasi sama sebelum implementasi VS-014. PLAN satu tahap dan APPROVAL/hash tersedia; check-plan lulus sebelum implementasi. VS-014 kini selesai dan dibuat sebagai commit lokal setelah pemeriksaan. Tidak ada otorisasi push hasil baru atau membuka VS-015 otomatis. PLAN lama tetap beku.

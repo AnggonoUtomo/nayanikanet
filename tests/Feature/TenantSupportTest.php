@@ -196,6 +196,8 @@ class TenantSupportTest extends TestCase
         $this->get('/tenant/invoices')->assertOk();
         $this->get('/tenant/payments')->assertOk();
         $this->get('/tenant/billing-report')->assertOk();
+        $this->get('/tenant/network-connections')->assertOk();
+        $this->post('/tenant/network-connections', [])->assertForbidden();
         $this->post('/tenant/billing-report/export', ['token' => 'invalid'])->assertForbidden();
         $this->post('/tenant/invoices/'.(string) Str::ulid().'/payments', [])->assertForbidden();
         $this->post('/tenant/payments/'.(string) Str::ulid().'/void', [])->assertForbidden();

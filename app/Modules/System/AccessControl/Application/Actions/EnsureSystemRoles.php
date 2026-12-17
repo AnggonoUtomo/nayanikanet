@@ -16,6 +16,6 @@ class EnsureSystemRoles
         }
         $system = Role::where('name', AccessRules::SYSTEM)->where('guard_name', 'web')->firstOrFail();
         $system->givePermissionTo(app(PermissionRegistry::class)->registeredIds());
-        Role::where('name', AccessRules::ADMIN)->where('guard_name', 'web')->firstOrFail()->givePermissionTo(Permission::where('guard_name', 'web')->whereIn('name', array_keys(app(PermissionRegistry::class)->definitions()))->where(fn ($q) => $q->where('name', 'like', 'platform.operators.%')->orWhere('name', 'like', 'platform.support.%'))->pluck('id')->all());
+        Role::where('name', AccessRules::ADMIN)->where('guard_name', 'web')->firstOrFail()->givePermissionTo(Permission::where('guard_name', 'web')->whereIn('name', array_keys(app(PermissionRegistry::class)->definitions()))->where(fn ($q) => $q->where('name', 'like', 'platform.operators.%')->orWhere('name', 'like', 'platform.support.%')->orWhere('name', 'like', 'platform.network-connections.%'))->pluck('id')->all());
     }
 }

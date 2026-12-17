@@ -78,6 +78,12 @@ const reportCommon = {...common, '../../../Components/NusaFormField':reportField
 const {default:ReportIndex} = await import(await load('resources/js/Pages/NusaNet/Reports/Index.tsx', reportCommon));
 const {default:TenantDashboard} = await import(await load('resources/js/Pages/NusaNet/OperatorManagement/Dashboard.tsx', {...reportCommon, '../Reports/SnapshotNotice':snapshotNotice, '../Reports/EligibilityNotice':eligibilityNotice, '../Subscriptions/SubscriptionTypes':subscriptionTypes}));
 
+const connectionTypes=await load('resources/js/Pages/NusaNet/NetworkConnections/ConnectionTypes.ts');
+const connectionCommon={...common,'./ConnectionTypes':connectionTypes,'./ConnectionEditor':hidden,'./ConnectionActionDialog':hidden,'../../../Components/NusaDataTable':hidden};
+const {default:ConnectionIndex}=await import(await load('resources/js/Pages/NusaNet/NetworkConnections/Index.tsx',connectionCommon));
+const {default:ConnectionShow}=await import(await load('resources/js/Pages/NusaNet/NetworkConnections/Show.tsx',connectionCommon));
+const {default:RealConnectionEditor}=await import(await load('resources/js/Pages/NusaNet/NetworkConnections/ConnectionEditor.tsx',{...catalogCommon,'./ConnectionTypes':connectionTypes,'../../../Components/NusaFormField':reportField,'../../../Components/NusaFormSheet':invoiceSheet}));
+
 test('daftar dan rincian baca saja tidak merender tombol perubahan atau impor', () => {
     actor(['tenant.customers.view']);
     assert.doesNotMatch(render(Index), /Tambah pelanggan|Impor CSV/);
@@ -229,4 +235,25 @@ test('dasbor jaringan tidak merender nominal atau penyaring keuangan meski props
     assert.doesNotMatch(html, /998|Periode tagihan|Pembayaran terkonfirmasi|Lihat laporan/);
     assert.match(html, /Belum tersedia/);
     assert.match(html, /Kelayakan penagihan layanan/);
+});
+
+test('profil koneksi baca saja menyembunyikan perubahan dan aktivasi palsu', () => {
+    actor(['tenant.network-connections.view']);
+    assert.doesNotMatch(renderToStaticMarkup(createElement(ConnectionIndex,{table:{},requestKey:'server'})),/Buat profil koneksi/);
+    const profile={id:'profil',name:'Profil contoh',mode:'local_connector',operator_code:'OP',operator_name:'Operator',status:'PAIRING',verified_at:null,actions:['update','submit','activate','disable'],requirements:{},checklist:{},events:[],request_keys:{},verification:{outcome:'UNKNOWN',code:'ADAPTER_UNAVAILABLE',observed_at:'2026-12-18T00:00:00+07:00',expires_at:null}};
+    const html=renderToStaticMarkup(createElement(ConnectionShow,{profile,platform:false}));
+    assert.doesNotMatch(html,/<button[^>]*>Ubah draf|<button[^>]*>Ajukan pemeriksaan|<button[^>]*>Aktifkan profil|<button[^>]*>Nonaktifkan/);
+    assert.match(html,/Belum diketahui/);assert.match(html,/profil tetap belum aktif/);
+    assert.equal(workspaceGuide('NusaNet/NetworkConnections/Index',[]),null);
+    assert.equal(workspaceGuide('NusaNet/NetworkConnections/Index',['tenant.network-connections.view']).steps.length,1);
+    assert.equal(workspaceGuide('NusaNet/NetworkConnections/Show',['platform.network-connections.view']).title,'Pemeriksaan koneksi pusat');
+});
+
+test('popup koneksi menggunakan kunci server serta menjelaskan batas rahasia dan mode', () => {
+    actor(['tenant.network-connections.create']);
+    renderToStaticMarkup(createElement(RealConnectionEditor,{mode:'direct_api_ssl',requestKey:'server',onClose(){}}));
+    const html=renderToStaticMarkup(createElement('div',null,globalThis.__invoiceSheetProps.children));
+    assert.match(html,/Host API-SSL/);assert.match(html,/Verifikasi sertifikat TLS wajib aktif/);
+    assert.doesNotMatch(html,/type="password"|private_key|api_password/);
+    assert.equal(globalThis.__invoiceSheetProps.presentation,'dialog');delete globalThis.__invoiceSheetProps;
 });

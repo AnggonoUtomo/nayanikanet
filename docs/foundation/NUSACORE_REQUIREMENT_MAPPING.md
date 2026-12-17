@@ -51,7 +51,7 @@ Rentang berikut mencakup seluruh BR-001 sampai BR-080 pada [daftar kebutuhan](..
 | BR-037–BR-040 | Belum diimplementasikan pada server | Tagihan bulanan aman diulang/bersamaan, VS-012 |
 | BR-041–BR-044 | Belum diimplementasikan pada server | Pembayaran manual/sebagian/kuitansi, VS-013 |
 | BR-045–BR-046 | Belum diimplementasikan pada server | Laporan penagihan terbatas operator, VS-014 |
-| BR-047–BR-050 | Belum diimplementasikan pada server | Profil tiga mode koneksi/verifikasi, VS-015 |
+| BR-047–BR-050 | Profil/pengajuan/pemeriksaan/penyiapan dan pelindung aktivasi tersedia pada VS-015 | Pemeriksa bawaan UNKNOWN; jalur aktual mengikuti VS-016/017/021/022. Bukti aktivasi positif memakai pemeriksa pengujian. |
 | BR-051–BR-052 | Belum diimplementasikan pada server | Perpindahan koneksi terverifikasi, VS-022 |
 | BR-053–BR-058 | Server dan program pendamping belum ada | Local Connector: pemasangan/sinyal berkala/tugas aman, VS-016–VS-018 |
 | BR-059–BR-064 | Belum diimplementasikan pada server/perangkat | RouterOS 6/7 dan penemuan data hanya baca, VS-019 |

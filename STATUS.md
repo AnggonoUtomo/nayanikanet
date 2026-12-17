@@ -2,7 +2,14 @@
 
 ## Ringkasan terkini — 18 Desember 2026
 
-VS-001–014 selesai (14/24). [Laporan VS-014](tasks/plans/TASK-NN-014/REPORT.md) mencatat laporan penagihan, ekspor CSV, dasbor dan indikator kelayakan yang sudah dapat digunakan. VS-012/013 sudah di-push pada 6ca6e23 atas instruksi pengguna dan lokal/remote terverifikasi sama. Hasil VS-014 disimpan sebagai commit lokal tanpa push otomatis; VS-015 menunggu instruksi baru. PLAN beku/template tetap mengikuti [panduan status](docs/development/DOCUMENT_STATUS.md).
+VS-001–015 selesai (15/24). [Laporan VS-015](tasks/plans/TASK-NN-015/REPORT.md) mencatat profil tiga mode, pengajuan, pemeriksaan pusat dan perlindungan aktivasi. VS-014 sudah di-push pada fbadafc; VS-015 disimpan sebagai commit lokal tanpa push otomatis. Berikutnya VS-016 setelah instruksi baru. PLAN beku/template mengikuti [panduan status](docs/development/DOCUMENT_STATUS.md).
+
+## Penyelesaian VS-015 — 18 Desember 2026
+
+- Owner/Admin Jaringan membuat/memperbaiki/mengajukan draf melalui popup; Admin membaca, Kasir tanpa menu, dukungan membaca sesuai target. Pusat meninjau, menyetujui/menolak, mencatat daftar periksa, memverifikasi dan menonaktifkan. Aktivasi terpisah memerlukan bukti sah; pemeriksa aplikasi tetap UNKNOWN karena jalur nyata belum tersedia. Tidak ada operasi router.
+- Penguncian, versi, idempotensi, audit wajib dan riwayat tetap melindungi profil. Hasil pemeriksaan lama tidak mengalahkan keputusan baru. Integrasi 49 kasus lulus; satu ekspektasi jumlah modul diperbaiki dan lulus 1/38. Dua proses, regresi Ziggy 1/7, 14 tes komponen, TypeScript/build/Pint serta browser lima akun/1440/320 lulus. Rincian bukti tidak dijumlahkan sebagai eksekusi suite tunggal.
+- Skema 25/modul 15/izin 79, Super System satu peran dengan seluruh izin; lima profil belum aktif/13 peristiwa/satu verifikasi UNKNOWN. Data penagihan lama tetap, sisa utama Rp50.000/pembanding Rp125.000; kompatibilitas empat pemeriksaan lulus, dukungan aktif nol.
+- **Penyimpangan:** migrasi aditif sempat mengenai aplikasi sebelum cadangan karena --env=testing tidak memiliki .env.testing. Cadangan VS-015 baru dibuat sesudah migrasi dan belum diuji pemulihan; syarat cadangan sebelumnya terlewati. Pengguna sudah diberi tahu, nilai bisnis lama terverifikasi tetap. Jangan mengklaim cadangan pra-migrasi tersedia.
 
 ## Penyelesaian VS-014 — 18 Desember 2026
 
@@ -47,8 +54,8 @@ Catatan berikut mempertahankan riwayat tahap sebelumnya; keadaan terbaru mengacu
 - Cetak biru aktif: v1.2, acuan akhir MVP — paket kerja Codex yang diperluas.
 - Implementasi domain: berjalan (`IN_PROGRESS`); VS-004–014 selesai; data layanan, penagihan, pembayaran, kuitansi dan laporan dapat digunakan.
 - Fondasi NusaCore: kode aktual commit `5a0f6f2` sudah diterima pada lingkungan lokal NusaNet melalui TASK-NN-001 / VS-001. PostgreSQL, dua akun admin, email lokal, 283 pengujian PHP, build klien/SSR dan penerimaan browser lulus.
-- Bagian fitur yang selesai: 14/24.
-- Tugas aktif: VS-014 selesai. Hasil sampai 6ca6e23 sudah di-push; VS-014 disimpan lokal. VS-015 menunggu instruksi baru.
+- Bagian fitur yang selesai: 15/24.
+- Tugas aktif: VS-015 selesai lokal. Hasil sampai fbadafc sudah di-push; VS-016 menunggu instruksi baru.
 - Rancangan tampilan baru: 29 ruang kerja pada mockup statis disetujui (`APPROVED`) melalui VS-003. Sebanyak 90 rancangan v1.0 tetap tidak berlaku.
 - Matriks pengujian laboratorium RouterOS 6/7: belum dijalankan (`NOT_RUN`).
 - Local Connector: belum dimulai (`NOT_STARTED`).

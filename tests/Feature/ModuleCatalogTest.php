@@ -24,7 +24,7 @@ class ModuleCatalogTest extends TestCase
         $this->assertSame($definition, $validated['nusanet.example-probe']);
         $keys = array_keys($validated);
         $this->assertLessThan(array_search('nusanet.example-probe', $keys), array_search('system.user-management', $keys));
-        $this->assertCount(12, $runtime);
+        $this->assertCount(15, $runtime);
         $this->assertArrayNotHasKey('nusanet.example-probe', $catalog->all());
     }
 
@@ -37,7 +37,7 @@ class ModuleCatalogTest extends TestCase
     {
         $catalog = app(ModuleCatalog::class);
         $actual = $catalog->all();
-        $this->assertCount(12, $actual);
+        $this->assertCount(15, $actual);
         $this->assertArrayHasKey('core.media', $actual);
         $this->assertArrayHasKey('system.system-health', $actual);
         $a = $this->manifest('example.alpha');
@@ -76,6 +76,21 @@ class ModuleCatalogTest extends TestCase
                 $this->fail('Identitas/provider tidak sah harus ditolak.');
             } catch (\LogicException $e) {
                 $this->assertNotSame('', $e->getMessage());
+            }
+        }
+    }
+
+    public function test_connection_permission_names_follow_contract_and_reject_unsafe_characters(): void
+    {
+        $definition = $this->manifest('example.connection');
+        $definition['permissions'] = ['platform.network-connections.verify', 'tenant.network-connections.view'];
+        $this->assertSame($definition, app(ModuleCatalog::class)->validate([$definition])['example.connection']);
+        foreach (['platform.network/connections.verify', 'platform.network connections.verify', 'platform..verify', 'platform.network;connections.verify'] as $name) {
+            try {
+                app(ModuleCatalog::class)->validate([array_replace($definition, ['permissions' => [$name]])]);
+                $this->fail('Izin tidak sah wajib ditolak.');
+            } catch (\LogicException) {
+                $this->addToAssertionCount(1);
             }
         }
     }

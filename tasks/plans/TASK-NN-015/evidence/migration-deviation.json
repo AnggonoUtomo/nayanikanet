@@ -1,0 +1,21 @@
+{
+    "status": "PASS",
+    "schema": 25,
+    "legacy_financial_values_verified": true,
+    "counts": {
+        "invoices": 4,
+        "payments": 4,
+        "subscriptions": 5,
+        "customers": 6,
+        "users": 8,
+        "roles": 2,
+        "connections": 0
+    },
+    "backup": {
+        "timing": "AFTER_ADDITIVE_MIGRATION",
+        "bytes": 134286,
+        "sha256": "9962733dbc6c16f5ebccee63c848ccde34af83ec43d125818cffc21a77cc4f6e",
+        "restore_tested": false
+    },
+    "deviation": "Perintah --env=testing memakai DB aplikasi karena .env.testing tidak tersedia. Cadangan sebelum migrasi VS015 tidak dibuat; cadangan ini dibuat sesudah migrasi aditif. Tidak ada penghapusan atau perubahan data bisnis."
+}

@@ -1,0 +1,1 @@
+{"tool":"pint","result":"fixed","files":[{"path":"config\\ziggy.php","fixers":["line_ending"]},{"path":"tests\\Feature\\NetworkConnectionTest.php","fixers":["line_ending"]}]}

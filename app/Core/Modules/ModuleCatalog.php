@@ -72,7 +72,7 @@ class ModuleCatalog
                 $providers[$provider] = true;
             }
             foreach ($d['permissions'] as $permission) {
-                if (! is_string($permission) || ! preg_match('/^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*){2,}$/', $permission) || isset($permissions[$permission])) {
+                if (! is_string($permission) || ! preg_match('/^[a-z][a-z0-9_-]*(\.[a-z][a-z0-9_-]*){2,}$/', $permission) || isset($permissions[$permission])) {
                     throw new LogicException('Izin manifest tidak sah atau terduplikasi.');
                 }
                 $permissions[$permission] = true;

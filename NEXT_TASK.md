@@ -1,13 +1,13 @@
-# Tugas berikutnya - VS-015, siklus hidup profil koneksi jaringan
+# Tugas berikutnya — VS-016, pemasangan Local Connector
 
-VS-014 selesai; lihat [laporan](tasks/plans/TASK-NN-014/REPORT.md) dan [panduan](docs/user-guides/BILLING_REPORTS.md). VS-015 belum dimulai dan menunggu instruksi baru. Buat PLAN satu tahap untuk persetujuan sebelum implementasi, mengikuti spesifikasi VS-015, CT-024/025, DOM-005, ADR-011/012/017/018 serta WS-P04/T11.
+VS-015 selesai; lihat [laporan](tasks/plans/TASK-NN-015/REPORT.md) dan [panduan](docs/user-guides/NETWORK_CONNECTIONS.md). VS-014 sudah di-push pada fbadafc; VS-015 disimpan sebagai commit lokal. Push hasil baru dan pembukaan VS-016 menunggu instruksi pengguna.
 
-VS-012/013 sudah di-push pada 6ca6e23 atas instruksi pengguna; lokal/remote main terverifikasi sama sebelum VS-014. Hasil VS-014 disimpan sebagai commit lokal tanpa push otomatis. Akun/cadangan/proses tetap privat di storage/app/private/through-vs008.
+Tahap berikutnya membuat pemasangan Local Connector dan identitas instalasi sesuai spesifikasi VS-016, DOM-006 serta ADR/kontrak terkait. Buat PLAN satu tahap dan persetujuan sebelum implementasi. Sambungkan profil/identitas operator aktual; daftar periksa VS-015 bukan bukti koneksi. Pemeriksa bawaan UNKNOWN tetap berlaku sampai pelaksanaan jalur sah tersedia. Sinyal berkala VS-017, router VS-019 dan alternatif VS-021/022 mengikuti urutan.
 
-Cakupan berikutnya: model/status profil koneksi, pengajuan tenant, pemeriksaan platform, daftar periksa mode dan audit. Local Connector direkomendasikan; Secure Tunnel serta Direct API-SSL tetap terwakili. Profil tidak aktif tanpa verifikasi. Rincian implementasi jalur koneksi, pemasangan connector dan operasi router mengikuti tahap berikutnya; jangan menyamakan status profil dengan konektivitas terverifikasi.
+**Catatan migrasi:** cadangan sebelum migrasi VS-015 terlewati. Perintah --env=testing memakai aplikasi karena .env.testing tidak tersedia. Cadangan privat dibuat sesudah migrasi aditif; pemulihan belum diuji, data lama terverifikasi tetap. Sebelum migrasi berikutnya, periksa current_database() dan buat cadangan yang benar-benar mendahului migrasi. PHPUnit memakai phpunit.xml; itu berbeda dari artisan --env=testing.
 
-Keadaan aplikasi: skema 24, modul 14, izin 69, delapan akun/dua peran global. Super System satu peran dengan seluruh izin. Empat tagihan/empat pembayaran/lima layanan tetap; sisa utama Rp50.000/pembanding Rp125.000. Sesi dukungan aktif nol, tabel router belum ada. Indikator kelayakan pada dasbor/rincian tagihan hanya berdasarkan semua kewajiban layanan; tidak memulihkan jaringan. Dasbor keuangan dapat diperiksa pada periode Februari 2027; periode Desember utama belum memiliki tagihan terbit.
+Keadaan aplikasi: skema 25/modul 15/izin 79, delapan akun/dua peran global. Super System satu peran dengan seluruh izin. Lima profil belum aktif/13 peristiwa/satu verifikasi UNKNOWN. Empat tagihan/empat pembayaran/lima layanan tetap; sisa utama Rp50.000/pembanding Rp125.000. Dukungan aktif nol, tabel router belum ada. Profil uji browser DISABLED; tiga contoh mode utama DRAFT.
 
 Pertahankan transaksi/audit dan batas tenant; kontrol tanpa izin tidak dirender. Kredensial mode connector tetap lokal. Jangan menulis router produksi dalam pengujian. Sumber nusacore tidak boleh diedit. Gunakan bukti yang masih sah, tanpa reset/penghapusan data/dependensi baru/push tanpa otorisasi terkait. Ekspor umum berantre dan CT-038 tetap VS-024; laporan CSV langsung VS-014 sudah tersedia.
 
-SSR memakai build penerimaan akhir; belum otomatis mulai setelah Windows menyala. Cadangan VS-013 belum diuji pemulihan. Jangan jalankan ulang apply-013.php; skema sudah 24.
+SSR memakai build penerimaan; belum otomatis mulai setelah Windows menyala. Akun/cadangan/PID/log/alat tetap privat through-vs008. Jangan ulangi apply-013.php atau alat migrasi lama pada skema sekarang. Cadangan VS-015 sesudah migrasi belum diuji pemulihan.

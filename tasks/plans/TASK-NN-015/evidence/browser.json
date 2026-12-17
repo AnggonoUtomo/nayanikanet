@@ -1,0 +1,152 @@
+{
+  "status": "PASS",
+  "alur": [
+    "buat draf popup",
+    "ubah draf dan alasan",
+    "ajukan pemeriksaan",
+    "setujui",
+    "catat 4 persyaratan",
+    "verifikasi UNKNOWN/ADAPTER_UNAVAILABLE",
+    "nonaktifkan dan muat ulang DISABLED"
+  ],
+  "aktivasi_nyata": false,
+  "router_dihubungi": false,
+  "catatan": "Jalur koneksi aktual belum tersedia. Aktivasi positif hanya dibuktikan pemeriksa khusus pengujian.",
+  "admin": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Script ran on page and returned:\n```json\n{\"title\":\"Koneksi jaringan — NusaNet Cloud\",\"create\":false,\"profiles\":[\"Uji UI VS015 lokal tersimpan\",\"Contoh Secure Tunnel\",\"Contoh Local Connector\",\"Contoh Direct API-SSL\"]}\n```"
+      }
+    ]
+  },
+  "kasir": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Script ran on page and returned:\n```json\n{\"title\":\"Beranda Operator — NusaNet Cloud\",\"networkLinks\":0}\n```"
+      }
+    ]
+  },
+  "jaringan": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Script ran on page and returned:\n```json\n{\"title\":\"Koneksi jaringan — NusaNet Cloud\",\"create\":true,\"profiles\":[\"Uji UI VS015 lokal tersimpan\",\"Contoh Secure Tunnel\",\"Contoh Local Connector\",\"Contoh Direct API-SSL\"]}\n```"
+      }
+    ]
+  },
+  "popup_320": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Script ran on page and returned:\n```json\n{\"width\":320,\"scroll\":320,\"focus\":\"TEXTAREA\",\"dialogWidth\":304}\n```"
+      }
+    ]
+  },
+  "popup_direct_320": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Script ran on page and returned:\n```json\n{\"width\":320,\"scroll\":320,\"dialog\":{\"width\":304,\"height\":834,\"top\":8},\"fields\":[{\"id\":\"connection-name\",\"width\":270,\"height\":46},{\"id\":\"connection-mode\",\"width\":270,\"height\":45},{\"id\":\"connection-host\",\"width\":270,\"height\":46},{\"id\":\"connection-port\",\"width\":270,\"height\":46},{\"id\":\"connection-sources\",\"width\":270,\"height\":118}]}\n```"
+      }
+    ]
+  },
+  "tenant_320": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Script ran on page and returned:\n```json\n{\"width\":320,\"scroll\":320,\"cards\":3}\n```"
+      }
+    ]
+  },
+  "pusat_320": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Script ran on page and returned:\n```json\n{\"width\":320,\"scroll\":320,\"title\":\"Koneksi jaringan — NusaNet Cloud\",\"rows\":5}\n```"
+      }
+    ]
+  },
+  "panduan_pusat": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Script ran on page and returned:\n```json\n{\"images\":[{\"src\":\"/guides/koneksi-pusat.png\",\"loaded\":true}]}\n```"
+      }
+    ]
+  },
+  "panduan_operator_termuat": true,
+  "konsol": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "pageId": 6,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Emulating viewport: {\"isMobile\":true,\"hasTouch\":true,\"isLandscape\":false,\"width\":320,\"height\":850}\n## Console messages\n<no console messages found>"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "pageId": 7,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Emulating viewport: {\"isMobile\":false,\"hasTouch\":false,\"isLandscape\":false,\"width\":1440,\"height\":1000}\n## Console messages\n<no console messages found>"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "pageId": 8,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "## Console messages\n<no console messages found>"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "pageId": 9,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "## Console messages\n<no console messages found>"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "pageId": 10,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "## Console messages\n<no console messages found>"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

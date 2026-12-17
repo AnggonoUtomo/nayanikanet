@@ -1,0 +1,159 @@
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Index`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Index`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Index`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Import`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Import`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Index`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Index`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Index`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Index`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Index`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Index`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Index`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Index`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Receipt`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Index`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Index`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Dashboard`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Index`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+✔ daftar dan rincian baca saja tidak merender tombol perubahan atau impor (29.0997ms)
+✔ formulir impor dan panduan tidak ditawarkan tanpa izin; batas berkas dijelaskan (21.058ms)
+✔ paket dan lokasi hanya merender tindakan yang diizinkan dan teks tetap aman (4.9371ms)
+✔ panduan paket mengikuti izin efektif (0.2463ms)
+✔ langganan baca jaringan menyembunyikan nominal, alasan dan tindakan meskipun props berisi nilai (39.8833ms)
+✔ popup langganan dapat dibuka pada HTTP lokal tanpa crypto.randomUUID (51.9296ms)
+✔ tagihan hanya merender tindakan yang diizinkan dan panduan mengikuti peran (13.6224ms)
+✔ generator tetap dapat diisi sebelum simulasi sementara tombol simpan ditahan (0.8729ms)
+✔ pembayaran menyembunyikan kontrol tanpa izin dan pembatalan menutup kuitansi baru (9.4191ms)
+✔ popup pembayaran memakai UUID server dan dapat diisi pada HTTP (1.2944ms)
+✔ laporan menyembunyikan ekspor dan panduan mengikuti izin (6.4004ms)
+✔ dasbor jaringan tidak merender nominal atau penyaring keuangan meski props salah berisi angka (3.9116ms)
+✔ profil koneksi baca saja menyembunyikan perubahan dan aktivasi palsu (4.4102ms)
+✖ popup koneksi menggunakan kunci server serta menjelaskan batas rahasia dan mode (186.1338ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 13
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1428.6408
+
+✖ failing tests:
+
+test at tests\Unit\CustomerComponents.test.mjs:252:1
+✖ popup koneksi menggunakan kunci server serta menjelaskan batas rahasia dan mode (186.1338ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Host API-SSL/. Input:
+
+  ''
+
+      at TestContext.<anonymous> (file:///C:/laragon/www/nayanikabillingnet/tests/Unit/CustomerComponents.test.mjs:255:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: /Host API-SSL/,
+    operator: 'match',
+    diff: 'simple'
+  }

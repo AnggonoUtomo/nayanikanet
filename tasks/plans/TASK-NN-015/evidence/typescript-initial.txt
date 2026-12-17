@@ -1,0 +1,3 @@
+resources/js/Pages/NusaNet/NetworkConnections/ConnectionEditor.tsx(23,12): error TS2339: Property 'post' does not exist on type 'void'.
+resources/js/Pages/NusaNet/NetworkConnections/ConnectionEditor.tsx(23,199): error TS7006: Parameter 'errors' implicitly has an 'any' type.
+resources/js/Pages/NusaNet/NetworkConnections/ConnectionEditor.tsx(23,218): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'SetStateAction<string>'.

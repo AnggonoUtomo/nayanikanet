@@ -1,0 +1,4 @@
+
+In ModuleCatalog.php line 76:
+
+  Izin manifest tidak sah atau terduplikasi.
