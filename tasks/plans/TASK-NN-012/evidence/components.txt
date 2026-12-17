@@ -1,0 +1,82 @@
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Index`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Index`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Index`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Import`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Import`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Index`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Index`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Index`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Index`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+✔ daftar dan rincian baca saja tidak merender tombol perubahan atau impor (34.9505ms)
+✔ formulir impor dan panduan tidak ditawarkan tanpa izin; batas berkas dijelaskan (9.9224ms)
+✔ paket dan lokasi hanya merender tindakan yang diizinkan dan teks tetap aman (8.6981ms)
+✔ panduan paket mengikuti izin efektif (0.225ms)
+✔ langganan baca jaringan menyembunyikan nominal, alasan dan tindakan meskipun props berisi nilai (57.9495ms)
+✔ popup langganan dapat dibuka pada HTTP lokal tanpa crypto.randomUUID (1.6195ms)
+ℹ Error: A resource generated asynchronous activity after the test ended. This activity created the error "Error: ENOENT: no such file or directory, open 'C:\laragon\www\nayanikabillingnet\node_modules\.cache\nusanet-customers-nVk3Zg\22.mjs'" which triggered an uncaughtException event, caught by the test runner.
+✖ tests\Unit\CustomerComponents.test.mjs (639.4402ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 6
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 650.4759
+
+✖ failing tests:
+
+test at tests\Unit\CustomerComponents.test.mjs:1:1
+✖ tests\Unit\CustomerComponents.test.mjs (639.4402ms)
+  'test failed'

@@ -4,7 +4,7 @@ VS adalah bagian fitur yang diselesaikan dari awal sampai akhir. PLAN adalah ren
 
 Perapian status dokumen: [TASK-NN-DOC-001](tasks/plans/TASK-NN-DOC-001/REPORT.md), selesai pada commit lokal 3c98ed3. Arti DRAFT pada rencana beku, status contoh dan riwayat dijelaskan pada [panduan status](docs/development/DOCUMENT_STATUS.md). Kelanjutan VS-011 yang diotorisasi pengguna juga sudah selesai.
 
-VS-011 selesai; jumlah bagian fitur selesai 11/24. Langganan dapat diperiksa sebagai Owner/Admin; Admin Jaringan hanya membaca tanpa nominal. VS-012 belum dimulai.
+VS-012 selesai; jumlah bagian fitur selesai 12/24. Tagihan bulanan dapat diperiksa sebagai Owner/Admin/Kasir. VS-013 belum dimulai. Hasil sampai VS-011 sudah di-push pada 8539115; hasil VS-012 disimpan lokal.
 
 Perbaikan tampilan VS-009: [TASK-NN-UI-002](tasks/plans/TASK-NN-UI-002/REPORT.md), dialog popup tambah/edit pelanggan, selesai dengan pemeriksaan desktop dan ponsel.
 
@@ -25,7 +25,7 @@ Perbaikan penerimaan VS-008: [TASK-NN-UI-001](tasks/plans/TASK-NN-UI-001/REPORT.
 | 9 | VS-009 | Tambah, baca, ubah, hapus pelanggan dan impor CSV | Selesai (`COMPLETE`), penerimaan lokal | [Rencana](tasks/plans/TASK-NN-009/PLAN.md); [persetujuan](tasks/plans/TASK-NN-009/APPROVAL.md); [laporan](tasks/plans/TASK-NN-009/REPORT.md) |
 | 10 | VS-010 | Lokasi layanan dan paket internet | Selesai (`COMPLETE`), penerimaan lokal | [Rencana](tasks/plans/TASK-NN-010/PLAN.md); [persetujuan](tasks/plans/TASK-NN-010/APPROVAL.md); [penyesuaian](tasks/plans/TASK-NN-010/ADDENDUM.md); [laporan](tasks/plans/TASK-NN-010/REPORT.md) |
 | 11 | VS-011 | Siklus hidup layanan berlangganan | Selesai (`COMPLETE`), penerimaan lokal | [Rencana](tasks/plans/TASK-NN-011/PLAN.md); [persetujuan](tasks/plans/TASK-NN-011/APPROVAL.md); [laporan](tasks/plans/TASK-NN-011/REPORT.md) |
-| 12 | VS-012 | Pengaturan penagihan dan tagihan bulanan | Belum dimulai (`NOT_STARTED`) | Belum tersedia |
+| 12 | VS-012 | Pengaturan penagihan dan tagihan bulanan | Selesai (`COMPLETE`), penerimaan lokal | [Rencana](tasks/plans/TASK-NN-012/PLAN.md); [persetujuan](tasks/plans/TASK-NN-012/APPROVAL.md); [laporan](tasks/plans/TASK-NN-012/REPORT.md) |
 | 13 | VS-013 | Pembayaran manual dan kuitansi | Belum dimulai (`NOT_STARTED`) | Belum tersedia |
 | 14 | VS-014 | Laporan penagihan dan tampilan kelayakan pemulihan layanan | Belum dimulai (`NOT_STARTED`) | Belum tersedia |
 | 15 | VS-015 | Siklus hidup profil koneksi jaringan | Belum dimulai (`NOT_STARTED`) | Belum tersedia |

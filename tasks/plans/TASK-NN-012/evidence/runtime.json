@@ -1,0 +1,40 @@
+{
+    "status": "PASS",
+    "invoices": 4,
+    "items": 4,
+    "sequences": 4,
+    "other_invoices": 1,
+    "subscriptions": 5,
+    "customers": 6,
+    "locations": 5,
+    "packages": 5,
+    "users": 8,
+    "global_roles": 2,
+    "permissions": 61,
+    "schema": 23,
+    "modules": 14,
+    "active_support_sessions": 0,
+    "super_system_roles": 1,
+    "super_system_permissions": 61,
+    "qa_invoices": [
+        {
+            "number": "INV\/202701\/000001",
+            "status": "VOID",
+            "total": 150000,
+            "outstanding": 0,
+            "revision": 3,
+            "audit_events": 3
+        },
+        {
+            "number": "INV\/202702\/000001",
+            "status": "UNPAID",
+            "total": 150000,
+            "outstanding": 150000,
+            "revision": 1,
+            "audit_events": 1
+        }
+    ],
+    "compatibility_checks_passed": 4,
+    "payment_table_present": false,
+    "router_table_present": false
+}

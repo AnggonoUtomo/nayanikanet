@@ -1,0 +1,127 @@
+{
+  "status": "PASS",
+  "date": "2026-12-17",
+  "host": "http://nayanikabillingnet.test",
+  "owner_actions": [
+    "Simulasi Januari 2027: satu layanan, satu tagihan baru, Rp150.000; belum ada penyimpanan.",
+    "Simpan draf INV/202701/000001.",
+    "Terbitkan draf dengan alasan; muat ulang memperlihatkan Belum dibayar.",
+    "Batalkan dengan alasan; muat ulang memperlihatkan Dibatalkan, total Rp150.000 dan sisa nol, tanpa tombol perubahan."
+  ],
+  "cashier_actions": [
+    "Memilih operator contoh melalui halaman pemilihan karena akun mempunyai dua keanggotaan.",
+    "Membaca draf Desember dan nominal tanpa tombol terbitkan draf/batalkan atau tautan pengaturan.",
+    "Simulasi Februari 2027 dan buat langsung terbit INV/202702/000001; muat ulang memperlihatkan Belum dibayar."
+  ],
+  "tool_notes": [
+    "Perubahan emulasi saat formulir berisi data memicu pelindung beforeunload; dibatalkan agar isian tetap, lalu perubahan ukuran dilakukan sesudah penyimpanan.",
+    "Input bulan diisi memakai papan ketik native sesuai batas alat."
+  ],
+  "regression": "Popup awal terkunci oleh disabled seluruh fieldset; regresi gagal direkam, diganti submitDisabled dan diverifikasi browser akhir.",
+  "results": {
+    "invoiceDetail320": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Script ran on page and returned:\n```json\n{\"clientWidth\":320,\"scrollWidth\":320}\n```"
+        }
+      ]
+    },
+    "invoicePublishDialog320": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Script ran on page and returned:\n```json\n{\"clientWidth\":320,\"scrollWidth\":320,\"dialog\":{\"x\":8,\"width\":304,\"height\":621.1875},\"focusInside\":true}\n```"
+        }
+      ]
+    },
+    "invoiceVoided012": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Script ran on page and returned:\n```json\n{\"voided\":true,\"amountPreserved\":true,\"actionButtons\":[],\"clientWidth\":320,\"scrollWidth\":320}\n```"
+        }
+      ]
+    },
+    "invoiceList320": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Script ran on page and returned:\n```json\n{\"clientWidth\":320,\"scrollWidth\":320}\n```"
+        }
+      ]
+    },
+    "invoiceGenerator320": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Script ran on page and returned:\n```json\n{\"clientWidth\":320,\"scrollWidth\":320,\"dialog\":{\"x\":8,\"width\":304,\"height\":834},\"period\":\"2027-02\",\"mode\":\"publish\",\"focusInside\":true}\n```"
+        }
+      ]
+    },
+    "invoiceGuide012": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Script ran on page and returned:\n```json\n{\"imageCount\":1,\"imageLoaded\":true}\n```"
+        }
+      ]
+    },
+    "cashierList012": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Script ran on page and returned:\n```json\n{\"hasGenerate\":true,\"hasSettings\":false,\"hasInvoice\":true}\n```"
+        }
+      ]
+    },
+    "cashierDetail012": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Script ran on page and returned:\n```json\n{\"hasDraft\":true,\"actionButtons\":[],\"hasAmount\":true}\n```"
+        }
+      ]
+    },
+    "cashierCreated012": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Script ran on page and returned:\n```json\n{\"hasFebruary\":true,\"hasUnpaid\":true,\"clientWidth\":320,\"scrollWidth\":320}\n```"
+        }
+      ]
+    },
+    "networkMenu012": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Script ran on page and returned:\n```json\n{\"hasInvoiceMenu\":false}\n```"
+        }
+      ]
+    },
+    "invoiceConsole2": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Emulating viewport: {\"deviceScaleFactor\":1,\"isMobile\":false,\"hasTouch\":false,\"isLandscape\":false,\"width\":1440,\"height\":1000}\n## Console messages\n<no console messages found>"
+        }
+      ]
+    },
+    "invoiceConsole3": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Emulating viewport: {\"deviceScaleFactor\":1,\"isMobile\":true,\"hasTouch\":true,\"isLandscape\":false,\"width\":320,\"height\":850}\n## Console messages\n<no console messages found>"
+        }
+      ]
+    },
+    "invoiceConsole4": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Emulating viewport: {\"deviceScaleFactor\":1,\"isMobile\":true,\"hasTouch\":true,\"isLandscape\":false,\"width\":320,\"height\":850}\n## Console messages\n<no console messages found>"
+        }
+      ]
+    }
+  }
+}

@@ -2,7 +2,23 @@
 
 ## Keadaan terkini dan otorisasi kelanjutan — 17 Desember 2026
 
-Commit terakhir yang dikirim tetap VS-010 223a08e. Instruksi pengguna mengotorisasi perapian status dokumen lalu VS-011; keduanya sudah selesai, dengan perapian pada commit lokal 3c98ed3. Hasil VS-011 menjadi commit lokal setelah pemeriksaan penutupan. Catatan PENDING dan penundaan lama di bawah merupakan riwayat. PLAN lama tidak diubah karena hash persetujuan harus utuh. Lihat [panduan status](docs/development/DOCUMENT_STATUS.md). Tidak ada otorisasi push hasil baru atau pembukaan VS-012 otomatis.
+VS-011 dan perapian dokumentasi sudah di-push atas instruksi pengguna; HEAD/remote terverifikasi sama pada 8539115 sebelum tahap ini. Pengguna kemudian menginstruksikan "lanjut ke step berikutnya", mengotorisasi VS-012 pada NEXT_TASK. Tahap tersebut selesai; hasil dibuat sebagai commit lokal setelah pemeriksaan penutupan. Tidak ada otorisasi push hasil baru atau pembukaan VS-013 otomatis. PLAN lama tidak diubah; catatan PENDING/penundaan lama merupakan riwayat. Lihat [panduan status](docs/development/DOCUMENT_STATUS.md).
+
+## Penyelesaian VS-012 — 17 Desember 2026
+
+[REPORT](tasks/plans/TASK-NN-012/REPORT.md) mencatat modul Billing, simulasi tanpa penulisan, generator draf/terbit langsung, nomor/kewajiban unik, salinan tetap dan terbit/batal beralasan. Owner/Admin/Kasir membaca/membuat; Owner/Admin menerbitkan draf atau membatalkan. Admin Jaringan tanpa menu/nominal; dukungan hanya membaca sesuai target. Semua kontrol tanpa izin disembunyikan. Pengaturan operator bertipe yang sudah ada dipakai melalui kontrak baca terbatas; Kasir tidak diberi akses umum pengaturan. Sesuai mockup, layanan/pelanggan ACTIVE yang sudah mulai ditagih dipilih; periode lampau memakai keadaan saat proses, bukan rekonstruksi sejarah. Tidak ada prorata, pajak atau jadwal otomatis.
+
+Kunci operator yang juga dipakai penulis langganan, unik DB, transaksi dan audit melindungi pembuatan. Dua proses nyata pada DB pengujian menghasilkan satu invoice/item/nomor/audit. VOID tetap memegang kewajiban. Draf dibekukan sejak dibuat dan dipertahankan saat terbit; pelindung DB menolak ubah salinan dan hapus invoice/item. Perubahan status/outstanding/revision tetap disediakan untuk pembayaran VS-013. Tagihan nol menjadi PAID saat terbit tanpa pembayaran palsu. Pembatalan DRAFT/UNPAID hanya tanpa pembayaran terkonfirmasi; PARTIAL/PAID ditolak.
+
+Integrasi 40 tes/636 pemeriksaan lulus; dua kasus diperkuat lulus 2/64. Tambahan dua layanan/nomor/salinan lulus 1/5. Komponen 7 tes dan regresi generator 1 tes lulus; TypeScript/build klien/SSR/Pint lulus. Kekurangan loadRoutesFrom provider ditemukan dan diperbaiki sebelum integrasi akhir. Perangkat tes komponen sempat menghapus folder sementara sebelum impor dinamis selesai; pemuatan dipindahkan sebelum pendaftaran tes. Browser menemukan disabled seluruh fieldset menutup simulasi; regresi gagal direkam lalu diganti submitDisabled. Build akhir diulang karena penataan textarea memakai kelas NusaCore. Tidak mengulang tes domain yang tidak terdampak. Peringatan key React pada perangkat tes berasal dari stub header yang mengembalikan array; browser aktual tanpa error/warn.
+
+Browser Owner membuat draf Januari Rp150.000, menerbitkan lalu membatalkan, semuanya bertahan sesudah muat ulang. Kasir memilih operator karena mempunyai dua keanggotaan, membaca draf tanpa tombol terbit/batal atau pengaturan, lalu simulasi dan membuat langsung terbit Februari. Admin Jaringan tanpa menu Tagihan. Desktop 1440/seluler 320, popup terpusat/fokus/gulir/tanpa pelebaran serta gambar panduan termuat. Perubahan emulasi saat isian kotor memicu beforeunload; dibatalkan dan ukuran diubah setelah simpan. Tidak ada data hilang atau mutasi tambahan.
+
+Cadangan privat 96.825 bita sebelum migrasi aditif, belum diuji pemulihan. Aplikasi skema 23, modul 14, izin 61; delapan akun/dua peran global tetap. Super System satu peran/61 izin; empat pemeriksaan kompatibilitas aktual lulus. Empat invoice/item/urutan: dua Draf Desember (dua operator), Januari VOID revision 3 dengan tiga audit, Februari UNPAID revision 1 dengan satu audit. Masing-masing total Rp150.000; Januari sisa nol dan Februari Rp150.000. Pelanggan enam/lokasi lima/paket lima/langganan lima tidak berubah; sesi dukungan aktif nol. Tabel pembayaran/router belum ada. Sumber nusacore Git bersih; SSR memakai build akhir. Akun, cadangan, PID/log tetap privat through-vs008.
+
+Berikutnya VS-013 setelah instruksi baru. Gunakan tagihan Februari sebagai contoh pembayaran dan pertahankan batas kontrak tanpa kelebihan pembayaran/pemulihan otomatis. Jangan menjalankan ulang apply-012.php karena prasyarat skema 22 sudah berubah. Hasil VS-012 hanya commit lokal. Panduan pengguna: docs/user-guides/INVOICES.md.
+
+Bagian berikut mempertahankan riwayat tahap sebelumnya.
 
 ## Penyelesaian VS-011 — 17 Desember 2026
 

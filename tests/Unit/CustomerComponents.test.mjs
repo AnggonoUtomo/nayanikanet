@@ -53,6 +53,16 @@ const props = { operator: { id: 'op', name: 'Operator Contoh', code: 'OP' }, cus
 const actor = permissions => { globalThis.__customerPage = { props: { auth: { user: { id: 'actor' }, permissions }, ziggy: { location: 'http://nayanikabillingnet.test/tenant/customers' } } }; };
 const render = Component => renderToStaticMarkup(createElement(Component, props));
 
+
+const invoiceTypes = await load('resources/js/Pages/NusaNet/Invoices/InvoiceTypes.ts');
+const invoiceCommon = { ...common, './InvoiceTypes': invoiceTypes, './GenerateDialog': hidden, './InvoiceActionDialog': hidden, '../../../Components/NusaDataTable': hidden };
+const { default: InvoiceIndex } = await import(await load('resources/js/Pages/NusaNet/Invoices/Index.tsx', invoiceCommon));
+const { default: InvoiceShow } = await import(await load('resources/js/Pages/NusaNet/Invoices/Show.tsx', invoiceCommon));
+const invoice = { id: 'invoice', number: 'INV/202612/000001', status: 'DRAFT', period: '2026-12', due_at: '2026-12-10', issue_at: '2026-12-01', grace_until: '2026-12-10', timezone: 'Asia/Jakarta', total: 150000, outstanding: 150000, snapshot: { operator_name: 'Operator contoh', customer_name: '<script>Pelanggan</script>', customer_number: 'PLG-001' } };
+
+const invoiceSheet = await file(`export default props => { globalThis.__invoiceSheetProps=props; return null; };`);
+const { default: RealGenerateDialog } = await import(await load('resources/js/Pages/NusaNet/Invoices/GenerateDialog.tsx', { ...catalogCommon, './InvoiceTypes': invoiceTypes, '../../../Components/NusaFormSheet': invoiceSheet }));
+
 test('daftar dan rincian baca saja tidak merender tombol perubahan atau impor', () => {
     actor(['tenant.customers.view']);
     assert.doesNotMatch(render(Index), /Tambah pelanggan|Impor CSV/);
@@ -137,4 +147,29 @@ test('popup langganan dapat dibuka pada HTTP lokal tanpa crypto.randomUUID', () 
         if (descriptor) Object.defineProperty(globalThis, 'crypto', descriptor);
         else delete globalThis.crypto;
     }
+});
+test('tagihan hanya merender tindakan yang diizinkan dan panduan mengikuti peran', () => {
+    actor(['tenant.invoices.view']);
+    const readOnly = renderToStaticMarkup(createElement(InvoiceShow, { invoice, items: [] }));
+    assert.doesNotMatch(readOnly, /<button/);
+    assert.match(readOnly, /&lt;script&gt;/);
+    assert.doesNotMatch(renderToStaticMarkup(createElement(InvoiceIndex, { ...props, generation: null })), /Buat tagihan bulanan|Pengaturan penagihan operator/);
+    actor(['tenant.invoices.view', 'tenant.invoices.generate']);
+    assert.match(renderToStaticMarkup(createElement(InvoiceIndex, { ...props, generation: null })), /Buat tagihan bulanan/);
+    assert.doesNotMatch(renderToStaticMarkup(createElement(InvoiceShow, { invoice, items: [] })), /Terbitkan tagihan|Batalkan tagihan/);
+    actor(['tenant.invoices.view', 'tenant.invoices.publish', 'tenant.invoices.void']);
+    assert.match(renderToStaticMarkup(createElement(InvoiceShow, { invoice, items: [] })), /Terbitkan tagihan/);
+    assert.match(renderToStaticMarkup(createElement(InvoiceShow, { invoice, items: [] })), /Batalkan tagihan/);
+    assert.doesNotMatch(renderToStaticMarkup(createElement(InvoiceShow, { invoice: { ...invoice, status: 'PAID' }, items: [] })), /Terbitkan tagihan|Batalkan tagihan/);
+    assert.equal(workspaceGuide('NusaNet/Invoices/Index', []), null);
+    const guide = workspaceGuide('NusaNet/Invoices/Index', ['tenant.invoices.view']);
+    assert.equal(guide.steps.length, 1);
+});
+
+test('generator tetap dapat diisi sebelum simulasi sementara tombol simpan ditahan', () => {
+    actor(['tenant.invoices.generate']);
+    renderToStaticMarkup(createElement(RealGenerateDialog, { onClose() {} }));
+    assert.notEqual(globalThis.__invoiceSheetProps.disabled, true);
+    assert.equal(globalThis.__invoiceSheetProps.submitDisabled, true);
+    delete globalThis.__invoiceSheetProps;
 });

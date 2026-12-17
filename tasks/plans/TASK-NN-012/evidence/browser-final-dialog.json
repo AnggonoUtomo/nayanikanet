@@ -1,0 +1,8 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Script ran on page and returned:\n```json\n{\"clientWidth\":320,\"scrollWidth\":320,\"dialogWidth\":304,\"textareaWidth\":270,\"styled\":true,\"focusInside\":true}\n```"
+    }
+  ]
+}

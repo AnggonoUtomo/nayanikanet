@@ -1,0 +1,22 @@
+<?php
+
+namespace App\Modules\NusaNet\Billing\Providers;
+
+use App\Modules\NusaNet\Billing\Infrastructure\Persistence\Models\Invoice;
+use App\Modules\NusaNet\Billing\Policies\InvoicePolicy;
+use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\ServiceProvider;
+
+class BillingServiceProvider extends ServiceProvider
+{
+    public function boot(): void
+    {
+        $this->loadRoutesFrom(__DIR__.'/../Routes/web.php');
+        Gate::policy(Invoice::class, InvoicePolicy::class);
+        foreach (InvoicePolicy::PERMISSIONS as $permission) {
+            $ability = str_ends_with($permission, '.view') ? 'viewAny' : substr($permission, strrpos($permission, '.') + 1);
+            Gate::define($permission, fn (User $actor) => app(InvoicePolicy::class)->{$ability}($actor));
+        }
+    }
+}
