@@ -4,7 +4,7 @@ Buka **Pemasangan Connector** sebagai Owner atau Admin Jaringan. Admin hanya mem
 
 ## Menyiapkan perangkat
 
-Gunakan Windows atau Linux amd64 yang stabil dan dapat mengakses cloud melalui HTTPS keluar. Unduh program resmi lewat halaman, kemudian cocokkan SHA-256, yaitu sidik isi berkas, dengan nilai di halaman. Build 0.1.0 menyediakan pemasangan dan pemeriksaan identitas. Program ini belum menjalankan layanan sinyal berkala; kemampuan tersebut diselesaikan pada VS-017. Tidak ada operasi router, penyimpanan kata sandi router atau pembaruan otomatis pada VS-016.
+Gunakan Windows atau Linux amd64 yang stabil dan dapat mengakses cloud melalui HTTPS keluar. Unduh program resmi lewat halaman, kemudian cocokkan SHA-256, yaitu sidik isi berkas, dengan nilai di halaman. Rilis terkini 0.3.0 menyediakan pemasangan, sinyal dan tugas diagnostik lokal. Ikuti [panduan tugas](CONNECTOR_JOBS.md) dan [layanan](LOCAL_CONNECTOR_HEALTH.md). Tidak ada operasi router atau pembaruan otomatis.
 
 Pilih **Minta token pemasangan**, profil yang telah disetujui, nama perangkat, dan alasan. Token berlaku sepuluh menit serta hanya dapat dipakai sekali. Token baru mencabut token sebelumnya yang belum dipakai. Instalasi lama wajib dicabut sebelum memasang pengganti.
 
@@ -52,3 +52,7 @@ Checksum membantu memeriksa isi unduhan; belum ada tanda tangan penerbit program
 ## Lanjutan VS-017
 
 Unduhan terkini versi 0.2.0 menyediakan heartbeat dan run. Setelah pemasangan, ikuti [sinyal berkala dan layanan](LOCAL_CONNECTOR_HEALTH.md). Bagian riwayat VS-016 yang menyebut sinyal belum tersedia adalah batas bukti pada tahap itu; sekarang UI menampilkan sinyal dan versi minimum, sedangkan router tetap Belum diketahui.
+
+## Lanjutan VS-018
+
+Rilis terkini 0.3.0 menambahkan tugas diagnostik dan penyimpanan kredensial lokal terenkripsi melalui stdin. [Panduan tugas](CONNECTOR_JOBS.md) menjelaskan alur dan batas rahasia. Catatan VS-016/017 sebelumnya adalah riwayat.

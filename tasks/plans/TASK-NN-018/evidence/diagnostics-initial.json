@@ -1,0 +1,6 @@
+{
+  "status": "FAIL_HELPER_ASSERTION",
+  "http_status": 200,
+  "reason": "Pemeriksa awal menganggap urutan kunci objek JSON tetap; JSONB mengubah urutan. Isi/daftar kolom tidak berubah. Pemeriksa diperbaiki membandingkan himpunan kunci.",
+  "application_change_required": false
+}

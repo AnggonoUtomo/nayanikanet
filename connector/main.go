@@ -26,7 +26,7 @@ import (
 	"time"
 )
 
-const version = "0.2.0"
+const version = "0.3.0"
 const protocol = 1
 
 type state struct {
@@ -263,7 +263,7 @@ func load(dir string) (state, error) {
 }
 func run(args []string, in io.Reader, out io.Writer) error {
 	if len(args) == 0 {
-		return errors.New("gunakan init, pair, identity, heartbeat, run, service atau version")
+		return errors.New("gunakan init, pair, identity, heartbeat, jobs, secret-put, run, service atau version")
 	}
 	if args[0] == "version" {
 		fmt.Fprintln(out, version)
@@ -280,10 +280,17 @@ func run(args []string, in io.Reader, out io.Writer) error {
 	op := flags.String("operator", "", "")
 	profile := flags.String("profile", "", "")
 	ca := flags.String("ca", "", "")
+	reference := flags.String("ref", "", "")
 	if flags.Parse(args[1:]) != nil || flags.NArg() != 0 {
 		return errors.New("parameter tidak sah; token hanya dibaca dari stdin")
 	}
 	switch args[0] {
+	case "secret-put":
+		return vaultCommand(args[0], *dir, *reference, in, out)
+	case "jobs":
+		ctx, cancel := interruptContext()
+		defer cancel()
+		return runJobs(ctx, *dir, out)
 	case "init":
 		if *ca != "" {
 			var err error
@@ -374,6 +381,10 @@ func run(args []string, in io.Reader, out io.Writer) error {
 func main() {
 	if e := run(os.Args[1:], os.Stdin, os.Stdout); e != nil {
 		fmt.Fprintln(os.Stderr, "Gagal:", e)
+		var local *localStateError
+		if errors.As(e, &local) {
+			os.Exit(2)
+		}
 		var ce *cloudError
 		if errors.As(e, &ce) && ce.permanent() {
 			os.Exit(2)

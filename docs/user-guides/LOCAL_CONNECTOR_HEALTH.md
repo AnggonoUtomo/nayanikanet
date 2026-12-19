@@ -1,6 +1,6 @@
 # Sinyal berkala dan layanan Local Connector
 
-Gunakan program **0.2.0**, seri kompatibel **0.2.x/protokol 1**, pada Windows atau Linux amd64. Ikuti [pemasangan identitas](LOCAL_CONNECTOR_SETUP.md) dahulu. Program lama 0.1.0 masih dapat memasangkan/memeriksa identitas, tetapi tidak memenuhi versi minimum untuk sinyal dan penulisan. Checksum unduhan bukan tanda tangan penerbit.
+Gunakan program **0.3.0**, seri sinyal kompatibel **0.2.x/0.3.x/protokol 1**, pada Windows atau Linux amd64. Ikuti [pemasangan identitas](LOCAL_CONNECTOR_SETUP.md) dahulu. Program lama 0.1.0 masih dapat memasangkan/memeriksa identitas, tetapi tidak memenuhi versi minimum untuk sinyal dan penulisan. Checksum unduhan bukan tanda tangan penerbit.
 
 ## Membaca kondisi
 
@@ -83,3 +83,7 @@ Versi/protokol tidak kompatibel hanya dicatat setelah kredensial serta tanda tan
 Program Windows diuji terhadap aplikasi lokal melalui HTTPS CA terpercaya. Build Windows/Linux dan pengujian loop tersedia. Pemasangan SCM Windows serta pelaksanaan systemd/Linux pada komputer layanan belum diuji; lakukan pemeriksaan layanan aktual pada lingkungan pemasangan sebelum mengandalkannya. Tidak ada pembuktian kesehatan atau penulisan router pada tahap ini.
 
 Rujukan pelaksanaan layanan: [kontrol layanan Windows](https://learn.microsoft.com/en-us/windows/win32/services/service-control-handler-function), [pelaporan status layanan Windows](https://learn.microsoft.com/en-us/windows/win32/api/winsvc/nf-winsvc-setservicestatus), dan [unit systemd](https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html).
+
+## Lanjutan VS-018
+
+Run versi 0.3.0 juga memproses tugas diagnostik lokal. [Panduan tugas](CONNECTOR_JOBS.md) menjelaskan jobs, secret-put, jurnal, pemulihan dan izin. Operasi router tetap belum tersedia; catatan batas fitur VS-017 di atas merupakan riwayat.

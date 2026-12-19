@@ -1,0 +1,13 @@
+go : # nayanikanet/local-connector [nayanikanet/local-connector.test]
+At line:2 char:1
++ go test ./... > ../tasks/plans/TASK-NN-018/evidence/go-red.txt 2>&1
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (# nayanikanet/l...connector.test]:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+.\jobs_test.go:15:11: undefined: vaultCommand
+.\jobs_test.go:18:12: undefined: readRouterSecret
+.\jobs_test.go:19:13: undefined: acquireLock
+.\jobs_test.go:20:15: undefined: acquireLock
+FAIL	nayanikanet/local-connector [build failed]
+FAIL

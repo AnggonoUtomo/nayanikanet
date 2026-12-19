@@ -4,7 +4,7 @@ VS adalah bagian fitur yang diselesaikan dari awal sampai akhir. PLAN adalah ren
 
 Perapian status dokumen: [TASK-NN-DOC-001](tasks/plans/TASK-NN-DOC-001/REPORT.md), selesai pada commit lokal 3c98ed3. Arti DRAFT pada rencana beku, status contoh dan riwayat dijelaskan pada [panduan status](docs/development/DOCUMENT_STATUS.md). Kelanjutan VS-011 yang diotorisasi pengguna juga sudah selesai.
 
-VS-017 selesai; jumlah bagian fitur selesai 17/24. Sinyal/kondisi/versi minimum dan program Go 0.2.0 tersedia; router tetap Belum diketahui. Windows diuji HTTPS aktual, Linux baru build, layanan SCM/systemd aktual belum diuji. Hasil sampai VS-016 sudah di-push pada a4689b4; VS-017 disimpan lokal tanpa push otomatis. Cadangan sebelum migrasi tersedia; penyimpangan VS-015 tetap menjadi riwayat. VS-018 menunggu instruksi baru.
+VS-018 selesai; jumlah bagian fitur selesai 18/24. Tugas diagnostik tersimpan, peminjaman/konfirmasi/hasil, jurnal/pencegahan pengulangan dan rahasia lokal tersedia. Dua tugas Windows dari UI selesai melalui HTTPS aktual. Linux baru build; layanan OS/mati listrik/router belum diuji. Origin/main a4689b4, VS-017 pada 21c2151 dan VS-018 tetap lokal tanpa push baru. Cadangan sebelum migrasi tersedia, riwayat penyimpangan VS-015 tetap. VS-019 menunggu instruksi pengguna.
 
 Perbaikan tampilan VS-009: [TASK-NN-UI-002](tasks/plans/TASK-NN-UI-002/REPORT.md), dialog popup tambah/edit pelanggan, selesai dengan pemeriksaan desktop dan ponsel.
 
@@ -31,7 +31,7 @@ Perbaikan penerimaan VS-008: [TASK-NN-UI-001](tasks/plans/TASK-NN-UI-001/REPORT.
 | 15 | VS-015 | Siklus hidup profil koneksi jaringan | Selesai (`COMPLETE`), penerimaan lokal; penyimpangan cadangan dicatat | [Rencana](tasks/plans/TASK-NN-015/PLAN.md); [persetujuan](tasks/plans/TASK-NN-015/APPROVAL.md); [laporan](tasks/plans/TASK-NN-015/REPORT.md) |
 | 16 | VS-016 | Pemasangan Local Connector dan identitas instalasi | Selesai (`COMPLETE`), penerimaan lokal | [Rencana](tasks/plans/TASK-NN-016/PLAN.md); [persetujuan](tasks/plans/TASK-NN-016/APPROVAL.md); [laporan](tasks/plans/TASK-NN-016/REPORT.md) |
 | 17 | VS-017 | Sinyal berkala, versi, dan kondisi connector | Selesai (`COMPLETE`), penerimaan lokal | [Rencana](tasks/plans/TASK-NN-017/PLAN.md); [persetujuan](tasks/plans/TASK-NN-017/APPROVAL.md); [laporan](tasks/plans/TASK-NN-017/REPORT.md) |
-| 18 | VS-018 | Peminjaman tugas connector, pencegahan efek ganda, dan batas data rahasia | Belum dimulai (`NOT_STARTED`) | Belum tersedia |
+| 18 | VS-018 | Peminjaman tugas connector, pencegahan efek ganda, dan batas data rahasia | Selesai (`COMPLETE`), penerimaan lokal | [Rencana](tasks/plans/TASK-NN-018/PLAN.md); [persetujuan](tasks/plans/TASK-NN-018/APPROVAL.md); [laporan](tasks/plans/TASK-NN-018/REPORT.md) |
 | 19 | VS-019 | Pendaftaran router dan penemuan data tanpa perubahan melalui connector | Belum dimulai (`NOT_STARTED`) | Belum tersedia |
 | 20 | VS-020 | Pencocokan PPPoE dan kepemilikan yang dikelola | Belum dimulai (`NOT_STARTED`) | Belum tersedia |
 | 21 | VS-021 | Jalur koneksi alternatif Secure Tunnel | Belum dimulai (`NOT_STARTED`) | Belum tersedia |

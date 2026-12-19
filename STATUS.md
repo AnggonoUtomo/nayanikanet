@@ -2,7 +2,14 @@
 
 ## Ringkasan terkini - 19 Desember 2026
 
-VS-001 sampai VS-017 selesai (17/24). [Laporan VS-017](tasks/plans/TASK-NN-017/REPORT.md) mencatat sinyal berkala, kondisi/versi minimum, program latar dan UI. VS-016 sudah di-push dan lokal/remote cocok pada a4689b4 sebelum tahap ini. VS-017 disimpan sebagai commit lokal, tanpa push otomatis. Berikutnya VS-018 setelah instruksi baru. PLAN beku/template mengikuti [panduan status](docs/development/DOCUMENT_STATUS.md).
+VS-001 sampai VS-018 selesai (18/24). [Laporan VS-018](tasks/plans/TASK-NN-018/REPORT.md) mencatat tugas diagnostik UI/program, lease/ack/result, jurnal tanpa pengulangan yang tidak diketahui serta rahasia lokal. Origin/main tetap a4689b4; VS-017 pada 21c2151 dan VS-018 disimpan lokal tanpa push baru. Berikutnya VS-019 setelah instruksi pengguna. PLAN beku/template mengikuti [panduan status](docs/development/DOCUMENT_STATUS.md).
+
+## Penyelesaian VS-018 - 19 Desember 2026
+
+- Tugas CONNECTOR_DIAGNOSTIC tersimpan, peminjaman/konfirmasi/hasil bertanda tangan, TTL/nonce/revisi, audit dan penolakan tugas lama tersedia. Lease belum dikonfirmasi dapat diperbarui; sesudah konfirmasi batas waktu menghasilkan Perlu pemeriksaan, bukan eksekusi ulang. Tidak ada operasi router atau aktivasi profil.
+- Go 0.3.0 menyediakan jobs dan pemrosesan tugas pada run/service, jurnal privat sebelum pelaksanaan/hasil, kunci proses serta secret-put melalui stdin. DPAPI Windows dan AES-GCM standar/kunci lokal 0600 Linux; tidak ada dependensi baru. Windows aktual dan build Linux lulus; Linux/SCM/systemd/mati listrik belum diuji langsung.
+- Dua tugas dari UI berhasil melalui HTTPS CA terpercaya: jobs sekali dan run latar, masing-masing satu percobaan. Pengujian dua proses 2/15, regresi 45/686, dukungan tambahan 1/55, Go proses/jurnal rusak, komponen 16, TypeScript/build/Pint serta browser lima akun/1440/320 lulus. Ekspektasi pemeriksa cache/status HTTP/urutan JSON diperbaiki; bukti gagal dipertahankan. Diagnostik/unduhan 200 berizin dan aman. Pencabutan UI membuat program berhenti HTTP 401/kode native 2.
+- Cadangan sebelum migrasi tersedia, pemulihan belum diuji. Skema 28/modul 16/izin 92; delapan akun/dua peran global, Super System satu peran/seluruh izin dan empat kompatibilitas lulus. Sembilan kelompok lama tetap, sisa utama Rp50.000/pembanding Rp125.000. Empat instalasi semua REVOKED, tujuh token historis, 35 peristiwa connector/41 nonce. Empat tugas (dua contoh CANCELLED tanpa eksekusi, dua SUCCEEDED), dua percobaan. Dukungan aktif nol, tabel router belum ada; nusacore bersih/tidak diedit.
 
 ## Penyelesaian VS-017 - 19 Desember 2026
 
@@ -61,18 +68,18 @@ VS-001 sampai VS-017 selesai (17/24). [Laporan VS-017](tasks/plans/TASK-NN-017/R
 - Bagian fitur selesai: 10/24. Skema 21, modul 13, izin 52; akun delapan/peran global dua, Super System satu peran dengan seluruh izin. Paket nonaktif mempertahankan layanan lama dan ditolak untuk pemilihan baru, sesuai mockup. Pengujian layanan memakai tabel sementara, belum implementasi VS-011.
 - Commit sebelumnya sampai c286702 sudah di-push dan lokal/remote terverifikasi sama sebelum tahap ini. Hasil VS-010 disimpan sebagai commit lokal tanpa push baru; VS-011 menunggu instruksi berikutnya. Sumber nusacore tidak diedit.
 
-Catatan berikut mempertahankan riwayat tahap sebelumnya; keadaan terbaru mengacu pada penyelesaian VS-017 di atas.
+Catatan berikut mempertahankan riwayat tahap sebelumnya; keadaan terbaru mengacu pada penyelesaian VS-018 di atas.
 
 - Perbaikan tampilan VS-009: tambah dan edit pelanggan kini memakai dialog popup di tengah layar. [Laporan TASK-NN-UI-002](tasks/plans/TASK-NN-UI-002/REPORT.md) lulus; browser desktop/320 piksel dan build terarah lulus. Commit lokal, tanpa push; VS-010 tetap menunggu instruksi.
 
 - Cetak biru aktif: v1.2, acuan akhir MVP — paket kerja Codex yang diperluas.
 - Implementasi domain: berjalan (`IN_PROGRESS`); VS-004–014 selesai; data layanan, penagihan, pembayaran, kuitansi dan laporan dapat digunakan.
 - Fondasi NusaCore: kode aktual commit `5a0f6f2` sudah diterima pada lingkungan lokal NusaNet melalui TASK-NN-001 / VS-001. PostgreSQL, dua akun admin, email lokal, 283 pengujian PHP, build klien/SSR dan penerimaan browser lulus.
-- Bagian fitur yang selesai: 17/24.
-- Tugas aktif: VS-017 selesai lokal. Hasil sampai a4689b4 sudah di-push; VS-018 menunggu instruksi baru.
+- Bagian fitur yang selesai: 18/24.
+- Tugas aktif: VS-018 selesai lokal. Origin/main a4689b4; VS-019 menunggu instruksi baru.
 - Rancangan tampilan baru: 29 ruang kerja pada mockup statis disetujui (`APPROVED`) melalui VS-003. Sebanyak 90 rancangan v1.0 tetap tidak berlaku.
 - Matriks pengujian laboratorium RouterOS 6/7: belum dijalankan (`NOT_RUN`).
-- Local Connector: berjalan (`IN_PROGRESS`); pemasangan dan sinyal selesai sampai VS-017, tugas VS-018 belum dimulai.
+- Local Connector: berjalan (`IN_PROGRESS`); pemasangan, sinyal, pengiriman tugas diagnostik dan rahasia lokal selesai sampai VS-018; router VS-019 belum dimulai.
 - Secure Tunnel / Direct API-SSL: belum dimulai (`NOT_STARTED`).
 - Penulisan ke jaringan dan penggunaan kredensial produksi dilarang sebelum pemeriksaan terkait lulus.
 

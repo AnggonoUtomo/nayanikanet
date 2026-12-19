@@ -65,7 +65,8 @@ func runService(dir string, out io.Writer) error {
 		result = runHeartbeat(ctx, dir, out)
 		code := uint32(0)
 		var ce *cloudError
-		if result != nil && !(errors.As(result, &ce) && ce.permanent()) {
+		var local *localStateError
+		if result != nil && !(errors.As(result, &ce) && ce.permanent()) && !errors.As(result, &local) {
 			code = 1
 		}
 		report(1, 0, code)

@@ -24,3 +24,7 @@
 | network_jobs / network_observations | DOM-007 | operasi tersimpan andal dan pembacaan ulang hasil |
 
 Semua data tenant menyimpan `operator_id` secara langsung. Batasan kunci asing/unik harus memastikan kesesuaian operator bila dapat diterapkan.
+
+## Pelaksanaan pengiriman lokal VS-018
+
+connector_jobs dan connector_job_attempts milik DOM-006 menyimpan tugas diagnostik lokal, lease, revisi/TTL serta hasil aman. Keduanya bukan network_jobs/keputusan router DOM-007. Skema 28 menambah metadata nonce/respons pada connector_requests; kredensial tidak dimasukkan ke kiriman atau hasil. [Protokol pengiriman](../../connector/CONNECTOR_TASK_PROTOCOL.md) menjelaskan batas domain dan makna hasil.

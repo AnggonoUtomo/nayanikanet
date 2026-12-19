@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "transport": "HTTPS_CA_LARAGON_VALIDATED",
+  "program_version": "0.3.0",
+  "platform": "windows/amd64",
+  "connector_id": "01MA73YKBTD82HTS8X403NT316",
+  "installation_id": "6c8bf953-93bb-4ca4-bddb-24901fbcf997",
+  "fingerprint": "693a78fbea3b58323c230d9235b97c4cd8b317d22d5fc312a73f43394576e2f6",
+  "init": {
+    "exit": 0,
+    "output": "Identitas lokal dibuat. Sidik publik: 693a78fbea3b58323c230d9235b97c4cd8b317d22d5fc312a73f43394576e2f6",
+    "error": ""
+  },
+  "pair": {
+    "exit": 0,
+    "output": "Identitas instalasi sah: 01MA73YKBTD82HTS8X403NT316\nIdentitas sah; perintah ini tidak memperbarui sinyal atau memeriksa router.",
+    "error": ""
+  },
+  "identity": {
+    "exit": 0,
+    "output": "Identitas instalasi sah: 01MA73YKBTD82HTS8X403NT316\nIdentitas sah; perintah ini tidak memperbarui sinyal atau memeriksa router.",
+    "error": ""
+  },
+  "heartbeat": {
+    "exit": 0,
+    "output": "Identitas instalasi sah: 01MA73YKBTD82HTS8X403NT316\nSinyal diterima. Kondisi router: Belum diketahui.",
+    "error": ""
+  },
+  "condition": "ONLINE",
+  "health": "READY",
+  "reported_at": "2026-12-19T12:20:43.000000Z",
+  "last_seen_at": "2026-12-19T12:20:44.000000Z",
+  "profile_status": "PAIRING",
+  "credentials_exported": false
+}

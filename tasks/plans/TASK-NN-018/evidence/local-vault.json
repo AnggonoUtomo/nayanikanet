@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "platform": "windows/amd64",
+  "storage": "DPAPI_CURRENT_USER",
+  "local_cli_exit": 0,
+  "sealed_bytes": 390,
+  "plaintext_in_sealed_file": false,
+  "secret_in_stdout_audit_observations": false,
+  "router_contacted": false
+}

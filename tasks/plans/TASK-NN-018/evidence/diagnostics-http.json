@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "http_status": 200,
+  "transport": "HTTPS_CA_LARAGON_VALIDATED",
+  "attachment": true,
+  "job_id": "01ma74exbffg7vycgvarbvdayt",
+  "fields": [
+    "job_id",
+    "operator_id",
+    "connector_id",
+    "type",
+    "status",
+    "code",
+    "observed_at",
+    "router_state",
+    "observation"
+  ],
+  "observation_fields": [
+    "version",
+    "platform",
+    "private_store",
+    "protocol_version"
+  ],
+  "private_store": "READY",
+  "router_state": "UNKNOWN",
+  "sensitive_fields_present": false,
+  "audit_events": 2
+}

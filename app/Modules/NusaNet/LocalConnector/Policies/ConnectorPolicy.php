@@ -12,7 +12,12 @@ use Illuminate\Auth\Access\AuthorizationException;
 
 class ConnectorPolicy
 {
-    public const ABILITIES = ['tenant.connectors.view' => 'tenantView', 'tenant.connectors.pair' => 'tenantPair', 'tenant.connectors.revoke' => 'tenantRevoke', 'tenant.connectors.download' => 'tenantDownload', 'platform.connectors.view' => 'platformView', 'platform.connectors.issue' => 'platformIssue', 'platform.connectors.revoke' => 'platformRevoke', 'platform.connectors.download' => 'platformDownload'];
+    public const ABILITIES = ['tenant.connectors.view' => 'tenantView', 'tenant.connectors.pair' => 'tenantPair', 'tenant.connectors.revoke' => 'tenantRevoke', 'tenant.connectors.download' => 'tenantDownload', 'platform.connectors.view' => 'platformView', 'platform.connectors.issue' => 'platformIssue', 'platform.connectors.revoke' => 'platformRevoke', 'platform.connectors.download' => 'platformDownload', 'platform.connectors.diagnose' => 'platformDiagnose'];
+
+    public function platformDiagnose(User $actor): bool
+    {
+        return $this->platform($actor, 'diagnose');
+    }
 
     public function tenantView(User $actor, ?OperatorContext $ctx = null): bool
     {

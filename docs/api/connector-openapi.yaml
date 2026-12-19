@@ -1,8 +1,8 @@
 openapi: 3.1.0
 info:
   title: Protokol Local Connector NusaNet
-  version: 0.2.0
-  description: Pair, identity dan heartbeat tersedia sampai VS-017. Jobs masih rancangan VS-018 dan belum menjadi endpoint aktif.
+  version: 0.3.0
+  description: Pair, identity, heartbeat dan tugas diagnostik lokal tersedia sampai VS-018. Tidak ada operasi router.
 servers:
   - url: https://cloud.example.test/api/connector/v1
 paths:
@@ -79,35 +79,82 @@ paths:
   /jobs/lease:
     post:
       operationId: leaseConnectorJob
+      description: Pinjam satu diagnostik lokal; job null berarti tidak ada tugas layak
       security: [{ConnectorCredential: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/JobLeaseRequest'}
       responses:
-        '200': {description: Tugas yang diizinkan dipinjamkan}
-        '204': {description: Tidak ada tugas tersedia}
-        '409': {description: Konflik ikatan connector/profil}
+        '200':
+          description: Respons aman dengan ikatan instalasi dan versi minimum tugas
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/JobLeaseResponse'}
+        '401': {description: Kredensial, ikatan, tanda tangan atau waktu tidak sah}
+        '403': {description: TLS atau modul tidak tersedia}
+        '404': {description: Tugas tidak berada dalam lingkup}
+        '409': {description: Lease, keputusan, hasil atau kunci permintaan berkonflik}
+        '413': {description: Badan melebihi 16384 bita}
+        '415': {description: Wajib JSON}
+        '422': {description: Bentuk kiriman atau keadaan operator/profil tidak sesuai}
+        '426': {description: Memerlukan program seri 0.3.x dan protokol 1}
+        '429': {description: Tiga endpoint berbagi batas 60 permintaan per menit per IP}
   /jobs/{jobId}/ack:
     post:
       operationId: acknowledgeConnectorJob
+      description: Konfirmasikan kemungkinan pelaksanaan; payload job_id harus sama dengan URL
       security: [{ConnectorCredential: []}]
       parameters:
-        - in: path
-          name: jobId
-          required: true
-          schema: {type: string}
+        - {in: path, name: jobId, required: true, schema: {type: string, format: ulid}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/JobAckRequest'}
       responses:
-        '202': {description: Konfirmasi penerimaan diterima}
-        '409': {description: Peminjaman tugas kedaluwarsa atau tidak cocok}
+        '200':
+          description: Respons aman dengan ikatan instalasi dan versi minimum tugas
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/JobStatusResponse'}
+        '401': {description: Kredensial, ikatan, tanda tangan atau waktu tidak sah}
+        '403': {description: TLS atau modul tidak tersedia}
+        '404': {description: Tugas tidak berada dalam lingkup}
+        '409': {description: Lease, keputusan, hasil atau kunci permintaan berkonflik}
+        '413': {description: Badan melebihi 16384 bita}
+        '415': {description: Wajib JSON}
+        '422': {description: Bentuk kiriman atau keadaan operator/profil tidak sesuai}
+        '426': {description: Memerlukan program seri 0.3.x dan protokol 1}
+        '429': {description: Tiga endpoint berbagi batas 60 permintaan per menit per IP}
   /jobs/{jobId}/result:
     post:
       operationId: submitConnectorJobResult
+      description: Simpan hasil aman satu kali; hasil sama tidak menambah pengamatan atau audit
       security: [{ConnectorCredential: []}]
       parameters:
-        - in: path
-          name: jobId
-          required: true
-          schema: {type: string}
+        - {in: path, name: jobId, required: true, schema: {type: string, format: ulid}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/JobResultRequest'}
       responses:
-        '202': {description: Hasil yang telah disamarkan diterima untuk verifikasi}
-        '409': {description: Peminjaman tugas/kunci pencegah efek ganda tidak cocok}
+        '200':
+          description: Respons aman dengan ikatan instalasi dan versi minimum tugas
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/JobStatusResponse'}
+        '401': {description: Kredensial, ikatan, tanda tangan atau waktu tidak sah}
+        '403': {description: TLS atau modul tidak tersedia}
+        '404': {description: Tugas tidak berada dalam lingkup}
+        '409': {description: Lease, keputusan, hasil atau kunci permintaan berkonflik}
+        '413': {description: Badan melebihi 16384 bita}
+        '415': {description: Wajib JSON}
+        '422': {description: Bentuk kiriman atau keadaan operator/profil tidak sesuai}
+        '426': {description: Memerlukan program seri 0.3.x dan protokol 1}
+        '429': {description: Tiga endpoint berbagi batas 60 permintaan per menit per IP}
 components:
   securitySchemes:
     ConnectorCredential:
@@ -125,7 +172,7 @@ components:
         network_connection_id: {type: string, format: ulid}
         installation_id: {type: string, format: uuid}
         platform: {type: string, enum: [windows/amd64, linux/amd64]}
-        version: {type: string, pattern: '^0[.](1[.]0|2[.](0|[1-9][0-9]*))$'}
+        version: {type: string, pattern: '^0[.](1[.]0|[23][.](0|[1-9][0-9]*))$'}
         protocol_version: {type: integer, const: 1}
         request_id: {type: string, format: uuid}
         timestamp: {type: string, format: date-time, description: 'Detik tanpa pecahan dengan offset numerik, misalnya +00:00; maksimal lima menit lampau atau 30 detik mendatang'}
@@ -141,7 +188,7 @@ components:
         network_connection_id: {type: string, format: ulid}
         installation_id: {type: string, format: uuid}
         platform: {type: string, enum: [windows/amd64, linux/amd64]}
-        version: {type: string, pattern: '^0[.](1[.]0|2[.](0|[1-9][0-9]*))$'}
+        version: {type: string, pattern: '^0[.](1[.]0|[23][.](0|[1-9][0-9]*))$'}
         protocol_version: {type: integer, const: 1}
         request_id: {type: string, format: uuid}
         timestamp: {type: string, format: date-time}
@@ -157,7 +204,7 @@ components:
         network_connection_id: {type: string, format: ulid}
         installation_id: {type: string, format: uuid}
         public_key_fingerprint: {type: string, minLength: 64, maxLength: 64}
-        version: {type: string, pattern: '^0[.](1[.]0|2[.](0|[1-9][0-9]*))$'}
+        version: {type: string, pattern: '^0[.](1[.]0|[23][.](0|[1-9][0-9]*))$'}
         protocol_version: {type: integer, const: 1}
         state: {type: string, const: PAIRED_NO_HEARTBEAT}
     PairResponse:
@@ -170,7 +217,7 @@ components:
         network_connection_id: {type: string, format: ulid}
         installation_id: {type: string, format: uuid}
         public_key_fingerprint: {type: string, minLength: 64, maxLength: 64}
-        version: {type: string, pattern: '^0[.](1[.]0|2[.](0|[1-9][0-9]*))$'}
+        version: {type: string, pattern: '^0[.](1[.]0|[23][.](0|[1-9][0-9]*))$'}
         protocol_version: {type: integer, const: 1}
         state: {type: string, const: PAIRED_NO_HEARTBEAT}
         credential: {type: string, minLength: 68, maxLength: 68, description: Sekali pada respons ini; awalan nnc_ dan 64 digit heksadesimal}
@@ -214,3 +261,133 @@ components:
         offline_after_seconds: {type: integer, const: 300}
         writes_available: {type: boolean, const: false}
         router_state: {type: string, const: UNKNOWN}
+
+    JobLeaseRequest:
+      type: object
+      additionalProperties: false
+      required: [operator_id, network_connection_id, installation_id, platform, version, protocol_version, request_id, timestamp, connector_id, signature, payload]
+      properties:
+        operator_id: {type: string, format: ulid}
+        network_connection_id: {type: string, format: ulid}
+        installation_id: {type: string, format: uuid}
+        platform: {type: string, enum: [windows/amd64, linux/amd64]}
+        version: {type: string, pattern: '^0[.]3[.](0|[1-9][0-9]*)$'}
+        protocol_version: {type: integer, const: 1}
+        request_id: {type: string, format: uuid}
+        timestamp: {type: string, format: date-time}
+        connector_id: {type: string, format: ulid}
+        signature: {type: string, minLength: 88, maxLength: 88, writeOnly: true}
+        payload: {type: object, maxProperties: 0}
+
+    JobAckRequest:
+      type: object
+      additionalProperties: false
+      required: [operator_id, network_connection_id, installation_id, platform, version, protocol_version, request_id, timestamp, connector_id, signature, payload]
+      properties:
+        operator_id: {type: string, format: ulid}
+        network_connection_id: {type: string, format: ulid}
+        installation_id: {type: string, format: uuid}
+        platform: {type: string, enum: [windows/amd64, linux/amd64]}
+        version: {type: string, pattern: '^0[.]3[.](0|[1-9][0-9]*)$'}
+        protocol_version: {type: integer, const: 1}
+        request_id: {type: string, format: uuid}
+        timestamp: {type: string, format: date-time}
+        connector_id: {type: string, format: ulid}
+        signature: {type: string, minLength: 88, maxLength: 88, writeOnly: true}
+        payload: {$ref: '#/components/schemas/JobAckPayload'}
+
+    JobResultRequest:
+      type: object
+      additionalProperties: false
+      required: [operator_id, network_connection_id, installation_id, platform, version, protocol_version, request_id, timestamp, connector_id, signature, payload]
+      properties:
+        operator_id: {type: string, format: ulid}
+        network_connection_id: {type: string, format: ulid}
+        installation_id: {type: string, format: uuid}
+        platform: {type: string, enum: [windows/amd64, linux/amd64]}
+        version: {type: string, pattern: '^0[.]3[.](0|[1-9][0-9]*)$'}
+        protocol_version: {type: integer, const: 1}
+        request_id: {type: string, format: uuid}
+        timestamp: {type: string, format: date-time}
+        connector_id: {type: string, format: ulid}
+        signature: {type: string, minLength: 88, maxLength: 88, writeOnly: true}
+        payload: {$ref: '#/components/schemas/JobResultPayload'}
+    JobAckPayload:
+      type: object
+      additionalProperties: false
+      required: [job_id, lease_id]
+      properties:
+        job_id: {type: string, format: ulid}
+        lease_id: {type: string, format: uuid}
+    JobResultPayload:
+      type: object
+      additionalProperties: false
+      required: [job_id, lease_id, code, observation]
+      properties:
+        job_id: {type: string, format: ulid}
+        lease_id: {type: string, format: uuid}
+        code: {type: string, enum: [COMPLETED, LOCAL_STORAGE_UNAVAILABLE, EXECUTION_UNKNOWN]}
+        observation:
+          description: EXECUTION_UNKNOWN wajib null; COMPLETED wajib READY; gangguan penyimpanan wajib UNAVAILABLE
+          anyOf:
+            - {$ref: '#/components/schemas/DiagnosticObservation'}
+            - {type: 'null'}
+    DiagnosticObservation:
+      type: object
+      additionalProperties: false
+      required: [version, platform, protocol_version, private_store]
+      properties:
+        version: {type: string, maxLength: 30}
+        platform: {type: string, enum: [windows/amd64, linux/amd64]}
+        protocol_version: {type: integer, const: 1}
+        private_store: {type: string, enum: [READY, UNAVAILABLE]}
+    ConnectorJobEnvelope:
+      type: object
+      additionalProperties: false
+      required: [id, type, operator_id, network_connection_id, connector_id, profile_revision, connector_revision, lease_id, expires_at, leased_until, acknowledged]
+      properties:
+        id: {type: string, format: ulid}
+        type: {type: string, const: CONNECTOR_DIAGNOSTIC}
+        operator_id: {type: string, format: ulid}
+        network_connection_id: {type: string, format: ulid}
+        connector_id: {type: string, format: ulid}
+        profile_revision: {type: integer, minimum: 1}
+        connector_revision: {type: integer, minimum: 1}
+        lease_id: {type: string, format: uuid}
+        expires_at: {type: string, format: date-time}
+        leased_until: {type: string, format: date-time}
+        acknowledged: {type: boolean, description: Konfirmasi sudah tersimpan; tidak memberi izin pelaksanaan ulang}
+    JobLeaseResponse:
+      type: object
+      additionalProperties: false
+      required: [connector_id, operator_id, network_connection_id, installation_id, request_id, minimum_job_version, protocol_version, server_time, job]
+      properties:
+        connector_id: {type: string, format: ulid}
+        operator_id: {type: string, format: ulid}
+        network_connection_id: {type: string, format: ulid}
+        installation_id: {type: string, format: uuid}
+        request_id: {type: string, format: uuid}
+        minimum_job_version: {type: string, const: 0.3.0}
+        protocol_version: {type: integer, const: 1}
+        server_time: {type: string, format: date-time}
+        job:
+          anyOf:
+            - {$ref: '#/components/schemas/ConnectorJobEnvelope'}
+            - {type: 'null'}
+    JobStatusResponse:
+      type: object
+      additionalProperties: false
+      required: [connector_id, operator_id, network_connection_id, installation_id, request_id, minimum_job_version, protocol_version, server_time, accepted, job_id, state, code]
+      properties:
+        connector_id: {type: string, format: ulid}
+        operator_id: {type: string, format: ulid}
+        network_connection_id: {type: string, format: ulid}
+        installation_id: {type: string, format: uuid}
+        request_id: {type: string, format: uuid}
+        minimum_job_version: {type: string, const: 0.3.0}
+        protocol_version: {type: integer, const: 1}
+        server_time: {type: string, format: date-time}
+        accepted: {type: boolean}
+        job_id: {type: string, format: ulid}
+        state: {type: string, enum: [RUNNING, VERIFYING, SUCCEEDED, FAILED]}
+        code: {type: string, enum: [ACKNOWLEDGED, COMPLETED, LOCAL_STORAGE_UNAVAILABLE, EXECUTION_UNKNOWN, JOB_EXPIRED]}

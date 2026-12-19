@@ -1,0 +1,188 @@
+{
+  "status": "PASS",
+  "detail": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Script ran on page and returned:\n```json\n{\"text\":\"DETAIL DATA\\nRincian tugas diagnostik\\n\\n01ma7420n0czt08qabcy5adq5e\\n\\nConnector\\nUji Connector Windows VS018\\nOperator\\nOperator Contoh NusaNet\\nStatus\\nSelesai\\nKode hasil\\nCOMPLETED\\nPercobaan\\n1\\nAlasan permintaan\\nPenerimaan VS018: diagnostik program lokal melalui HTTPS, tanpa akses router.\\nDiminta\\n19 Des 2026, 19.22.34\\nBatas tugas\\n19 Des 2026, 19.32.34\\nBatas peminjaman\\n19 Des 2026, 19.23.39\\nDikonfirmasi\\n19 Des 2026, 19.22.40\\nSelesai\\n19 Des 2026, 19.22.40\\nRouter\\nBelum diketahui\\nPengamatan aman\\n\\nProgram 0.3.0 · windows/amd64 · protokol 1\\n\\nPenyimpanan privat: Siap. Tanpa alamat, nama pengguna, kata sandi atau respons router.\\n\\nRiwayat percobaan\\nPercobaan 1: FINISHED · COMPLETED\\n\\nBatas waktu 2026-12-19 19:23:39+07\\n\\nUnduh diagnostik aman\\n\\nInformasi data\\n\\nTutup\",\"width\":500,\"scroll\":500}\n```"
+      }
+    ]
+  },
+  "guide": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Script ran on page and returned:\n```json\n{\"text\":\"PANDUAN RUANG KERJA\\n\\nTugas dan diagnostik connector\\n\\nHanya diagnostik program lokal. Tidak ada operasi router atau keputusan penagihan.\\n\\nStatus dan waktu pengamatan diperlihatkan; alamat dan kredensial tidak dikirim. Ilustrasi memakai akun demo; tampilan Anda menyesuaikan hak akses.\\nLangkah penggunaan\\nBaca tugas\\n\\nBuka nama tugas untuk status, alasan, batas waktu, hasil aman dan percobaan. Muat ulang sebelum mengambil keputusan.\\n\\nMinta diagnostik\\n\\nPilih instalasi yang belum dicabut pada profil yang disetujui, isi alasan. Program 0.3.0/seri 0.3.x meminjam tugas melalui HTTPS. Permintaan baru menggantikan tugas lama yang belum selesai.\\n\\nBatalkan sebelum berjalan\\n\\nPembatalan memerlukan alasan dan data terbaru. Tugas yang mungkin sudah dilaksanakan tidak diulang otomatis.\\n\\nUnduh hasil aman\\n\\nUnduh JSON berisi kode serta versi/platform/kondisi penyimpanan. Tanpa alamat, nama pengguna, kata sandi atau pesan router.\\n\\nContoh penggunaan\\n\\nProses terputus setelah konfirmasi: tugas menjadi Perlu pemeriksaan, bukan langsung dijalankan ulang. Kondisi router tetap Belum diketahui.\\n\\nPintasan papan ketik\\nCtrl K\\nBuka palet perintah\\nG → D\\nBeranda\\n?\\nPanduan halaman ini\\n/\\nCari halaman atau perintah\\nEsc\\nTutup panel atau menu\\n\\nPintasan huruf dijalankan di luar kolom masukan/editor dan dialog/menu. Ctrl+S dapat dipakai saat mengisi formulir bila perintah simpan tersedia. G → D ditekan berurutan dalam 900 ms. Ctrl+N dan Ctrl+E tetap milik peramban.\",\"images\":[{\"loaded\":true}]}\n```"
+      }
+    ]
+  },
+  "roles": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "pageId": 4,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Script ran on page and returned:\n```json\n{\"jobLinks\":0}\n```"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "pageId": 5,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Script ran on page and returned:\n```json\n{\"jobLinks\":0}\n```"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "owner": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Script ran on page and returned:\n```json\n{\"requestButton\":false,\"rows\":[\"Diagnostik · arbvdayt\\tUji Connector Windows VS018\\tSelesai\\t1\\t19 Des 2026, 19.29.37\\t19 Des 2026, 19.39.37\",\"Diagnostik · cy5adq5e\\tUji Connector Windows VS018\\tSelesai\\t1\\t19 Des 2026, 19.22.34\\t19 Des 2026, 19.32.34\",\"Diagnostik · m2nysn4j\\tBelum dipilih (contoh)\\tDibatalkan\\t0\\t19 Des 2026, 17.18.29\\t19 Des 2026, 18.18.29\"]}\n```"
+      }
+    ]
+  },
+  "console": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "pageId": 2,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Emulating viewport: {\"isMobile\":false,\"hasTouch\":false,\"isLandscape\":false,\"width\":1440,\"height\":950}\n## Console messages\n<no console messages found>"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "pageId": 3,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Emulating viewport: {\"isMobile\":false,\"hasTouch\":false,\"isLandscape\":false,\"width\":1440,\"height\":950}\n## Console messages\n<no console messages found>"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "pageId": 4,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "## Console messages\n<no console messages found>"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "pageId": 5,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "## Console messages\n<no console messages found>"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "pageId": 6,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Emulating viewport: {\"isMobile\":true,\"hasTouch\":true,\"isLandscape\":false,\"width\":320,\"height\":850}\n## Console messages\n<no console messages found>"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "mobile": {
+    "viewport": 320,
+    "scroll_width": 320,
+    "dialog_width": 304,
+    "focus_inside": true
+  },
+  "saved_view": "Pemeriksaan VS018 berhasil disimpan dan terpilih; bukan tampilan bawaan",
+  "runtime_tasks": "Dua tugas dibuat melalui UI; jobs sekali dan run latar masing-masing menghasilkan SUCCEEDED satu percobaan",
+  "linux_runtime": "NOT_VERIFIED",
+  "windows_scm": "NOT_VERIFIED",
+  "power_loss": "NOT_VERIFIED",
+  "final_labels": {
+    "empty": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Script ran on page and returned:\n```json\n{\"emptyTimeLabel\":true,\"oldSignalLabel\":false,\"width\":1440,\"scroll\":1440}\n```"
+        }
+      ]
+    },
+    "version": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Script ran on page and returned:\n```json\n{\"compatibleLabel\":true,\"requestControl\":false,\"width\":500,\"scroll\":500}\n```"
+        }
+      ]
+    },
+    "console": [
+      {
+        "status": "fulfilled",
+        "value": {
+          "pageId": 2,
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Emulating viewport: {\"isMobile\":false,\"hasTouch\":false,\"isLandscape\":false,\"width\":1440,\"height\":950}\n## Console messages\n<no console messages found>"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "pageId": 4,
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "## Console messages\n<no console messages found>"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

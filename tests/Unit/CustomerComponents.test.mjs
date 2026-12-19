@@ -87,6 +87,8 @@ const {default:RealConnectionEditor}=await import(await load('resources/js/Pages
 const connectorTypes=await load('resources/js/Pages/NusaNet/Connectors/Types.ts');
 const {default:ConnectorIndex}=await import(await load('resources/js/Pages/NusaNet/Connectors/Index.tsx',{...catalogCommon,'./Types':connectorTypes,'./TokenDialog':hidden,'./RevokeDialog':hidden,'../../../Components/NusaDataTable':hidden}));
 
+const {default:ConnectorJobsIndex}=await import(await load('resources/js/Pages/NusaNet/ConnectorJobs/Index.tsx',{...catalogCommon,'../Connectors/Types':connectorTypes,'../../../Components/NusaDataTable':hidden}));
+
 test('daftar dan rincian baca saja tidak merender tombol perubahan atau impor', () => {
     actor(['tenant.customers.view']);
     assert.doesNotMatch(render(Index), /Tambah pelanggan|Impor CSV/);
@@ -266,4 +268,12 @@ test('pemasangan connector menyembunyikan token dan unduhan tanpa izin serta mem
  actor(['tenant.connectors.view']);let html=renderToStaticMarkup(createElement(ConnectorIndex,props));assert.doesNotMatch(html,/Minta token pemasangan|Unduh Windows/);assert.match(html,/ONLINE hanya membuktikan program mengirim sinyal/);assert.match(html,/Muat ulang kondisi/);assert.match(html,/0.2.0/);
  actor(['tenant.connectors.view','tenant.connectors.pair','tenant.connectors.download']);html=renderToStaticMarkup(createElement(ConnectorIndex,props));assert.match(html,/Minta token pemasangan/);assert.match(html,/Unduh Windows/);
  assert.equal(workspaceGuide('NusaNet/Connectors/Index',[]),null);assert.equal(workspaceGuide('NusaNet/Connectors/Index',['tenant.connectors.view']).steps.length,1);
+});
+
+
+test('tugas connector menyembunyikan permintaan tanpa izin dan panduan mengikuti peran',()=>{
+ const props={table:{},options:[{id:'c',name:'Contoh',operator_name:'Operator',revision:1}],requestKey:'server',observedAt:'2026-12-19T12:00:00+00:00',platform:false,canCreate:true};
+ actor(['tenant.connector-jobs.view']);let html=renderToStaticMarkup(createElement(ConnectorJobsIndex,props));assert.doesNotMatch(html,/Minta diagnostik/);assert.match(html,/Muat ulang tugas/);assert.match(html,/Kondisi router tetap Belum diketahui/);
+ actor(['tenant.connector-jobs.view','tenant.connector-jobs.create']);html=renderToStaticMarkup(createElement(ConnectorJobsIndex,props));assert.match(html,/Minta diagnostik/);
+ assert.equal(workspaceGuide('NusaNet/ConnectorJobs/Index',[]),null);assert.equal(workspaceGuide('NusaNet/ConnectorJobs/Index',['tenant.connector-jobs.view']).steps.length,1);assert.equal(workspaceGuide('NusaNet/ConnectorJobs/Index',['platform.connectors.view']).steps.length,1);assert.equal(workspaceGuide('NusaNet/ConnectorJobs/Index',['platform.connectors.view','platform.connectors.diagnose']).steps.length,4);
 });

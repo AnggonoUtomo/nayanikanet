@@ -15,8 +15,10 @@ use App\Modules\NusaNet\CustomerService\Application\Queries\SubscriptionsTable;
 use App\Modules\NusaNet\CustomerService\Infrastructure\Persistence\Models\Customer;
 use App\Modules\NusaNet\CustomerService\Infrastructure\Persistence\Models\InternetPackage;
 use App\Modules\NusaNet\CustomerService\Infrastructure\Persistence\Models\Subscription;
+use App\Modules\NusaNet\LocalConnector\Application\Queries\ConnectorJobsTable;
 use App\Modules\NusaNet\LocalConnector\Application\Queries\InstallationsTable;
 use App\Modules\NusaNet\LocalConnector\Infrastructure\Persistence\Models\Connector;
+use App\Modules\NusaNet\LocalConnector\Infrastructure\Persistence\Models\ConnectorJob;
 use App\Modules\NusaNet\NetworkConnection\Application\Queries\ConnectionsTable;
 use App\Modules\NusaNet\NetworkConnection\Infrastructure\Persistence\Models\NetworkConnection;
 use App\Modules\NusaNet\OperatorManagement\Application\Queries\MembershipsTable;
@@ -59,6 +61,9 @@ class TableRegistry
 
     public function definition(string $tableId, User $actor): TableDefinition
     {
+        if (str_starts_with($tableId, 'tenant.connector-jobs.') || $tableId === 'platform.connector-jobs') {
+            return app(ConnectorJobsTable::class)->definition($actor, $tableId);
+        }
         if (str_starts_with($tableId, 'tenant.billing-report.')) {
             return app(BillingReportsTable::class)->definition($actor, $tableId);
         }
@@ -150,6 +155,9 @@ class TableRegistry
 
     public function indexRoute(string $tableId): string
     {
+        if (str_starts_with($tableId, 'tenant.connector-jobs.') || $tableId === 'platform.connector-jobs') {
+            return $tableId === 'platform.connector-jobs' ? 'platform.connector-jobs.index' : 'tenant.connector-jobs.index';
+        }
         if (str_starts_with($tableId, 'tenant.billing-report.')) {
             return 'tenant.billing-report.index';
         }
@@ -185,6 +193,9 @@ class TableRegistry
 
     public function subject(string $tableId): string
     {
+        if (str_starts_with($tableId, 'tenant.connector-jobs.') || $tableId === 'platform.connector-jobs') {
+            return ConnectorJob::class;
+        }
         if (str_starts_with($tableId, 'tenant.billing-report.')) {
             return BillingReportPolicy::class;
         }

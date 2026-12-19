@@ -58,6 +58,10 @@ func heartbeatLoop(ctx context.Context, send func(context.Context) error, wait f
 		}
 		delay := 30 * time.Second
 		if e != nil {
+			var local *localStateError
+			if errors.As(e, &local) {
+				return e
+			}
 			var ce *cloudError
 			if errors.As(e, &ce) && ce.permanent() {
 				fmt.Fprintln(out, "Proses dihentikan; periksa akses, waktu atau versi. Tidak ada operasi router.")
@@ -85,6 +89,11 @@ func heartbeatLoop(ctx context.Context, send func(context.Context) error, wait f
 	}
 }
 func runHeartbeat(ctx context.Context, dir string, out io.Writer) error {
+	lock, e := acquireLock(dir)
+	if e != nil {
+		return e
+	}
+	defer lock.Close()
 	s, e := load(dir)
 	if e != nil {
 		return e
@@ -104,6 +113,9 @@ func runHeartbeat(ctx context.Context, dir string, out io.Writer) error {
 			return e
 		}
 		_, e = sendContext(ctx, c, s, "heartbeat", r)
-		return e
+		if e != nil {
+			return e
+		}
+		return jobCycle(ctx, s, dir, func(ctx context.Context, op string, p []byte) (jobResponse, error) { return sendJob(ctx, c, s, op, p) }, diagnoseLocal, out)
 	}, waitContext, jitter, out)
 }

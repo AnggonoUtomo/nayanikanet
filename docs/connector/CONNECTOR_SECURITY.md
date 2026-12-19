@@ -9,3 +9,7 @@
 - Daftar perintah yang diizinkan menolak operasi tidak dikenal, target atau operator tidak cocok, peminjaman kedaluwarsa, serta protokol/versi yang tidak kompatibel.
 - Ekspor diagnostik dibatasi izin dan dibersihkan dari data sensitif.
 - Pembaruan MVP dilakukan manual dan terkontrol; server memberlakukan versi minimum yang kompatibel.
+
+## Pelaksanaan VS-018
+
+Penyimpanan lokal Windows memakai DPAPI akun layanan; Linux AES-GCM pustaka standar dengan kunci lokal 0600. Program hanya memproses CONNECTOR_DIAGNOSTIC, tanpa operasi router. Kredensial tidak dibawa ke cloud; kiriman/hasil memakai daftar kolom ketat dan diagnostik tanpa pesan mentah. Jurnal sebelum pelaksanaan, penanda konfirmasi cloud, TTL dan penguncian proses menolak pengulangan yang tidak diketahui. [Protokol](CONNECTOR_TASK_PROTOCOL.md) dan [panduan](../user-guides/CONNECTOR_JOBS.md) mencatat batas bukti Linux/layanan OS/mati listrik.

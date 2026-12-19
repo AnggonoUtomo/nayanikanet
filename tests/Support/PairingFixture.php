@@ -13,6 +13,11 @@ class PairingFixture
             throw new \LogicException('Pembersihan hanya untuk database pengujian.');
         }
         DB::transaction(function () use ($operator, $actors) {
+            foreach (['connector_job_attempts' => 'connector_attempt_history', 'connector_jobs' => 'connector_job_history'] as $table => $trigger) {
+                DB::statement("ALTER TABLE $table DISABLE TRIGGER $trigger");
+                DB::table($table)->where('operator_id', $operator)->delete();
+                DB::statement("ALTER TABLE $table ENABLE TRIGGER $trigger");
+            }
             DB::table('connector_requests')->where('operator_id', $operator)->delete();
             foreach (['connector_events' => 'connector_events_guard', 'connectors' => 'connectors_guard', 'connection_events' => 'connection_events_guard', 'connection_verifications' => 'connection_verifications_guard'] as $table => $trigger) {
                 DB::statement("ALTER TABLE $table DISABLE TRIGGER $trigger");

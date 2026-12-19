@@ -54,3 +54,10 @@ __pycache__/
 /connector/local-connector
 /connector/installation.dat
 /connector/.installation-*
+
+# Penyimpanan lokal connector; tidak boleh masuk repositori.
+router-vault.key
+router-secrets/
+job-journal.dat
+connector.lock
+.nusanet-*

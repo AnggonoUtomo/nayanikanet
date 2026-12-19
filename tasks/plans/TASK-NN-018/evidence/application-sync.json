@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "database": "nayanikanet",
+  "schema": 28,
+  "permissions": 92,
+  "legacy_tables_unchanged": [
+    "invoices",
+    "payments",
+    "subscriptions",
+    "customers",
+    "service_locations",
+    "internet_packages",
+    "network_connections",
+    "connection_events",
+    "connection_verifications"
+  ],
+  "demo_twice_idempotent": true,
+  "initial_connectors_tokens_events_profiles": [
+    3,
+    6,
+    19,
+    7,
+    2
+  ]
+}

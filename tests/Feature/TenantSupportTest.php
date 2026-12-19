@@ -198,6 +198,9 @@ class TenantSupportTest extends TestCase
         $this->get('/tenant/billing-report')->assertOk();
         $this->get('/tenant/network-connections')->assertOk();
         $this->get('/tenant/connectors')->assertOk();
+        $this->get('/tenant/connector-jobs')->assertOk();
+        $this->post('/tenant/connector-jobs', [])->assertForbidden();
+        $this->get('/tenant/connector-jobs/'.(string) \Illuminate\Support\Str::ulid().'/diagnostics')->assertForbidden();
         $this->post('/tenant/connectors/tokens', [])->assertForbidden();
         $this->get('/tenant/connectors/downloads/windows-amd64')->assertForbidden();
         $this->post('/tenant/network-connections', [])->assertForbidden();

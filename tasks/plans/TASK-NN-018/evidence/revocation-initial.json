@@ -1,0 +1,5 @@
+{
+  "status": "EXPECTED_PROCESS_LOCK",
+  "reason": "Pemeriksa mencoba membuka run kedua sebelum proses latar selesai menutup. Kunci proses menolak pemakaian bersamaan. Proses latar kemudian berhenti karena HTTP 401; pemeriksa diulang setelah kunci dilepas.",
+  "application_change_required": false
+}

@@ -112,6 +112,7 @@ class ManageInstallations
             }
             DB::table($table)->where('id', $id)->update(['revoked_at' => now()->toIso8601String(), 'revision' => $row->revision + 1, ...($type === 'installations' ? ['status' => 'REVOKED'] : [])]);
             if ($type === 'installations') {
+                app(ManageConnectorJobs::class)->revoke($id);
                 DB::table('connector_pairing_tokens')->where('operator_id', $q->operator_id)->where('network_connection_id', $q->network_connection_id)->whereNull('used_at')->whereNull('revoked_at')->update(['revoked_at' => now()->toIso8601String(), 'revision' => DB::raw('revision+1')]);
             }
             $this->event($q->operator_id, $q->network_connection_id, $type === 'installations' ? $id : null, $actor, 'revoked.'.$type, $id, $d['request_key'], $hash, $d['reason']);
@@ -122,6 +123,6 @@ class ManageInstallations
     {
         $id = (string) Str::ulid();
         DB::table('connector_events')->insert(['id' => $id, 'operator_id' => $operator, 'network_connection_id' => $profile, 'connector_id' => $connector, 'actor_id' => $actor?->id, 'request_key' => $key, 'request_hash' => $hash, 'action' => $action, 'subject_id' => $subject, 'reason' => $reason, 'created_at' => now()->toIso8601String()]);
-        app(RecordAudit::class)->execute(['id' => (string) Str::ulid(), 'actor_id' => $actor?->id, 'effective_actor_id' => $actor?->id, 'impersonation_session_id' => null, 'source' => $actor ? 'web' : 'api', 'module' => 'LocalConnector', 'event' => 'connector.'.$action, 'subject_type' => 'connector', 'subject_id' => $subject, 'old_values' => '{}', 'new_values' => json_encode(['action' => $action, ...array_intersect_key($condition, array_flip(['state', 'version', 'protocol_version', 'health']))]), 'context' => json_encode(['operator_id' => $operator, 'connection_id' => $profile, 'event_id' => $id, 'critical' => true]), 'created_at' => now()]);
+        app(RecordAudit::class)->execute(['id' => (string) Str::ulid(), 'actor_id' => $actor?->id, 'effective_actor_id' => $actor?->id, 'impersonation_session_id' => null, 'source' => $actor ? 'web' : 'api', 'module' => 'LocalConnector', 'event' => 'connector.'.$action, 'subject_type' => 'connector', 'subject_id' => $subject, 'old_values' => '{}', 'new_values' => json_encode(['action' => $action, ...array_intersect_key($condition, array_flip(['state', 'version', 'protocol_version', 'health', 'job_id', 'code', 'attempt']))]), 'context' => json_encode(['operator_id' => $operator, 'connection_id' => $profile, 'event_id' => $id, 'critical' => true]), 'created_at' => now()]);
     }
 }

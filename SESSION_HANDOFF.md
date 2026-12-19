@@ -1,5 +1,22 @@
 # Catatan Serah Terima Sesi
 
+## Keadaan terkini - VS-018 selesai lokal
+
+Instruksi pengguna "ok, lanjut berikutnya" mengotorisasi VS-018 setelah VS-017 disebut selesai. Basis 21c2151 masih lokal; origin/main a4689b4. PLAN/APPROVAL/hash lulus sebelum kode. [REPORT VS-018](tasks/plans/TASK-NN-018/REPORT.md) menjadi acuan terkini; bagian bawah adalah riwayat. Hasil baru hanya commit lokal, tanpa push atau VS-019 otomatis.
+
+CONNECTOR_DIAGNOSTIC menguji program/penyimpanan tanpa router. connector_jobs/attempts milik DOM-006, bukan network_jobs DOM-007. TTL tugas sepuluh menit, lease 60 detik; tanda tangan/nonce/ikatan/izin/revisi segar menjadi acuan. Lease belum ack dapat diganti; setelah ack masa berlaku menjadi VERIFYING/EXECUTION_UNKNOWN tanpa peminjaman ulang. Hasil sama idempoten dan keputusan baru menggantikan yang lama. Tidak ada koneksi router, perubahan penagihan atau aktivasi profil; requireWritable tidak dilonggarkan.
+
+Go 0.3.0 menyediakan jobs serta run yang mengirim sinyal dan memproses tugas. Jurnal LEASED/STARTED/DONE/CLOSED disimpan privat sebelum langkah terkait, kunci OS menolak proses ganda. STARTED atau penawaran acknowledged tanpa jurnal tidak dieksekusi ulang. Jurnal rusak mematikan pemrosesan dengan LOCAL_STATE_UNAVAILABLE/kode 2. Maksimal 500 catatan; hanya CLOSED lewat 24 jam dibersihkan. Secret-put membaca stdin; DPAPI Windows, AES-GCM pustaka standar/kunci lokal 0600 Linux. Kunci/rahasia/jurnal tidak ke cloud. Linux, layanan SCM/systemd aktual dan mati listrik belum diuji.
+
+Admin Jaringan meminta/membatalkan/mengekspor, Owner membaca/mengekspor, Admin/Kasir tanpa tugas, dukungan hanya baca. Pusat membaca melalui connector.view dan mengelola melalui platform.connectors.diagnose. Lima izin baru: skema 28/modul 16/izin 92; Super System satu peran/92 izin. Empat kompatibilitas lulus. Delapan akun/dua peran global, data bisnis/profil lama tetap; sisa utama 50000/pembanding 125000. Empat instalasi semua REVOKED, tujuh token historis, 35 peristiwa/41 nonce, empat tugas (dua contoh dibatalkan, dua sukses) dan dua percobaan. Dukungan aktif nol; tabel router belum ada. Nusacore bersih/tidak diedit.
+
+Bukti: dua proses PHP 2/15, regresi 45/686, dukungan tambahan 1/55, keputusan 3/22, alasan 2/13; domain awal 6/7 ditutup kasus web 1/26 setelah memperbaiki pemeriksa header/jenis permintaan. Go proses anak benar-benar keluar setelah pelaksanaan dan proses baru tidak mengulang; jurnal rusak juga lulus. Komponen 16, TypeScript/build/Pint/browser lima akun/1440/320/panduan lulus. Dua tugas aktual dari UI lewat HTTPS CA terpercaya selesai melalui jobs sekali dan run latar. Pencabutan UI menghentikan proses HTTP 401; pemeriksa native sesudah kunci dilepas membuktikan kode 2. Kegagalan awal checker JSONB/coba run kedua dipertahankan, bukan dihapus.
+
+Cadangan sebelum skema 28: 161891 bita, SHA256 ec9b63ee0981bceb0e2592067e2e71772ec195cb9658c28a62478d8dd342d42d, pemulihan belum diuji. Database diperiksa current_database(); tidak ada .env.testing. Jangan mengulang alat migrasi/backup/apply lama pada skema sekarang atau mengklaim cadangan VS-015 dibuat sebelumnya. Akun/cadangan/program-018/jurnal/rahasia sintetis/alat tetap privat through-vs008. Rilis 0.3.0 dibangun connector/build.ps1, panduan docs/user-guides/CONNECTOR_JOBS.md. Identitas program-018 dicabut; jangan diaktifkan kembali. SSR memakai build UI saat penerimaan, bukan autostart layanan.
+
+Berikutnya VS-019, pendaftaran router/penemuan hanya baca dan penjajakan API asli ROS6/7. Gunakan protokol/jurnal yang ada; jenis router/account tidak disimulasikan pada tugas lokal. Bukti lab ROS6/7 belum tersedia; jangan mengklaim matriks lulus atau menghubungi router produksi. Buat PLAN/APPROVAL sesuai instruksi berikutnya, tanpa dependensi baru, penulisan router, pemasangan layanan otomatis atau push tanpa otorisasi.
+
+
 ## Keadaan terkini - VS-017 selesai lokal
 
 Instruksi pengguna: "push dulu bro, setelah itu lanjut ke proses berikutnya". VS-016 sudah di-push; lokal/remote cocok pada a4689b4. PLAN/APPROVAL/hash VS-017 lulus sebelum implementasi. [REPORT VS-017](tasks/plans/TASK-NN-017/REPORT.md) menjadi acuan terkini; bagian bawah adalah riwayat. Hasil baru hanya commit lokal, tanpa push atau membuka VS-018 otomatis.
