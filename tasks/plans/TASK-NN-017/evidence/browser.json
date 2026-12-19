@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "stale_observed_before_run": true,
+  "offline": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Script ran on page and returned:\n```json\n{\"rows\":[\"Uji Connector Windows VS017\\twindows/amd64\\t0.2.0\\tOFFLINE · Sinyal terputus\\t19 Des 2026, 18.34.15\\t19 Des 2026, 18.30.39\"],\"filter\":\"OFFLINE\",\"width\":1440,\"scroll\":1430}\n```"
+      }
+    ]
+  },
+  "recovery": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Script ran on page and returned:\n```json\n{\"text\":\"DETAIL DATA\\nUji Connector Windows VS017\\n\\nIdentitas publik instalasi; tanpa kredensial.\\n\\nOperator\\nOperator Contoh NusaNet\\nID instalasi\\n3fd0e816-a961-48aa-918f-987d15e59028\\nProfil\\n01ma6z41ajss4wbqthn574efk5\\nSidik publik SHA-256\\nbc7d953016e68740e8742694916e32a8ef815fef8fa857a208c51ef786cea9f5\\nPlatform\\nwindows/amd64\\nVersi\\n0.2.0\\nProtokol\\n1\\nStatus\\nONLINE · Sinyal mutakhir\\nKondisi program\\nProgram siap mengirim sinyal\\nVersi minimum\\n0.2.0 (seri 0.2.x)\\nSinyal diterima cloud\\n19 Des 2026, 18.42.02\\nWaktu laporan perangkat\\n19 Des 2026, 18.42.01\\nDiamati\\n19 Des 2026, 18.42.15\\nRouter\\nBelum diketahui\\nDipasangkan\\n19 Des 2026, 18.30.39\\n\\nSinyal program mutakhir. Keterjangkauan router belum diperiksa.\\n\\nCabut akses instalasi\\n\\nInformasi data\\n\\nTutup\",\"overflow\":false,\"dialog\":304}\n```"
+      }
+    ]
+  },
+  "admin": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Script ran on page and returned:\n```json\n{\"account\":\"Pemasangan Connector\\nAC\",\"width\":500,\"scroll\":490,\"refresh\":true,\"issue\":false,\"download\":false,\"rows\":[\"Uji Connector Windows VS017\\twindows/amd64\\t0.2.0\\tONLINE · Sinyal mutakhir\\t19 Des 2026, 18.34.15\\t19 Des 2026, 18.30.39\",\"Uji Connector Windows VS016\\twindows/amd64\\t0.1.0\\tDicabut aksesnya\\tBelum ada sinyal\\t19 Des 2026, 18.01.36\"]}\n```"
+      }
+    ]
+  },
+  "detail": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Script ran on page and returned:\n```json\n{\"viewport\":320,\"scroll\":320,\"dialog\":304,\"focus\":null,\"text\":\"DETAIL DATA\\nUji Connector Windows VS017\\n\\nIdentitas publik instalasi; tanpa kredensial.\\n\\nOperator\\nOperator Contoh NusaNet\\nID instalasi\\n3fd0e816-a961-48aa-918f-987d15e59028\\nProfil\\n01ma6z41ajss4wbqthn574efk5\\nSidik publik SHA-256\\nbc7d953016e68740e8742694916e32a8ef815fef8fa857a208c51ef786cea9f5\\nPlatform\\nwindows/amd64\\nVersi\\n0.2.0\\nProtokol\\n1\\nStatus\\nONLINE · Sinyal mutakhir\\nKondisi program\\nProgram siap mengirim sinyal\\nVersi minimum\\n0.2.0 (seri 0.2.x)\\nSinyal diterima cloud\\n19 Des 2026, 18.33.43\\nWaktu laporan perangkat\\n19 Des 2026, 18.33.42\\nDiamati\\n19 Des 2026, 18.34.00\\nRouter\\nBelum diketahui\\nDipasangkan\\n19 Des 2026, 18.30.39\\n\\nSinyal program mutakhir. Keterjangkauan router belum diperiksa.\\n\\nCabut akses instalasi\\n\\nInformasi data\\n\\nTutup\"}\n```"
+      }
+    ]
+  },
+  "linux_runtime": "NOT_VERIFIED",
+  "windows_scm": "NOT_VERIFIED",
+  "interactive_stop_exit": 1,
+  "stop_exit_zero_proven": false,
+  "guide_owner": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Script ran on page and returned:\n```json\n{\"guide\":true,\"images\":[{\"loaded\":true}],\"width\":320,\"scroll\":320}\n```"
+      }
+    ]
+  },
+  "final_console_owner": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Emulating viewport: {\"isMobile\":false,\"hasTouch\":false,\"isLandscape\":false,\"width\":1440,\"height\":950}\n## Console messages\n<no console messages found>"
+      }
+    ]
+  },
+  "initial_console_warning": "Tombol pencabutan di dalam formulir rincian memicu submit; type=button ditambahkan dan alur buka/isi/cabut diulang tanpa peringatan.",
+  "revoke_button_type_verified": "button",
+  "final_installs_revoked": true
+}

@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "transport": "HTTPS_CA_LARAGON_VALIDATED",
+  "program_version": "0.2.0",
+  "platform": "windows/amd64",
+  "connector_id": "01MA71W36YP11TTY2FT12MWVJY",
+  "installation_id": "1b789a7e-bd3c-4654-b703-777797aae78a",
+  "fingerprint": "d1fd4ce2f7725c33a412967f0708cd3d908f5650e2f4ce2b6b42cc7b519cc64e",
+  "init": {
+    "exit": 0,
+    "output": "Identitas lokal dibuat. Sidik publik: d1fd4ce2f7725c33a412967f0708cd3d908f5650e2f4ce2b6b42cc7b519cc64e",
+    "error": ""
+  },
+  "pair": {
+    "exit": 0,
+    "output": "Identitas instalasi sah: 01MA71W36YP11TTY2FT12MWVJY\nIdentitas sah; perintah ini tidak memperbarui sinyal atau memeriksa router.",
+    "error": ""
+  },
+  "identity": {
+    "exit": 0,
+    "output": "Identitas instalasi sah: 01MA71W36YP11TTY2FT12MWVJY\nIdentitas sah; perintah ini tidak memperbarui sinyal atau memeriksa router.",
+    "error": ""
+  },
+  "heartbeat": {
+    "exit": 0,
+    "output": "Identitas instalasi sah: 01MA71W36YP11TTY2FT12MWVJY\nSinyal diterima. Kondisi router: Belum diketahui.",
+    "error": ""
+  },
+  "condition": "ONLINE",
+  "health": "READY",
+  "reported_at": "2026-12-19T11:44:24.000000Z",
+  "last_seen_at": "2026-12-19T11:44:25.000000Z",
+  "profile_status": "PAIRING",
+  "credentials_exported": false
+}

@@ -45,8 +45,9 @@ class InstallationsTable
             ['key' => 'platform', 'label' => 'Platform', 'sortable' => true],
             ['key' => 'version', 'label' => 'Versi', 'sortable' => true],
             ['key' => 'status', 'label' => 'Status', 'sortable' => true],
+            ['key' => 'last_seen_at', 'label' => 'Sinyal terakhir', 'sortable' => true],
             ['key' => 'paired_at', 'label' => 'Dipasangkan', 'sortable' => true],
-        ], [['key' => 'status', 'label' => 'Status', 'options' => ['all' => 'Semua status', 'OFFLINE' => 'Terpasang; belum ada sinyal', 'REVOKED' => 'Dicabut aksesnya', 'ONLINE' => 'Terhubung', 'STALE' => 'Usang', 'INCOMPATIBLE_VERSION' => 'Tidak kompatibel']], ['key' => 'platform', 'label' => 'Platform', 'options' => ['all' => 'Semua platform', 'windows/amd64' => 'Windows amd64', 'linux/amd64' => 'Linux amd64']]], 'name');
+        ], [['key' => 'status', 'label' => 'Status', 'options' => ['all' => 'Semua status', 'OFFLINE' => 'OFFLINE / belum ada sinyal', 'REVOKED' => 'Dicabut aksesnya', 'ONLINE' => 'ONLINE / mutakhir', 'STALE' => 'STALE / terlambat', 'INCOMPATIBLE_VERSION' => 'Tidak kompatibel']], ['key' => 'platform', 'label' => 'Platform', 'options' => ['all' => 'Semua platform', 'windows/amd64' => 'Windows amd64', 'linux/amd64' => 'Linux amd64']]], 'name');
     }
 
     public function query(User $actor, array $state, bool $platform = false)
@@ -59,11 +60,21 @@ class InstallationsTable
         }
         foreach (['status', 'platform'] as $filter) {
             if ($state['filters'][$filter] !== 'all') {
-                $q->where('connectors.'.$filter, $state['filters'][$filter]);
+                if ($filter === 'status') {
+                    $q->whereRaw('('.ConnectorCondition::sql().') = ?', [...ConnectorCondition::bindings(), $state['filters'][$filter]]);
+                } else {
+                    $q->where('connectors.'.$filter, $state['filters'][$filter]);
+                }
             }
         }
 
-        return $q->orderBy($state['sort'] === 'operator_name' ? 'operators.name' : 'connectors.'.$state['sort'], $state['direction'])->orderBy('connectors.id');
+        if ($state['sort'] === 'status') {
+            $q->orderByRaw(ConnectorCondition::sql().' '.$state['direction'], ConnectorCondition::bindings());
+        } else {
+            $q->orderBy($state['sort'] === 'operator_name' ? 'operators.name' : 'connectors.'.$state['sort'], $state['direction']);
+        }
+
+        return $q->orderBy('connectors.id');
     }
 
     public function for(Request $request, bool $platform = false): array

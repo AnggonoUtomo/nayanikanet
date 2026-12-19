@@ -1,5 +1,22 @@
 # Catatan Serah Terima Sesi
 
+## Keadaan terkini - VS-017 selesai lokal
+
+Instruksi pengguna: "push dulu bro, setelah itu lanjut ke proses berikutnya". VS-016 sudah di-push; lokal/remote cocok pada a4689b4. PLAN/APPROVAL/hash VS-017 lulus sebelum implementasi. [REPORT VS-017](tasks/plans/TASK-NN-017/REPORT.md) menjadi acuan terkini; bagian bawah adalah riwayat. Hasil baru hanya commit lokal, tanpa push atau membuka VS-018 otomatis.
+
+Heartbeat memakai identitas/kredensial/tanda tangan VS-016, health READY/DEGRADED, waktu meningkat dan nonce. last_seen waktu cloud. ONLINE sampai 90 detik, STALE sampai 300, kemudian OFFLINE; penyaring/status dihitung saat baca. REVOKED didahulukan dan versi tidak cocok ditandai. Minimum 0.2.0/seri 0.2.x/protokol 1; pair/identity 0.1.0 tetap diterima tanpa kesiapan menulis. Penjaga publik requireWritable memerlukan transaksi, modul/profil aktif, ikatan benar, versi/kondisi mutakhir dan READY. Tidak ada endpoint tugas; profil tetap PAIRING, router UNKNOWN.
+
+Go 0.2.0 menyediakan heartbeat/run, pemulihan dengan jeda, batas waktu/pembatalan, dukungan SCM Windows dan contoh unit systemd. Windows melalui HTTPS/CA Laragon aktual terbukti ONLINE, OFFLINE sesudah proses berhenti, ONLINE setelah dimulai lagi dan berhenti setelah pencabutan UI. Kode native 2 dibuktikan terpisah dari kode shell PowerShell. SCM/systemd aktual, Linux/reboot layanan dan pemulihan jaringan nyata belum diuji; retry gangguan sementara dibuktikan pada tes loop. Jangan memasang layanan OS otomatis; identitas DPAPI harus milik akun layanan.
+
+Integrasi awal 22/23 lulus, mock diperbaiki 1/12; audit 2/19 dan pembaruan/penjaga 2/11 lulus. Tiga tes Go, komponen 15, TypeScript/build/Pint, browser lima akun/1440/320 dan unduhan HTTPS/checksum lulus. Peringatan submit tombol perpindahan popup diperbaiki type=button; alur terkait diulang dan konsol akhir bersih. Bukti yang tidak terdampak dipertahankan. Browser simpan berkas tetap belum diklaim.
+
+Cadangan privat benar-benar sebelum migrasi skema 26: 158833 bita, SHA256 bc3c03a7ba4d2137f30f5026bddf1efc34c41edf4d4c955150f5e0e06c661076, pemulihan belum diuji. Skema 27/modul 16/izin 87, delapan akun/dua peran global, Super System satu peran/87 izin, empat kompatibilitas lulus. Sembilan kelompok lama tetap, sisa utama 50000/pembanding 125000. Tiga instalasi seluruhnya REVOKED, enam token historis, 17 peristiwa connector, tujuh nonce tersimpan. Tujuh profil, satu verifikasi UNKNOWN, dukungan aktif nol, tabel router belum ada. Sumber nusacore bersih/tidak diedit.
+
+Rilis privat 0.2.0 dibangun connector/build.ps1; panduan docs/user-guides/LOCAL_CONNECTOR_HEALTH.md. Identitas program-017 dan program-017-final telah dicabut; jangan mengaktifkannya kembali. Akun/cadangan/alat tetap privat through-vs008. Jangan menjalankan alat backup/apply/migrate lama dengan prasyarat skema yang berbeda. Tidak ada .env.testing; selalu pilih database testing eksplisit, bukan --env=testing. Penyimpangan VS-015 tetap dicatat. SSR memakai build akhir, belum autostart setelah Windows menyala.
+
+Berikutnya VS-018: peminjaman/konfirmasi/hasil, TTL, pencegahan efek ganda, rahasia RouterOS lokal dan diagnostik. Buat PLAN/APPROVAL sesuai instruksi berikutnya; jangan membuka tugas atau menulis router produksi sekarang.
+
+
 ## Keadaan terkini — VS-016 selesai lokal, 19 Desember 2026
 
 Pengguna meminta "ok, kita lanjut ke step berikutnya" setelah VS-015 di-push pada e2172c4. Git bersih/sinkron sebelum implementasi. PLAN/APPROVAL/hash TASK-NN-016 lulus check-plan. [REPORT VS-016](tasks/plans/TASK-NN-016/REPORT.md) menjadi acuan terkini; bagian lama berikut merupakan riwayat. Hasil baru commit lokal setelah pemeriksaan, tanpa push atau VS-017 otomatis.

@@ -48,3 +48,7 @@ Kegagalan sesudah server menerima pair dapat berarti token sudah digunakan meski
 HTTPS dan pemeriksaan sertifikat wajib. --ca menunjuk berkas CA tambahan yang dipercaya, yaitu penerbit sertifikat untuk lingkungan privat; opsi ini tidak mematikan pemeriksaan sertifikat. Nama cloud tidak boleh berisi akun, jalur atau parameter. Program menolak pengalihan alamat. Protokol saat ini 1 dan versi program 0.1.0; versi yang tidak didukung ditolak server. Pembaruan masih manual.
 
 Checksum membantu memeriksa isi unduhan; belum ada tanda tangan penerbit program. Build Linux tersedia, tetapi pelaksanaan Linux harus diverifikasi di perangkat Linux sebelum dianggap siap operasional. Gunakan panduan tombol **?** untuk langkah singkat sesuai izin.
+
+## Lanjutan VS-017
+
+Unduhan terkini versi 0.2.0 menyediakan heartbeat dan run. Setelah pemasangan, ikuti [sinyal berkala dan layanan](LOCAL_CONNECTOR_HEALTH.md). Bagian riwayat VS-016 yang menyebut sinyal belum tersedia adalah batas bukti pada tahap itu; sekarang UI menampilkan sinyal dan versi minimum, sedangkan router tetap Belum diketahui.

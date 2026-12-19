@@ -1,0 +1,13 @@
+go : # nayanikanet/local-connector [nayanikanet/local-connector.test]
+At line:2 char:1
++ go test ./... > ../tasks/plans/TASK-NN-017/evidence/go-red.txt 2>&1
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (# nayanikanet/l...connector.test]:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+.\heartbeat_test.go:14:18: undefined: cloudError
+.\heartbeat_test.go:15:10: undefined: heartbeatLoop
+.\heartbeat_test.go:21:11: undefined: heartbeatLoop
+.\heartbeat_test.go:21:118: undefined: waitContext
+FAIL	nayanikanet/local-connector [build failed]
+FAIL

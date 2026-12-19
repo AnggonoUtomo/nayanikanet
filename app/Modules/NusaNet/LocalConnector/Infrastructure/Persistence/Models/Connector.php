@@ -19,6 +19,6 @@ class Connector extends Model
 
     protected function casts(): array
     {
-        return ['revision' => 'integer', 'protocol_version' => 'integer', 'paired_at' => 'immutable_datetime', 'last_seen_at' => 'immutable_datetime', 'revoked_at' => 'immutable_datetime'];
+        return ['revision' => 'integer', 'protocol_version' => 'integer', 'paired_at' => 'immutable_datetime', 'last_seen_at' => 'immutable_datetime', 'last_reported_at' => 'immutable_datetime', 'revoked_at' => 'immutable_datetime'];
     }
 }

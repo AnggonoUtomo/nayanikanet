@@ -118,10 +118,10 @@ class ManageInstallations
         });
     }
 
-    public function event(string $operator, string $profile, ?string $connector, ?User $actor, string $action, string $subject, string $key, string $hash, ?string $reason): void
+    public function event(string $operator, string $profile, ?string $connector, ?User $actor, string $action, string $subject, string $key, string $hash, ?string $reason, array $condition = []): void
     {
         $id = (string) Str::ulid();
         DB::table('connector_events')->insert(['id' => $id, 'operator_id' => $operator, 'network_connection_id' => $profile, 'connector_id' => $connector, 'actor_id' => $actor?->id, 'request_key' => $key, 'request_hash' => $hash, 'action' => $action, 'subject_id' => $subject, 'reason' => $reason, 'created_at' => now()->toIso8601String()]);
-        app(RecordAudit::class)->execute(['id' => (string) Str::ulid(), 'actor_id' => $actor?->id, 'effective_actor_id' => $actor?->id, 'impersonation_session_id' => null, 'source' => $actor ? 'web' : 'api', 'module' => 'LocalConnector', 'event' => 'connector.'.$action, 'subject_type' => 'connector', 'subject_id' => $subject, 'old_values' => '{}', 'new_values' => json_encode(['action' => $action]), 'context' => json_encode(['operator_id' => $operator, 'connection_id' => $profile, 'event_id' => $id, 'critical' => true]), 'created_at' => now()]);
+        app(RecordAudit::class)->execute(['id' => (string) Str::ulid(), 'actor_id' => $actor?->id, 'effective_actor_id' => $actor?->id, 'impersonation_session_id' => null, 'source' => $actor ? 'web' : 'api', 'module' => 'LocalConnector', 'event' => 'connector.'.$action, 'subject_type' => 'connector', 'subject_id' => $subject, 'old_values' => '{}', 'new_values' => json_encode(['action' => $action, ...array_intersect_key($condition, array_flip(['state', 'version', 'protocol_version', 'health']))]), 'context' => json_encode(['operator_id' => $operator, 'connection_id' => $profile, 'event_id' => $id, 'critical' => true]), 'created_at' => now()]);
     }
 }

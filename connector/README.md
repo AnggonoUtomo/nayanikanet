@@ -9,3 +9,7 @@ Jalankan go test ./... dari direktori ini untuk pengujian TLS lokal, tanda tanga
 Satu permintaan pemasangan memakai kunci Ed25519 lokal, ID instalasi acak dan tanda tangan atas urutan kolom dalam kontrak API. Identitas memakai kredensial instalasi terpisah dari akun pengguna. Pemeriksaan tanda tangan menggunakan crypto/ed25519 Go dan sodium PHP. Tidak ada algoritme kriptografi buatan sendiri.
 
 Versi/protokol terpusat pada main.go dan PairInstallation.php. Perubahan kontrak wajib menyelaraskan keduanya serta dokumentasi API. Pelaksanaan layanan Windows/systemd dan sinyal berkala mengikuti VS-017; penyimpanan rahasia RouterOS lokal mengikuti VS-018. Build lintas sistem bukan bukti program telah berjalan pada Linux.
+
+## Program 0.2.0 ? VS-017
+
+Rilis privat terkini berada pada storage/app/private/connector-releases/0.2.0. Perintah heartbeat mengirim sekali, run mengirim berulang dengan pemulihan gangguan sementara, service berjalan melalui Windows SCM. [Panduan layanan](../docs/user-guides/LOCAL_CONNECTOR_HEALTH.md) dan [unit systemd](nusanet-connector.service) menjelaskan akun pemilik identitas, batas waktu, penghentian, pemasangan dan penghapusan layanan. Tidak ada tugas/router pada program ini. Catatan 0.1.0 di atas adalah riwayat pemasangan awal.

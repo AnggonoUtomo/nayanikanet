@@ -20,6 +20,7 @@ class LocalConnectorServiceProvider extends ServiceProvider
         }
         RateLimiter::for('connector-pair', fn ($r) => Limit::perMinute(10)->by($r->ip()));
         RateLimiter::for('connector-identity', fn ($r) => Limit::perMinute(60)->by($r->ip()));
+        RateLimiter::for('connector-heartbeat', fn ($r) => Limit::perMinute(10)->by($r->ip()));
         $this->loadRoutesFrom(__DIR__.'/../Routes/web.php');
         $this->loadRoutesFrom(__DIR__.'/../Routes/api.php');
     }

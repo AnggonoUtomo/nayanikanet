@@ -3,6 +3,7 @@
 namespace App\Modules\NusaNet\LocalConnector\Application\Actions;
 
 use App\Core\Features\ModuleAvailability;
+use App\Modules\NusaNet\LocalConnector\Application\Queries\ConnectorCondition;
 use App\Modules\NusaNet\LocalConnector\Infrastructure\Persistence\Models\Connector;
 use App\Modules\NusaNet\NetworkConnection\Application\Queries\PairingProfiles;
 use Carbon\CarbonImmutable;
@@ -11,7 +12,7 @@ use Illuminate\Support\Str;
 
 class PairInstallation
 {
-    public const VERSION = '0.1.0';
+    public const VERSION = '0.2.0';
 
     public const PROTOCOL = 1;
 
@@ -26,7 +27,7 @@ class PairInstallation
     {
         $d = app(ManageInstallations::class)->validate($input, [...self::FIELDS, ...($operation === 'pair' ? ['token', 'public_key', 'signature'] : ['connector_id', 'signature'])], ['operator_id' => 'required|ulid', 'network_connection_id' => 'required|ulid', 'installation_id' => 'required|uuid', 'platform' => 'required|in:windows/amd64,linux/amd64', 'version' => 'required|string|max:30', 'protocol_version' => 'required|integer', 'request_id' => 'required|uuid', 'timestamp' => 'required|date_format:Y-m-d\TH:i:sP', 'signature' => 'required|string|size:88', ...($operation === 'pair' ? ['token' => 'required|string|size:68|regex:/^nnp_[a-f0-9]{64}$/D', 'public_key' => 'required|string|size:44'] : ['connector_id' => 'required|ulid'])]);
         abort_unless(app(ModuleAvailability::class)->active('nusanet.local-connector'), 403);
-        abort_unless($d['version'] === self::VERSION && (int) $d['protocol_version'] === self::PROTOCOL, 426);
+        abort_unless(($d['version'] === '0.1.0' || ConnectorCondition::compatible($d['version'], (int) $d['protocol_version'])) && (int) $d['protocol_version'] === self::PROTOCOL, 426);
         $time = CarbonImmutable::parse($d['timestamp']);
         abort_unless($time->gte(now()->subMinutes(5)) && $time->lte(now()->addSeconds(30)), 401);
 
@@ -61,7 +62,7 @@ class PairInstallation
             DB::table('connector_pairing_tokens')->where('id', $t->id)->update(['used_at' => now()->toIso8601String(), 'revision' => $t->revision + 1]);
             app(ManageInstallations::class)->event($d['operator_id'], $d['network_connection_id'], $id, null, 'paired', $id, $d['request_id'], hash('sha256', self::message('pair', $d, $d['token'])), null);
 
-            return ['connector_id' => $id, 'operator_id' => $d['operator_id'], 'network_connection_id' => $d['network_connection_id'], 'installation_id' => $d['installation_id'], 'credential' => $credential, 'public_key_fingerprint' => $fingerprint, 'protocol_version' => self::PROTOCOL, 'version' => self::VERSION, 'state' => 'PAIRED_NO_HEARTBEAT'];
+            return ['connector_id' => $id, 'operator_id' => $d['operator_id'], 'network_connection_id' => $d['network_connection_id'], 'installation_id' => $d['installation_id'], 'credential' => $credential, 'public_key_fingerprint' => $fingerprint, 'protocol_version' => self::PROTOCOL, 'version' => $d['version'], 'state' => 'PAIRED_NO_HEARTBEAT'];
         });
     }
 
@@ -75,12 +76,12 @@ class PairInstallation
         return DB::transaction(function () use ($d, $credential) {
             app(PairingProfiles::class)->lock($d['operator_id'], $d['network_connection_id']);
             $c = Connector::where('operator_id', $d['operator_id'])->where('network_connection_id', $d['network_connection_id'])->lockForUpdate()->find($d['connector_id']);
-            abort_unless($c && $c->revoked_at === null && $c->status !== 'REVOKED' && hash_equals($c->credential_hash, hash('sha256', $credential)) && $c->installation_id === $d['installation_id'] && $c->platform === $d['platform'] && $c->version === $d['version'], 401);
+            abort_unless($c && $c->revoked_at === null && $c->status !== 'REVOKED' && hash_equals($c->credential_hash, hash('sha256', $credential)) && $c->installation_id === $d['installation_id'] && $c->platform === $d['platform'], 401);
             $this->signature('identity', $d, $c->getRawOriginal('public_key'), $credential);
             abort_if(DB::table('connector_requests')->where('connector_id', $c->id)->where('request_id', $d['request_id'])->exists(), 409);
             DB::table('connector_requests')->insert(['operator_id' => $c->operator_id, 'connector_id' => $c->id, 'request_id' => $d['request_id'], 'created_at' => now()->toIso8601String()]);
 
-            return ['connector_id' => $c->id, 'operator_id' => $c->operator_id, 'network_connection_id' => $c->network_connection_id, 'installation_id' => $c->installation_id, 'public_key_fingerprint' => $c->public_key_fingerprint, 'version' => self::VERSION, 'protocol_version' => self::PROTOCOL, 'state' => 'PAIRED_NO_HEARTBEAT'];
+            return ['connector_id' => $c->id, 'operator_id' => $c->operator_id, 'network_connection_id' => $c->network_connection_id, 'installation_id' => $c->installation_id, 'public_key_fingerprint' => $c->public_key_fingerprint, 'version' => $d['version'], 'protocol_version' => self::PROTOCOL, 'state' => 'PAIRED_NO_HEARTBEAT'];
         });
     }
 }

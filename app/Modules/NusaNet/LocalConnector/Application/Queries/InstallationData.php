@@ -17,7 +17,7 @@ class InstallationData
         app(ManageInstallations::class)->authorize($actor, $ctx, 'view');
         abort_if($ctx && $c->operator_id !== $ctx->operatorId, 404);
 
-        return [...$c->only('id', 'operator_id', 'network_connection_id', 'name', 'installation_id', 'public_key_fingerprint', 'platform', 'version', 'protocol_version', 'status', 'revision'), 'operator_name' => $c->operator_name, 'paired_at' => $c->paired_at->toIso8601String(), 'last_seen_at' => $c->last_seen_at?->toIso8601String(), 'revoked_at' => $c->revoked_at?->toIso8601String(), 'state_label' => $c->revoked_at ? 'Dicabut aksesnya' : ($c->last_seen_at ? 'Periksa sinyal berkala' : 'Terpasang; belum ada sinyal'), 'can_revoke' => $c->revoked_at === null && Gate::forUser($actor)->allows($ctx ? 'tenantRevoke' : 'platformRevoke', $ctx ? [Connector::class, $ctx] : Connector::class)];
+        return [...$c->only('id', 'operator_id', 'network_connection_id', 'name', 'installation_id', 'public_key_fingerprint', 'platform', 'version', 'protocol_version', 'health', 'revision'), 'status' => ConnectorCondition::state($c), 'minimum_version' => ConnectorCondition::MINIMUM_VERSION, 'router_state' => 'Belum diketahui', 'health_label' => $c->health === 'READY' ? 'Program siap mengirim sinyal' : ($c->health === 'DEGRADED' ? 'Program melaporkan gangguan' : 'Belum dilaporkan'), 'operator_name' => $c->operator_name, 'paired_at' => $c->paired_at->toIso8601String(), 'last_seen_at' => $c->last_seen_at?->toIso8601String(), 'last_reported_at' => $c->last_reported_at?->toIso8601String(), 'revoked_at' => $c->revoked_at?->toIso8601String(), 'state_label' => ConnectorCondition::label($c), 'can_revoke' => $c->revoked_at === null && Gate::forUser($actor)->allows($ctx ? 'tenantRevoke' : 'platformRevoke', $ctx ? [Connector::class, $ctx] : Connector::class)];
     }
 
     public function tokens(?OperatorContext $ctx): array
@@ -29,7 +29,7 @@ class InstallationData
                 }
             }
 
-return $row;
+            return $row;
         })->all();
     }
 }

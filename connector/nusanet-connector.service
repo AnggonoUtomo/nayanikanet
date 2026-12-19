@@ -1,0 +1,25 @@
+[Unit]
+Description=Sinyal berkala NusaNet Local Connector
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=nusanet-connector
+Group=nusanet-connector
+ExecStart=/opt/nusanet-connector/nusanet-connector-linux-amd64 run --state-dir /var/lib/nusanet-connector
+Restart=on-failure
+RestartPreventExitStatus=2
+RestartSec=10
+TimeoutStopSec=20
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/nusanet-connector
+
+[Install]
+WantedBy=multi-user.target

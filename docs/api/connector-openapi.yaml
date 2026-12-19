@@ -1,8 +1,8 @@
 openapi: 3.1.0
 info:
   title: Protokol Local Connector NusaNet
-  version: 0.1.0
-  description: Pair dan identity tersedia pada VS-016. Heartbeat serta jobs masih rancangan VS-017/018 dan belum menjadi endpoint aktif.
+  version: 0.2.0
+  description: Pair, identity dan heartbeat tersedia sampai VS-017. Jobs masih rancangan VS-018 dan belum menjadi endpoint aktif.
 servers:
   - url: https://cloud.example.test/api/connector/v1
 paths:
@@ -56,11 +56,26 @@ paths:
   /heartbeat:
     post:
       operationId: connectorHeartbeat
+      description: Sinyal program saja; tidak memeriksa router. Tanda tangan identity dengan operasi heartbeat dan tambahan LF serta health pada akhir pesan.
       security: [{ConnectorCredential: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/HeartbeatRequest'}
       responses:
-        '200': {description: Sinyal berkala diterima dan metadata kompatibilitas dikembalikan}
-        '401': {description: Kredensial dicabut atau tidak valid}
-        '426': {description: Versi connector tidak kompatibel}
+        '200':
+          description: Sinyal sah dicatat; compatible false menandakan versi/protokol tidak cocok dan penulisan diblokir
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/HeartbeatResponse'}
+        '401': {description: Kredensial, tanda tangan, waktu atau ikatan tidak sah atau dicabut}
+        '403': {description: TLS atau modul tidak memenuhi syarat}
+        '409': {description: UUID berulang atau waktu laporan tidak lebih baru}
+        '413': {description: Badan melebihi 16384 bita}
+        '415': {description: Wajib JSON}
+        '422': {description: Isian atau keadaan operator/profil tidak memenuhi syarat}
+        '429': {description: Maksimal sepuluh permintaan per menit per IP}
   /jobs/lease:
     post:
       operationId: leaseConnectorJob
@@ -110,7 +125,7 @@ components:
         network_connection_id: {type: string, format: ulid}
         installation_id: {type: string, format: uuid}
         platform: {type: string, enum: [windows/amd64, linux/amd64]}
-        version: {type: string, const: 0.1.0}
+        version: {type: string, pattern: '^0[.](1[.]0|2[.](0|[1-9][0-9]*))$'}
         protocol_version: {type: integer, const: 1}
         request_id: {type: string, format: uuid}
         timestamp: {type: string, format: date-time, description: 'Detik tanpa pecahan dengan offset numerik, misalnya +00:00; maksimal lima menit lampau atau 30 detik mendatang'}
@@ -126,7 +141,7 @@ components:
         network_connection_id: {type: string, format: ulid}
         installation_id: {type: string, format: uuid}
         platform: {type: string, enum: [windows/amd64, linux/amd64]}
-        version: {type: string, const: 0.1.0}
+        version: {type: string, pattern: '^0[.](1[.]0|2[.](0|[1-9][0-9]*))$'}
         protocol_version: {type: integer, const: 1}
         request_id: {type: string, format: uuid}
         timestamp: {type: string, format: date-time}
@@ -142,7 +157,7 @@ components:
         network_connection_id: {type: string, format: ulid}
         installation_id: {type: string, format: uuid}
         public_key_fingerprint: {type: string, minLength: 64, maxLength: 64}
-        version: {type: string, const: 0.1.0}
+        version: {type: string, pattern: '^0[.](1[.]0|2[.](0|[1-9][0-9]*))$'}
         protocol_version: {type: integer, const: 1}
         state: {type: string, const: PAIRED_NO_HEARTBEAT}
     PairResponse:
@@ -155,7 +170,47 @@ components:
         network_connection_id: {type: string, format: ulid}
         installation_id: {type: string, format: uuid}
         public_key_fingerprint: {type: string, minLength: 64, maxLength: 64}
-        version: {type: string, const: 0.1.0}
+        version: {type: string, pattern: '^0[.](1[.]0|2[.](0|[1-9][0-9]*))$'}
         protocol_version: {type: integer, const: 1}
         state: {type: string, const: PAIRED_NO_HEARTBEAT}
         credential: {type: string, minLength: 68, maxLength: 68, description: Sekali pada respons ini; awalan nnc_ dan 64 digit heksadesimal}
+
+    HeartbeatRequest:
+      type: object
+      additionalProperties: false
+      required: [operator_id, network_connection_id, installation_id, platform, version, protocol_version, request_id, timestamp, connector_id, signature, health]
+      properties:
+        operator_id: {type: string, format: ulid}
+        network_connection_id: {type: string, format: ulid}
+        installation_id: {type: string, format: uuid}
+        platform: {type: string, enum: [windows/amd64, linux/amd64]}
+        version: {type: string, maxLength: 30, pattern: '^(0|[1-9][0-9]*)[.](0|[1-9][0-9]*)[.](0|[1-9][0-9]*)$'}
+        protocol_version: {type: integer, minimum: 1, maximum: 65535}
+        request_id: {type: string, format: uuid}
+        timestamp: {type: string, format: date-time}
+        connector_id: {type: string, format: ulid}
+        signature: {type: string, minLength: 88, maxLength: 88, writeOnly: true}
+        health: {type: string, enum: [READY, DEGRADED]}
+    HeartbeatResponse:
+      type: object
+      additionalProperties: false
+      required: [connector_id, operator_id, network_connection_id, installation_id, public_key_fingerprint, version, protocol_version, state, compatible, minimum_version, supported_protocol, observed_at, last_seen_at, interval_seconds, stale_after_seconds, offline_after_seconds, writes_available, router_state]
+      properties:
+        connector_id: {type: string, format: ulid}
+        operator_id: {type: string, format: ulid}
+        network_connection_id: {type: string, format: ulid}
+        installation_id: {type: string, format: uuid}
+        public_key_fingerprint: {type: string, minLength: 64, maxLength: 64}
+        version: {type: string, maxLength: 30}
+        protocol_version: {type: integer, minimum: 1, maximum: 65535}
+        state: {type: string, enum: [ONLINE, INCOMPATIBLE_VERSION]}
+        compatible: {type: boolean}
+        minimum_version: {type: string, const: 0.2.0}
+        supported_protocol: {type: integer, const: 1}
+        observed_at: {type: string, format: date-time}
+        last_seen_at: {type: string, format: date-time}
+        interval_seconds: {type: integer, const: 30}
+        stale_after_seconds: {type: integer, const: 90}
+        offline_after_seconds: {type: integer, const: 300}
+        writes_available: {type: boolean, const: false}
+        router_state: {type: string, const: UNKNOWN}

@@ -31,8 +31,14 @@ func TestEnrollmentIdentityAndPrivateStorage(t *testing.T) {
 		op := "pair"
 		secret := token
 		pub, _ := base64.StdEncoding.DecodeString(req.PublicKey)
-		if strings.HasSuffix(r.URL.Path, "identity") {
+		if strings.HasSuffix(r.URL.Path, "identity") || strings.HasSuffix(r.URL.Path, "heartbeat") {
 			op = "identity"
+			if strings.HasSuffix(r.URL.Path, "heartbeat") {
+				op = "heartbeat"
+				if req.Health != "READY" {
+					t.Error("Kondisi minimum hilang")
+				}
+			}
 			secret = credential
 			s, e := load(testDir016)
 			if e != nil {
@@ -53,7 +59,16 @@ func TestEnrollmentIdentityAndPrivateStorage(t *testing.T) {
 		if op == "pair" {
 			w.WriteHeader(201)
 		}
-		json.NewEncoder(w).Encode(response{Connector: "01ma2j3qgj66afgwdwshpzcy2p", Operator: req.Operator, Profile: req.Profile, Installation: req.Installation, Credential: credential, Fingerprint: digest(pub), Protocol: 1, Version: version, State: "PAIRED_NO_HEARTBEAT"})
+		res := response{Connector: "01ma2j3qgj66afgwdwshpzcy2p", Operator: req.Operator, Profile: req.Profile, Installation: req.Installation, Credential: credential, Fingerprint: digest(pub), Protocol: 1, Version: version, State: "PAIRED_NO_HEARTBEAT"}
+		if op == "heartbeat" {
+			res.State = "ONLINE"
+			res.Compatible = true
+			res.MinimumVersion = "0.2.0"
+			res.SupportedProtocol = 1
+			res.RouterState = "UNKNOWN"
+			res.Interval = 30
+		}
+		json.NewEncoder(w).Encode(res)
 	}))
 	defer ts.Close()
 	dir := filepath.Join(t.TempDir(), "identity")
@@ -73,7 +88,10 @@ func TestEnrollmentIdentityAndPrivateStorage(t *testing.T) {
 	if e := run(append([]string{"identity"}, common...), strings.NewReader(""), &out); e != nil {
 		t.Fatal(e)
 	}
-	if called != 2 {
+	if e := run(append([]string{"heartbeat"}, common...), strings.NewReader(""), &out); e != nil {
+		t.Fatal(e)
+	}
+	if called != 3 {
 		t.Fatal("jumlah permintaan tidak cocok")
 	}
 	if strings.Contains(out.String(), token) || strings.Contains(out.String(), credential) {

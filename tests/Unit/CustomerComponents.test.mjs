@@ -263,7 +263,7 @@ test('popup koneksi menggunakan kunci server serta menjelaskan batas rahasia dan
 
 test('pemasangan connector menyembunyikan token dan unduhan tanpa izin serta membedakan sinyal',()=>{
  const props={table:{},profiles:[],tokens:[],events:[],requestKey:'server',observedAt:'2026-12-19T00:00:00+07:00',downloads:{'windows-amd64':{name:'contoh',version:'0.1.0',sha256:'contoh'}}};
- actor(['tenant.connectors.view']);let html=renderToStaticMarkup(createElement(ConnectorIndex,props));assert.doesNotMatch(html,/Minta token pemasangan|Unduh Windows/);assert.match(html,/belum berarti ONLINE/);
+ actor(['tenant.connectors.view']);let html=renderToStaticMarkup(createElement(ConnectorIndex,props));assert.doesNotMatch(html,/Minta token pemasangan|Unduh Windows/);assert.match(html,/ONLINE hanya membuktikan program mengirim sinyal/);assert.match(html,/Muat ulang kondisi/);assert.match(html,/0.2.0/);
  actor(['tenant.connectors.view','tenant.connectors.pair','tenant.connectors.download']);html=renderToStaticMarkup(createElement(ConnectorIndex,props));assert.match(html,/Minta token pemasangan/);assert.match(html,/Unduh Windows/);
  assert.equal(workspaceGuide('NusaNet/Connectors/Index',[]),null);assert.equal(workspaceGuide('NusaNet/Connectors/Index',['tenant.connectors.view']).steps.length,1);
 });
