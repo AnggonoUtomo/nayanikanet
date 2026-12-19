@@ -53,7 +53,7 @@ Rentang berikut mencakup seluruh BR-001 sampai BR-080 pada [daftar kebutuhan](..
 | BR-045–BR-046 | Belum diimplementasikan pada server | Laporan penagihan terbatas operator, VS-014 |
 | BR-047–BR-050 | Profil/pengajuan/pemeriksaan/penyiapan dan pelindung aktivasi tersedia pada VS-015 | Pemeriksa bawaan UNKNOWN; jalur aktual mengikuti VS-016/017/021/022. Bukti aktivasi positif memakai pemeriksa pengujian. |
 | BR-051–BR-052 | Belum diimplementasikan pada server | Perpindahan koneksi terverifikasi, VS-022 |
-| BR-053–BR-058 | Server dan program pendamping belum ada | Local Connector: pemasangan/sinyal berkala/tugas aman, VS-016–VS-018 |
+| BR-053–BR-058 | Pemasangan/token/identitas/pencabutan dan program Go tersedia pada VS-016; Windows diuji HTTPS aktual, Linux baru build | Sinyal berkala/layanan sistem VS-017; tugas dan rahasia RouterOS lokal VS-018. Pemasangan bukan bukti router sehat. |
 | BR-059–BR-064 | Belum diimplementasikan pada server/perangkat | RouterOS 6/7 dan penemuan data hanya baca, VS-019 |
 | BR-065–BR-066 | Belum diimplementasikan pada server | Pemetaan PPPoE MANAGED tepat, VS-020 |
 | BR-067–BR-072 | Belum diimplementasikan pada server/perangkat | Tindakan manual per pelanggan dan pembacaan ulang hasil, VS-023 |

@@ -1,0 +1,27 @@
+{
+    "status": "PASS",
+    "transport": "HTTPS_CA_LARAGON_VALIDATED",
+    "program_version": "0.1.0",
+    "platform": "windows\/amd64",
+    "connector_id": "01MA6ZDQKSGB0WQ9S18MSDSBCE",
+    "installation_id": "9d6c7c6c-eaff-4cfe-859f-c9356c65012f",
+    "fingerprint": "9fd7bde21a914e25f2cf0011bed4f2a5336c11649e8daa2e5067416ec4d9c6d4",
+    "init": {
+        "exit": 0,
+        "output": "Identitas lokal dibuat. Sidik publik: 9fd7bde21a914e25f2cf0011bed4f2a5336c11649e8daa2e5067416ec4d9c6d4",
+        "error": ""
+    },
+    "pair": {
+        "exit": 0,
+        "output": "Identitas instalasi sah: 01MA6ZDQKSGB0WQ9S18MSDSBCE\nBelum ada sinyal berkala atau pemeriksaan router pada tahap ini.",
+        "error": ""
+    },
+    "identity": {
+        "exit": 0,
+        "output": "Identitas instalasi sah: 01MA6ZDQKSGB0WQ9S18MSDSBCE\nBelum ada sinyal berkala atau pemeriksaan router pada tahap ini.",
+        "error": ""
+    },
+    "last_seen_at": null,
+    "profile_status": "PAIRING",
+    "credentials_exported": false
+}

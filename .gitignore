@@ -48,3 +48,9 @@ __pycache__/
 /_ide_helper.php
 /Homestead.json
 /Homestead.yaml
+
+# Hasil build dan identitas lokal connector
+/connector/*.exe
+/connector/local-connector
+/connector/installation.dat
+/connector/.installation-*

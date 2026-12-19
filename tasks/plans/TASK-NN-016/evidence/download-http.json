@@ -1,0 +1,20 @@
+{
+    "status": "PASS",
+    "transport": "HTTPS_CA_LARAGON_VALIDATED",
+    "artifacts": {
+        "windows-amd64": {
+            "http_status": 200,
+            "bytes": 7199744,
+            "sha256": "06b5e8eb67832e9563f174a2da8a628fd0d23b8a8845bfee431da4ed575ba8eb",
+            "matches_release": true,
+            "attachment": true
+        },
+        "linux-amd64": {
+            "http_status": 200,
+            "bytes": 6996128,
+            "sha256": "e4e42528f599588e18c6ef5a1ba04b58d217cab34a11659f82c95557b969f50a",
+            "matches_release": true,
+            "attachment": true
+        }
+    }
+}

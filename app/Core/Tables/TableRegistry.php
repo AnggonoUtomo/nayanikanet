@@ -15,6 +15,8 @@ use App\Modules\NusaNet\CustomerService\Application\Queries\SubscriptionsTable;
 use App\Modules\NusaNet\CustomerService\Infrastructure\Persistence\Models\Customer;
 use App\Modules\NusaNet\CustomerService\Infrastructure\Persistence\Models\InternetPackage;
 use App\Modules\NusaNet\CustomerService\Infrastructure\Persistence\Models\Subscription;
+use App\Modules\NusaNet\LocalConnector\Application\Queries\InstallationsTable;
+use App\Modules\NusaNet\LocalConnector\Infrastructure\Persistence\Models\Connector;
 use App\Modules\NusaNet\NetworkConnection\Application\Queries\ConnectionsTable;
 use App\Modules\NusaNet\NetworkConnection\Infrastructure\Persistence\Models\NetworkConnection;
 use App\Modules\NusaNet\OperatorManagement\Application\Queries\MembershipsTable;
@@ -62,6 +64,9 @@ class TableRegistry
         }
         if (str_starts_with($tableId, 'tenant.network-connections.') || $tableId === 'platform.network-connections') {
             return app(ConnectionsTable::class)->definition($actor, $tableId);
+        }
+        if (str_starts_with($tableId, 'tenant.connectors.') || $tableId === 'platform.connectors') {
+            return app(InstallationsTable::class)->definition($actor, $tableId);
         }
         if (str_starts_with($tableId, 'tenant.payments.')) {
             return app(PaymentsTable::class)->definition($actor, $tableId);
@@ -151,6 +156,9 @@ class TableRegistry
         if (str_starts_with($tableId, 'tenant.network-connections.') || $tableId === 'platform.network-connections') {
             return $tableId === 'platform.network-connections' ? 'platform.network-connections.index' : 'tenant.network-connections.index';
         }
+        if (str_starts_with($tableId, 'tenant.connectors.') || $tableId === 'platform.connectors') {
+            return $tableId === 'platform.connectors' ? 'platform.connectors.index' : 'tenant.connectors.index';
+        }
         if (str_starts_with($tableId, 'tenant.payments.')) {
             return 'tenant.payments.index';
         }
@@ -182,6 +190,9 @@ class TableRegistry
         }
         if (str_starts_with($tableId, 'tenant.network-connections.') || $tableId === 'platform.network-connections') {
             return NetworkConnection::class;
+        }
+        if (str_starts_with($tableId, 'tenant.connectors.') || $tableId === 'platform.connectors') {
+            return Connector::class;
         }
         if (str_starts_with($tableId, 'tenant.payments.')) {
             return Payment::class;

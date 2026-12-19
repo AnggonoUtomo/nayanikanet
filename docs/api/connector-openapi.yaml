@@ -1,18 +1,58 @@
 openapi: 3.1.0
 info:
   title: Protokol Local Connector NusaNet
-  version: 1.0.0-draft
-  description: Kerangka kontrak; skema terperinci diselesaikan pada VS-016 sampai VS-018.
+  version: 0.1.0
+  description: Pair dan identity tersedia pada VS-016. Heartbeat serta jobs masih rancangan VS-017/018 dan belum menjadi endpoint aktif.
 servers:
   - url: https://cloud.example.test/api/connector/v1
 paths:
   /pair:
     post:
       operationId: pairConnector
+      description: Token sekali pakai sepuluh menit. HTTPS wajib. Rahasia hanya dikembalikan sekali dan tidak dapat dipulihkan.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/PairRequest'}
       responses:
-        '201': {description: Connector dipasangkan}
+        '201':
+          description: Identitas dipasangkan; belum ada sinyal berkala atau bukti router sehat
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/PairResponse'}
+        '403': {description: TLS atau akses profil tidak memenuhi syarat}
+        '413': {description: Badan permintaan melebihi 16384 bita}
+        '415': {description: Wajib JSON}
+        '422': {description: Isian atau keadaan profil tidak sesuai}
+        '426': {description: Versi program atau protokol tidak didukung}
+        '429': {description: Maksimal sepuluh permintaan per menit per IP}
         '401': {description: Token pemasangan tidak valid atau kedaluwarsa}
         '409': {description: Token telah digunakan atau instalasi berkonflik}
+  /identity:
+    post:
+      operationId: inspectConnectorIdentity
+      description: Periksa kredensial dan tanda tangan tanpa memperbarui last_seen. UUID permintaan hanya sekali digunakan.
+      security: [{ConnectorCredential: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/IdentityRequest'}
+      responses:
+        '200':
+          description: Identitas masih sah; bukan sinyal berkala
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/IdentityResponse'}
+        '401': {description: Kredensial, tanda tangan, waktu atau ikatan tidak sah atau dicabut}
+        '403': {description: TLS/modul tidak memenuhi syarat}
+        '409': {description: UUID permintaan sudah digunakan}
+        '413': {description: Badan melebihi 16384 bita}
+        '415': {description: Wajib JSON}
+        '422': {description: Isian atau status operator/profil tidak sesuai}
+        '426': {description: Versi/protokol tidak didukung}
+        '429': {description: Maksimal enam puluh permintaan per menit per IP}
   /heartbeat:
     post:
       operationId: connectorHeartbeat
@@ -59,3 +99,63 @@ components:
       type: http
       scheme: bearer
       bearerFormat: installation-credential
+
+  schemas:
+    PairRequest:
+      type: object
+      additionalProperties: false
+      required: [operator_id, network_connection_id, installation_id, platform, version, protocol_version, request_id, timestamp, public_key, token, signature]
+      properties:
+        operator_id: {type: string, format: ulid}
+        network_connection_id: {type: string, format: ulid}
+        installation_id: {type: string, format: uuid}
+        platform: {type: string, enum: [windows/amd64, linux/amd64]}
+        version: {type: string, const: 0.1.0}
+        protocol_version: {type: integer, const: 1}
+        request_id: {type: string, format: uuid}
+        timestamp: {type: string, format: date-time, description: 'Detik tanpa pecahan dengan offset numerik, misalnya +00:00; maksimal lima menit lampau atau 30 detik mendatang'}
+        public_key: {type: string, minLength: 44, maxLength: 44, description: Kunci publik Ed25519 mentah 32 bita dalam Base64}
+        token: {type: string, minLength: 68, maxLength: 68, writeOnly: true, description: Awalan nnp_ diikuti 64 digit heksadesimal}
+        signature: {type: string, minLength: 88, maxLength: 88, writeOnly: true, description: Tanda tangan Ed25519 64 bita dalam Base64}
+    IdentityRequest:
+      type: object
+      additionalProperties: false
+      required: [operator_id, network_connection_id, installation_id, platform, version, protocol_version, request_id, timestamp, connector_id, signature]
+      properties:
+        operator_id: {type: string, format: ulid}
+        network_connection_id: {type: string, format: ulid}
+        installation_id: {type: string, format: uuid}
+        platform: {type: string, enum: [windows/amd64, linux/amd64]}
+        version: {type: string, const: 0.1.0}
+        protocol_version: {type: integer, const: 1}
+        request_id: {type: string, format: uuid}
+        timestamp: {type: string, format: date-time}
+        connector_id: {type: string, format: ulid}
+        signature: {type: string, minLength: 88, maxLength: 88, writeOnly: true}
+    IdentityResponse:
+      type: object
+      additionalProperties: false
+      required: [connector_id, operator_id, network_connection_id, installation_id, public_key_fingerprint, version, protocol_version, state]
+      properties:
+        connector_id: {type: string, format: ulid}
+        operator_id: {type: string, format: ulid}
+        network_connection_id: {type: string, format: ulid}
+        installation_id: {type: string, format: uuid}
+        public_key_fingerprint: {type: string, minLength: 64, maxLength: 64}
+        version: {type: string, const: 0.1.0}
+        protocol_version: {type: integer, const: 1}
+        state: {type: string, const: PAIRED_NO_HEARTBEAT}
+    PairResponse:
+      type: object
+      additionalProperties: false
+      required: [connector_id, operator_id, network_connection_id, installation_id, public_key_fingerprint, version, protocol_version, state, credential]
+      properties:
+        connector_id: {type: string, format: ulid}
+        operator_id: {type: string, format: ulid}
+        network_connection_id: {type: string, format: ulid}
+        installation_id: {type: string, format: uuid}
+        public_key_fingerprint: {type: string, minLength: 64, maxLength: 64}
+        version: {type: string, const: 0.1.0}
+        protocol_version: {type: integer, const: 1}
+        state: {type: string, const: PAIRED_NO_HEARTBEAT}
+        credential: {type: string, minLength: 68, maxLength: 68, description: Sekali pada respons ini; awalan nnc_ dan 64 digit heksadesimal}

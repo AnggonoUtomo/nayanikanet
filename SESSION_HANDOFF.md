@@ -1,5 +1,21 @@
 # Catatan Serah Terima Sesi
 
+## Keadaan terkini — VS-016 selesai lokal, 19 Desember 2026
+
+Pengguna meminta "ok, kita lanjut ke step berikutnya" setelah VS-015 di-push pada e2172c4. Git bersih/sinkron sebelum implementasi. PLAN/APPROVAL/hash TASK-NN-016 lulus check-plan. [REPORT VS-016](tasks/plans/TASK-NN-016/REPORT.md) menjadi acuan terkini; bagian lama berikut merupakan riwayat. Hasil baru commit lokal setelah pemeriksaan, tanpa push atau VS-017 otomatis.
+
+LocalConnector menyediakan token sepuluh menit/hash/sekali pakai, ikatan operator/profil/instalasi, tanda tangan standar Ed25519, kredensial dapat dicabut dan audit wajib. Owner/Admin Jaringan meminta token untuk profil yang disetujui pusat; Admin membaca, Kasir ditolak, dukungan hanya membaca. Pusat dapat menerbitkan/mencabut. Token mentah hanya respons JSON/memori popup, tersembunyi secara baku, tidak masuk props/riwayat/penyimpanan browser. PairingProfiles Query milik NetworkConnection memeriksa/mengunci profil; connector tidak menulis tabel profil.
+
+Program Go 0.1.0/protokol 1 memakai pustaka standar, DPAPI Windows atau direktori 0700/berkas 0600 Linux. Init/pair/identity Windows berhasil terhadap aplikasi aktual melalui HTTPS dengan CA Laragon tervalidasi. Pencabutan UI menyebabkan program lama HTTP 401. Satu instalasi uji REVOKED, last_seen kosong; profil tetap PAIRING/pemeriksa UNKNOWN. Program Linux berhasil dibangun tetapi belum dijalankan. Layanan Windows/systemd/sinyal berkala mengikuti VS-017; rahasia router lokal/tugas VS-018. Tidak ada router ditulis.
+
+Integrasi awal 35/39 lulus; fixture dua proses yang tidak dibersihkan serta jalur cookie tes dukungan memengaruhi empat kasus. Pembersihan ID fixture hanya pada nayanikanet_testing ditambahkan; dua proses dan empat kasus pemulihan lulus 5/86. Akses akhir 5/69, transport/audit 1/15, Go, komponen 15, TypeScript/build/Pint dan browser lima akun/1440/320 lulus. Bukti bertumpang tindih tidak dijumlahkan sebagai satu suite hijau. Pesan Offline diuji/berbahasa Indonesia; konsol pulih bersih. Unduhan HTTP bersesi/HTTPS kedua program 200/checksum cocok; klik browser 204 belum membuktikan berkas tersimpan.
+
+Cadangan privat sebelum migrasi 138.390 bita, SHA-256 343fc896b97e5740ba0576af4556c47b79b5b7b075953582b31d490345563058, belum diuji pemulihan. Aplikasi/testing diperiksa nama database eksplisit. Skema 26/modul 16/izin 87; delapan akun/dua peran global, Super System satu peran/87 izin dan empat kompatibilitas lulus. Sembilan kelompok data lama tetap, empat tagihan/empat pembayaran/lima layanan tetap, sisa utama 50 ribu/pembanding 125 ribu. Tujuh profil, empat token historis/tujuh peristiwa connector/satu identity; dukungan aktif nol, tabel router belum ada. Penyimpangan cadangan VS-015 tetap menjadi riwayat.
+
+Rilis berada di storage/app/private/connector-releases/0.1.0, dibangun ulang melalui connector/build.ps1. Identitas DPAPI penerimaan ada privat through-vs008/program-016; jangan disalin ke Git/dokumen atau dipakai mengganti instalasi. Pilih --state-dir baru untuk pengganti yang telah diotorisasi. Akun/cadangan/alat/log tetap privat. verify-016.php hanya membaca; apply-016.php memiliki prasyarat skema 25 dan tidak boleh diulang pada skema 26. Sumber nusacore tidak diedit. SSR memakai build penerimaan, belum otomatis mulai setelah Windows menyala.
+
+Berikutnya VS-017 setelah instruksi baru: sinyal berkala, versi, kondisi dan layanan berjalan stabil. Jangan menganggap identity sebagai heartbeat atau bukti kesehatan router. Jangan mengulang bukti yang masih sah, menjalankan alat migrasi lama, menghapus data aplikasi, menambah dependensi atau push tanpa otorisasi.
+
 ## Keadaan terkini — VS-015 selesai lokal
 
 Pengguna meminta "push dulu bro, lalu lanjut ke step berikutnya". VS-014 di-push pada fbadafc, lokal/remote main sama sebelum implementasi. PLAN/APPROVAL/hash VS-015 lulus check-plan sebelum kode. [REPORT VS-015](tasks/plans/TASK-NN-015/REPORT.md) menjadi acuan terkini; bagian lama di bawah merupakan riwayat. Tidak ada otorisasi push VS-015 atau membuka VS-016 otomatis.

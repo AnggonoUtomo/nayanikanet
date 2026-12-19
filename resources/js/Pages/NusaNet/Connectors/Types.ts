@@ -1,0 +1,5 @@
+export type Installation = { id: string; name: string; operator_id: string; network_connection_id: string; operator_name: string; installation_id: string; public_key_fingerprint: string; platform: string; version: string; protocol_version: number; status: string; state_label: string; revision: number; paired_at: string; last_seen_at: string | null; revoked_at: string | null; can_revoke: boolean };
+export type Profile = { id: string; operator_id: string; operator_name: string; name: string; revision: number };
+export type PairingToken = { id: string; name: string; operator_id: string; operator_name: string; profile_name: string; network_connection_id: string; expires_at: string; used_at: string | null; revoked_at: string | null; revision: number };
+export type Event = { id: string; action: string; subject_id: string; reason: string | null; created_at: string };
+export const tokenState = (t: PairingToken, observed: string) => t.revoked_at ? 'Dicabut' : t.used_at ? 'Sudah digunakan' : Date.parse(t.expires_at) <= Date.parse(observed) ? 'Kedaluwarsa' : 'Menunggu pemasangan';

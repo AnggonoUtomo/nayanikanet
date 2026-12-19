@@ -1,0 +1,6 @@
+{
+    "status": "PASS",
+    "exit": 1,
+    "output": "",
+    "error": "Gagal: cloud menolak permintaan (HTTP 401); muat ulang status sebelum mencoba lagi"
+}

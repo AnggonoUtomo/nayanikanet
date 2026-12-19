@@ -92,6 +92,8 @@ return Application::configure(basePath: dirname(__DIR__))
                 401 => ['unauthenticated', 'Autentikasi token diperlukan.'], 403 => ['forbidden', 'Akses tidak diizinkan.'],
                 404 => ['not_found', 'Data tidak ditemukan.'], 422 => ['validation_failed', 'Periksa kembali masukan Anda.'],
                 409 => ['conflict', 'Data telah berubah. Muat ulang sebelum menyimpan kembali.'],
+                413 => ['payload_too_large', 'Data kiriman terlalu besar.'],
+                426 => ['incompatible_version', 'Versi atau protokol connector tidak didukung.'],
                 415 => ['unsupported_media_type', 'Gunakan permintaan JSON untuk operasi ini.'],
                 429 => ['too_many_requests', 'Terlalu banyak permintaan. Coba kembali sebentar lagi.'],
                 405 => ['method_not_allowed', 'Metode permintaan tidak diizinkan.'],

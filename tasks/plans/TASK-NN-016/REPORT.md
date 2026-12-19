@@ -1,0 +1,62 @@
+# REPORT — Pemasangan Local Connector dan identitas instalasi
+
+Status: PASS
+Task-ID: TASK-NN-016
+VS: VS-016
+Date: 2026-12-19
+Label: NUSANET-DOMAIN; NUSACORE-DELTA
+
+## Hasil <!-- Result -->
+
+VS-016 menyediakan pemasangan identitas Local Connector dari awal sampai akhir. Owner/Admin Jaringan meminta token melalui popup untuk profil Local Connector yang sudah disetujui pusat; pusat juga dapat menerbitkan token. Admin membaca, Kasir tidak mendapat akses, dukungan hanya membaca sesuai target. Token acak berlaku sepuluh menit, disimpan sebagai hash, sekali pakai dan terikat operator/profil. Token baru mencabut token sebelumnya. Pencabutan token/instalasi memerlukan alasan, izin dan versi terbaru; riwayat tetap tersimpan. Super System tetap satu peran dengan seluruh 87 izin.
+
+Program Go **0.1.0/protokol 1** tersedia untuk Windows/Linux amd64 melalui unduhan berizin. Program membuat kunci Ed25519 serta ID instalasi di perangkat, membaca token lewat stdin, yaitu masukan standar, melakukan pair lewat HTTPS tervalidasi dan menyimpan kredensial instalasi secara privat. Windows memakai DPAPI akun berjalan; Linux direktori 0700/berkas 0600. Berkas awal dibuat eksklusif agar identitas tidak tertimpa. Tidak ada dependensi eksternal atau opsi lewati TLS. Program/sidik unduhan disimpan pada penyimpanan privat server, sumber dan build.ps1 berada di Git. Checksum belum merupakan tanda tangan penerbit.
+
+API pair dan identity memeriksa JSON/ukuran, protokol/versi, waktu, identitas operator/profil/instalasi, bukti tanda tangan dan kredensial yang masih sah. Penerbitan/pemasangan/pencabutan memakai penguncian dan audit wajib. Satu instalasi belum dicabut per profil, serta identitas/sidik publik unik. UUID identity tidak dapat dipakai ulang. Kunci privat tidak masuk cloud; kredensial instalasi hanya sekali pada respons dan hash disimpan server. Token UI hanya berada dalam memori popup, tersembunyi secara baku; tidak masuk props Inertia, riwayat halaman, penyimpanan browser, audit atau tangkapan layar. Pengulangan penerbitan tidak membuka ulang token. Respons pair yang hilang memerlukan pemeriksaan cloud dan pencabutan/pemasangan ulang dengan identitas baru.
+
+Tabel bersama dan tampilan pribadi tersedia bagi tenant/pusat, beserta rincian publik instalasi/sidik/platform/versi, daftar 20 token dan 30 peristiwa terakhir. Daftar pilihan profil dibatasi 200 profil layak. Kontrol tanpa izin tidak dirender. [Panduan pengguna](../../../docs/user-guides/LOCAL_CONNECTOR_SETUP.md), panduan mengambang dengan gambar aman, [sumber program](../../../connector/README.md), [kontrak API](../../../docs/api/connector-openapi.yaml) dan [keputusan pelaksanaan](DECISIONS.md) tersedia.
+
+**Pemasangan identitas belum berarti ONLINE atau router sehat.** last_seen tetap kosong dan UI menampilkan Terpasang; belum ada sinyal. Pemeriksa VS-015 tetap UNKNOWN. Program VS-016 menyediakan init/pair/identity/version; layanan sinyal berkala Windows/systemd mengikuti VS-017. Penyimpanan terenkripsi kredensial RouterOS dan tugas mengikuti VS-018, operasi router mengikuti tahap berikutnya. Build Linux berhasil, tetapi program belum dijalankan pada Linux. Tidak ada penulisan router, perubahan penagihan, dependensi baru atau penyuntingan sumber nusacore.
+
+## Pengujian <!-- Testing -->
+
+Tes awal gagal sebelum ManageInstallations tersedia. Lima kasus domain awal lulus **5 tes/41 pemeriksaan**, mencakup penerbitan ulang, token/hash, pemasangan sekali, tanda tangan, nonce, pencabutan, lintas operator/profil, kedaluwarsa, token dicabut, versi/protokol/waktu salah, masukan rahasia, audit gagal dan transport HTTPS. Kelompok domain/HTTP berkembang menjadi delapan kasus; tujuh lulus, satu ekspektasi jumlah instalasi salah karena data uji sengaja memasang pengganti. Ekspektasi diperbaiki dan kasus peran lulus sendiri **1/34**. Tidak ada perubahan aturan bisnis untuk menyesuaikan tes tersebut.
+
+Kelompok registri/peran/dukungan/dua proses menjalankan **39 tes: 35 lulus, 4 gagal**. Pemasangan dua proses berhasil satu kali, tetapi fixture meninggalkan dua akun/keanggotaan pada database testing sehingga kasus akun terakhir/jumlah akun/target dukungan terpengaruh. Pembersihan fixture ditambahkan dengan pemeriksaan database dan ID terbatas, serta permintaan tes dukungan diselaraskan ke jalur cookie sesi melalui post. Dua proses beserta empat kasus terdampak kemudian lulus **5/86**. Pengujian membuktikan satu instalasi/peristiwa/audit dari dua proses. Tidak ada reset/penghapusan data aplikasi. Bukti 35 tes lain yang masih sah dipertahankan; tidak diklaim satu eksekusi seluruh kelompok hijau.
+
+Tinjauan sumber memperjelas nama kemampuan Policy, menolak kredensial/binding sebelum mengunci profil dan menormalkan tanggal token ke ISO. Lima kasus akses/identitas/HTTP terdampak lulus **5/69** pada sumber akhir. Tambahan pembatasan sepuluh permintaan, penolakan profil draf dan rollback penerbitan yang menjaga token lama ketika audit gagal lulus **1/15**. Kelompok bertumpang tindih tidak dijumlahkan sebagai tes unik atau klaim seluruh suite.
+
+Dua kasus Go lulus untuk TLS lokal, tanda tangan standar, pemasangan/identitas, DPAPI Windows, pencegahan penimpaan identitas, penolakan HTTP/CA tidak tepercaya/pengalihan dan keluaran kesalahan tanpa respons mentah. Pengujian Go diulang hanya sesudah perubahan penyimpanan eksklusif dan format waktu kiriman. Waktu memakai offset numerik agar selaras dengan validasi PHP. Build Windows/Linux lulus; tidak mengklaim pelaksanaan Linux atau layanan latar. Komponen **15 tes**, TypeScript, build klien/SSR dan Pint lulus. Build penerimaan terakhir mengikuti perbaikan pesan sambungan terputus ke Bahasa Indonesia; logika domain yang tidak terdampak tidak diulang.
+
+Tinjauan sumber mencakup urutan kunci operator/profil/token/instalasi, isolasi/FK gabungan, token dan kredensial berbentuk hash, pemeriksaan versi/waktu/tanda tangan standar, pencabutan segar, data minimal/audit wajib, jalur unduhan tetap/checksum, perlindungan berkas lokal dan penyembunyian kontrol. Respons rahasia tidak masuk props/old input. Tidak ada temuan yang menghalangi penyelesaian cakupan VS-016. Retensi catatan UUID, layanan sistem dan bukti kesehatan jaringan tetap pekerjaan tahap berikutnya, bukan klaim selesai di sini.
+
+## Penerimaan <!-- Acceptance -->
+
+- [x] Token sekali pakai, kedaluwarsa, dimanipulasi/dipakai ulang/dicabut ditolak.
+- [x] Ikatan operator/profil/instalasi dan akses lintas tenant diperiksa server.
+- [x] Kredensial yang dicabut ditolak tanpa perubahan router/pembayaran.
+- [x] Versi/protokol, sidik publik, izin, audit dan riwayat tersedia.
+- [x] Program pemasangan Windows berjalan terhadap API aplikasi aktual; build Linux tersedia.
+- [x] Popup/panduan/contoh, pemeriksaan browser dan laporan tersedia.
+
+Penerimaan nyata memakai program Windows hasil build, aplikasi Laravel/PostgreSQL aktual dan HTTPS dengan **CA Laragon tervalidasi**, tanpa bypass. Init menghasilkan sidik publik yang cocok dengan PHP. Pair berhasil, identity berhasil, last_seen tetap kosong dan profil tetap PAIRING. Owner kemudian mencabut instalasi melalui UI. Program lama langsung gagal HTTP 401; pemeriksaan ini juga lulus sesudah perapian pemeriksaan kredensial terakhir. Tidak ada koneksi router.
+
+Browser Owner menerbitkan token melalui popup 320 piksel: 68 karakter, tersembunyi; pemeriksaan hanya membaca panjang/jenis bidang, tidak menyalin token ke alat/bukti. Token tidak ada di props, DOM setelah popup ditutup, localStorage/sessionStorage atau state riwayat. Token tersebut dicabut melalui UI. Admin membaca tanpa tombol penerbitan/unduhan, Kasir tanpa tautan Connector, Admin Jaringan mendapat penerbitan/dua unduhan dan pusat melihat daftar lintas operator. Desktop 1440/seluler 320 tanpa pelebaran; popup lebar 304 piksel, bidang 45–46 piksel, fokus awal benar. Kedua gambar panduan termuat. Emulasi Offline menampilkan pesan Indonesia, tidak membuat token dan mengaktifkan kembali bidang; error konsol net::ERR_INTERNET_DISCONNECTED hanya berasal dari skenario negatif tersebut. Setelah online/muat ulang, konsol kembali bersih; lima akun pada penerimaan normal tanpa error/warn.
+
+Klik unduhan browser alat tercatat HTTP 204 sehingga **penyimpanan berkas dari browser belum terverifikasi**. Unduhan bersesi terpisah melalui HTTPS tervalidasi berhasil HTTP 200/lampiran untuk kedua program: Windows 7.199.744 bita dan Linux 6.996.128 bita, checksum cocok dengan manifest rilis. Tidak mengklaim penyebab pasti respons browser 204 atau bahwa dialog simpan pengguna sudah diuji.
+
+Cadangan privat **sebelum migrasi** dibuat pada skema 25: 138.390 bita, SHA-256 343fc896b97e5740ba0576af4556c47b79b5b7b075953582b31d490345563058, pemulihan belum diuji. Database aplikasi/testing diperiksa namanya secara eksplisit. Skema menjadi **26**, modul **16**, izin **87**. Contoh dua kali idempoten memakai Action domain untuk menambah dua profil pemasangan dan dua token contoh kedaluwarsa. Sembilan kelompok data lama diperiksa tetap berdasarkan ID/isi, termasuk lima profil dan riwayat VS-015; cadangan ini tidak mengubah fakta penyimpangan cadangan VS-015.
+
+Keadaan akhir: delapan akun/dua peran global, Super System satu peran/87 izin, empat pemeriksaan kompatibilitas lulus. Empat tagihan/empat pembayaran/lima langganan tetap; sisa utama Rp50.000/pembanding Rp125.000. Tujuh profil jaringan, satu instalasi uji REVOKED, empat token historis (satu digunakan, dua dicabut termasuk contoh lama, satu kedaluwarsa), tujuh peristiwa connector dan satu pemeriksaan identity. Tidak ada kredensial instalasi uji yang masih aktif, sesi dukungan aktif nol dan tabel router belum ada.
+
+## Bukti <!-- Evidence -->
+
+[Gagal awal](evidence/red.txt), [migrasi testing](evidence/testing-migration.txt), [domain awal](evidence/domain-security.txt), [domain/HTTP awal](evidence/domain-http.txt), [peran diperbaiki](evidence/roles-final.txt), [integrasi awal](evidence/integration.txt), [pemulihan fixture](evidence/integration-recovery.txt), [akses akhir](evidence/access-final.txt), [transport/audit](evidence/transport-audit.txt), [Go awal](evidence/go-initial.txt), [Go penyimpanan](evidence/go-final.txt), [Go format kiriman](evidence/go-wire-format.txt), [build program akhir](evidence/build-connector-final.txt), [program nyata](evidence/program-runtime.json), [program dicabut](evidence/program-revoked.json), [unduhan HTTPS](evidence/download-http.json), [komponen](evidence/components.txt), [TypeScript akhir](evidence/typescript-acceptance.txt), [build UI akhir](evidence/build-acceptance.txt), [Pint akhir](evidence/pint-final.txt), [cadangan sebelum migrasi](evidence/backup-before.json), [sinkronisasi](evidence/application-sync.json), [aplikasi](evidence/runtime.json), [browser](evidence/browser.json), [operator desktop](evidence/operator-desktop.png), [pusat desktop](evidence/pusat-desktop.png), [operator 320](evidence/operator-320.png), [pusat 320](evidence/pusat-320.png), [popup sebelum token](evidence/token-popup-320.png), [dokumen](evidence/document-checks.txt), [rahasia](evidence/secret-scan.json).
+
+## Serah terima <!-- Handoff -->
+
+Hasil sampai VS-015 sudah di-push pada **e2172c4** dan Git bersih/sinkron sebelum VS-016. Instruksi terbaru mengotorisasi tahap VS-016; PLAN/APPROVAL/hash lulus pemeriksaan sebelum implementasi. Hasil VS-016 dibuat sebagai commit lokal setelah pemeriksaan dokumen/manifest/rahasia, tanpa push otomatis atau membuka VS-017. PLAN tetap beku dan status historis DRAFT tidak diubah.
+
+Buka **Pemasangan Connector** pada operator atau **Connector** pada pusat. Profil Contoh pemasangan Connector pada dua operator siap digunakan untuk token berikutnya. Instalasi uji sudah dicabut; gunakan identitas baru/direktori --state-dir baru untuk menggantinya. Program rilis privat dapat dibangun ulang melalui connector/build.ps1; unduhan memverifikasi hash. Akun, cadangan, identitas DPAPI, log dan alat tetap privat. Jangan menyalin identitas uji ke dokumentasi atau mengaktifkan kredensial yang dicabut.
+
+Berikutnya **VS-017: sinyal berkala, versi dan kondisi connector**, sesudah instruksi baru. Tambahkan layanan berjalan stabil dan pemeriksaan kondisi sesuai kontrak; pemasangan/identity saat ini tidak menjadi sinyal atau bukti router sehat. SSR memakai build penerimaan, belum otomatis mulai setelah Windows menyala. Jangan menjalankan ulang apply-013/015 atau apply-016 karena prasyarat skema migrasi telah berubah; verifikasi database eksplisit tetap wajib. Tidak ada reset, migrasi merusak, sumber nusacore yang diedit atau router produksi yang ditulis.

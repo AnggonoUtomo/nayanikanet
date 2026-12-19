@@ -1,0 +1,210 @@
+{
+    "status": "PASS",
+    "payments": 4,
+    "confirmed": 3,
+    "voided": 1,
+    "other_payments": 1,
+    "invoices": 4,
+    "subscriptions": 5,
+    "customers": 6,
+    "locations": 5,
+    "packages": 5,
+    "users": 8,
+    "global_roles": 2,
+    "permissions": 87,
+    "schema": 26,
+    "modules": 16,
+    "active_support_sessions": 0,
+    "super_system_roles": 1,
+    "super_system_permissions": 87,
+    "qa_invoice": {
+        "status": "PARTIAL",
+        "total": 150000,
+        "confirmed_amount": 100000,
+        "outstanding": 50000,
+        "revision": 5
+    },
+    "qa_payments": [
+        {
+            "number": "KWT\/202612\/000002",
+            "status": "VOIDED",
+            "amount": 50000,
+            "audit_events": 2
+        },
+        {
+            "number": "KWT\/202612\/000003",
+            "status": "CONFIRMED",
+            "amount": 75000,
+            "audit_events": 1
+        }
+    ],
+    "compatibility_checks_passed": 4,
+    "router_table_present": false,
+    "export_audits": 3,
+    "report_main": {
+        "count": 1,
+        "total": 150000,
+        "paid": 100000,
+        "outstanding": 50000,
+        "overdue": 0,
+        "inconsistent": 0,
+        "aging": [
+            {
+                "label": "Belum lewat tempo",
+                "amount": 50000
+            },
+            {
+                "label": "1-7 hari",
+                "amount": 0
+            },
+            {
+                "label": "8-30 hari",
+                "amount": 0
+            },
+            {
+                "label": "Lebih dari 30 hari",
+                "amount": 0
+            }
+        ]
+    },
+    "report_other": {
+        "count": 1,
+        "total": 150000,
+        "paid": 25000,
+        "outstanding": 125000,
+        "overdue": 1,
+        "inconsistent": 0,
+        "aging": [
+            {
+                "label": "Belum lewat tempo",
+                "amount": 0
+            },
+            {
+                "label": "1-7 hari",
+                "amount": 0
+            },
+            {
+                "label": "8-30 hari",
+                "amount": 125000
+            },
+            {
+                "label": "Lebih dari 30 hari",
+                "amount": 0
+            }
+        ]
+    },
+    "connections": [
+        {
+            "name": "Contoh Direct API-SSL",
+            "mode": "direct_api_ssl",
+            "status": "DRAFT",
+            "revision": 1
+        },
+        {
+            "name": "Contoh Local Connector",
+            "mode": "local_connector",
+            "status": "PENDING_REVIEW",
+            "revision": 2
+        },
+        {
+            "name": "Contoh Local Connector",
+            "mode": "local_connector",
+            "status": "DRAFT",
+            "revision": 1
+        },
+        {
+            "name": "Contoh pemasangan Connector",
+            "mode": "local_connector",
+            "status": "PAIRING",
+            "revision": 4
+        },
+        {
+            "name": "Contoh pemasangan Connector",
+            "mode": "local_connector",
+            "status": "PAIRING",
+            "revision": 4
+        },
+        {
+            "name": "Contoh Secure Tunnel",
+            "mode": "secure_tunnel",
+            "status": "DRAFT",
+            "revision": 1
+        },
+        {
+            "name": "Uji UI VS015 lokal tersimpan",
+            "mode": "local_connector",
+            "status": "DISABLED",
+            "revision": 8
+        }
+    ],
+    "connection_events": 21,
+    "verifications": [
+        {
+            "outcome": "UNKNOWN",
+            "code": "ADAPTER_UNAVAILABLE"
+        }
+    ],
+    "legacy_tables_unchanged": [
+        "invoices",
+        "payments",
+        "subscriptions",
+        "customers",
+        "service_locations",
+        "internet_packages",
+        "network_connections",
+        "connection_events",
+        "connection_verifications"
+    ],
+    "connectors": [
+        {
+            "id": "01MA6ZDQKSGB0WQ9S18MSDSBCE",
+            "name": "Uji Connector Windows VS016",
+            "installation_id": "9d6c7c6c-eaff-4cfe-859f-c9356c65012f",
+            "public_key_fingerprint": "9fd7bde21a914e25f2cf0011bed4f2a5336c11649e8daa2e5067416ec4d9c6d4",
+            "platform": "windows\/amd64",
+            "version": "0.1.0",
+            "protocol_version": 1,
+            "status": "REVOKED",
+            "paired_at": "2026-12-19 18:01:36+07",
+            "last_seen_at": null,
+            "revoked_at": "2026-12-19 18:04:11+07",
+            "revision": 2
+        }
+    ],
+    "pairing_tokens": [
+        {
+            "id": "01MA6Z41NM2Q8VW6FB17BP2ADH",
+            "name": "Contoh token kedaluwarsa",
+            "expires_at": "2026-12-19 17:55:18+07",
+            "used_at": null,
+            "revoked_at": null,
+            "revision": 1
+        },
+        {
+            "id": "01MA6Z41FA7GNH8T8WBGDT77Z4",
+            "name": "Contoh token kedaluwarsa",
+            "expires_at": "2026-12-19 17:55:18+07",
+            "used_at": null,
+            "revoked_at": "2026-12-19 18:01:35+07",
+            "revision": 2
+        },
+        {
+            "id": "01MA6ZDQ28J87EAKYC5P589VQG",
+            "name": "Uji Connector Windows VS016",
+            "expires_at": "2026-12-19 18:11:35+07",
+            "used_at": "2026-12-19 18:01:36+07",
+            "revoked_at": null,
+            "revision": 2
+        },
+        {
+            "id": "01MA6ZNZ1Q20EE0XP6N7EKXZSY",
+            "name": "Uji popup VS016",
+            "expires_at": "2026-12-19 18:16:05+07",
+            "used_at": null,
+            "revoked_at": "2026-12-19 18:08:21+07",
+            "revision": 2
+        }
+    ],
+    "connector_events": 7,
+    "identity_requests": 1
+}

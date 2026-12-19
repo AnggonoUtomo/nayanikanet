@@ -1,8 +1,15 @@
 # Status — NusaNet Cloud
 
-## Ringkasan terkini — 18 Desember 2026
+## Ringkasan terkini — 19 Desember 2026
 
-VS-001–015 selesai (15/24). [Laporan VS-015](tasks/plans/TASK-NN-015/REPORT.md) mencatat profil tiga mode, pengajuan, pemeriksaan pusat dan perlindungan aktivasi. VS-014 sudah di-push pada fbadafc; VS-015 disimpan sebagai commit lokal tanpa push otomatis. Berikutnya VS-016 setelah instruksi baru. PLAN beku/template mengikuti [panduan status](docs/development/DOCUMENT_STATUS.md).
+VS-001–016 selesai (16/24). [Laporan VS-016](tasks/plans/TASK-NN-016/REPORT.md) mencatat token sekali pakai, pemasangan program Windows/Linux, identitas dan pencabutan akses. Hasil sampai VS-015 sudah di-push pada e2172c4; VS-016 disimpan sebagai commit lokal tanpa push otomatis. Berikutnya VS-017 setelah instruksi baru. PLAN beku/template mengikuti [panduan status](docs/development/DOCUMENT_STATUS.md).
+
+## Penyelesaian VS-016 — 19 Desember 2026
+
+- Token sepuluh menit/hash/sekali pakai, profil disetujui pusat, identitas Ed25519, kredensial instalasi dapat dicabut, Policy dan audit wajib tersedia. Owner/Admin Jaringan menulis, Admin membaca, Kasir tanpa akses, dukungan hanya membaca sesuai target. UI/popup, tabel, panduan dan unduhan berizin tersedia. Token tidak masuk props atau penyimpanan browser.
+- Program Go 0.1.0/protokol 1 tanpa dependensi eksternal berhasil init/pair/identity pada Windows terhadap API aplikasi aktual melalui HTTPS/CA Laragon tervalidasi. Pencabutan UI membuat program lama ditolak HTTP 401. Windows DPAPI dan build Linux tersedia; pelaksanaan Linux/layanan latar belum diklaim. Pemasangan belum berarti ONLINE; sinyal tetap kosong dan pemeriksa router UNKNOWN.
+- Pengujian domain/HTTP/dua proses, komponen 15, TypeScript/build/Pint dan browser lima akun/1440/320 lulus melalui bukti terarah. Kelompok integrasi awal 35/39 lulus; empat kegagalan akibat fixture/cookie dipulihkan bersama kasus dua proses, lulus 5/86. Akses akhir 5/69 dan transport/audit 1/15 lulus. Konsol akhir bersih; error Offline hanya skenario negatif. Unduhan HTTPS kedua program HTTP 200/checksum cocok; klik browser 204 belum membuktikan simpan berkas.
+- Cadangan privat sebelum migrasi tersedia, belum diuji pemulihan. Skema 26/modul 16/izin 87, Super System satu peran/seluruh izin, empat kompatibilitas lulus. Data bisnis/profil lama tetap; sisa utama Rp50.000/pembanding Rp125.000. Tujuh profil, satu instalasi uji REVOKED, empat token historis, tujuh peristiwa connector dan satu identity; tanpa sesi dukungan aktif atau tabel router.
 
 ## Penyelesaian VS-015 — 18 Desember 2026
 
@@ -54,8 +61,8 @@ Catatan berikut mempertahankan riwayat tahap sebelumnya; keadaan terbaru mengacu
 - Cetak biru aktif: v1.2, acuan akhir MVP — paket kerja Codex yang diperluas.
 - Implementasi domain: berjalan (`IN_PROGRESS`); VS-004–014 selesai; data layanan, penagihan, pembayaran, kuitansi dan laporan dapat digunakan.
 - Fondasi NusaCore: kode aktual commit `5a0f6f2` sudah diterima pada lingkungan lokal NusaNet melalui TASK-NN-001 / VS-001. PostgreSQL, dua akun admin, email lokal, 283 pengujian PHP, build klien/SSR dan penerimaan browser lulus.
-- Bagian fitur yang selesai: 15/24.
-- Tugas aktif: VS-015 selesai lokal. Hasil sampai fbadafc sudah di-push; VS-016 menunggu instruksi baru.
+- Bagian fitur yang selesai: 16/24.
+- Tugas aktif: VS-016 selesai lokal. Hasil sampai e2172c4 sudah di-push; VS-017 menunggu instruksi baru.
 - Rancangan tampilan baru: 29 ruang kerja pada mockup statis disetujui (`APPROVED`) melalui VS-003. Sebanyak 90 rancangan v1.0 tetap tidak berlaku.
 - Matriks pengujian laboratorium RouterOS 6/7: belum dijalankan (`NOT_RUN`).
 - Local Connector: belum dimulai (`NOT_STARTED`).

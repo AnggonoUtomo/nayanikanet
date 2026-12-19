@@ -1,0 +1,146 @@
+{
+  "status": "PASS",
+  "program_pairing": "Lihat program-runtime.json",
+  "program_revocation": "Lihat program-revoked.json",
+  "ui_token": {
+    "issued": true,
+    "masked": true,
+    "length": 68,
+    "propsContainSecret": false,
+    "closedSecretAbsent": true,
+    "browserStorageSecretAbsent": true,
+    "revokedFromUI": true
+  },
+  "owner_revoke_persisted": true,
+  "roles": {
+    "admin": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Script ran on page and returned:\n```json\n{\"title\":\"Pemasangan Connector — NusaNet Cloud\",\"issue\":false,\"download\":0,\"rows\":1}\n```"
+        }
+      ]
+    },
+    "cashier": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Script ran on page and returned:\n```json\n{\"title\":\"Beranda Operator — NusaNet Cloud\",\"connectorLinks\":0}\n```"
+        }
+      ]
+    },
+    "network": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Script ran on page and returned:\n```json\n{\"title\":\"Pemasangan Connector — NusaNet Cloud\",\"issue\":true,\"download\":2}\n```"
+        }
+      ]
+    }
+  },
+  "mobile": {
+    "tenant_width": 320,
+    "tenant_scroll": 320,
+    "platform_width": 320,
+    "platform_scroll": 320,
+    "popup_width": 304,
+    "fields_minimum_height": 45,
+    "focus": "connector-profile"
+  },
+  "guides": {
+    "tenant_image_loaded": true,
+    "platform_image_loaded": true
+  },
+  "download_browser": {
+    "observed_status": 204,
+    "file_completion_verified": false,
+    "note": "Klik browser tidak membuktikan berkas tersimpan; unduhan HTTPS bersesi terpisah HTTP 200 dan checksum kedua program lulus."
+  },
+  "console": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "pageId": 2,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Emulating viewport: {\"isMobile\":true,\"hasTouch\":true,\"isLandscape\":false,\"width\":320,\"height\":850}\n## Console messages\n<no console messages found>"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "pageId": 3,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Emulating viewport: {\"isMobile\":true,\"hasTouch\":true,\"isLandscape\":false,\"width\":320,\"height\":850}\n## Console messages\n<no console messages found>"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "pageId": 4,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "## Console messages\n<no console messages found>"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "pageId": 5,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "## Console messages\n<no console messages found>"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "pageId": 6,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "## Console messages\n<no console messages found>"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "offline": {
+    "message": "Sambungan terputus atau respons tidak lengkap. Periksa status sebelum meminta token baru.",
+    "token_created": false,
+    "fields_reenabled": true,
+    "expected_console_error": "net::ERR_INTERNET_DISCONNECTED",
+    "online_restored": true
+  },
+  "final_owner_console": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Emulating viewport: {\"isMobile\":true,\"hasTouch\":true,\"isLandscape\":false,\"width\":320,\"height\":850}\n## Console messages\n<no console messages found>"
+      }
+    ]
+  }
+}

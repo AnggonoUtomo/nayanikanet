@@ -84,6 +84,9 @@ const {default:ConnectionIndex}=await import(await load('resources/js/Pages/Nusa
 const {default:ConnectionShow}=await import(await load('resources/js/Pages/NusaNet/NetworkConnections/Show.tsx',connectionCommon));
 const {default:RealConnectionEditor}=await import(await load('resources/js/Pages/NusaNet/NetworkConnections/ConnectionEditor.tsx',{...catalogCommon,'./ConnectionTypes':connectionTypes,'../../../Components/NusaFormField':reportField,'../../../Components/NusaFormSheet':invoiceSheet}));
 
+const connectorTypes=await load('resources/js/Pages/NusaNet/Connectors/Types.ts');
+const {default:ConnectorIndex}=await import(await load('resources/js/Pages/NusaNet/Connectors/Index.tsx',{...catalogCommon,'./Types':connectorTypes,'./TokenDialog':hidden,'./RevokeDialog':hidden,'../../../Components/NusaDataTable':hidden}));
+
 test('daftar dan rincian baca saja tidak merender tombol perubahan atau impor', () => {
     actor(['tenant.customers.view']);
     assert.doesNotMatch(render(Index), /Tambah pelanggan|Impor CSV/);
@@ -256,4 +259,11 @@ test('popup koneksi menggunakan kunci server serta menjelaskan batas rahasia dan
     assert.match(html,/Host API-SSL/);assert.match(html,/Verifikasi sertifikat TLS wajib aktif/);
     assert.doesNotMatch(html,/type="password"|private_key|api_password/);
     assert.equal(globalThis.__invoiceSheetProps.presentation,'dialog');delete globalThis.__invoiceSheetProps;
+});
+
+test('pemasangan connector menyembunyikan token dan unduhan tanpa izin serta membedakan sinyal',()=>{
+ const props={table:{},profiles:[],tokens:[],events:[],requestKey:'server',observedAt:'2026-12-19T00:00:00+07:00',downloads:{'windows-amd64':{name:'contoh',version:'0.1.0',sha256:'contoh'}}};
+ actor(['tenant.connectors.view']);let html=renderToStaticMarkup(createElement(ConnectorIndex,props));assert.doesNotMatch(html,/Minta token pemasangan|Unduh Windows/);assert.match(html,/belum berarti ONLINE/);
+ actor(['tenant.connectors.view','tenant.connectors.pair','tenant.connectors.download']);html=renderToStaticMarkup(createElement(ConnectorIndex,props));assert.match(html,/Minta token pemasangan/);assert.match(html,/Unduh Windows/);
+ assert.equal(workspaceGuide('NusaNet/Connectors/Index',[]),null);assert.equal(workspaceGuide('NusaNet/Connectors/Index',['tenant.connectors.view']).steps.length,1);
 });
