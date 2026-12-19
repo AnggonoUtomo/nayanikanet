@@ -19,7 +19,7 @@ class ConnectorCondition
 
     public static function compatible(string $version, int $protocol): bool
     {
-        return $protocol === self::PROTOCOL && preg_match('/^0\.[23]\.(0|[1-9][0-9]*)$/D', $version) === 1;
+        return $protocol === self::PROTOCOL && preg_match('/^0\.[234]\.(0|[1-9][0-9]*)$/D', $version) === 1;
     }
 
     public static function state(Connector $c): string
@@ -67,7 +67,7 @@ class ConnectorCondition
     /** Kondisi dan penyaring memakai waktu pengamatan yang sama pada satu permintaan. */
     public static function sql(): string
     {
-        return "CASE WHEN connectors.revoked_at IS NOT NULL OR connectors.status = 'REVOKED' THEN 'REVOKED' WHEN connectors.last_seen_at IS NULL THEN 'OFFLINE' WHEN connectors.protocol_version <> 1 OR connectors.version !~ '^0[.][23][.](0|[1-9][0-9]*)$' THEN 'INCOMPATIBLE_VERSION' WHEN connectors.last_seen_at < ? THEN 'OFFLINE' WHEN connectors.last_seen_at < ? THEN 'STALE' ELSE 'ONLINE' END";
+        return "CASE WHEN connectors.revoked_at IS NOT NULL OR connectors.status = 'REVOKED' THEN 'REVOKED' WHEN connectors.last_seen_at IS NULL THEN 'OFFLINE' WHEN connectors.protocol_version <> 1 OR connectors.version !~ '^0[.][234][.](0|[1-9][0-9]*)$' THEN 'INCOMPATIBLE_VERSION' WHEN connectors.last_seen_at < ? THEN 'OFFLINE' WHEN connectors.last_seen_at < ? THEN 'STALE' ELSE 'ONLINE' END";
     }
 
     public static function bindings(): array

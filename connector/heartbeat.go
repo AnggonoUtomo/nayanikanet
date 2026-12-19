@@ -106,7 +106,7 @@ func runHeartbeat(ctx context.Context, dir string, out io.Writer) error {
 		return e
 	}
 	defer c.CloseIdleConnections()
-	fmt.Fprintln(out, "Sinyal berkala dimulai. Tidak ada pemeriksaan atau penulisan router.")
+	fmt.Fprintln(out, "Sinyal berkala dimulai. Tugas router hanya membaca melalui API-SSL.")
 	return heartbeatLoop(ctx, func(ctx context.Context) error {
 		r, e := prepare("heartbeat", s, s.Credential)
 		if e != nil {
@@ -116,6 +116,9 @@ func runHeartbeat(ctx context.Context, dir string, out io.Writer) error {
 		if e != nil {
 			return e
 		}
-		return jobCycle(ctx, s, dir, func(ctx context.Context, op string, p []byte) (jobResponse, error) { return sendJob(ctx, c, s, op, p) }, diagnoseLocal, out)
+		if e = jobCycle(ctx, s, dir, func(ctx context.Context, op string, p []byte) (jobResponse, error) { return sendJob(ctx, c, s, op, p) }, diagnoseLocal, out); e != nil {
+			return e
+		}
+		return routerCycle(ctx, s, dir, c, out)
 	}, waitContext, jitter, out)
 }

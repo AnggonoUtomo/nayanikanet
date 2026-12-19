@@ -1,0 +1,13 @@
+{
+    "status": "PASS",
+    "job_id": "01ma77gmqmtf0szttrx0tyxk03",
+    "type": "ROUTER_INSPECT",
+    "state": "FAILED",
+    "code": "LOCAL_SECRET_UNAVAILABLE",
+    "attempts": 1,
+    "observation_data": null,
+    "all_installations_revoked": true,
+    "active_profiles": 0,
+    "router_contacted": false,
+    "network_calls_prevented_by_missing_local_reference": true
+}

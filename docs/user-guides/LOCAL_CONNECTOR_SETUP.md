@@ -1,5 +1,6 @@
 # Pemasangan Local Connector
 
+Acuan VS-019: program terkini 0.4.0, pembacaan router terpisah tanpa penulisan. Lihat [protokol baca router](../connector/ROUTER_READ_PROTOCOL.md). Bagian VS-016/017/018 di bawah tetap menjelaskan cakupan tahapnya.
 Buka **Pemasangan Connector** sebagai Owner atau Admin Jaringan. Admin hanya membaca, Kasir tidak mendapat menu. Pusat membuka **Connector** untuk seluruh operator. Dukungan hanya membaca sesuai target. Profil Local Connector harus lebih dahulu disetujui pusat dan tidak dinonaktifkan.
 
 ## Menyiapkan perangkat

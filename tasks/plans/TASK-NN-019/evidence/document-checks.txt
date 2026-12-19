@@ -1,0 +1,14 @@
+python agent/scripts/check-plan tasks\plans\TASK-NN-019
+PASS structural; human must verify approval, scope, dependencies, contracts, and risk.
+
+python agent/scripts/validate-blueprint
+PASS: blueprint structure, counts, links, traceability, and scripts validated.
+
+git diff --check
+PASS
+
+check-report: GERBANG TETAP MENAHAN PENUTUPAN SEBAGAIMANA DIHARAPKAN
+PASS structural; human must verify approval, scope, dependencies, contracts, and risk.
+BLOCKED: REPORT status not PASS
+
+PASS referensi/nama skema/endpoint OpenAPI; bukan validasi YAML/OpenAPI formal.

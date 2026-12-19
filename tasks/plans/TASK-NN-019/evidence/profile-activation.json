@@ -1,0 +1,10 @@
+{
+    "status": "PASS",
+    "profile_status": "ACTIVE",
+    "profile_revision": 9,
+    "verification": "PASSED",
+    "native_program_exit": 0,
+    "diagnostic": "SUCCEEDED",
+    "router_contacted": false,
+    "router_health": "UNKNOWN"
+}

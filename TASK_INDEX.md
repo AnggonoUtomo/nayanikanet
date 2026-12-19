@@ -1,5 +1,10 @@
 # Indeks Tugas
 
+## Keadaan VS-019 terkini
+
+VS-019 berjalan, perangkat lunak tersedia tetapi penerimaan lab ROS6/7 belum terverifikasi. Jumlah selesai tetap 18/24; VS-020 belum dibuka. [REPORT VS-019](tasks/plans/TASK-NN-019/REPORT.md) IN_PROGRESS, check-report menahan penutupan. VS-017/018 telah dipush pada e0c36af; pengguna kemudian mengotorisasi [penyimpanan dan push kemajuan VS-019](tasks/plans/TASK-NN-019/PUSH_APPROVAL.md). Ringkasan VS-018 di bawah adalah riwayat.
+
+
 VS adalah bagian fitur yang diselesaikan dari awal sampai akhir. PLAN adalah rencana, APPROVAL adalah persetujuan, dan REPORT adalah laporan hasil.
 
 Perapian status dokumen: [TASK-NN-DOC-001](tasks/plans/TASK-NN-DOC-001/REPORT.md), selesai pada commit lokal 3c98ed3. Arti DRAFT pada rencana beku, status contoh dan riwayat dijelaskan pada [panduan status](docs/development/DOCUMENT_STATUS.md). Kelanjutan VS-011 yang diotorisasi pengguna juga sudah selesai.
@@ -32,7 +37,7 @@ Perbaikan penerimaan VS-008: [TASK-NN-UI-001](tasks/plans/TASK-NN-UI-001/REPORT.
 | 16 | VS-016 | Pemasangan Local Connector dan identitas instalasi | Selesai (`COMPLETE`), penerimaan lokal | [Rencana](tasks/plans/TASK-NN-016/PLAN.md); [persetujuan](tasks/plans/TASK-NN-016/APPROVAL.md); [laporan](tasks/plans/TASK-NN-016/REPORT.md) |
 | 17 | VS-017 | Sinyal berkala, versi, dan kondisi connector | Selesai (`COMPLETE`), penerimaan lokal | [Rencana](tasks/plans/TASK-NN-017/PLAN.md); [persetujuan](tasks/plans/TASK-NN-017/APPROVAL.md); [laporan](tasks/plans/TASK-NN-017/REPORT.md) |
 | 18 | VS-018 | Peminjaman tugas connector, pencegahan efek ganda, dan batas data rahasia | Selesai (`COMPLETE`), penerimaan lokal | [Rencana](tasks/plans/TASK-NN-018/PLAN.md); [persetujuan](tasks/plans/TASK-NN-018/APPROVAL.md); [laporan](tasks/plans/TASK-NN-018/REPORT.md) |
-| 19 | VS-019 | Pendaftaran router dan penemuan data tanpa perubahan melalui connector | Belum dimulai (`NOT_STARTED`) | Belum tersedia |
+| 19 | VS-019 | Pendaftaran router dan penemuan data tanpa perubahan melalui connector | Berjalan (`IN_PROGRESS`); menunggu lab ROS6/7 nyata | [PLAN](tasks/plans/TASK-NN-019/PLAN.md), [APPROVAL](tasks/plans/TASK-NN-019/APPROVAL.md), [REPORT](tasks/plans/TASK-NN-019/REPORT.md) |
 | 20 | VS-020 | Pencocokan PPPoE dan kepemilikan yang dikelola | Belum dimulai (`NOT_STARTED`) | Belum tersedia |
 | 21 | VS-021 | Jalur koneksi alternatif Secure Tunnel | Belum dimulai (`NOT_STARTED`) | Belum tersedia |
 | 22 | VS-022 | Alternatif Direct API-SSL dan perpindahan mode | Belum dimulai (`NOT_STARTED`) | Belum tersedia |

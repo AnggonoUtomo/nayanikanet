@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "indexed_files": 2667,
+  "algorithm": "SHA256",
+  "plan_unchanged": true,
+  "commit_created": false,
+  "full_vs_acceptance": "NOT_VERIFIED_DEVICE_LAB"
+}

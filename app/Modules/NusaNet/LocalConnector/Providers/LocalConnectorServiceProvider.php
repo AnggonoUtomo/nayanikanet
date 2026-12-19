@@ -2,10 +2,12 @@
 
 namespace App\Modules\NusaNet\LocalConnector\Providers;
 
+use App\Modules\NusaNet\LocalConnector\Infrastructure\LocalConnectionVerifier;
 use App\Modules\NusaNet\LocalConnector\Infrastructure\Persistence\Models\Connector;
 use App\Modules\NusaNet\LocalConnector\Infrastructure\Persistence\Models\ConnectorJob;
 use App\Modules\NusaNet\LocalConnector\Policies\ConnectorJobPolicy;
 use App\Modules\NusaNet\LocalConnector\Policies\ConnectorPolicy;
+use App\Modules\NusaNet\NetworkConnection\Domain\ConnectionVerifier;
 use App\Modules\NusaNet\OperatorManagement\Domain\RequestOperatorContext;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
 use Illuminate\Cache\RateLimiting\Limit;
@@ -15,6 +17,11 @@ use Illuminate\Support\ServiceProvider;
 
 class LocalConnectorServiceProvider extends ServiceProvider
 {
+    public function register(): void
+    {
+        $this->app->extend(ConnectionVerifier::class, fn ($fallback) => new LocalConnectionVerifier($fallback));
+    }
+
     public function boot(): void
     {
         Gate::policy(Connector::class, ConnectorPolicy::class);

@@ -1,0 +1,57 @@
+# REPORT — Router dan penemuan PPP hanya baca
+
+Status: IN_PROGRESS
+Task-ID: TASK-NN-019
+VS: VS-019
+Label: NUSANET-DOMAIN; NUSACORE-DELTA
+
+## Hasil <!-- Result -->
+
+Push awal telah mengirim VS-017/018 ke repository privat pada e0c36af. Implementasi perangkat lunak VS-019 tersedia, tetapi **penerimaan perangkat RouterOS 6/7 nyata belum dijalankan**. Karena itu VS-019 belum COMPLETE, laporan belum PASS, tidak membuka VS-020 dan belum membuat commit penerimaan modul selesai. Pengguna kemudian kembali meminta push; [persetujuan penyimpanan](PUSH_APPROVAL.md) mengotorisasi commit/push kemajuan ini. Bukti yang masih sah dipertahankan tanpa pengujian ulang yang tidak diperlukan.
+
+Modul RouterOperations memiliki daftar router, Policy tenant, popup pendaftaran/permintaan, tabel bersama/tampilan pribadi, hasil/riwayat, contoh serta panduan. Owner membaca tanpa nama akun/sesi PPP pada props; Admin Jaringan mendaftarkan/meminta pembacaan; Admin/Kasir tidak mendapat menu; dukungan hanya membaca sesuai target. Super System tetap satu peran dengan seluruh 96 izin.
+
+Skema 29 menambah routers/router_read_jobs/router_observations secara aditif. Kunci tenant/profil/instalasi, revisi, UUID/hash, lease/ack, TTL, audit dan sidik unik global mencegah hasil lama atau duplikasi mengadopsi keadaan baru. Adopsi sidik diserialkan lintas operator; konflik tidak memindahkan kepemilikan. Pengamatan serta tugas terminal dilindungi sebagai riwayat tetap. DOM-006 menyediakan transport publik; DOM-007 memiliki tugas baca, bukan network_jobs penulisan.
+
+Go 0.4.0 memakai klien API asli native-read/1 dari pustaka standar, API-SSL tervalidasi, login modern sejak 6.43, proplist/daftar operasi tetap, batas ukuran/waktu/baris dan penguraian ketat. Hanya akun PPPoE/any dan sesi PPPoE diteruskan. Kata sandi tidak diminta; properti asing dibuang sebelum hasil dikirim. Jurnal router privat/terenkripsi terpisah memakai mekanisme pencegahan pengulangan yang sama. Diagnostik lama tetap kompatibel. Tidak ada dependensi baru, perubahan nusacore, koneksi router nyata atau penulisan perangkat.
+
+Verifikator Local Connector sekarang memakai sinyal sehat serta diagnostik bertanda tangan mutakhir/sesuai revisi dan versi. Verifikasi/aktivasi pusat tetap terpisah. Ini memverifikasi jalur program; kesehatan router tetap UNKNOWN. Jalur alternatif tidak dibuat seolah tersedia.
+
+## Pengujian <!-- Testing -->
+
+- PHP gagal awal: Action belum ada. Delapan kasus unik router akhirnya lulus melalui bukti terarah: enam awal menghasilkan empat lulus/satu kegagalan ekspektasi HTML/satu masukan fixture tidak lengkap; dua kasus tersebut lulus setelah memakai assertInertia dan revisi fixture yang benar. Dua kasus tambahan batas audit/izin/pengulangan HTTP lulus 2/22. Pemeriksaan akhir hasil/props setelah penguatan daftar kolom dan kemutakhiran lulus 2/34; pendaftaran setelah nilai awal model diperjelas lulus 1/7. Ini bukan klaim satu eksekusi suite delapan kasus.
+- Regresi yang terdampak lulus **32 kasus/377 pemeriksaan** untuk pairing/sinyal/tugas/profil yang cocok dengan penyaring perintah. Dukungan dan penerimaan terbaru yang terdampak lulus **4/102**. Tidak menjalankan ulang seluruh proyek.
+- Go lulus untuk parser TLS sintetis berlabel ROS6/7, autentikasi/TLS salah, versi asing, batas kata, kolom kata sandi tambahan, jurnal hasil tertunda tanpa pengulangan dan urutan wire diagnostik setelah pemulihan. Setelah penyaringan PPPoE diperketat, go test lulus kembali. Ini **bukan lab perangkat**. Build Windows/Linux akhir lulus; Linux/SCM/systemd/mati listrik belum diuji langsung.
+- Komponen **17 tes**, TypeScript, build klien/SSR dan Pint lulus. Build diulang hanya sesudah temuan UI yang mengubah sumber: pola HTML pada browser baru serta crypto.randomUUID yang tidak tersedia pada HTTP lokal. Popup kini memakai pola sah dan UUID server; komponen juga merender popup permintaan tanpa bergantung API crypto browser.
+- Pemeriksa OpenAPI/YAML formal tidak tersedia; tidak menambah dependensi. Kontrak permintaan/hasil diuji PHP/Go, referensi skema dan dokumentasi diperiksa terarah. Pemeriksaan struktur dokumen/manifest/rahasia dicatat terpisah. check-report tetap diharapkan menahan laporan IN_PROGRESS.
+
+## Penerimaan <!-- Acceptance -->
+
+Windows 0.4.0 berhasil init/pair/identity/heartbeat ke Laravel aktual lewat HTTPS/CA Laragon tervalidasi. Profil uji baru dibuat agar profil lama tetap utuh. Diagnostik diminta lewat UI lalu diproses program. Percobaan verifikasi UI awal tidak lulus: alasan kosong ditolak; percobaan berikutnya menghasilkan UNKNOWN ketika sinyal usang. Sesudah diagnostik/sinyal baru, Action pusat berizin menghasilkan PASSED dan aktivasi ACTIVE. Bukti ini tidak disebut pembacaan router.
+
+Admin Jaringan mendaftarkan router melalui popup 320 piksel dan meminta pemeriksaan dari UI. Referensi lokal sengaja tidak ada. Program Windows berhasil lease/ack/result, mencatat **FAILED/LOCAL_SECRET_UNAVAILABLE**, satu percobaan, pengamatan data null; kode berhenti sebelum membuka koneksi router. Rincian browser menjelaskan sebab, bukan pelanggan OFFLINE. Tidak ada kredensial/alamat router yang dimasukkan. Hasil baca positif masih dibuktikan oleh protokol sintetis, belum perangkat nyata.
+
+Browser membuktikan Owner tanpa tombol perubahan, Admin/Kasir tanpa tautan router, Admin Jaringan sesuai izin, popup 304 piksel/fokus di dalam pada viewport 320, desktop 1440 dan tidak melebar. Panduan/gambar termuat. Konsol lima akun bersih setelah memuat build perbaikan. Peringatan pola dan kegagalan randomUUID awal dipertahankan sebagai temuan yang sudah diperbaiki; tidak diklaim konsol selalu bersih. Pendaftaran/permintaan/kegagalan tersimpan dibuktikan lewat browser; daftar positif PPP belum diklaim diterima pada perangkat nyata.
+
+Unduhan berizin Windows/Linux 0.4.0 melalui HTTPS menghasilkan HTTP 200/lampiran/checksum cocok: Windows 7359488 bita, Linux 7164064 bita. Simpan lewat dialog unduhan browser belum diklaim.
+
+Instalasi uji dicabut lewat Action Owner dan program lama ditolak HTTP 401/kode native 2. Profil uji baru dinonaktifkan. Akhir aplikasi: skema29/modul17/izin96, delapan akun/dua peran global, Super System satu peran/96 izin, empat kompatibilitas lulus. Lima instalasi semuanya REVOKED; profil berjumlah delapan tanpa ACTIVE. Dua router (satu contoh UNTESTED/satu uji UNREACHABLE), satu tugas baca FAILED dan satu pengamatan tanpa data perangkat. Sesi dukungan aktif nol. Sembilan kelompok data lama tetap; empat tagihan/empat pembayaran/lima langganan, sisa utama Rp50.000 dan pembanding Rp125.000.
+
+Cadangan privat **sebelum migrasi** pada skema 28: **182634 bita**, SHA256 **7bb9664497c9810bcf4abf5525866361eb1e4d532b07f4f084fbe068ed933bc9**. Pemulihan belum diuji. Database aplikasi/testing diperiksa eksplisit. Pemeriksa sinkronisasi awal keliru mengharapkan dua contoh; hanya satu operator memiliki connector historis. Contoh tetap idempoten dan operator tanpa connector tidak diberi instalasi palsu. Riwayat penyimpangan cadangan VS-015 dipertahankan.
+
+- [x] Sisi server, UI, Policy/izin, audit, contoh, panduan dan pengujian perangkat lunak tersedia.
+- [x] Tidak ada penulisan router atau pemetaan otomatis; rahasia tetap lokal.
+- [x] Pengujian terarah membuktikan isolasi, multi-router, pengulangan, hasil usang dan konflik.
+- [ ] Pembacaan perangkat lab RouterOS 6 nyata, versi/model/izin/TLS tepat dan keadaan sebelum/sesudah.
+- [ ] Pembacaan perangkat lab RouterOS 7 nyata, versi/model/izin/TLS tepat dan keadaan sebelum/sesudah.
+- [ ] Penerimaan VS-019 penuh, REPORT PASS, check-report lulus dan commit modul selesai.
+
+## Bukti <!-- Evidence -->
+
+[Rencana](PLAN.md), [persetujuan](APPROVAL.md), [keputusan](DECISIONS.md), [PHP gagal awal](evidence/php-red.txt), [PHP awal](evidence/php-initial.txt), [pemulihan](evidence/php-recovery.txt), [batas](evidence/php-boundaries.txt), [regresi](evidence/integration-initial.txt), [dukungan/penerimaan](evidence/php-acceptance.txt), [hasil/props akhir](evidence/php-final.txt), [pendaftaran akhir](evidence/php-registration-final.txt), [Go gagal awal](evidence/go-red.txt), [Go klien](evidence/go-client.txt), [Go akhir](evidence/go-acceptance.txt), [komponen](evidence/components-final.txt), [TypeScript](evidence/typescript-acceptance.txt), [build UI](evidence/build-acceptance.txt), [Pint](evidence/pint-final.txt), [build program](evidence/build-connector-final.txt), [cadangan](evidence/backup-before.json), [migrasi testing](evidence/testing-migration.json), [pemeriksa contoh awal](evidence/application-sync-initial.json), [program aktual](evidence/program-runtime.json), [unduhan](evidence/download-http.json), [aktivasi jalur](evidence/profile-activation.json), [hasil aktual](evidence/router-program-result.json), [pencabutan](evidence/program-revoked.json), [keadaan aplikasi](evidence/runtime.json), [browser](evidence/browser.json), [desktop](evidence/router-desktop.png), [seluler](evidence/router-320.png), [popup](evidence/detail-320.png), [dokumen](evidence/document-checks.txt), [pemindaian rahasia](evidence/secret-scan.json), [manifest](evidence/manifest.json), [matriks lab](../../../docs/network/ROUTEROS_COMPATIBILITY.md).
+
+## Serah terima <!-- Handoff -->
+
+Jangan membuka VS-020. Lengkapi penerimaan lab VS-019 pada dua perangkat yang benar-benar diotorisasi; jangan memakai produksi atau mengarang bukti. Rahasia hanya dimasukkan lokal. Dokumentasikan versi/model/jalur/sertifikat/izin dan hasil baca sebelum/sesudah tanpa perubahan konfigurasi. Perangkat tanpa nomor seri belum dapat diadopsi secara unik; identitas alternatif memerlukan keputusan dan bukti lanjut. Status SUPPORTED belum memiliki jalur otomatis sampai hasil lab tersedia.
+
+PLAN beku tetap DRAFT sebagai riwayat, APPROVAL mengikat hash dan instruksi pengguna, REPORT IN_PROGRESS mempunyai alasan konkret di atas. Jangan mengulang migrasi/cadangan 018/019 pada skema sekarang atau mengaktifkan kembali identitas uji. Sumber nusacore bersih. Penyimpanan identitas, kredensial akun, cadangan dan alat berada privat; jangan commit. Instruksi pengguna terbaru mengotorisasi penyimpanan/push kemajuan VS-019 dengan status belum selesai; pemeriksaan laporan tetap menahan penutupan modul dan pembukaan VS-020.

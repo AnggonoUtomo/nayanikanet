@@ -1,0 +1,124 @@
+{
+  "status": "PASS_SCOPED",
+  "softwareOnly": true,
+  "deviceLab": "NOT_VERIFIED",
+  "roles": [
+    {
+      "pageId": 2,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Script ran on page and returned:\n```json\n{\"width\":1440,\"scrollWidth\":1430,\"routerLinks\":1,\"mutationButtons\":0}\n```"
+          }
+        ]
+      }
+    },
+    {
+      "pageId": 4,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Script ran on page and returned:\n```json\n{\"width\":500,\"scrollWidth\":490,\"routerLinks\":0,\"mutationButtons\":0}\n```"
+          }
+        ]
+      }
+    },
+    {
+      "pageId": 5,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Script ran on page and returned:\n```json\n{\"width\":500,\"scrollWidth\":490,\"routerLinks\":0,\"mutationButtons\":0}\n```"
+          }
+        ]
+      }
+    }
+  ],
+  "network": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Script ran on page and returned:\n```json\n{\"width\":320,\"scrollWidth\":320,\"registerDisabled\":true,\"readButtons\":0,\"guideImage\":null,\"text\":\"laman ini\\nPemeriksaan tanpa perubahan\\n\\nKredensial dan alamat router disimpan di komputer connector. Pembacaan berhasil belum berarti versi perangkat sudah lulus matriks laboratorium. Tidak ada perubahan akun atau pemetaan otomatis.\\n\\nBelum ada connector 0.4.x pada profil aktif. Pasangkan program, jalankan diagnostik, lalu minta pusat memverifikasi dan mengaktifkan profil koneksi.\\n\\nMuat ulang kondisi\\nDaftar router\\n\\nCari, saring dan atur data sesuai kebutuhan.\\n\\nKolom\\nTampilan tersimpan\\nSemua data\\nSimpan tampilan\\nPribadi · hanya akun Anda\\nCari data tabel\\nPencarian data · minimal 3 karakter\\nKondisi\\nSemua kondisi\\nBelum diuji\\nPembacaan berhasil\\nTerbatas\\nTidak terjangkau\\nBelum didukung\\nKonflik identitas\\nAtur ulang\\nDaftar router. Pilih judul kolom untuk mengurutkan.\\nRouter\\n\\tConnector\\n\\tKondisi\\n\\tDiamati\\n\\t\\nTindakan\\n\\nUji router VS019 - referensi belum tersedia\\tUji Connector Windows VS019\\tTidak terjangkau · Perlu pembaruan\\t19 Des 2026, 20.23.06\\tRincian\\nContoh router - belum diuji\\tUji Connector Windows VS016\\tBelum diuji · Perlu pembaruan\\tBelum ada\\tRincian\\n1–2 dari 2 baris\\nPer halaman\\n10\\n25\\n50\\n100\\n1\"}\n```"
+      }
+    ]
+  },
+  "console": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Emulating viewport: {\"isMobile\":false,\"hasTouch\":false,\"isLandscape\":false,\"width\":1440,\"height\":950}\n## Console messages\n<no console messages found>"
+          }
+        ]
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Emulating viewport: {\"isMobile\":false,\"hasTouch\":false,\"isLandscape\":false,\"width\":1440,\"height\":950}\n## Console messages\n<no console messages found>"
+          }
+        ]
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "## Console messages\n<no console messages found>"
+          }
+        ]
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "## Console messages\n<no console messages found>"
+          }
+        ]
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Emulating viewport: {\"isMobile\":true,\"hasTouch\":true,\"isLandscape\":false,\"width\":320,\"height\":850}\n## Console messages\n<no console messages found>"
+          }
+        ]
+      }
+    }
+  ],
+  "pattern": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Script ran on page and returned:\n```json\n{\"pattern\":\"[a-z0-9]([a-z0-9_]|-)*\",\"referenceValid\":true,\"width\":320,\"scrollWidth\":320,\"dialogWidth\":304,\"focusInside\":true}\n```"
+      }
+    ]
+  },
+  "guideImageLoaded": true,
+  "popupWidth320": 304,
+  "focusInside": true,
+  "registrationAndRequestPersisted": true,
+  "nativeResult": "FAILED/LOCAL_SECRET_UNAVAILABLE",
+  "initialFindings": [
+    "Pola HTML tidak sah pada browser baru; diperbaiki dan diuji.",
+    "crypto.randomUUID pada HTTP lokal; diganti UUID server dan diuji.",
+    "Verifikasi awal alasan kosong ditolak; sinyal usang menghasilkan UNKNOWN; diagnostik segar kemudian lulus melalui Action."
+  ],
+  "physicalRouterCalls": 0
+}

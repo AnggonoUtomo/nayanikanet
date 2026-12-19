@@ -1,5 +1,16 @@
 # Status — NusaNet Cloud
 
+## Keadaan terkini - 19 Desember 2026, VS-019
+
+VS-001 sampai VS-018 tetap selesai (18/24). VS-019 **IN_PROGRESS**: implementasi router/penemuan hanya baca tersedia, penerimaan perangkat lab RouterOS 6/7 nyata masih **NOT_VERIFIED**. [Laporan VS-019](tasks/plans/TASK-NN-019/REPORT.md) menjelaskan bukti yang lulus dan gerbang yang belum terpenuhi. VS-020 belum dibuka; check-report menahan penutupan dan commit modul selesai.
+
+Dua commit VS-017/018 telah dipush pada **e0c36af**. Pengguna kemudian kembali mengotorisasi commit/push kemajuan VS-019 melalui [persetujuan penyimpanan](tasks/plans/TASK-NN-019/PUSH_APPROVAL.md). Penyimpanan kemajuan tidak menutup penerimaan VS-019; hasil Git akhir diperiksa langsung sesudah push. Tidak ada router nyata yang dihubungi atau ditulis, dependensi baru atau perubahan sumber nusacore.
+
+Skema 29/modul17/izin96, Super System satu peran/seluruh izin. Data bisnis lama tetap; sisa utama Rp50.000/pembanding Rp125.000. Windows 0.4.0 terbukti ke HTTPS aplikasi, diagnostik/verifikasi/aktivasi jalur dan popup pendaftaran/permintaan bekerja; tugas nyata tanpa referensi menghasilkan FAILED/LOCAL_SECRET_UNAVAILABLE. Kelima instalasi telah REVOKED, profil uji baru DISABLED dan tidak ada profil ACTIVE. Dua router/satu tugas baca/satu pengamatan tanpa data perangkat. Cadangan sebelum migrasi tersedia; pemulihan belum diuji. Matriks fisik ROS6/7, Linux/layanan OS/mati listrik tetap belum terverifikasi.
+
+Bagian di bawah mempertahankan riwayat tahap sebelumnya; keadaan terkini mengikuti bagian VS-019 ini.
+
+
 ## Ringkasan terkini - 19 Desember 2026
 
 VS-001 sampai VS-018 selesai (18/24). [Laporan VS-018](tasks/plans/TASK-NN-018/REPORT.md) mencatat tugas diagnostik UI/program, lease/ack/result, jurnal tanpa pengulangan yang tidak diketahui serta rahasia lokal. Origin/main tetap a4689b4; VS-017 pada 21c2151 dan VS-018 disimpan lokal tanpa push baru. Berikutnya VS-019 setelah instruksi pengguna. PLAN beku/template mengikuti [panduan status](docs/development/DOCUMENT_STATUS.md).

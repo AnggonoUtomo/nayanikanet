@@ -212,7 +212,7 @@ class ManageConnections
 
     private function finishVerification(User $actor, NetworkConnection $start): NetworkConnection
     {
-        $target = new ConnectionTarget($start->operator_id, $start->id, $start->mode, $start->fingerprint(), $start->requirements);
+        $target = new ConnectionTarget($start->operator_id, $start->id, $start->mode, $start->fingerprint(), $start->requirements, $start->revision);
         $outcome = 'UNKNOWN';
         $code = 'VERIFIER_ERROR';
         $checks = [];

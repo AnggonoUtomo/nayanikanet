@@ -19,7 +19,12 @@ class ConnectorRequests
 
     public static function message(string $op, array $d, string $credential): string
     {
-        return PairInstallation::message('jobs/'.$op, $d, $credential)."\n".hash('sha256', self::json($d['payload']));
+        $json = self::json($d['payload']);
+        if (str_starts_with($op, 'router-')) {
+            $json = str_replace(['<', '>', '&'], ['\\u003c', '\\u003e', '\\u0026'], $json);
+        }
+
+        return PairInstallation::message('jobs/'.$op, $d, $credential)."\n".hash('sha256', $json);
     }
 
     private function payload(string $op, array $raw): array
@@ -58,15 +63,15 @@ class ConnectorRequests
         abort_unless($sig !== false && strlen($sig) === 64 && $key !== false && strlen($key) === 32 && sodium_crypto_sign_verify_detached($sig, self::message($op, $d, $credential), $key), 401);
     }
 
-    public function execute(string $op, array $input, string $credential, \Closure $handle): array
+    public function execute(string $op, array $input, string $credential, \Closure $handle, ?\Closure $normalize = null): array
     {
-        abort_unless(in_array($op, ['lease', 'ack', 'result'], true) && app(ModuleAvailability::class)->active('nusanet.local-connector'), 403);
+        abort_unless(in_array($op, ['lease', 'ack', 'result', 'router-lease', 'router-ack', 'router-result'], true) && app(ModuleAvailability::class)->active('nusanet.local-connector'), 403);
         $d = app(ManageInstallations::class)->validate($input, [...PairInstallation::FIELDS, 'connector_id', 'signature', 'payload'], ['operator_id' => 'required|ulid', 'network_connection_id' => 'required|ulid', 'connector_id' => 'required|ulid', 'installation_id' => 'required|uuid', 'platform' => 'required|in:windows/amd64,linux/amd64', 'version' => 'required|string|max:30', 'protocol_version' => 'required|integer|in:1', 'request_id' => 'required|uuid', 'timestamp' => 'required|date_format:Y-m-d\TH:i:sP', 'signature' => 'required|string|size:88', 'payload' => 'present|array']);
-        abort_unless(preg_match('/^0[.]3[.](0|[1-9][0-9]*)$/D', $d['version']), 426);
+        abort_unless(preg_match(str_starts_with($op, 'router-') ? '/^0[.]4[.](0|[1-9][0-9]*)$/D' : '/^0[.][34][.](0|[1-9][0-9]*)$/D', $d['version']), 426);
         $time = CarbonImmutable::parse($d['timestamp']);
         abort_unless($time->gte(now()->subMinutes(5)) && $time->lte(now()->addSeconds(30)) && preg_match('/^nnc_[a-f0-9]{64}$/D', $credential), 401);
-        $d['payload'] = $this->payload($op, $d['payload']);
-        if (isset($d['payload']['observation'])) {
+        $d['payload'] = $normalize ? $normalize($d['payload']) : $this->payload($op, $d['payload']);
+        if (! $normalize && isset($d['payload']['observation'])) {
             $obs = $d['payload']['observation'];
             abort_unless($obs['version'] === $d['version'] && $obs['platform'] === $d['platform'], 422);
         }

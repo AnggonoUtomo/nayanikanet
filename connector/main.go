@@ -26,7 +26,7 @@ import (
 	"time"
 )
 
-const version = "0.3.0"
+const version = "0.4.0"
 const protocol = 1
 
 type state struct {

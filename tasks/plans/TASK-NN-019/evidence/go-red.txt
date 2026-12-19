@@ -1,0 +1,18 @@
+go : # nayanikanet/local-connector [nayanikanet/local-connector.test]
+At line:2 char:85
++ ... | Out-Null; go test ./... > ../tasks/plans/TASK-NN-019/evidence/go-re ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (# nayanikanet/l...connector.test]:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+.\routeros_test.go:28:91: undefined: rosAPI
+.\routeros_test.go:48:85: unknown field CA in struct literal of type routerSecret
+.\routeros_test.go:53:45: undefined: inspectRouter
+.\routeros_test.go:55:6: undefined: routerJSON
+.\routeros_test.go:59:36: s.CA undefined (type routerSecret has no field or method CA)
+.\routeros_test.go:60:12: undefined: inspectRouter
+.\routeros_test.go:61:46: undefined: inspectRouter
+.\routeros_test.go:62:40: undefined: inspectRouter
+.\routeros_test.go:65:65: undefined: rosAPI
+FAIL	nayanikanet/local-connector [build failed]
+FAIL

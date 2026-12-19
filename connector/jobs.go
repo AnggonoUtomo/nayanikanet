@@ -30,6 +30,9 @@ type connectorJob struct {
 	Until             string `json:"leased_until"`
 	Expires           string `json:"expires_at"`
 	Acknowledged      bool   `json:"acknowledged"`
+	Router            string `json:"router_id,omitempty"`
+	RouterRevision    uint64 `json:"router_revision,omitempty"`
+	Reference         string `json:"reference,omitempty"`
 }
 type diagnosticObservation struct {
 	Version      string `json:"version"`
@@ -38,10 +41,10 @@ type diagnosticObservation struct {
 	PrivateStore string `json:"private_store"`
 }
 type jobResult struct {
-	Job         string                 `json:"job_id"`
-	Lease       string                 `json:"lease_id"`
-	Code        string                 `json:"code"`
-	Observation *diagnosticObservation `json:"observation"`
+	Job         string `json:"job_id"`
+	Lease       string `json:"lease_id"`
+	Code        string `json:"code"`
+	Observation any    `json:"observation"`
 }
 type jobAck struct {
 	Job   string `json:"job_id"`
@@ -72,6 +75,14 @@ var jobIDPattern = regexp.MustCompile(`^[0-9a-hjkmnp-tv-zA-HJKMNP-TV-Z]{26}$`)
 var leasePattern = regexp.MustCompile(`^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$`)
 
 func sendJob(ctx context.Context, c *http.Client, s state, operation string, payload []byte) (jobResponse, error) {
+	routerJob := strings.HasPrefix(operation, "router-")
+	if routerJob {
+		var canonical any
+		if json.Unmarshal(payload, &canonical) != nil {
+			return jobResponse{}, errors.New("isi tugas tidak sah")
+		}
+		payload, _ = json.Marshal(canonical)
+	}
 	if e := cloudURL(s.Cloud); e != nil {
 		return jobResponse{}, e
 	}
@@ -81,16 +92,21 @@ func sendJob(ctx context.Context, c *http.Client, s state, operation string, pay
 	}
 	signed := message("jobs/"+operation, r, s.Credential) + "\n" + digest(payload)
 	r.Signature = base64.StdEncoding.EncodeToString(ed25519.Sign(ed25519.PrivateKey(s.PrivateKey), []byte(signed)))
+	kind := strings.TrimPrefix(operation, "router-")
 	target := "lease"
-	if operation != "lease" {
+	if kind != "lease" {
 		var p jobAck
-		if json.Unmarshal(payload, &p) != nil || !jobIDPattern.MatchString(p.Job) || (operation != "ack" && operation != "result") {
+		if json.Unmarshal(payload, &p) != nil || !jobIDPattern.MatchString(p.Job) || (kind != "ack" && kind != "result") {
 			return jobResponse{}, errors.New("jenis atau target tugas tidak sah")
 		}
-		target = p.Job + "/" + operation
+		target = p.Job + "/" + kind
 	}
 	b, _ := json.Marshal(jobWire{request: r, Payload: payload})
-	req, e := http.NewRequestWithContext(ctx, http.MethodPost, strings.TrimRight(s.Cloud, "/")+"/api/connector/v1/jobs/"+target, bytes.NewReader(b))
+	path := "jobs/"
+	if routerJob {
+		path = "router-jobs/"
+	}
+	req, e := http.NewRequestWithContext(ctx, http.MethodPost, strings.TrimRight(s.Cloud, "/")+"/api/connector/v1/"+path+target, bytes.NewReader(b))
 	if e != nil {
 		return jobResponse{}, errors.New("permintaan tugas tidak sah")
 	}
@@ -116,7 +132,7 @@ func sendJob(ctx context.Context, c *http.Client, s state, operation string, pay
 	if _, e = time.Parse(time.RFC3339, out.ServerTime); e != nil {
 		return jobResponse{}, errors.New("waktu respons tugas tidak sah")
 	}
-	if operation != "lease" {
+	if kind != "lease" {
 		var p jobAck
 		_ = json.Unmarshal(payload, &p)
 		if out.JobID != p.Job {
@@ -159,6 +175,17 @@ func loadJournal(dir string) (jobJournal, error) {
 	for id, entry := range j {
 		if id != entry.Job.ID || !jobIDPattern.MatchString(id) || (entry.Phase != "LEASED" && entry.Phase != "STARTED" && entry.Phase != "DONE" && entry.Phase != "CLOSED") {
 			return nil, errors.New("jurnal lokal tidak sah; pemrosesan dihentikan")
+		}
+	}
+	for id, entry := range j {
+		if entry.Job.Type == "CONNECTOR_DIAGNOSTIC" && entry.Result != nil && entry.Result.Observation != nil {
+			b, _ := json.Marshal(entry.Result.Observation)
+			var observation diagnosticObservation
+			if json.Unmarshal(b, &observation) != nil {
+				return nil, errors.New("pengamatan jurnal tidak sah")
+			}
+			entry.Result.Observation = &observation
+			j[id] = entry
 		}
 	}
 	return j, nil
@@ -232,6 +259,9 @@ func flushResult(ctx context.Context, dir string, journal jobJournal, id string,
 	return journal.save(dir)
 }
 func jobCycle(ctx context.Context, s state, dir string, send jobSender, execute func(string) (string, *diagnosticObservation), out io.Writer) error {
+	return typedJobCycle(ctx, s, dir, send, func(dir string, _ connectorJob) (string, any) { code, obs := execute(dir); return code, obs }, out, false)
+}
+func typedJobCycle(ctx context.Context, s state, dir string, send jobSender, execute func(string, connectorJob) (string, any), out io.Writer, routerJob bool) error {
 	journal, e := loadJournal(dir)
 	if e != nil {
 		return &localStateError{}
@@ -259,7 +289,7 @@ func jobCycle(ctx context.Context, s state, dir string, send jobSender, execute 
 		return nil
 	}
 	job := *offer.Job
-	if e = validateJob(s, job); e != nil {
+	if e = validateTypedJob(s, job, routerJob); e != nil {
 		return e
 	}
 	entry, exists := journal[job.ID]
@@ -293,7 +323,7 @@ func jobCycle(ctx context.Context, s state, dir string, send jobSender, execute 
 		return errors.New("konfirmasi tugas tidak sesuai")
 	}
 	// Batas waktu diperiksa lagi sesudah konfirmasi, sebelum pelaksanaan lokal.
-	if e = validateJob(s, job); e != nil {
+	if e = validateTypedJob(s, job, routerJob); e != nil {
 		return e
 	}
 	entry = journal[job.ID]
@@ -302,7 +332,7 @@ func jobCycle(ctx context.Context, s state, dir string, send jobSender, execute 
 	if e = journal.save(dir); e != nil {
 		return e
 	}
-	code, observation := execute(dir)
+	code, observation := execute(dir, job)
 	entry.Phase = "DONE"
 	entry.Result = &jobResult{Job: job.ID, Lease: job.Lease, Code: code, Observation: observation}
 	journal[job.ID] = entry
@@ -312,7 +342,11 @@ func jobCycle(ctx context.Context, s state, dir string, send jobSender, execute 
 	if e = flushResult(ctx, dir, journal, job.ID, send); e != nil {
 		return e
 	}
-	fmt.Fprintln(out, "Diagnostik connector diproses; kondisi router tetap Belum diketahui.")
+	if routerJob {
+		fmt.Fprintln(out, "Tugas baca router diproses; tidak ada perubahan perangkat.")
+	} else {
+		fmt.Fprintln(out, "Diagnostik connector diproses; kondisi router tetap Belum diketahui.")
+	}
 	return nil
 }
 func runJobs(ctx context.Context, dir string, out io.Writer) error {
@@ -340,5 +374,8 @@ func runJobs(ctx context.Context, dir string, out io.Writer) error {
 	if _, e = sendContext(ctx, c, s, "heartbeat", r); e != nil {
 		return e
 	}
-	return jobCycle(ctx, s, dir, func(ctx context.Context, op string, p []byte) (jobResponse, error) { return sendJob(ctx, c, s, op, p) }, diagnoseLocal, out)
+	if e = jobCycle(ctx, s, dir, func(ctx context.Context, op string, p []byte) (jobResponse, error) { return sendJob(ctx, c, s, op, p) }, diagnoseLocal, out); e != nil {
+		return e
+	}
+	return routerCycle(ctx, s, dir, c, out)
 }

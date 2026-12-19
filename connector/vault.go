@@ -12,11 +12,13 @@ import (
 )
 
 type routerSecret struct {
-	Reference string `json:"reference,omitempty"`
-	Host      string `json:"host"`
-	Port      int    `json:"port"`
-	Username  string `json:"username"`
-	Password  string `json:"password"`
+	Reference  string `json:"reference,omitempty"`
+	Host       string `json:"host"`
+	Port       int    `json:"port"`
+	Username   string `json:"username"`
+	Password   string `json:"password"`
+	CA         string `json:"ca,omitempty"`
+	ServerName string `json:"server_name,omitempty"`
 }
 
 var localReference = regexp.MustCompile(`^[a-z0-9][a-z0-9_-]{0,63}$`)

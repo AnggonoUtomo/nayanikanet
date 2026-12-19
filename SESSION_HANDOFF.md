@@ -1,5 +1,16 @@
 # Catatan Serah Terima Sesi
 
+## Serah terima terkini - VS-019 belum lulus lab
+
+Instruksi awal "push dulu bro, kemudian lanjut ke proses berikutnya." telah mengirim VS-017/018 ke origin/main e0c36af dan mengotorisasi VS-019. PLAN/APPROVAL/check-plan lulus sebelum kode. [REPORT VS-019](tasks/plans/TASK-NN-019/REPORT.md) IN_PROGRESS: implementasi tersedia, penerimaan ROS6/7 nyata belum terverifikasi. Pengguna mengulangi permintaan push sesudah keterbatasan tersebut dijelaskan; [persetujuan penyimpanan](tasks/plans/TASK-NN-019/PUSH_APPROVAL.md) mencatat otorisasi commit/push kemajuan. Jangan membuka VS-020 atau menyatakan commit penerimaan modul selesai sampai check-report lulus. Periksa HEAD/origin/main untuk hasil push terakhir.
+
+Bukti/panduan/keputusan dan keadaan lanjut tercatat pada [NEXT_TASK](NEXT_TASK.md), [REPORT](tasks/plans/TASK-NN-019/REPORT.md), [DECISIONS](tasks/plans/TASK-NN-019/DECISIONS.md). Lanjutkan dari bukti yang ada; jangan mulai ulang implementasi atau pengujian yang masih sah. Profil/identitas VS019 terpisah telah dinonaktifkan/dicabut. Tidak ada router nyata yang dihubungi atau ditulis, tidak ada rahasia router yang dibuat. Cadangan pra-migrasi skema28 tersedia. nusacore tetap bersih.
+
+Skema29/modul17/izin96, Super System satu peran/seluruh izin, empat kompatibilitas lulus. Akun/peran/data bisnis lama tetap, sisa Rp50.000/Rp125.000. Lima instalasi seluruhnya REVOKED, delapan profil tanpa ACTIVE, dua router/satu tugas baca gagal/satu pengamatan data null. Pengguna telah ditanya ketersediaan lab tanpa meminta kata sandi di chat; belum ada sasaran lab terotorisasi yang diberikan. Catat NOT_VERIFIED secara jujur.
+
+Bagian setelah ini adalah riwayat VS-018 dan tahap sebelumnya.
+
+
 ## Keadaan terkini - VS-018 selesai lokal
 
 Instruksi pengguna "ok, lanjut berikutnya" mengotorisasi VS-018 setelah VS-017 disebut selesai. Basis 21c2151 masih lokal; origin/main a4689b4. PLAN/APPROVAL/hash lulus sebelum kode. [REPORT VS-018](tasks/plans/TASK-NN-018/REPORT.md) menjadi acuan terkini; bagian bawah adalah riwayat. Hasil baru hanya commit lokal, tanpa push atau VS-019 otomatis.

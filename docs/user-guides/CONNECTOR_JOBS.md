@@ -1,5 +1,6 @@
 # Tugas dan diagnostik connector
 
+Acuan VS-019: program terkini 0.4.0, pembacaan router terpisah tanpa penulisan. Lihat [protokol baca router](../connector/ROUTER_READ_PROTOCOL.md). Bagian VS-016/017/018 di bawah tetap menjelaskan cakupan tahapnya.
 Menu **Tugas Jaringan** saat ini menyediakan diagnostik program Local Connector, yaitu pemeriksaan program lokal tanpa menghubungi router. Ini bukan perintah penghentian/pemulihan PPPoE. Pendaftaran dan penemuan router mengikuti VS-019; operasi pelanggan mengikuti VS-023.
 
 ## Hak akses

@@ -1,0 +1,35 @@
+{
+    "status": "PASS",
+    "transport": "HTTPS_CA_LARAGON_VALIDATED",
+    "program_version": "0.4.0",
+    "platform": "windows\/amd64",
+    "connector_id": "01MA76ZC79423NR92JNXCQN3R6",
+    "installation_id": "00406117-3bd1-43f5-bd30-922b7592d95f",
+    "fingerprint": "209cbe368e38b4ac3ce8cff8373aff028dca9503ab8a3b9d4d7cca0492079a18",
+    "init": {
+        "exit": 0,
+        "output": "Identitas lokal dibuat. Sidik publik: 209cbe368e38b4ac3ce8cff8373aff028dca9503ab8a3b9d4d7cca0492079a18",
+        "error": ""
+    },
+    "pair": {
+        "exit": 0,
+        "output": "Identitas instalasi sah: 01MA76ZC79423NR92JNXCQN3R6\nIdentitas sah; perintah ini tidak memperbarui sinyal atau memeriksa router.",
+        "error": ""
+    },
+    "identity": {
+        "exit": 0,
+        "output": "Identitas instalasi sah: 01MA76ZC79423NR92JNXCQN3R6\nIdentitas sah; perintah ini tidak memperbarui sinyal atau memeriksa router.",
+        "error": ""
+    },
+    "heartbeat": {
+        "exit": 0,
+        "output": "Identitas instalasi sah: 01MA76ZC79423NR92JNXCQN3R6\nSinyal diterima. Kondisi router: Belum diketahui.",
+        "error": ""
+    },
+    "condition": "ONLINE",
+    "health": "READY",
+    "reported_at": "2026-12-19T13:13:35.000000Z",
+    "last_seen_at": "2026-12-19T13:13:35.000000Z",
+    "profile_status": "PAIRING",
+    "credentials_exported": false
+}

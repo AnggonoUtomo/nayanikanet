@@ -1,8 +1,8 @@
 openapi: 3.1.0
 info:
   title: Protokol Local Connector NusaNet
-  version: 0.3.0
-  description: Pair, identity, heartbeat dan tugas diagnostik lokal tersedia sampai VS-018. Tidak ada operasi router.
+  version: 0.4.0
+  description: Pemasangan, sinyal, diagnostik lokal dan tugas baca router tersedia. Matriks perangkat nyata VS-019 belum terverifikasi.
 servers:
   - url: https://cloud.example.test/api/connector/v1
 paths:
@@ -155,6 +155,85 @@ paths:
         '422': {description: Bentuk kiriman atau keadaan operator/profil tidak sesuai}
         '426': {description: Memerlukan program seri 0.3.x dan protokol 1}
         '429': {description: Tiga endpoint berbagi batas 60 permintaan per menit per IP}
+  /router-jobs/lease:
+    post:
+      operationId: routerReadLease
+      description: Tugas baca bertipe, hanya connector 0.4.x; lihat ROUTER_READ_PROTOCOL.md
+      security: [{ConnectorCredential: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/RouterLeaseRequest'}
+      responses:
+        '200':
+          description: Respons terikat instalasi; tidak ada penulisan router
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/RouterLeaseResponse'}
+        '401': {description: Kredensial atau tanda tangan tidak sah}
+        '403': {description: TLS atau modul tidak tersedia}
+        '404': {description: Target tidak ditemukan dalam lingkup}
+        '409': {description: Lease revisi hasil atau kunci tidak lagi sah}
+        '413': {description: Maksimal 16384 bita}
+        '415': {description: Wajib JSON}
+        '422': {description: Isian atau keadaan profil tidak sesuai}
+        '426': {description: Memerlukan seri 0.4.x}
+        '429': {description: Batas laju bersama tugas connector}
+  /router-jobs/{id}/ack:
+    post:
+      operationId: routerReadAck
+      description: Tugas baca bertipe, hanya connector 0.4.x; lihat ROUTER_READ_PROTOCOL.md
+      security: [{ConnectorCredential: []}]
+      parameters:
+        - {in: path, name: id, required: true, schema: {type: string, format: ulid}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/RouterAckRequest'}
+      responses:
+        '200':
+          description: Respons terikat instalasi; tidak ada penulisan router
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/RouterStatusResponse'}
+        '401': {description: Kredensial atau tanda tangan tidak sah}
+        '403': {description: TLS atau modul tidak tersedia}
+        '404': {description: Target tidak ditemukan dalam lingkup}
+        '409': {description: Lease revisi hasil atau kunci tidak lagi sah}
+        '413': {description: Maksimal 16384 bita}
+        '415': {description: Wajib JSON}
+        '422': {description: Isian atau keadaan profil tidak sesuai}
+        '426': {description: Memerlukan seri 0.4.x}
+        '429': {description: Batas laju bersama tugas connector}
+  /router-jobs/{id}/result:
+    post:
+      operationId: routerReadResult
+      description: Tugas baca bertipe, hanya connector 0.4.x; lihat ROUTER_READ_PROTOCOL.md
+      security: [{ConnectorCredential: []}]
+      parameters:
+        - {in: path, name: id, required: true, schema: {type: string, format: ulid}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/RouterResultRequest'}
+      responses:
+        '200':
+          description: Respons terikat instalasi; tidak ada penulisan router
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/RouterStatusResponse'}
+        '401': {description: Kredensial atau tanda tangan tidak sah}
+        '403': {description: TLS atau modul tidak tersedia}
+        '404': {description: Target tidak ditemukan dalam lingkup}
+        '409': {description: Lease revisi hasil atau kunci tidak lagi sah}
+        '413': {description: Maksimal 16384 bita}
+        '415': {description: Wajib JSON}
+        '422': {description: Isian atau keadaan profil tidak sesuai}
+        '426': {description: Memerlukan seri 0.4.x}
+        '429': {description: Batas laju bersama tugas connector}
 components:
   securitySchemes:
     ConnectorCredential:
@@ -271,7 +350,7 @@ components:
         network_connection_id: {type: string, format: ulid}
         installation_id: {type: string, format: uuid}
         platform: {type: string, enum: [windows/amd64, linux/amd64]}
-        version: {type: string, pattern: '^0[.]3[.](0|[1-9][0-9]*)$'}
+        version: {type: string, pattern: '^0[.][34][.](0|[1-9][0-9]*)$'}
         protocol_version: {type: integer, const: 1}
         request_id: {type: string, format: uuid}
         timestamp: {type: string, format: date-time}
@@ -288,7 +367,7 @@ components:
         network_connection_id: {type: string, format: ulid}
         installation_id: {type: string, format: uuid}
         platform: {type: string, enum: [windows/amd64, linux/amd64]}
-        version: {type: string, pattern: '^0[.]3[.](0|[1-9][0-9]*)$'}
+        version: {type: string, pattern: '^0[.][34][.](0|[1-9][0-9]*)$'}
         protocol_version: {type: integer, const: 1}
         request_id: {type: string, format: uuid}
         timestamp: {type: string, format: date-time}
@@ -305,7 +384,7 @@ components:
         network_connection_id: {type: string, format: ulid}
         installation_id: {type: string, format: uuid}
         platform: {type: string, enum: [windows/amd64, linux/amd64]}
-        version: {type: string, pattern: '^0[.]3[.](0|[1-9][0-9]*)$'}
+        version: {type: string, pattern: '^0[.][34][.](0|[1-9][0-9]*)$'}
         protocol_version: {type: integer, const: 1}
         request_id: {type: string, format: uuid}
         timestamp: {type: string, format: date-time}
@@ -391,3 +470,175 @@ components:
         job_id: {type: string, format: ulid}
         state: {type: string, enum: [RUNNING, VERIFYING, SUCCEEDED, FAILED]}
         code: {type: string, enum: [ACKNOWLEDGED, COMPLETED, LOCAL_STORAGE_UNAVAILABLE, EXECUTION_UNKNOWN, JOB_EXPIRED]}
+
+    RouterLeaseRequest:
+      type: object
+      additionalProperties: false
+      required: [operator_id, network_connection_id, installation_id, platform, version, protocol_version, request_id, timestamp, connector_id, signature, payload]
+      properties:
+        operator_id: {type: string, format: ulid}
+        network_connection_id: {type: string, format: ulid}
+        installation_id: {type: string, format: uuid}
+        platform: {type: string, enum: [windows/amd64, linux/amd64]}
+        version: {type: string, pattern: '^0[.]4[.](0|[1-9][0-9]*)$'}
+        protocol_version: {type: integer, const: 1}
+        request_id: {type: string, format: uuid}
+        timestamp: {type: string, format: date-time}
+        connector_id: {type: string, format: ulid}
+        signature: {type: string, minLength: 88, maxLength: 88, writeOnly: true}
+        payload: {type: object, maxProperties: 0}
+
+    RouterAckRequest:
+      type: object
+      additionalProperties: false
+      required: [operator_id, network_connection_id, installation_id, platform, version, protocol_version, request_id, timestamp, connector_id, signature, payload]
+      properties:
+        operator_id: {type: string, format: ulid}
+        network_connection_id: {type: string, format: ulid}
+        installation_id: {type: string, format: uuid}
+        platform: {type: string, enum: [windows/amd64, linux/amd64]}
+        version: {type: string, pattern: '^0[.]4[.](0|[1-9][0-9]*)$'}
+        protocol_version: {type: integer, const: 1}
+        request_id: {type: string, format: uuid}
+        timestamp: {type: string, format: date-time}
+        connector_id: {type: string, format: ulid}
+        signature: {type: string, minLength: 88, maxLength: 88, writeOnly: true}
+        payload: {$ref: '#/components/schemas/JobAckPayload'}
+
+    RouterResultRequest:
+      type: object
+      additionalProperties: false
+      required: [operator_id, network_connection_id, installation_id, platform, version, protocol_version, request_id, timestamp, connector_id, signature, payload]
+      properties:
+        operator_id: {type: string, format: ulid}
+        network_connection_id: {type: string, format: ulid}
+        installation_id: {type: string, format: uuid}
+        platform: {type: string, enum: [windows/amd64, linux/amd64]}
+        version: {type: string, pattern: '^0[.]4[.](0|[1-9][0-9]*)$'}
+        protocol_version: {type: integer, const: 1}
+        request_id: {type: string, format: uuid}
+        timestamp: {type: string, format: date-time}
+        connector_id: {type: string, format: ulid}
+        signature: {type: string, minLength: 88, maxLength: 88, writeOnly: true}
+        payload: {$ref: '#/components/schemas/RouterResultPayload'}
+    RouterLeaseResponse:
+      type: object
+      additionalProperties: false
+      required: [connector_id, operator_id, network_connection_id, installation_id, request_id, minimum_job_version, protocol_version, server_time, job]
+      properties:
+        connector_id: {type: string, format: ulid}
+        operator_id: {type: string, format: ulid}
+        network_connection_id: {type: string, format: ulid}
+        installation_id: {type: string, format: uuid}
+        request_id: {type: string, format: uuid}
+        minimum_job_version: {type: string, const: 0.3.0}
+        protocol_version: {type: integer, const: 1}
+        server_time: {type: string, format: date-time}
+        job:
+          anyOf:
+            - {$ref: '#/components/schemas/RouterJobEnvelope'}
+            - {type: 'null'}
+    RouterStatusResponse:
+      type: object
+      additionalProperties: false
+      required: [connector_id, operator_id, network_connection_id, installation_id, request_id, minimum_job_version, protocol_version, server_time, accepted, job_id, state, code]
+      properties:
+        connector_id: {type: string, format: ulid}
+        operator_id: {type: string, format: ulid}
+        network_connection_id: {type: string, format: ulid}
+        installation_id: {type: string, format: uuid}
+        request_id: {type: string, format: uuid}
+        minimum_job_version: {type: string, const: 0.3.0}
+        protocol_version: {type: integer, const: 1}
+        server_time: {type: string, format: date-time}
+        accepted: {type: boolean}
+        job_id: {type: string, format: ulid}
+        state: {type: string, enum: [RUNNING, VERIFYING, SUCCEEDED, FAILED, SUPERSEDED]}
+        code: {type: string, enum: [ACKNOWLEDGED, COMPLETED, UNREACHABLE, TLS_FAILED, AUTH_FAILED, PERMISSION_DENIED, PARSE_FAILED, RESULT_LIMIT, UNSUPPORTED_VERSION, UNSUPPORTED_AUTH, IDENTITY_UNAVAILABLE, LOCAL_SECRET_UNAVAILABLE, EXECUTION_UNKNOWN, IDENTITY_CONFLICT, JOB_EXPIRED, DECISION_CHANGED]}
+    RouterJobEnvelope:
+      type: object
+      additionalProperties: false
+      required: [router_id, router_revision, reference, id, type, operator_id, network_connection_id, connector_id, profile_revision, connector_revision, lease_id, expires_at, leased_until, acknowledged]
+      properties:
+        router_id: {type: string, format: ulid}
+        router_revision: {type: integer, minimum: 1}
+        reference: {type: string, pattern: "^[a-z0-9][a-z0-9_-]{0,63}$"}
+        id: {type: string, format: ulid}
+        type: {type: string, enum: [ROUTER_INSPECT, PPP_DISCOVER]}
+        operator_id: {type: string, format: ulid}
+        network_connection_id: {type: string, format: ulid}
+        connector_id: {type: string, format: ulid}
+        profile_revision: {type: integer, minimum: 1}
+        connector_revision: {type: integer, minimum: 1}
+        lease_id: {type: string, format: uuid}
+        expires_at: {type: string, format: date-time}
+        leased_until: {type: string, format: date-time}
+        acknowledged: {type: boolean, description: Konfirmasi sudah tersimpan; tidak memberi izin pelaksanaan ulang}
+    RouterResultPayload:
+      type: object
+      additionalProperties: false
+      required: [job_id, lease_id, code, observation]
+      properties:
+        job_id: {type: string, format: ulid}
+        lease_id: {type: string, format: uuid}
+        code: {type: string, enum: [COMPLETED, UNREACHABLE, TLS_FAILED, AUTH_FAILED, PERMISSION_DENIED, PARSE_FAILED, RESULT_LIMIT, UNSUPPORTED_VERSION, UNSUPPORTED_AUTH, IDENTITY_UNAVAILABLE, LOCAL_SECRET_UNAVAILABLE, EXECUTION_UNKNOWN]}
+        observation:
+          description: Hanya COMPLETED atau UNSUPPORTED_VERSION atau IDENTITY_UNAVAILABLE membawa pengamatan
+          anyOf:
+            - {$ref: '#/components/schemas/RouterObservation'}
+            - {type: 'null'}
+    RouterObservation:
+      type: object
+      additionalProperties: false
+      required: [identity, version, model, architecture, uptime, fingerprint, client, permissions, capabilities, profiles, secrets, active]
+      properties:
+        identity: {type: string, minLength: 1, maxLength: 256}
+        version: {type: string, minLength: 1, maxLength: 256}
+        model: {type: string, minLength: 1, maxLength: 256}
+        architecture: {type: string, minLength: 1, maxLength: 256}
+        uptime: {type: string, minLength: 1, maxLength: 256}
+        fingerprint: {type: string, pattern: '^([a-f0-9]{64})?$'}
+        client: {type: string, const: native-read/1}
+        permissions: {type: string, maxLength: 256}
+        capabilities:
+          type: object
+          additionalProperties: false
+          properties:
+            profile: {type: boolean}
+            secret: {type: boolean}
+            active: {type: boolean}
+        profiles:
+          type: array
+          maxItems: 250
+          items:
+            type: object
+            additionalProperties: false
+            required: ['.id', name]
+            properties:
+              '.id': {type: string, minLength: 1, maxLength: 256}
+              name: {type: string, minLength: 1, maxLength: 256}
+        secrets:
+          type: array
+          maxItems: 250
+          items:
+            type: object
+            additionalProperties: false
+            required: ['.id', name, service, disabled]
+            properties:
+              '.id': {type: string, minLength: 1, maxLength: 256}
+              name: {type: string, minLength: 1, maxLength: 256}
+              profile: {type: string, maxLength: 256}
+              service: {type: string, enum: [pppoe, any]}
+              disabled: {type: string, enum: ['true', 'false']}
+        active:
+          type: array
+          maxItems: 250
+          items:
+            type: object
+            additionalProperties: false
+            required: ['.id', name, service]
+            properties:
+              '.id': {type: string, minLength: 1, maxLength: 256}
+              name: {type: string, minLength: 1, maxLength: 256}
+              service: {type: string, const: pppoe}
+              uptime: {type: string, maxLength: 256}

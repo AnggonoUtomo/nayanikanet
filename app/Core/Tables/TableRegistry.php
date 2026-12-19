@@ -24,6 +24,8 @@ use App\Modules\NusaNet\NetworkConnection\Infrastructure\Persistence\Models\Netw
 use App\Modules\NusaNet\OperatorManagement\Application\Queries\MembershipsTable;
 use App\Modules\NusaNet\OperatorManagement\Infrastructure\Persistence\Models\Operator;
 use App\Modules\NusaNet\OperatorManagement\Infrastructure\Persistence\Models\OperatorMembership;
+use App\Modules\NusaNet\RouterOperations\Application\Queries\RoutersTable;
+use App\Modules\NusaNet\RouterOperations\Infrastructure\Persistence\Models\Router;
 use App\Modules\System\AccessControl\Infrastructure\Persistence\Models\Permission;
 use App\Modules\System\AccessControl\Infrastructure\Persistence\Models\Role;
 use App\Modules\System\AuditLog\Application\Queries\AuditLogsTable;
@@ -61,6 +63,9 @@ class TableRegistry
 
     public function definition(string $tableId, User $actor): TableDefinition
     {
+        if (str_starts_with($tableId, 'tenant.routers.')) {
+            return app(RoutersTable::class)->definition($actor, $tableId);
+        }
         if (str_starts_with($tableId, 'tenant.connector-jobs.') || $tableId === 'platform.connector-jobs') {
             return app(ConnectorJobsTable::class)->definition($actor, $tableId);
         }
@@ -155,6 +160,9 @@ class TableRegistry
 
     public function indexRoute(string $tableId): string
     {
+        if (str_starts_with($tableId, 'tenant.routers.')) {
+            return 'tenant.routers.index';
+        }
         if (str_starts_with($tableId, 'tenant.connector-jobs.') || $tableId === 'platform.connector-jobs') {
             return $tableId === 'platform.connector-jobs' ? 'platform.connector-jobs.index' : 'tenant.connector-jobs.index';
         }
@@ -193,6 +201,9 @@ class TableRegistry
 
     public function subject(string $tableId): string
     {
+        if (str_starts_with($tableId, 'tenant.routers.')) {
+            return Router::class;
+        }
         if (str_starts_with($tableId, 'tenant.connector-jobs.') || $tableId === 'platform.connector-jobs') {
             return ConnectorJob::class;
         }

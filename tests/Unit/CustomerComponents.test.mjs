@@ -277,3 +277,14 @@ test('tugas connector menyembunyikan permintaan tanpa izin dan panduan mengikuti
  actor(['tenant.connector-jobs.view','tenant.connector-jobs.create']);html=renderToStaticMarkup(createElement(ConnectorJobsIndex,props));assert.match(html,/Minta diagnostik/);
  assert.equal(workspaceGuide('NusaNet/ConnectorJobs/Index',[]),null);assert.equal(workspaceGuide('NusaNet/ConnectorJobs/Index',['tenant.connector-jobs.view']).steps.length,1);assert.equal(workspaceGuide('NusaNet/ConnectorJobs/Index',['platform.connectors.view']).steps.length,1);assert.equal(workspaceGuide('NusaNet/ConnectorJobs/Index',['platform.connectors.view','platform.connectors.diagnose']).steps.length,4);
 });
+
+
+test('router menyembunyikan pendaftaran tanpa izin dan panduan mengikuti peran', async()=>{
+ const connectorTypes019=await load('resources/js/Pages/NusaNet/Connectors/Types.ts');
+ const {default:Routers019,ReadRequest}=await import(await load('resources/js/Pages/NusaNet/Routers/Index.tsx',{...catalogCommon,'../../../Components/NusaDataTable':hidden,'../../../Components/NusaPagination':hidden,'../Connectors/Types':connectorTypes019}));
+ const props019={table:{},options:[],canCreate:true,requestKey:'contoh'};
+ renderToStaticMarkup(createElement(ReadRequest,{device:{id:'router',name:'Uji',revision:1},type:'ROUTER_INSPECT',requestKey:'server-uuid',close(){}}));
+ actor(['tenant.routers.view']);let html=renderToStaticMarkup(createElement(Routers019,props019));assert.doesNotMatch(html,/Daftarkan router/);assert.match(html,/Pemeriksaan tanpa perubahan/);
+ actor(['tenant.routers.view','tenant.routers.create']);html=renderToStaticMarkup(createElement(Routers019,props019));assert.match(html,/Daftarkan router/);
+ assert.equal(workspaceGuide('NusaNet/Routers/Index',[]),null);assert.equal(workspaceGuide('NusaNet/Routers/Index',['tenant.routers.view']).steps.length,1);assert.equal(workspaceGuide('NusaNet/Routers/Index',['tenant.routers.view','tenant.routers.create','tenant.routers.inspect','tenant.network-accounts.discover']).steps.length,4);
+});

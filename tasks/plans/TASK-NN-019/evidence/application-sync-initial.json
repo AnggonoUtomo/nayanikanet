@@ -1,0 +1,1 @@
+{"status":"CHECKER_EXPECTATION_CORRECTED","schema_applied":29,"expected_demo_routers":2,"actual_eligible_operators":1,"actual_routers":1,"router_calls":0,"reason":"Operator pembanding belum mempunyai connector; tidak membuat instalasi palsu."}

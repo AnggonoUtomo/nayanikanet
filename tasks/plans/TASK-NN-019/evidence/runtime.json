@@ -1,0 +1,424 @@
+{
+    "status": "PASS",
+    "payments": 4,
+    "confirmed": 3,
+    "voided": 1,
+    "other_payments": 1,
+    "invoices": 4,
+    "subscriptions": 5,
+    "customers": 6,
+    "locations": 5,
+    "packages": 5,
+    "users": 8,
+    "global_roles": 2,
+    "permissions": 96,
+    "schema": 29,
+    "modules": 17,
+    "active_support_sessions": 0,
+    "super_system_roles": 1,
+    "super_system_permissions": 96,
+    "qa_invoice": {
+        "status": "PARTIAL",
+        "total": 150000,
+        "confirmed_amount": 100000,
+        "outstanding": 50000,
+        "revision": 5
+    },
+    "qa_payments": [
+        {
+            "number": "KWT\/202612\/000002",
+            "status": "VOIDED",
+            "amount": 50000,
+            "audit_events": 2
+        },
+        {
+            "number": "KWT\/202612\/000003",
+            "status": "CONFIRMED",
+            "amount": 75000,
+            "audit_events": 1
+        }
+    ],
+    "compatibility_checks_passed": 4,
+    "router_table_present": true,
+    "export_audits": 3,
+    "report_main": {
+        "count": 1,
+        "total": 150000,
+        "paid": 100000,
+        "outstanding": 50000,
+        "overdue": 0,
+        "inconsistent": 0,
+        "aging": [
+            {
+                "label": "Belum lewat tempo",
+                "amount": 50000
+            },
+            {
+                "label": "1-7 hari",
+                "amount": 0
+            },
+            {
+                "label": "8-30 hari",
+                "amount": 0
+            },
+            {
+                "label": "Lebih dari 30 hari",
+                "amount": 0
+            }
+        ]
+    },
+    "report_other": {
+        "count": 1,
+        "total": 150000,
+        "paid": 25000,
+        "outstanding": 125000,
+        "overdue": 1,
+        "inconsistent": 0,
+        "aging": [
+            {
+                "label": "Belum lewat tempo",
+                "amount": 0
+            },
+            {
+                "label": "1-7 hari",
+                "amount": 0
+            },
+            {
+                "label": "8-30 hari",
+                "amount": 125000
+            },
+            {
+                "label": "Lebih dari 30 hari",
+                "amount": 0
+            }
+        ]
+    },
+    "connections": [
+        {
+            "name": "Contoh Direct API-SSL",
+            "mode": "direct_api_ssl",
+            "status": "DRAFT",
+            "revision": 1
+        },
+        {
+            "name": "Contoh Local Connector",
+            "mode": "local_connector",
+            "status": "PENDING_REVIEW",
+            "revision": 2
+        },
+        {
+            "name": "Contoh Local Connector",
+            "mode": "local_connector",
+            "status": "DRAFT",
+            "revision": 1
+        },
+        {
+            "name": "Contoh pemasangan Connector",
+            "mode": "local_connector",
+            "status": "PAIRING",
+            "revision": 4
+        },
+        {
+            "name": "Contoh pemasangan Connector",
+            "mode": "local_connector",
+            "status": "PAIRING",
+            "revision": 4
+        },
+        {
+            "name": "Contoh Secure Tunnel",
+            "mode": "secure_tunnel",
+            "status": "DRAFT",
+            "revision": 1
+        },
+        {
+            "name": "Uji penerimaan VS019 - hanya baca",
+            "mode": "local_connector",
+            "status": "DISABLED",
+            "revision": 10
+        },
+        {
+            "name": "Uji UI VS015 lokal tersimpan",
+            "mode": "local_connector",
+            "status": "DISABLED",
+            "revision": 8
+        }
+    ],
+    "connection_events": 31,
+    "verifications": [
+        {
+            "outcome": "UNKNOWN",
+            "code": "ADAPTER_UNAVAILABLE"
+        },
+        {
+            "outcome": "UNKNOWN",
+            "code": "ADAPTER_UNAVAILABLE"
+        },
+        {
+            "outcome": "PASSED",
+            "code": "VERIFIED_READ_ONLY"
+        }
+    ],
+    "legacy_tables_unchanged": [
+        "invoices",
+        "payments",
+        "subscriptions",
+        "customers",
+        "service_locations",
+        "internet_packages",
+        "network_connections",
+        "connection_events",
+        "connection_verifications"
+    ],
+    "connectors": [
+        {
+            "id": "01MA6ZDQKSGB0WQ9S18MSDSBCE",
+            "name": "Uji Connector Windows VS016",
+            "installation_id": "9d6c7c6c-eaff-4cfe-859f-c9356c65012f",
+            "public_key_fingerprint": "9fd7bde21a914e25f2cf0011bed4f2a5336c11649e8daa2e5067416ec4d9c6d4",
+            "platform": "windows\/amd64",
+            "version": "0.1.0",
+            "protocol_version": 1,
+            "status": "REVOKED",
+            "paired_at": "2026-12-19 18:01:36+07",
+            "last_seen_at": null,
+            "revoked_at": "2026-12-19 18:04:11+07",
+            "revision": 2
+        },
+        {
+            "id": "01MA712Y5CHHN2CHVVSMAWMBJ8",
+            "name": "Uji Connector Windows VS017",
+            "installation_id": "3fd0e816-a961-48aa-918f-987d15e59028",
+            "public_key_fingerprint": "bc7d953016e68740e8742694916e32a8ef815fef8fa857a208c51ef786cea9f5",
+            "platform": "windows\/amd64",
+            "version": "0.2.0",
+            "protocol_version": 1,
+            "status": "REVOKED",
+            "paired_at": "2026-12-19 18:30:39+07",
+            "last_seen_at": "2026-12-19 18:42:35+07",
+            "revoked_at": "2026-12-19 18:43:02+07",
+            "revision": 2
+        },
+        {
+            "id": "01MA71W36YP11TTY2FT12MWVJY",
+            "name": "Uji tombol Connector VS017",
+            "installation_id": "1b789a7e-bd3c-4654-b703-777797aae78a",
+            "public_key_fingerprint": "d1fd4ce2f7725c33a412967f0708cd3d908f5650e2f4ce2b6b42cc7b519cc64e",
+            "platform": "windows\/amd64",
+            "version": "0.2.0",
+            "protocol_version": 1,
+            "status": "REVOKED",
+            "paired_at": "2026-12-19 18:44:23+07",
+            "last_seen_at": "2026-12-19 18:44:25+07",
+            "revoked_at": "2026-12-19 18:45:27+07",
+            "revision": 2
+        },
+        {
+            "id": "01MA73YKBTD82HTS8X403NT316",
+            "name": "Uji Connector Windows VS018",
+            "installation_id": "6c8bf953-93bb-4ca4-bddb-24901fbcf997",
+            "public_key_fingerprint": "693a78fbea3b58323c230d9235b97c4cd8b317d22d5fc312a73f43394576e2f6",
+            "platform": "windows\/amd64",
+            "version": "0.3.0",
+            "protocol_version": 1,
+            "status": "REVOKED",
+            "paired_at": "2026-12-19 19:20:43+07",
+            "last_seen_at": "2026-12-19 19:36:23+07",
+            "revoked_at": "2026-12-19 19:36:49+07",
+            "revision": 2
+        },
+        {
+            "id": "01MA76ZC79423NR92JNXCQN3R6",
+            "name": "Uji Connector Windows VS019",
+            "installation_id": "00406117-3bd1-43f5-bd30-922b7592d95f",
+            "public_key_fingerprint": "209cbe368e38b4ac3ce8cff8373aff028dca9503ab8a3b9d4d7cca0492079a18",
+            "platform": "windows\/amd64",
+            "version": "0.4.0",
+            "protocol_version": 1,
+            "status": "REVOKED",
+            "paired_at": "2026-12-19 20:13:34+07",
+            "last_seen_at": "2026-12-19 20:23:04+07",
+            "revoked_at": "2026-12-19 20:27:06+07",
+            "revision": 2
+        }
+    ],
+    "pairing_tokens": [
+        {
+            "id": "01MA6Z41NM2Q8VW6FB17BP2ADH",
+            "name": "Contoh token kedaluwarsa",
+            "expires_at": "2026-12-19 17:55:18+07",
+            "used_at": null,
+            "revoked_at": null,
+            "revision": 1
+        },
+        {
+            "id": "01MA6Z41FA7GNH8T8WBGDT77Z4",
+            "name": "Contoh token kedaluwarsa",
+            "expires_at": "2026-12-19 17:55:18+07",
+            "used_at": null,
+            "revoked_at": "2026-12-19 18:01:35+07",
+            "revision": 2
+        },
+        {
+            "id": "01MA6ZDQ28J87EAKYC5P589VQG",
+            "name": "Uji Connector Windows VS016",
+            "expires_at": "2026-12-19 18:11:35+07",
+            "used_at": "2026-12-19 18:01:36+07",
+            "revoked_at": null,
+            "revision": 2
+        },
+        {
+            "id": "01MA6ZNZ1Q20EE0XP6N7EKXZSY",
+            "name": "Uji popup VS016",
+            "expires_at": "2026-12-19 18:16:05+07",
+            "used_at": null,
+            "revoked_at": "2026-12-19 18:08:21+07",
+            "revision": 2
+        },
+        {
+            "id": "01MA712XMYPZZQ00DT1SJFESQY",
+            "name": "Uji Connector Windows VS017",
+            "expires_at": "2026-12-19 18:40:38+07",
+            "used_at": "2026-12-19 18:30:39+07",
+            "revoked_at": null,
+            "revision": 2
+        },
+        {
+            "id": "01MA71W2RVEKP604J7M952MPWX",
+            "name": "Uji tombol Connector VS017",
+            "expires_at": "2026-12-19 18:54:23+07",
+            "used_at": "2026-12-19 18:44:23+07",
+            "revoked_at": null,
+            "revision": 2
+        },
+        {
+            "id": "01MA73YJVMJVYG8Y6E9Z2E7XHG",
+            "name": "Uji Connector Windows VS018",
+            "expires_at": "2026-12-19 19:30:42+07",
+            "used_at": "2026-12-19 19:20:43+07",
+            "revoked_at": null,
+            "revision": 2
+        },
+        {
+            "id": "01MA76ZBQ20HMR5VR1E6KZPEVG",
+            "name": "Uji Connector Windows VS019",
+            "expires_at": "2026-12-19 20:23:33+07",
+            "used_at": "2026-12-19 20:13:34+07",
+            "revoked_at": null,
+            "revision": 2
+        }
+    ],
+    "connector_events": 49,
+    "identity_requests": 59,
+    "connector_jobs": [
+        {
+            "id": "01ma73tgh4mtt6gypgm2nysn4j",
+            "operator_id": "01m9zem639qwadhp3jjttexkvy",
+            "connector_id": null,
+            "status": "CANCELLED",
+            "type": "CONNECTOR_DIAGNOSTIC",
+            "reason": "Contoh riwayat; tidak masuk antrean dan tidak pernah dieksekusi.",
+            "attempts": 0,
+            "code": "DEMO_NO_EXECUTION",
+            "observation": null,
+            "created_at": "2026-12-19 17:18:29+07",
+            "finished_at": "2026-12-19 19:18:29+07"
+        },
+        {
+            "id": "01ma73tghycjj86zx5q3byz52x",
+            "operator_id": "01m9zf8gp25rgzfqdg6c1dfasw",
+            "connector_id": null,
+            "status": "CANCELLED",
+            "type": "CONNECTOR_DIAGNOSTIC",
+            "reason": "Contoh riwayat; tidak masuk antrean dan tidak pernah dieksekusi.",
+            "attempts": 0,
+            "code": "DEMO_NO_EXECUTION",
+            "observation": null,
+            "created_at": "2026-12-19 17:18:29+07",
+            "finished_at": "2026-12-19 19:18:29+07"
+        },
+        {
+            "id": "01ma7420n0czt08qabcy5adq5e",
+            "operator_id": "01m9zem639qwadhp3jjttexkvy",
+            "connector_id": "01MA73YKBTD82HTS8X403NT316",
+            "status": "SUCCEEDED",
+            "type": "CONNECTOR_DIAGNOSTIC",
+            "reason": "Penerimaan VS018: diagnostik program lokal melalui HTTPS, tanpa akses router.",
+            "attempts": 1,
+            "code": "COMPLETED",
+            "observation": "{\"version\": \"0.3.0\", \"platform\": \"windows\/amd64\", \"private_store\": \"READY\", \"protocol_version\": 1}",
+            "created_at": "2026-12-19 19:22:34+07",
+            "finished_at": "2026-12-19 19:22:40+07"
+        },
+        {
+            "id": "01ma74exbffg7vycgvarbvdayt",
+            "operator_id": "01m9zem639qwadhp3jjttexkvy",
+            "connector_id": "01MA73YKBTD82HTS8X403NT316",
+            "status": "SUCCEEDED",
+            "type": "CONNECTOR_DIAGNOSTIC",
+            "reason": "Penerimaan VS018: proses latar meminjam diagnostik tanpa perintah jobs manual.",
+            "attempts": 1,
+            "code": "COMPLETED",
+            "observation": "{\"version\": \"0.3.0\", \"platform\": \"windows\/amd64\", \"private_store\": \"READY\", \"protocol_version\": 1}",
+            "created_at": "2026-12-19 19:29:37+07",
+            "finished_at": "2026-12-19 19:29:58+07"
+        },
+        {
+            "id": "01ma770pk2d11f6qf8vsqyrv2q",
+            "operator_id": "01m9zem639qwadhp3jjttexkvy",
+            "connector_id": "01MA76ZC79423NR92JNXCQN3R6",
+            "status": "SUCCEEDED",
+            "type": "CONNECTOR_DIAGNOSTIC",
+            "reason": "Penerimaan VS019: diagnostik connector 0.4.0 sebelum verifikasi profil, tanpa akses router.",
+            "attempts": 1,
+            "code": "COMPLETED",
+            "observation": "{\"version\": \"0.4.0\", \"platform\": \"windows\/amd64\", \"private_store\": \"READY\", \"protocol_version\": 1}",
+            "created_at": "2026-12-19 20:14:17+07",
+            "finished_at": "2026-12-19 20:14:25+07"
+        },
+        {
+            "id": "01ma779475fnxz0qd3ac6yfa7y",
+            "operator_id": "01m9zem639qwadhp3jjttexkvy",
+            "connector_id": "01MA76ZC79423NR92JNXCQN3R6",
+            "status": "SUCCEEDED",
+            "type": "CONNECTOR_DIAGNOSTIC",
+            "reason": "Diagnostik mutakhir untuk verifikasi profil VS019",
+            "attempts": 1,
+            "code": "COMPLETED",
+            "observation": "{\"version\": \"0.4.0\", \"platform\": \"windows\/amd64\", \"private_store\": \"READY\", \"protocol_version\": 1}",
+            "created_at": "2026-12-19 20:18:53+07",
+            "finished_at": "2026-12-19 20:18:55+07"
+        }
+    ],
+    "job_attempts": [
+        {
+            "job_id": "01ma7420n0czt08qabcy5adq5e",
+            "sequence": 1,
+            "status": "FINISHED",
+            "code": "COMPLETED"
+        },
+        {
+            "job_id": "01ma74exbffg7vycgvarbvdayt",
+            "sequence": 1,
+            "status": "FINISHED",
+            "code": "COMPLETED"
+        },
+        {
+            "job_id": "01ma770pk2d11f6qf8vsqyrv2q",
+            "sequence": 1,
+            "status": "FINISHED",
+            "code": "COMPLETED"
+        },
+        {
+            "job_id": "01ma779475fnxz0qd3ac6yfa7y",
+            "sequence": 1,
+            "status": "FINISHED",
+            "code": "COMPLETED"
+        }
+    ],
+    "router_counts": {
+        "routers": 2,
+        "read_jobs": 1,
+        "observations": 1
+    },
+    "demo_idempotent": true
+}
