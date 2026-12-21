@@ -1,5 +1,11 @@
 # Keputusan pelaksanaan VS-019
 
+## Penundaan lab atas keputusan pengguna
+
+Pada 19 Desember 2026 pengguna menyatakan: "ok, baik bro. kalo gitu kita tunda dulu pengujian. buatkan Rest API untuk pelanggan internet. rencananya API tersebut untuk dikonsumsi Android App". Penerimaan perangkat ditunda; REPORT tetap IN_PROGRESS dan bukti nyata tetap NOT_VERIFIED. Fokus berpindah ke penyiapan TASK-NN-API-001 melalui permintaan perubahan terpisah. Ini bukan penerimaan VS-019 atau pembukaan VS-020. Tidak mengulang permintaan perangkat lab sampai pengguna ingin melanjutkannya.
+
+## Riwayat pelaksanaan
+
 - Instruksi pada awal implementasi mengotorisasi push dua commit yang sudah selesai, kemudian VS-019 yang telah disebut. Push awal berhasil ke origin/main e0c36af. Saat itu belum ada otorisasi push hasil baru atau akses router produksi.
 - Router ditulis DOM-007; transport tanda tangan/nonce tetap DOM-006. Antrean baca berbeda dari diagnostik dan dari keputusan penulisan VS-023.
 - Profil harus ACTIVE sebelum router didaftarkan. Prasyarat diselesaikan lewat diagnostik connector yang mutakhir/terikat revisi, kemudian verifikasi dan aktivasi pusat terpisah. Ini bukti jalur program, bukan bukti router sehat. Jalur alternatif tetap UNKNOWN.

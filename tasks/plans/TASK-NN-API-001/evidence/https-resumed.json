@@ -1,0 +1,8 @@
+{
+    "status": "PASS",
+    "date": "2026-12-21",
+    "transport": "HTTPS_CA_LARAGON_VALIDATED",
+    "fresh_token_me_http": 200,
+    "responses_for_contract": 7,
+    "token_recorded_in_evidence": false
+}

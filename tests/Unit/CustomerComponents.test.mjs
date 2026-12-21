@@ -33,6 +33,9 @@ const types = await load('resources/js/Pages/NusaNet/Customers/CustomerTypes.ts'
 const common = { '@inertiajs/react': inertia, 'ziggy-js': route, '../../../Layouts/ApplicationLayout': layout, '../../../Components/NusaPageHeader': header, '../../../Components/NusaPermissionGuard': guard, '../../../Components/NusaStatusBadge': badge, './CustomerEditor': hidden, './CustomerTypes': types };
 const { default: Index } = await import(await load('resources/js/Pages/NusaNet/Customers/Index.tsx', { ...common, '../../../Components/NusaDataTable': hidden }));
 const catalogCommon = { ...common, '../../../Components/NusaConfirmDialog': hidden, '../../../Components/NusaFormField': hidden, '../../../Components/NusaFormSheet': hidden, '../../../Hooks/useUnsavedChanges': hidden };
+const accessPanelModule = await load('resources/js/Pages/NusaNet/Customers/CustomerAccessPanel.tsx', catalogCommon);
+const { default: CustomerAccessPanel } = await import(accessPanelModule);
+common['./CustomerAccessPanel'] = accessPanelModule;
 const locationModule = await load('resources/js/Pages/NusaNet/Customers/LocationPanel.tsx', catalogCommon);
 const { default: LocationPanel } = await import(locationModule);
 common['./LocationPanel'] = locationModule;
@@ -52,6 +55,8 @@ const { workspaceGuide } = await import(await load('resources/js/Support/Workspa
 const props = { operator: { id: 'op', name: 'Operator Contoh', code: 'OP' }, customer: { id: 'customer', customer_number: 'PLG-001', name: '<script>Pelanggan</script>', phone: '081234567890', notes: 'Catatan <b>contoh</b>', status: 'ACTIVE', revision: 1 }, table: {} };
 const actor = permissions => { globalThis.__customerPage = { props: { auth: { user: { id: 'actor' }, permissions }, ziggy: { location: 'http://nayanikabillingnet.test/tenant/customers' } } }; };
 const render = Component => renderToStaticMarkup(createElement(Component, props));
+
+
 
 
 const invoiceTypes = await load('resources/js/Pages/NusaNet/Invoices/InvoiceTypes.ts');
@@ -287,4 +292,17 @@ test('router menyembunyikan pendaftaran tanpa izin dan panduan mengikuti peran',
  actor(['tenant.routers.view']);let html=renderToStaticMarkup(createElement(Routers019,props019));assert.doesNotMatch(html,/Daftarkan router/);assert.match(html,/Pemeriksaan tanpa perubahan/);
  actor(['tenant.routers.view','tenant.routers.create']);html=renderToStaticMarkup(createElement(Routers019,props019));assert.match(html,/Daftarkan router/);
  assert.equal(workspaceGuide('NusaNet/Routers/Index',[]),null);assert.equal(workspaceGuide('NusaNet/Routers/Index',['tenant.routers.view']).steps.length,1);assert.equal(workspaceGuide('NusaNet/Routers/Index',['tenant.routers.view','tenant.routers.create','tenant.routers.inspect','tenant.network-accounts.discover']).steps.length,4);
+});
+
+
+test('akses Android menampilkan informasi baca tetapi kontrol hanya bagi pengelola', () => {
+    const accessProps = { ...props, access: { exists: true, is_active: true, revision: 2, password_changed_at: null, active_devices: 1 } };
+    actor(['tenant.customer-access.view']);
+    const readOnly = renderToStaticMarkup(createElement(CustomerAccessPanel, accessProps));
+    assert.match(readOnly, /Akses aktif/);
+    assert.doesNotMatch(readOnly, /<button/);
+    actor(['tenant.customer-access.view', 'tenant.customer-access.manage']);
+    assert.match(renderToStaticMarkup(createElement(CustomerAccessPanel, accessProps)), /Ganti kata sandi pelanggan/);
+    assert.match(renderToStaticMarkup(createElement(CustomerAccessPanel, accessProps)), /Nonaktifkan akses Android/);
+    assert.equal(renderToStaticMarkup(createElement(CustomerAccessPanel, { ...accessProps, access: null })), '');
 });

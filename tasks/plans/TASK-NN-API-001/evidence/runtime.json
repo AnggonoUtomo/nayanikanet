@@ -1,0 +1,52 @@
+{
+    "status": "PASS",
+    "verified_on": "2026-12-21",
+    "database": "nayanikanet",
+    "counts": {
+        "invoices": 4,
+        "payments": 4,
+        "subscriptions": 5,
+        "customers": 6,
+        "service_locations": 5,
+        "internet_packages": 5,
+        "users": 8,
+        "roles": 2,
+        "permissions": 98,
+        "migrations": 30,
+        "network_connections": 8,
+        "connectors": 5,
+        "routers": 2,
+        "router_read_jobs": 1,
+        "router_observations": 1,
+        "customer_accounts": 1
+    },
+    "modules": 18,
+    "legacy_tables_unchanged": [
+        "invoices",
+        "payments",
+        "subscriptions",
+        "customers",
+        "service_locations",
+        "internet_packages",
+        "network_connections",
+        "connection_events",
+        "connection_verifications",
+        "routers",
+        "router_read_jobs",
+        "router_observations"
+    ],
+    "super_system_one_role_all_permissions": true,
+    "compatibility_checks_passed": 4,
+    "customer_account_active": false,
+    "customer_account_revision": 6,
+    "customer_tokens": 0,
+    "active_support_sessions": 0,
+    "active_network_connections": 0,
+    "all_test_connectors_revoked": true,
+    "outstanding_rupiah": {
+        "main": 50000,
+        "other": 125000
+    },
+    "router_contacted": false,
+    "native_android_tested": false
+}

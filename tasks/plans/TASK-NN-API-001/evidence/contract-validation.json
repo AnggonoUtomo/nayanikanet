@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "openapi_version": "3.1.0",
+  "operations": 10,
+  "schemas": 19,
+  "references_resolved": true,
+  "live_https_responses_checked": 7,
+  "checks": [
+    "required",
+    "type",
+    "additionalProperties",
+    "enum",
+    "const",
+    "pattern",
+    "minLength",
+    "maxLength",
+    "minimum",
+    "maximum",
+    "date",
+    "date-time",
+    "uri"
+  ],
+  "formal_openapi_validator": "NOT_AVAILABLE",
+  "new_dependencies": false
+}

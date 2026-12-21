@@ -1,5 +1,13 @@
 # NusaNet Cloud — Cetak Biru Proyek dan Pegangan Pengembangan MVP
 
+## Tambahan disetujui ? API Android pelanggan, 19 Desember 2026
+
+TASK-NN-API-001/CHANGE_REQUEST disetujui melalui instruksi pengguna "setuju bro. lanjutkan". Pengecualian terbatas terhadap portal pelanggan dan akses API yang sebelumnya hanya Web: REST `/api/customer/v1` untuk autentikasi serta pembacaan profil, langganan, tagihan terbit dan pembayaran sendiri oleh pelanggan akhir. Owner/Admin mengelola akses melalui popup; kode Android, portal Web pelanggan, pendaftaran publik, pembayaran baru dan operasi router tidak termasuk. Ketentuan lama di bawah tetap berlaku di luar pengecualian ini.
+
+Identitas pelanggan terpisah pada customer_accounts per operator/pelanggan, tanpa role staf atau operator_memberships. Users tetap identitas global staf/platform. Token pelanggan dan staf saling ditolak; kewenangan setiap resource dibatasi operator/pelanggan dari akun terautentikasi. Data bisnis tetap dimiliki domain asal.
+
+Katalog bertambah menjadi 25 VS: VS-025 mandiri dari jaringan. Pengguna menunda lab VS-019, sehingga VS-025 boleh dikerjakan sementara VS-019 tetap IN_PROGRESS/NOT_VERIFIED; dependensi VS-020?024 tidak berubah. [Rencana dan persetujuan](tasks/plans/TASK-NN-API-001/APPROVAL.md) menjadi bukti keputusan ini.
+
 **Versi:** 1.2  
 **Status:** ACUAN AKHIR MVP — PAKET KERJA CODEX YANG DIPERLUAS  
 **Tanggal:** 15 Desember 2026  

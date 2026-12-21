@@ -1,0 +1,32 @@
+{
+    "status": "PASS",
+    "transport": "HTTPS_CA_LARAGON_VALIDATED",
+    "checks": {
+        "me": {
+            "status": 200,
+            "rows": 1
+        },
+        "subscriptions": {
+            "status": 200,
+            "rows": 3,
+            "detail": 200
+        },
+        "invoices": {
+            "status": 200,
+            "rows": 1,
+            "detail": 200
+        },
+        "payments": {
+            "status": 200,
+            "rows": 2,
+            "detail": 200
+        }
+    },
+    "customer_token_rejected_on_staff_api": true,
+    "foreign_invoice_hidden": true,
+    "tenant_query_rejected": true,
+    "password_change_revokes_tokens": true,
+    "owner_enable_admin_reset_web_http": 303,
+    "logout_revokes_current_device": true,
+    "native_android_tested": false
+}

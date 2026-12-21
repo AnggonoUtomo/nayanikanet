@@ -9,12 +9,13 @@ import NusaStatusBadge from '../../../Components/NusaStatusBadge';
 import ApplicationLayout from '../../../Layouts/ApplicationLayout';
 import type { FoundationPageProps } from '../../../Types';
 import CustomerEditor from './CustomerEditor';
+import CustomerAccessPanel, { type CustomerAccessInfo } from './CustomerAccessPanel';
 import LocationPanel, { type ServiceLocation } from './LocationPanel';
 import SubscriptionPanel from '../Subscriptions/SubscriptionPanel';
 import type { Subscription, SubscriptionOptions } from '../Subscriptions/SubscriptionTypes';
 import { customerStatus, type Customer, type Operator } from './CustomerTypes';
 
-export default function Show({ operator, customer, locations = [], subscriptions = [], subscriptionOptions = null }: { operator: Operator; customer: Customer; locations?: ServiceLocation[]; subscriptions?: Subscription[]; subscriptionOptions?: SubscriptionOptions | null }) {
+export default function Show({ operator, customer, locations = [], subscriptions = [], subscriptionOptions = null, customerAccess = null }: { operator: Operator; customer: Customer; locations?: ServiceLocation[]; subscriptions?: Subscription[]; subscriptionOptions?: SubscriptionOptions | null; customerAccess?: CustomerAccessInfo | null }) {
     const { ziggy } = usePage<FoundationPageProps>().props;
     const route = useRoute({ ...ziggy, location: new URL(ziggy.location) });
     const [editing, setEditing] = useState(false), [confirm, setConfirm] = useState<'archive' | 'delete' | null>(null);
@@ -31,6 +32,7 @@ export default function Show({ operator, customer, locations = [], subscriptions
         <Link ref={fallback} className="text-button" href={route('tenant.customers.index')}>Kembali ke pelanggan</Link>
         <section className="shell-card settings-editor"><h2>Identitas pelanggan</h2><NusaStatusBadge tone={customer.status === 'ACTIVE' ? 'success' : 'neutral'}>{customerStatus(customer.status)}</NusaStatusBadge><dl className="settings-fields"><div><dt>Nomor pelanggan</dt><dd>{customer.customer_number}</dd></div><div><dt>Nama</dt><dd>{customer.name}</dd></div><div><dt>Telepon</dt><dd>{customer.phone}</dd></div><div><dt>Catatan</dt><dd className="customer-notes">{customer.notes || 'Belum ada catatan.'}</dd></div></dl></section>
         <LocationPanel customer={customer} locations={locations} />
+        <CustomerAccessPanel access={customerAccess} customer={customer} operator={operator} />
         <SubscriptionPanel customer={customer} subscriptions={subscriptions} options={subscriptionOptions} />
         <section className="settings-preview"><strong>Penagihan dan jaringan</strong><p>Lokasi, paket dan layanan bisnis sudah dapat dicatat. Penerbitan tagihan serta pemetaan/operasi router mengikuti tahap berikutnya.</p></section>
         <NusaPermissionGuard permission="tenant.customers.update">{editing && <CustomerEditor key={customer.revision} customer={customer} onClose={() => setEditing(false)} />}</NusaPermissionGuard>

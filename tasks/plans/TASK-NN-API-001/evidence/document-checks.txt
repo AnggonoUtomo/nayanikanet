@@ -1,0 +1,16 @@
+python agent/scripts/check-plan tasks\plans\TASK-NN-API-001
+PASS structural; human must verify approval, scope, dependencies, contracts, and risk.
+
+python agent/scripts/check-report tasks\plans\TASK-NN-API-001
+PASS structural; human must verify approval, scope, dependencies, contracts, and risk.
+PASS structural; human must inspect evidence and actual source diff.
+
+python agent/scripts/validate-blueprint
+PASS: blueprint structure, counts, links, traceability, and scripts validated.
+
+git diff --check
+PASS
+
+Tinjauan kode: batas identitas/izin/konteks, Query kolom terbatas, urutan kunci, pencabutan token, rahasia formulir, paginasi dan bukti regresi diperiksa. Tidak ada temuan penghalang yang tersisa.
+
+Sumber nusacore: HEAD 5a0f6f2, status bersih diperiksa baca-saja 21 Desember 2026. Tidak ada push pada tugas ini.

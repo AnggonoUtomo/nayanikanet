@@ -1,5 +1,19 @@
 # Catatan Serah Terima Sesi
 
+## Serah terima terbaru - 21 Desember 2026, VS-025 selesai
+
+Pengguna menyetujui rancangan API pelanggan melalui "setuju bro. lanjutkan". [REPORT TASK-NN-API-001](tasks/plans/TASK-NN-API-001/REPORT.md) PASS, VS-025 COMPLETE, jumlah selesai 19/25. APPROVAL/CHANGE_REQUEST APPROVED, hash PLAN `ed504f23034de3daedcdaa865d245f17ce979fe8f9a815c1dfae7a15d573cf63` tetap utuh. Teks DRAFT dalam PLAN adalah artefak rencana beku; bukan persetujuan yang masih tertunda.
+
+CustomerAccess menyediakan identitas `customer_accounts`, token pelanggan 24 jam, login/logout/ganti kata sandi dan tujuh operasi pembacaan data sendiri pada `/api/customer/v1`. CustomerService/Billing tetap memiliki Query bisnis; ringkasan akses memakai antarmuka untuk mencegah dependensi melingkar. Popup Owner/Admin menyembunyikan kontrol tanpa izin, dukungan hanya membaca; audit tidak merekam rahasia. Guard izin staf dipatok `web` setelah regresi Spatie ditemukan dan dipulihkan.
+
+Bukti terarah dipertahankan: PHP awal 6/82, siklus 3/33, pemulihan 22/321 dan batas akhir 3/55; regresi awal 57 (47 lulus/9 gagal/1 error/1 risky) disimpan beserta perbaikannya. Komponen 18, TypeScript/build klien/SSR/Pint lulus. HTTPS memakai CA Laragon tervalidasi; Owner reset/nonaktif melalui browser 320 membuktikan token aktif ditolak 401, desktop 1440/konsol bersih. Admin melalui HTTP aktual/PHPUnit. Kontrak 10 operasi/19 skema dan tujuh respons HTTPS diperiksa, bukan validator OpenAPI formal atau aplikasi Android asli.
+
+Keadaan akhir: skema 30/modul 18/izin 98; delapan akun staf/dua peran global, Super System satu peran/98 izin, empat kompatibilitas lulus. Dua belas tabel lama identik terhadap sebelum migrasi; sisa Rp50.000/Rp125.000. Akun pelanggan contoh nonaktif/revisi 6/token 0; dukungan aktif 0, delapan profil tanpa ACTIVE/lima connector REVOKED. Cadangan sebelum migrasi 207.115 byte tersedia privat, pemulihan belum diuji. Rahasia/helper/hasil JSON mentah tetap privat dan tidak masuk Git. Nusacore tidak diedit, tidak ada dependensi atau operasi router.
+
+Dokumentasi [API](docs/api/CUSTOMER_API.md), [OpenAPI](docs/api/customer-openapi.json) dan [popup operator](docs/user-guides/CUSTOMER_ANDROID_ACCESS.md) siap digunakan. Hasil dibuat commit lokal sesudah gerbang dokumen/manifest/rahasia; **tidak push** karena tidak ada otorisasi baru. Origin/main terakhir 0301edd; periksa Git untuk hash commit lokal. Jangan mengulang bukti yang masih sah karena pergantian sesi.
+
+VS-019 tetap IN_PROGRESS/NOT_VERIFIED; lab ditunda pengguna, jangan diminta kembali sebelum pengguna melanjutkannya. VS-020-024 belum dibuka. Pengerjaan Android atau perluasan API memerlukan instruksi/tugas baru. Bagian sesudah ini merupakan riwayat; keadaan dan posisi Git lama tidak berlaku sebagai status terbaru.
+
 ## Serah terima terkini - VS-019 belum lulus lab
 
 Instruksi awal "push dulu bro, kemudian lanjut ke proses berikutnya." telah mengirim VS-017/018 ke origin/main e0c36af dan mengotorisasi VS-019. PLAN/APPROVAL/check-plan lulus sebelum kode. [REPORT VS-019](tasks/plans/TASK-NN-019/REPORT.md) IN_PROGRESS: implementasi tersedia, penerimaan ROS6/7 nyata belum terverifikasi. Pengguna mengulangi permintaan push sesudah keterbatasan tersebut dijelaskan; [persetujuan penyimpanan](tasks/plans/TASK-NN-019/PUSH_APPROVAL.md) mencatat otorisasi commit/push kemajuan. Jangan membuka VS-020 atau menyatakan commit penerimaan modul selesai sampai check-report lulus. Periksa HEAD/origin/main untuk hasil push terakhir.

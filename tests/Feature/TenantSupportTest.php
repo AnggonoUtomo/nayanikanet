@@ -2,6 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Modules\NusaNet\CustomerService\Application\Actions\ManageCustomer;
+use App\Modules\NusaNet\OperatorManagement\Application\Queries\ResolveOperatorContext;
 use App\Modules\NusaNet\OperatorManagement\Infrastructure\Persistence\Models\Operator;
 use App\Modules\NusaNet\OperatorManagement\Infrastructure\Persistence\Models\OperatorMembership;
 use App\Modules\NusaNet\OperatorManagement\Infrastructure\Persistence\Models\OperatorSetting;
@@ -19,6 +21,19 @@ use Tests\TestCase;
 class TenantSupportTest extends TestCase
 {
     use DatabaseTransactions;
+
+    public function test_customer_android_access_is_read_only_even_in_controlled_support(): void
+    {
+        $actor = $this->actor();
+        [$op, $owner] = $this->target();
+        $context = app(ResolveOperatorContext::class)->resolve($owner, $op->id);
+        $customer = app(ManageCustomer::class)->create($owner, $context, ['number' => 'SUP-ANDROID', 'name' => 'Pelanggan dukungan', 'phone' => '081234567890', 'status' => 'ACTIVE']);
+        $this->start($actor, $op, $owner, 'controlled_write');
+        $this->get('/tenant/customers/'.$customer->id)->assertInertia(fn (Assert $p) => $p
+            ->where('customerAccess.exists', false)->where('auth.permissions', fn ($permissions) => collect($permissions)->contains('tenant.customer-access.view') && ! collect($permissions)->contains('tenant.customer-access.manage')));
+        $this->post('/tenant/customers/'.$customer->id.'/access', ['action' => 'disable', 'revision' => 0])->assertForbidden();
+        $this->assertSame(0, DB::table('customer_accounts')->where('customer_id', $customer->id)->count());
+    }
 
     protected function prepareCookiesForRequest(): array
     {

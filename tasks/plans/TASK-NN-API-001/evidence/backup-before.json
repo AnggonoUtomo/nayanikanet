@@ -1,0 +1,20 @@
+{
+    "status": "PASS",
+    "schema": 29,
+    "legacy_financial_values_verified": true,
+    "counts": {
+        "invoices": 4,
+        "payments": 4,
+        "subscriptions": 5,
+        "customers": 6,
+        "users": 8,
+        "roles": 2,
+        "connections": 8
+    },
+    "backup": {
+        "timing": "BEFORE_ADDITIVE_MIGRATION",
+        "bytes": 207115,
+        "sha256": "be17ac8cfea45f350fe93cc57ee37b713fa2cfd6f91835eeb3e8052eb6114895",
+        "restore_tested": false
+    }
+}

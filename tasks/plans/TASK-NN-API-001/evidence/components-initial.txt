@@ -1,0 +1,17 @@
+✔ akses Android menampilkan informasi baca tetapi kontrol hanya bagi pengelola (11.7771ms)
+ℹ Error: A resource generated asynchronous activity after the test ended. This activity created the error "Error: ENOENT: no such file or directory, open 'C:\laragon\www\nayanikabillingnet\node_modules\.cache\nusanet-customers-jU1bE6\23.mjs'" which triggered an uncaughtException event, caught by the test runner.
+✖ tests\Unit\CustomerComponents.test.mjs (523.7873ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 534.2816
+
+✖ failing tests:
+
+test at tests\Unit\CustomerComponents.test.mjs:1:1
+✖ tests\Unit\CustomerComponents.test.mjs (523.7873ms)
+  'test failed'

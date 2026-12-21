@@ -21,5 +21,6 @@
 | Router/PPPoE | bagian 13–14 cetak biru utama, DOM-007, ADR-015/016/019, dokumentasi jaringan, VS-019/020/023 |
 | Jalur koneksi alternatif | ADR-017/018, kontrak koneksi, VS-021/022 |
 | Penguatan keamanan/uji coba | penerimaan, pengujian, operasi, DOM-008, VS-024 |
+| API Android pelanggan | tambahan cetak biru TASK-NN-API-001, DOM-003/004/009, ADR-004/005, VS-025, [panduan API](../api/CUSTOMER_API.md), [OpenAPI](../api/customer-openapi.json) |
 
 Jangan membaca semua file pada satu tugas bila kumpulan referensi tugas sudah cukup.

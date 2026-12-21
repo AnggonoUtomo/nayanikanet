@@ -1,6 +1,6 @@
 # Katalog Bagian Fitur
 
-Sepuluh fase produk pada cetak biru utama dipecah menjadi 24 bagian fitur atomik untuk Codex.
+Sepuluh fase produk pada cetak biru utama dipecah menjadi 24 bagian fitur atomik untuk Codex. Tambahan VS-025 untuk API Android pelanggan disetujui melalui TASK-NN-API-001; katalog kini berisi 25 bagian. VS-025 mandiri dari lab VS-019 yang ditunda pengguna dan tidak mengubah dependensi VS-020–024.
 
 | VS | Judul | Fase | Dependensi |
 |---|---|---|---|
@@ -28,3 +28,4 @@ Sepuluh fase produk pada cetak biru utama dipecah menjadi 24 bagian fitur atomik
 | [VS-022](specifications/VS-022.md) | Alternatif Direct API-SSL dan perpindahan mode | Fase 7 | VS-019, VS-021 |
 | [VS-023](specifications/VS-023.md) | Penghentian dan pemulihan layanan manual di seluruh jalur koneksi | Fase 8 | VS-020, VS-021, VS-022 |
 | [VS-024](specifications/VS-024.md) | Laporan, pemulihan cadangan, penguatan keamanan, dan uji coba | Fase 9 | VS-001, VS-002, VS-003, VS-004, VS-005, VS-006, VS-007, VS-008, VS-009, VS-010, VS-011, VS-012, VS-013, VS-014, VS-015, VS-016, VS-017, VS-018, VS-019, VS-020, VS-021, VS-022, VS-023 |
+| [VS-025](specifications/VS-025.md) | REST API Android pelanggan akhir | Tambahan disetujui | VS-009, VS-010, VS-011, VS-012, VS-013, VS-014 |

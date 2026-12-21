@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "verified_on": "2026-12-21",
+  "browser_actor": "Owner",
+  "desktop_viewport": 1440,
+  "desktop_content_width": 1430,
+  "mobile_viewport": 320,
+  "mobile_content_width": 320,
+  "mobile_dialog_width": 304,
+  "dialog_focus_inside": true,
+  "initial_password_fields_empty": true,
+  "reset_submitted_in_browser": true,
+  "disable_submitted_in_browser": true,
+  "closed_dialog_password_fields": 0,
+  "final_error_warning_issue_count": 0,
+  "admin_verified_by": ["ACTUAL_WEB_HTTP", "PHPUNIT"],
+  "native_android_tested": false
+}

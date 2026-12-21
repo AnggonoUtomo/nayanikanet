@@ -1,4 +1,18 @@
-# Status — NusaNet Cloud
+# Status - NusaNet Cloud
+
+## Keadaan terbaru - 21 Desember 2026
+
+[VS-025 / TASK-NN-API-001](tasks/plans/TASK-NN-API-001/REPORT.md) **COMPLETE/PASS** setelah persetujuan eksplisit pengguna. API Android pelanggan menyediakan sepuluh operasi autentikasi dan pembacaan data sendiri, akun pelanggan terpisah, popup pengelolaan akses Owner/Admin, izin, audit, contoh nonaktif, OpenAPI dan panduan. Jumlah bagian fitur selesai **19/25**; tambahan VS-025 disahkan melalui permintaan perubahan, tanpa mengganti 24 VS lama.
+
+Pengujian terarah dan pemulihan regresi, build klien/SSR, komponen, HTTPS aktual/CA tervalidasi serta browser Owner desktop/320 px lulus. Reset dan penonaktifan popup menolak token aktif lama dengan HTTP 401. Akun contoh kembali nonaktif/revisi 6/token nol. Aplikasi Android asli belum dibuat/diuji; pemeriksa OpenAPI formal dan pemulihan cadangan belum dibuktikan.
+
+Skema 30/modul 18/izin 98; delapan akun staf/dua peran global, Super System satu peran/seluruh izin, empat kompatibilitas lulus. Dua belas tabel bisnis/jaringan lama identik, sisa utama Rp50.000/pembanding Rp125.000. Delapan profil tanpa ACTIVE, lima connector uji REVOKED dan dukungan aktif nol. Cadangan sebelum migrasi tersedia. Sumber nusacore tidak diedit; tidak ada operasi router atau dependensi baru.
+
+Hasil fitur disimpan sebagai commit lokal setelah pemeriksaan penutupan. Origin/main terakhir 0301edd; tidak ada otorisasi push baru. VS-019 tetap **IN_PROGRESS/NOT_VERIFIED**, lab ROS6/7 ditunda pengguna; VS-020-024 belum dibuka. Tugas berikutnya mengikuti instruksi pengguna pada [NEXT_TASK](NEXT_TASK.md).
+
+## Riwayat sebelum API pelanggan
+
+Bagian di bawah mempertahankan keadaan pada waktunya; angka, posisi Git dan tugas berikutnya yang lama bukan keadaan terbaru.
 
 ## Keadaan terkini - 19 Desember 2026, VS-019
 

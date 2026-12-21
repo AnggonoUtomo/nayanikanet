@@ -1,5 +1,6 @@
 <?php
 
+use App\Modules\NusaNet\CustomerAccess\Infrastructure\Persistence\Models\CustomerAccount;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
 
 return [
@@ -38,6 +39,9 @@ return [
     */
 
     'guards' => [
+        // Provider terpisah mencegah token pelanggan diterima sebagai identitas staf.
+        'sanctum' => ['driver' => 'sanctum', 'provider' => 'users'],
+        'customer' => ['driver' => 'sanctum', 'provider' => 'customer_accounts'],
         'web' => [
             'driver' => 'session',
             'provider' => 'users',
@@ -63,6 +67,7 @@ return [
     */
 
     'providers' => [
+        'customer_accounts' => ['driver' => 'eloquent', 'model' => CustomerAccount::class],
         'users' => [
             'driver' => 'active-eloquent',
             'model' => env('AUTH_MODEL', User::class),

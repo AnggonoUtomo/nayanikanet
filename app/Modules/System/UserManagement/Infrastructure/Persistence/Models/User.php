@@ -21,6 +21,9 @@ use Spatie\Permission\Traits\HasRoles;
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable implements HasMedia, MustVerifyEmail
 {
+    // Autentikasi Bearer staf tetap memakai registry izin Web yang sama.
+    protected $guard_name = 'web';
+
     /** @use HasFactory<UserFactory> */
     use HasApiTokens, HasFactory, HasRoles, HasUlids, Notifiable, SoftDeletes;
 

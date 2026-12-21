@@ -5,6 +5,8 @@ Task-ID: TASK-NN-019
 VS: VS-019
 Label: NUSANET-DOMAIN; NUSACORE-DELTA
 
+Catatan terbaru 19 Desember 2026: pengguna menunda pengujian dan meminta REST API untuk Android pelanggan. Penerimaan perangkat di bawah tetap belum terverifikasi; status laporan tidak berubah. Fokus baru dicatat pada [rencana API pelanggan](../TASK-NN-API-001/PLAN.md) dan permintaan perubahannya. Pengujian lab dilanjutkan hanya ketika pengguna menghendakinya.
+
 ## Hasil <!-- Result -->
 
 Push awal telah mengirim VS-017/018 ke repository privat pada e0c36af. Implementasi perangkat lunak VS-019 tersedia, tetapi **penerimaan perangkat RouterOS 6/7 nyata belum dijalankan**. Karena itu VS-019 belum COMPLETE, laporan belum PASS, tidak membuka VS-020 dan belum membuat commit penerimaan modul selesai. Pengguna kemudian kembali meminta push; [persetujuan penyimpanan](PUSH_APPROVAL.md) mengotorisasi commit/push kemajuan ini. Bukti yang masih sah dipertahankan tanpa pengujian ulang yang tidak diperlukan.

@@ -32,6 +32,8 @@ PLAN satu VS → APPROVAL eksplisit → `agent/scripts/check-plan` → implement
 
 Tidak ada persetujuan otomatis. Jangan membuka VS berikutnya sebelum laporan lulus pemeriksaan. Bukti historis bukan pengganti pengujian yang dapat dijalankan.
 
+Pengecualian yang disetujui 19 Desember 2026 melalui TASK-NN-API-001/CHANGE_REQUEST: pengujian perangkat VS-019 ditunda pengguna; VS-025 API Android pelanggan dikerjakan mandiri. VS-019 tetap IN_PROGRESS/NOT_VERIFIED dan VS-020 tidak otomatis dibuka. Pengecualian ini tidak berlaku bagi VS lain.
+
 ## Fondasi dan arsitektur
 
 - Gunakan kode sumber NusaCore aktual sebagai dasar.
@@ -40,6 +42,7 @@ Tidak ada persetujuan otomatis. Jangan membuka VS berikutnya sebelum laporan lul
 - Gunakan DDD-lite modular monolith: satu aplikasi bermodul dengan aturan domain yang terpisah. Controller tetap tipis; Action/Query dan Policy menjadi acuan aturan dan kewenangan.
 - Pengaturan Global (Global Settings) berbeda dari Pengaturan Operator (Operator Settings).
 - `users` bersifat global; akses tenant (operator pengguna aplikasi) melalui `operator_memberships` dan konteks operator.
+- Pada VS-025, `users` tetap identitas staf/platform. Identitas pelanggan akhir terpisah pada `customer_accounts`, terikat operator/pelanggan, tanpa role staf atau operator_memberships. Token pelanggan dan token staf wajib saling ditolak.
 - Entitas tenant penting menyimpan `operator_id` dan diuji lintas tenant.
 
 ## Cakupan akhir
@@ -52,6 +55,8 @@ Tidak ada persetujuan otomatis. Jangan membuka VS berikutnya sebelum laporan lul
 - Penghentian/pemulihan layanan secara manual per pelanggan dengan pembacaan ulang hasil pada router.
 
 Dilarang menambahkan RouterOS 5, Hotspot, FreeRADIUS, OLT/ONT, gerbang pembayaran, portal pelanggan, penagih lapangan, perintah kerja, inventaris, buku besar (GL), saldo kredit pelanggan, penghentian layanan otomatis/massal, perintah RouterOS bebas, atau fitur lain di luar cakupan.
+
+Pengecualian portal pelanggan yang disetujui melalui TASK-NN-API-001 terbatas pada REST API Android pelanggan untuk autentikasi dan pembacaan data sendiri. Termasuk pengelolaan akses oleh Owner/Admin melalui popup. Kode Android, portal Web pelanggan, pendaftaran publik, pembayaran oleh pelanggan, OTP/SMS, dan operasi router tetap di luar tugas ini.
 
 ## Keselamatan jaringan
 

@@ -1,5 +1,7 @@
 # Cakupan Produk MVP
 
+Tambahan yang disetujui 19 Desember 2026 melalui TASK-NN-API-001: REST API Android pelanggan akhir untuk autentikasi dan pembacaan data sendiri, serta popup pengelolaan akses oleh Owner/Admin. Pengecualian ini terbatas; portal Web pelanggan, kode Android, pendaftaran publik, OTP/SMS, pembayaran baru oleh pelanggan, dan operasi router tetap di luar tugas. Katalog kini mencakup tambahan VS-025; uji lab VS-019 ditunda tanpa dinyatakan lulus.
+
 ## Dalam cakupan
 
 - Aplikasi layanan cloud untuk banyak tenant dengan isolasi operator_id.

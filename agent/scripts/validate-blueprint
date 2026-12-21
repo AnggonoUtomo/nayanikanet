@@ -6,10 +6,13 @@ errors=[]
 required=['PROJECT-BLUEPRINT.md','AGENTS.md','STATUS.md','NEXT_TASK.md','TASK_INDEX.md','SESSION_HANDOFF.md','docs/blueprint/INDEX.md']
 for r in required:
     if not (root/r).is_file(): errors.append('missing '+r)
-checks=[('ADR',root/'docs/blueprint/architecture','ADR-*.md',22),('VS',root/'docs/blueprint/vertical-slices/specifications','VS-*.md',24),('Workspace',root/'docs/ui-ux/workspaces','WS-*.md',29)]
+checks=[('ADR',root/'docs/blueprint/architecture','ADR-*.md',22),('VS',root/'docs/blueprint/vertical-slices/specifications','VS-*.md',25),('Workspace',root/'docs/ui-ux/workspaces','WS-*.md',29)]
 for name,path,pat,expected in checks:
     n=len(list(path.glob(pat)))
     if n!=expected: errors.append(f'{name} count {n}, expected {expected}')
+# Tambahan VS-025 disetujui TASK-NN-API-001; seluruh ID lama tetap wajib.
+for i in range(1,26):
+    if not (root/f'docs/blueprint/vertical-slices/specifications/VS-{i:03}.md').is_file(): errors.append(f'missing VS-{i:03}')
 canon=(root/'PROJECT-BLUEPRINT.md').read_text(encoding='utf-8')
 for term in ['Local Connector','Super System','Super Admin','RouterOS 6','RouterOS 7']:
     if term not in canon: errors.append('canonical missing '+term)

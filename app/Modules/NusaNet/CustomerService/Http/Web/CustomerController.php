@@ -7,6 +7,7 @@ use App\Modules\NusaNet\CustomerService\Application\Actions\ManageCustomer;
 use App\Modules\NusaNet\CustomerService\Application\Queries\CustomerCsv;
 use App\Modules\NusaNet\CustomerService\Application\Queries\CustomersTable;
 use App\Modules\NusaNet\CustomerService\Application\Queries\SubscriptionData;
+use App\Modules\NusaNet\CustomerService\Domain\CustomerAccessSummary;
 use App\Modules\NusaNet\CustomerService\Infrastructure\Persistence\Models\Customer;
 use App\Modules\NusaNet\CustomerService\Infrastructure\Persistence\Models\ServiceLocation;
 use App\Modules\NusaNet\OperatorManagement\Domain\RequestOperatorContext;
@@ -46,6 +47,8 @@ class CustomerController
         $services = app(SubscriptionData::class);
 
         return Inertia::render('NusaNet/Customers/Show', [...$this->shared(), 'customer' => $model->only('id', 'customer_number', 'name', 'phone', 'notes', 'status', 'revision'), 'locations' => $locations,
+            'customerAccess' => app()->bound(CustomerAccessSummary::class)
+                ? app(CustomerAccessSummary::class)->forCustomer($request->user(), $this->context(), $model->id) : null,
             'subscriptions' => $services->forCustomer($request->user(), $this->context(), $model),
             'subscriptionOptions' => Gate::allows('tenant.subscriptions.create') && $model->status === 'ACTIVE' ? $services->options($request->user(), $this->context(), $model->id) : null]);
     }

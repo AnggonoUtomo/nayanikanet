@@ -1,0 +1,24 @@
+{
+    "status": "PASS",
+    "database": "nayanikanet",
+    "schema": 30,
+    "modules": 18,
+    "permissions": 98,
+    "super_system_one_role_all_permissions": true,
+    "inactive_demo_accounts": 1,
+    "demo_idempotent": true,
+    "unchanged_tables": [
+        "invoices",
+        "payments",
+        "subscriptions",
+        "customers",
+        "service_locations",
+        "internet_packages",
+        "network_connections",
+        "connection_events",
+        "connection_verifications",
+        "routers",
+        "router_read_jobs",
+        "router_observations"
+    ]
+}

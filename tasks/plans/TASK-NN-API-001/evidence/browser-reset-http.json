@@ -1,0 +1,7 @@
+{
+    "status": "PASS",
+    "date": "2026-12-21",
+    "browser_password_reset_old_token_http": 401,
+    "fresh_token_me_http": 200,
+    "secrets_in_evidence": false
+}

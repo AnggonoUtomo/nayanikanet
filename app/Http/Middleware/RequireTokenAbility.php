@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
 use Closure;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Http\Request;
@@ -13,7 +14,7 @@ class RequireTokenAbility
     public function handle(Request $request, Closure $next, string $ability): Response
     {
         $user = $request->user();
-        if (! $user || ! $user->is_active || $user->trashed() || ! $user->currentAccessToken() instanceof PersonalAccessToken) {
+        if (! $user instanceof User || ! $user->is_active || $user->trashed() || ! $user->currentAccessToken() instanceof PersonalAccessToken) {
             throw new AuthenticationException;
         }
         abort_unless($user->tokenCan($ability), 403);

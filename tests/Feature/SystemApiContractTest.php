@@ -28,7 +28,7 @@ class SystemApiContractTest extends SystemApiTestCase
         }
         $this->assertCount(20, $declared);
         $this->assertCount(20, array_unique($ids));
-        $runtime = collect(Route::getRoutes())->filter(fn ($r) => str_starts_with($r->uri(), 'api/'));
+        $runtime = collect(Route::getRoutes())->filter(fn ($r) => str_starts_with($r->uri(), 'api/v1/'));
         $this->assertCount(20, $runtime);
         foreach ($runtime as $route) {
             $key = $route->methods()[0].' '.$route->uri();

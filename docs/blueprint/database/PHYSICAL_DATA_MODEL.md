@@ -25,6 +25,12 @@
 
 Semua data tenant menyimpan `operator_id` secara langsung. Batasan kunci asing/unik harus memastikan kesesuaian operator bila dapat diterapkan.
 
+## Pelaksanaan akses pelanggan VS-025
+
+Skema 30 menambah `customer_accounts` milik DOM-009: ULID, operator_id/customer_id, hash kata sandi yang dapat null untuk contoh nonaktif, status aktif, revisi, waktu perubahan sandi dan waktu pencatatan. Satu akun per pasangan operator/pelanggan; kunci asing gabungan memastikan pelanggan berasal dari operator yang sama. Akun aktif harus mempunyai hash dan waktu perubahan sandi. Tidak ada perubahan pada saldo/tagihan/pembayaran atau data router.
+
+`users` dan `operator_memberships` tetap untuk staf/platform. Token pelanggan memakai tabel Sanctum yang sudah ada melalui relasi polimorfik CustomerAccount, provider khusus, kemampuan `customer:self:read` dan kedaluwarsa maksimal 24 jam. Token staf memakai provider User dan izin Web yang sama. Reset/penonaktifan mencabut token dalam transaksi; pelanggan tidak diberi role staf. Audit menyimpan akun pelanggan pada subjek/konteks, sedangkan kolom actor_id tetap mengacu users. [Kontrak API](../../api/CUSTOMER_API.md) menjelaskan daftar kolom publik.
+
 ## Pelaksanaan pengiriman lokal VS-018
 
 connector_jobs dan connector_job_attempts milik DOM-006 menyimpan tugas diagnostik lokal, lease, revisi/TTL serta hasil aman. Keduanya bukan network_jobs/keputusan router DOM-007. Skema 28 menambah metadata nonce/respons pada connector_requests; kredensial tidak dimasukkan ke kiriman atau hasil. [Protokol pengiriman](../../connector/CONNECTOR_TASK_PROTOCOL.md) menjelaskan batas domain dan makna hasil.
