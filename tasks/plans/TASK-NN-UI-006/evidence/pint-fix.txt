@@ -1,0 +1,1 @@
+{"tool":"pint","result":"fixed","files":[{"path":"app\\Modules\\NusaNet\\Billing\\Policies\\InvoicePolicy.php","fixers":["method_argument_space","unary_operator_spaces","not_operator_with_successor_space"]},{"path":"tests\\Feature\\SuperSystemOperatorAccessTest.php","fixers":["unary_operator_spaces","no_unused_imports","not_operator_with_successor_space"]}]}

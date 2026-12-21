@@ -20,14 +20,14 @@ class PaymentPolicy
     {
         $ctx ??= app(RequestOperatorContext::class)->current;
 
-        return $ctx && in_array($ctx->roleKey, ['owner', 'cashier'], true) && ! app(ImpersonationContext::class)->session && $this->viewAny($actor, $ctx);
+        return $ctx && $ctx->allowsRoles('owner', 'cashier') && ! app(ImpersonationContext::class)->session && $this->viewAny($actor, $ctx);
     }
 
     public function void(User $actor, ?OperatorContext $ctx = null): bool
     {
         $ctx ??= app(RequestOperatorContext::class)->current;
 
-        return $ctx?->roleKey === 'owner' && $this->create($actor, $ctx);
+        return $ctx?->allowsRoles('owner') && $this->create($actor, $ctx);
     }
 
     public function receipt(User $actor, ?OperatorContext $ctx = null): bool

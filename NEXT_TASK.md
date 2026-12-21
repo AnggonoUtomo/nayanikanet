@@ -1,4 +1,8 @@
-# Tugas berikutnya - setelah perbaikan menu developer
+# Tugas berikutnya - setelah akses penuh Super System
+
+[TASK-NN-UI-006](tasks/plans/TASK-NN-UI-006/REPORT.md) PASS. Pengguna mengonfirmasi Super System/developer untuk akses penuh, bukan Super Admin. Seluruh menu tersedia; tenant meminta operator aktif yang dipilih tanpa membership tambahan, dengan audit. Akun lain memakai Policy efektif untuk menyembunyikan kontrol terlarang. Keputusan terbaru mengganti batas developer pada UI-005; jangan mengembalikannya. Tes terarah/browser/build lulus, data bisnis tetap. Hasil dibuat commit lokal, belum ada otorisasi push; origin/main 028bfe3. Periksa Git untuk hash terbaru. Selesai 19/25, Android/lab VS-019 ditunda dan VS-020–024 belum dibuka. Tunggu instruksi pengguna berikutnya.
+
+## Riwayat setelah perbaikan menu developer
 
 [TASK-NN-UI-005](tasks/plans/TASK-NN-UI-005/REPORT.md) PASS: izin tenant hanya dikirim dengan konteks operator yang sah, dan navigasi memakai izin efektif yang sama dengan komponen tindakan. Developer tidak lagi melihat menu Operator/Langganan di luar konteks; peran dan izin tersimpan tetap. Tes otorisasi/dukungan dan penerimaan browser lulus. Hasil dibuat commit lokal, tanpa otorisasi push baru; origin/main tetap 028bfe3. Periksa Git untuk commit terbaru. Jumlah selesai tetap 19/25; Android/lab VS-019 tetap ditunda dan VS-020–024 tidak dibuka. Tunggu instruksi pengguna berikutnya.
 

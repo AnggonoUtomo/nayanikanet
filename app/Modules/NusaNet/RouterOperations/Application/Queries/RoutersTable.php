@@ -62,7 +62,7 @@ class RoutersTable
             $expired = $j && in_array($j->status, ['PENDING', 'VALIDATING', 'RUNNING'], true) && ($j->expires_at->isPast() || $j->leased_until?->isPast());
             $state = $expired ? ($j->acknowledged_at ? 'VERIFYING' : 'FAILED') : $j?->status;
             $observation = $r->observation_data ? json_decode($r->observation_data, true) : null;
-            if ($observation && $ctx->roleKey !== 'network-admin') {
+            if ($observation && ! $ctx->allowsRoles('network-admin')) {
                 foreach (['profiles', 'secrets', 'active'] as $kind) {
                     $observation[$kind] = [];
                 }

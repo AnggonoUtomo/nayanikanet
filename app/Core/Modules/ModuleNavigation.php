@@ -4,6 +4,7 @@ namespace App\Core\Modules;
 
 use App\Core\ApplicationShell\Application\Queries\UiAuthorization;
 use App\Core\Features\ModuleAvailability;
+use App\Modules\System\AccessControl\Domain\AccessRules;
 use App\Modules\System\Impersonation\Domain\ImpersonationContext;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
 use Illuminate\Support\Facades\Gate;
@@ -15,6 +16,7 @@ class ModuleNavigation
     {
         $availability = app(ModuleAvailability::class);
         $permissions = app(UiAuthorization::class)->for($user);
+        $system = AccessRules::system($user) && ! $user->needsEmailVerification() && ! app(ImpersonationContext::class)->session;
         $items = [];
         foreach ($availability->manifests() as $key => $manifest) {
             if (! $availability->active($key)) {
@@ -23,7 +25,7 @@ class ModuleNavigation
             foreach ($manifest['navigation'] as $nav) {
                 if (! Route::has($nav['route']) || ! in_array($nav['permission'], $permissions, true)
                     || (($nav['outside_impersonation'] ?? false) && app(ImpersonationContext::class)->session)
-                    || (isset($nav['ability']) && ! Gate::forUser($user)->allows($nav['ability'], $nav['subject'] ?? []))) {
+                    || (! $system && isset($nav['ability']) && ! Gate::forUser($user)->allows($nav['ability'], $nav['subject'] ?? []))) {
                     continue;
                 }
                 $items[] = $nav;

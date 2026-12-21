@@ -22,11 +22,12 @@ class UiAuthorizationTest extends TestCase
 {
     use DatabaseTransactions;
 
-    public function test_super_system_keeps_all_assigned_permissions_but_no_tenant_links_without_a_valid_context(): void
+    public function test_super_admin_keeps_assigned_permissions_but_no_tenant_links_without_a_valid_context(): void
     {
         app(SyncPermissionRegistry::class)->execute();
         $developer = User::factory()->create();
-        $developer->assignRole('super-system');
+        $developer->assignRole('super-admin');
+        $developer->givePermissionTo('tenant.subscriptions.view');
         $assigned = $developer->getAllPermissions()->pluck('name')->sort()->values()->all();
         $this->assertContains('tenant.subscriptions.view', $assigned);
         $this->assertTrue(Gate::forUser($developer)->allows('tenant.subscriptions.view'));
@@ -46,7 +47,7 @@ class UiAuthorizationTest extends TestCase
             }));
         $this->get('/tenant/subscriptions')->assertForbidden();
         $this->assertSame($assigned, $developer->fresh()->getAllPermissions()->pluck('name')->sort()->values()->all());
-        $this->assertSame(['super-system'], $developer->fresh()->getRoleNames()->all());
+        $this->assertSame(['super-admin'], $developer->fresh()->getRoleNames()->all());
     }
 
     public function test_tenant_ui_rejects_missing_foreign_and_revoked_contexts_even_when_feature_permissions_are_assigned(): void

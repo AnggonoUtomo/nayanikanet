@@ -1,5 +1,19 @@
 # Catatan Serah Terima Sesi
 
+## Serah terima terbaru - akses penuh Super System
+
+Pengguna menegaskan seluruh tautan/tombol tanpa hak wajib tersembunyi dan mengonfirmasi **Super System — akun developer** sebagai pengecualian akses penuh. [TASK-NN-UI-006/REPORT](tasks/plans/TASK-NN-UI-006/REPORT.md) PASS; CHANGE_REQUEST/APPROVAL mengikat instruksi terbaru dan PLAN beku sebelum kode. Ini mengganti batas developer pada UI-005, bukan memberikan pengecualian kepada Super Admin.
+
+UiAuthorization mengirim seluruh 98 izin bagi Super System aktif/terverifikasi di luar impersonasi. ModuleNavigation juga mengizinkan seluruh 26 menu modul aktif termasuk Pengaturan Operator sebelum konteks dipilih. GET tenant tanpa pilihan menyimpan nama rute/parameter server lalu mengarah ke pemilih; pemilihan diaudit dan kembali ke tujuan. POST tanpa konteks tetap ditolak. ResolveOperatorContext memberi konteks khusus Super System tanpa membership dan memeriksa ulang identitas/status/operator. OperatorContext::allowsRoles dipakai Policy dan kueri terkait agar kewenangan seluruh peran tenant tersedia. Kueri tetap terikat operator; jangan menambah bypass Gate universal.
+
+NusaNetUiAuthorization memeriksa Policy aktual tenant/platform bagi akun lain. Izin umum yang diberikan kepada Kasir tidak lagi menghasilkan tautan yang ditolak halaman. Sidebar/palet/komponen memakai sumber izin sama. Impersonasi mengikuti akun efektif; Super Admin tetap hanya platform/dukungan. Seluruh role tenant tetap empat, tidak ditambah role Super System pada operator_memberships. Cetak biru, AGENTS, ADR-005 dan panduan diperbarui.
+
+Pengujian: 28 kasus akses/konteks/dukungan lulus; regresi domain 12/13 awal lulus, satu regex router lama memuat baris baru literal. Satu baris diperbaiki dan tes penolakan lima bentuk reference ditambahkan. Pemulihan menu/router 2 lulus, seluruh navigasi 1/39 lulus, Policy efektif akhir 9/201 lulus. Total 41 kasus PHP unik melalui beberapa pelaksanaan. Komponen izin/tautan 32, TypeScript/build klien/SSR/Pint akhir lulus; SSR workspace dimuat ulang. Jangan ulang suite yang tidak berubah. Lab/router nyata tetap tidak diuji.
+
+Browser developer: klik Langganan → Pilih operator → Langganan berhasil, seluruh kelompok menu/palet/13 menu tenant tersedia, tindakan tambah terlihat. Pemilih 320 px tidak meluap. Tagihan/router dapat dibuka; Daftarkan router tetap nonaktif karena belum ada profil/connector yang memenuhi syarat data, bukan izin. Admin Jaringan tetap tanpa tautan pelanggan, tambah langganan atau nominal. Konsol bersih. Tidak menyimpan transaksi bisnis/perintah perangkat. Satu audit pemilihan tercatat, 12 tabel lama identik, skema 30, tagihan/pembayaran 4/4, satu peran Super System/98 izin/membership nol dan akun pelanggan contoh nonaktif. Nusacore bersih di 5a0f6f2, tidak diedit.
+
+Hasil dibuat commit lokal sesudah gerbang dokumen/rahasia/manifest; origin/main tetap 028bfe3 tanpa otorisasi push baru. Tiga commit sebelumnya juga masih lokal. Muat ulang halaman untuk izin/menu terbaru. Selesai 19/25; Android/lab VS-019 ditunda, VS-019 IN_PROGRESS/NOT_VERIFIED dan VS-020–024 tidak dibuka. Bagian di bawah adalah riwayat keputusan sebelumnya.
+
 ## Serah terima terbaru - menu developer sesuai konteks
 
 Pengguna melaporkan sidebar Langganan terlihat pada developer tetapi halaman ditolak. [TASK-NN-UI-005/REPORT](tasks/plans/TASK-NN-UI-005/REPORT.md) PASS sebagai perbaikan VS-008; instruksi langsung menjadi persetujuan perbaikan terbatas, PLAN dibekukan sebelum kode diubah dan check-plan lulus.

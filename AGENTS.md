@@ -42,6 +42,7 @@ Pengecualian yang disetujui 19 Desember 2026 melalui TASK-NN-API-001/CHANGE_REQU
 - Gunakan DDD-lite modular monolith: satu aplikasi bermodul dengan aturan domain yang terpisah. Controller tetap tipis; Action/Query dan Policy menjadi acuan aturan dan kewenangan.
 - Pengaturan Global (Global Settings) berbeda dari Pengaturan Operator (Operator Settings).
 - `users` bersifat global; akses tenant (operator pengguna aplikasi) melalui `operator_memberships` dan konteks operator.
+- Pengecualian disetujui 21 Desember 2026 melalui TASK-NN-UI-006/CHANGE_REQUEST: **Super System (`super-system`, akun developer)** memiliki seluruh menu/hak role dan permission. Akun aktif/terverifikasi dapat memilih operator aktif tanpa membership, dengan konteks khusus server dan audit pemilihan. Super Admin tidak mendapat pengecualian ini. Selama impersonasi, hak akun efektif/batas dukungan tetap berlaku. Konteks operator, validasi data/status dan keselamatan jaringan tetap wajib; jangan menerapkan bypass Gate universal yang melewati aturan objek/data.
 - Pada VS-025, `users` tetap identitas staf/platform. Identitas pelanggan akhir terpisah pada `customer_accounts`, terikat operator/pelanggan, tanpa role staf atau operator_memberships. Token pelanggan dan token staf wajib saling ditolak.
 - Entitas tenant penting menyimpan `operator_id` dan diuji lintas tenant.
 

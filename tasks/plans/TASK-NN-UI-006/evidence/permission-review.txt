@@ -1,0 +1,11 @@
+Status: PASS
+
+Sidebar dan palet mengambil UiAuthorization; komponen NusaPermissionGuard/Link memakai auth.permissions yang sama. Akun biasa diperiksa melalui Policy NusaNet untuk izin tenant dan platform, setelah Gate dan konteks sah. Super System di luar impersonasi memperoleh seluruh izin terdaftar. Tidak ada role baru atau pemeriksaan berdasarkan nama/email akun.
+
+Pemeriksaan kode mencakup tautan lintas halaman NusaNet, unduhan, tindakan tabel dan halaman sistem. Tautan domain memakai NusaPermissionLink atau dibungkus guard izin aktual; halaman sistem berizin membungkus isi/tautan kembali dengan NusaPermissionGuard. Tautan profil, notifikasi, halaman masuk dan beranda mengikuti kewenangan pribadi. Status proses, batas paginasi dan kebutuhan data yang belum terpenuhi boleh membuat kontrol sah nonaktif.
+
+Super System: semua rute navigasi modul aktif yang terdaftar diperiksa pada tes, bukan hanya Langganan. Policy domain memberi gabungan hak tenant dalam konteks server yang disahkan ulang. Tidak ada Gate::before universal untuk melewati Policy/aturan data.
+
+Identitas pelanggan/API tidak berubah; Super Admin tetap mengikuti izin platform/impersonasi. Pencabutan role Super System, konteks palsu, keanggotaan operator biasa dicabut, operator nonaktif, akun tidak aktif/belum terverifikasi dan lintas operator diperiksa pada tes konteks/otorisasi terkait.
+
+Perbaikan pendamping: regex reference router pada HEAD awal memuat baris baru literal. Satu baris baru dihapus; regresi membuktikan referensi sah serta penolakan lima bentuk tidak sah. Hanya fixture/protokol sintetis di basis data testing; tidak menghubungi perangkat dan tidak menutup penerimaan lab VS-019.

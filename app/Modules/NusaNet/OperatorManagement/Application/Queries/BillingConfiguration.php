@@ -13,7 +13,7 @@ class BillingConfiguration
     public function read(User $actor, OperatorContext $ctx): array
     {
         app(ResolveOperatorContext::class)->authorize($actor, $ctx);
-        abort_unless(in_array($ctx->roleKey, ['owner', 'admin', 'cashier'], true), 403);
+        abort_unless($ctx->allowsRoles('owner', 'admin', 'cashier'), 403);
         $op = Operator::findOrFail($ctx->operatorId);
         $defs = app(OperatorSettingsRegistry::class)->definitions();
         $values = [];

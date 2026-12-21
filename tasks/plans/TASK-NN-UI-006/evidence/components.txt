@@ -1,0 +1,40 @@
+✔ daftar dan rincian baca saja tidak merender tombol perubahan atau impor (22.7767ms)
+✔ formulir impor dan panduan tidak ditawarkan tanpa izin; batas berkas dijelaskan (4.8199ms)
+✔ paket dan lokasi hanya merender tindakan yang diizinkan dan teks tetap aman (4.7302ms)
+✔ panduan paket mengikuti izin efektif (0.2286ms)
+✔ langganan baca jaringan menyembunyikan nominal, alasan dan tindakan meskipun props berisi nilai (16.3793ms)
+✔ popup langganan dapat dibuka pada HTTP lokal tanpa crypto.randomUUID (0.9954ms)
+✔ tagihan hanya merender tindakan yang diizinkan dan panduan mengikuti peran (13.4639ms)
+✔ generator tetap dapat diisi sebelum simulasi sementara tombol simpan ditahan (0.9464ms)
+✔ pembayaran menyembunyikan kontrol tanpa izin dan pembatalan menutup kuitansi baru (9.421ms)
+✔ popup pembayaran memakai UUID server dan dapat diisi pada HTTP (1.2087ms)
+✔ laporan menyembunyikan ekspor dan panduan mengikuti izin (7.8488ms)
+✔ dasbor jaringan tidak merender nominal atau penyaring keuangan meski props salah berisi angka (3.8092ms)
+✔ profil koneksi baca saja menyembunyikan perubahan dan aktivasi palsu (5.5849ms)
+✔ popup koneksi menggunakan kunci server serta menjelaskan batas rahasia dan mode (5.7093ms)
+✔ pemasangan connector menyembunyikan token dan unduhan tanpa izin serta membedakan sinyal (3.7453ms)
+✔ tugas connector menyembunyikan permintaan tanpa izin dan panduan mengikuti peran (2.111ms)
+✔ router menyembunyikan pendaftaran tanpa izin dan panduan mengikuti peran (21.4753ms)
+✔ akses Android menampilkan informasi baca tetapi kontrol hanya bagi pengelola (3.0936ms)
+✔ tautan connector tidak dirender tanpa izin halaman tujuan (1.7177ms)
+✔ tautan tambah langganan perlu izin tindakan dan halaman pelanggan (2.2201ms)
+✔ tautan catat pembayaran perlu izin tindakan dan halaman tagihan (1.0237ms)
+✔ nomor tagihan tetap teks biasa saat tautannya tidak diizinkan (6.6763ms)
+✔ komponen tautan menolak tamu, izin kosong, dan tombol tanpa izin (0.525ms)
+✔ sel tabel menyembunyikan href tanpa menghilangkan nomor transaksi (2.8004ms)
+✔ rincian tagihan dan kuitansi memakai rupiah serta tanggal Indonesia (4.0698ms)
+✔ penanda waktu dasbor mengikuti zona operator dengan nama bulan lengkap (3.0069ms)
+✔ izin tunggal, salah satu, seluruh dan gabungan menolak aturan kosong atau hak yang kurang (1.4806ms)
+✔ registri menyaring tamu, izin, konteks dan tindakan nonaktif; pintasan tidak ganda (31.6956ms)
+✔ urutan berlaku 900 ms, membaca perintah terbaru dan tidak mengambil kombinasi peramban/editor/dialog (0.6076ms)
+✔ SSR penjaga tidak merender isi terlarang; pengganti aman dan gabungan aturan konsisten (17.3841ms)
+✔ Ctrl S hanya berlaku bila perintah simpan tersedia dan tidak saat komposisi atau overlay (0.4024ms)
+✔ Alt R diagnostik tersedia sesuai konteks tanpa mengambil Ctrl R atau editor (0.2667ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 853.5442

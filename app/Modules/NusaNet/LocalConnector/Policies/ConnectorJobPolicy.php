@@ -15,14 +15,14 @@ class ConnectorJobPolicy
     {
         $ctx ??= app(RequestOperatorContext::class)->current;
 
-        return $ctx ? in_array($ctx->roleKey, ['owner', 'network-admin'], true) && app(ConnectorPolicy::class)->tenantView($actor, $ctx) : app(ConnectorPolicy::class)->platformView($actor);
+        return $ctx ? $ctx->allowsRoles('owner', 'network-admin') && app(ConnectorPolicy::class)->tenantView($actor, $ctx) : app(ConnectorPolicy::class)->platformView($actor);
     }
 
     public function create(User $actor, ?OperatorContext $ctx = null): bool
     {
         $ctx ??= app(RequestOperatorContext::class)->current;
 
-        return ! app(ImpersonationContext::class)->session && ($ctx ? $ctx->roleKey === 'network-admin' && $this->viewAny($actor, $ctx) : app(ConnectorPolicy::class)->platformDiagnose($actor));
+        return ! app(ImpersonationContext::class)->session && ($ctx ? $ctx->allowsRoles('network-admin') && $this->viewAny($actor, $ctx) : app(ConnectorPolicy::class)->platformDiagnose($actor));
     }
 
     public function cancel(User $actor, ?OperatorContext $ctx = null): bool

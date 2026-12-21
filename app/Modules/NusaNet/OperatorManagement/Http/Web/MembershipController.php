@@ -19,7 +19,7 @@ class MembershipController
         $ctx = app(RequestOperatorContext::class)->current;
         Gate::authorize('viewAny', [OperatorMembership::class, $ctx]);
 
-        return Inertia::render('NusaNet/OperatorManagement/Members', ['operator' => Operator::findOrFail($ctx->operatorId)->only('id', 'name', 'code'), 'table' => app(MembershipsTable::class)->for($request), 'roles' => $ctx->roleKey === 'owner' ? OperatorMembership::ROLES : array_intersect_key(OperatorMembership::ROLES, array_flip(['cashier', 'network-admin'])), 'canManage' => Gate::allows('manage', [OperatorMembership::class, $ctx])]);
+        return Inertia::render('NusaNet/OperatorManagement/Members', ['operator' => Operator::findOrFail($ctx->operatorId)->only('id', 'name', 'code'), 'table' => app(MembershipsTable::class)->for($request), 'roles' => $ctx->allowsRoles('owner') ? OperatorMembership::ROLES : array_intersect_key(OperatorMembership::ROLES, array_flip(['cashier', 'network-admin'])), 'canManage' => Gate::allows('manage', [OperatorMembership::class, $ctx])]);
     }
 
     public function store(Request $request, ManageOperatorMembership $action)

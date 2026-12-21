@@ -1,5 +1,11 @@
 # Status - NusaNet Cloud
 
+## Keadaan terbaru - akses penuh Super System, 21 Desember 2026
+
+[TASK-NN-UI-006](tasks/plans/TASK-NN-UI-006/REPORT.md) PASS berdasarkan klarifikasi pengguna: **Super System/developer** mempunyai seluruh 98 izin dan 26 menu modul aktif. Dapat memilih operator aktif tanpa membership dan membuka seluruh halaman tenant; pilihan dicatat pada audit. Akun lain tetap mengikuti Policy aktual, bukan hanya izin tersimpan. Super Admin dan batas impersonasi tetap. Keputusan ini mengganti penolakan tenant langsung bagi developer pada UI-005; lihat permintaan perubahan/AGENTS/ADR-005 terbaru.
+
+Sebanyak 41 kasus PHP unik dan 32 kasus komponen lulus melalui pengujian terarah/pemulihan; tipe/build/Pint serta browser desktop/320 px lulus. Dua belas tabel bisnis/jaringan tetap, satu peran Super System/98 izin/membership nol; hanya audit pilihan operator baru. Salah ketik satu baris regex referensi router dipulihkan melalui regresi sintetis, tanpa perangkat. Hasil dibuat commit lokal tanpa push; origin/main tetap 028bfe3. Selesai tetap 19/25; Android/lab VS-019 ditunda dan VS-020–024 belum dibuka. Bagian di bawah adalah riwayat keputusan sebelumnya.
+
 ## Keadaan terbaru - menu developer sesuai konteks, 21 Desember 2026
 
 [TASK-NN-UI-005](tasks/plans/TASK-NN-UI-005/REPORT.md) PASS: sumber izin tampilan kini memerlukan konteks operator sah untuk seluruh izin tenant; sidebar/palet memakai sumber yang sama. Developer tanpa konteks tidak melihat Langganan/menu Operator. Satu peran Super System dan seluruh izin tersimpan tetap; Policy/penolakan URL langsung tetap berlaku.

@@ -50,8 +50,7 @@ class ManageRouters
     public function create(User $actor, OperatorContext $ctx, array $input): Router
     {
         $this->authorize($actor, $ctx, 'create');
-        $d = app(ManageInstallations::class)->validate($input, ['name', 'connector_id', 'network_connection_id', 'reference', 'request_key'], ['name' => 'required|string|max:100', 'connector_id' => 'required|ulid', 'network_connection_id' => 'required|ulid', 'reference' => 'required|regex:/^[a-z0-9][a-z0-9_-]{0,63}
-$/D', 'request_key' => 'required|uuid']);
+        $d = app(ManageInstallations::class)->validate($input, ['name', 'connector_id', 'network_connection_id', 'reference', 'request_key'], ['name' => 'required|string|max:100', 'connector_id' => 'required|ulid', 'network_connection_id' => 'required|ulid', 'reference' => 'required|regex:/^[a-z0-9][a-z0-9_-]{0,63}$/D', 'request_key' => 'required|uuid']);
         $d['name'] = trim($d['name']);
         if ($d['name'] === '') {
             throw ValidationException::withMessages(['name' => 'Nama wajib diisi.']);

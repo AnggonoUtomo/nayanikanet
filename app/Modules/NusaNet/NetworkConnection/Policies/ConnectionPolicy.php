@@ -17,7 +17,7 @@ class ConnectionPolicy
     public function tenantView(User $actor, ?OperatorContext $ctx = null): bool
     {
         $ctx ??= app(RequestOperatorContext::class)->current;
-        if (! $ctx || ! in_array($ctx->roleKey, ['owner', 'admin', 'network-admin'], true) || ! app(ModuleAvailability::class)->active('nusanet.network-connection')) {
+        if (! $ctx || ! $ctx->allowsRoles('owner', 'admin', 'network-admin') || ! app(ModuleAvailability::class)->active('nusanet.network-connection')) {
             return false;
         }
         try {
@@ -33,7 +33,7 @@ class ConnectionPolicy
     {
         $ctx ??= app(RequestOperatorContext::class)->current;
 
-        return $ctx && in_array($ctx->roleKey, ['owner', 'network-admin'], true) && ! app(ImpersonationContext::class)->session && $this->tenantView($actor, $ctx);
+        return $ctx && $ctx->allowsRoles('owner', 'network-admin') && ! app(ImpersonationContext::class)->session && $this->tenantView($actor, $ctx);
     }
 
     public function tenantUpdate(User $actor, ?OperatorContext $ctx = null): bool
@@ -80,7 +80,7 @@ class ConnectionPolicy
     {
         $fresh = User::find($actor->id);
 
-        return $fresh?->is_active && ! $fresh->needsEmailVerification() && $fresh->hasAnyRole(['super-system', 'super-admin']) && ! app(ImpersonationContext::class)->session && app(ModuleAvailability::class)->active('nusanet.network-connection') && $fresh->getAllPermissions()->contains('name', 'platform.network-connections.'.$ability);
+        return $fresh?->is_active && ! $fresh->needsEmailVerification() && $fresh->hasAnyRole(['super-system', 'super-admin']) && ! app(ImpersonationContext::class)->session && app(ModuleAvailability::class)->active('nusanet.network-connection') && $fresh->can('platform.network-connections.'.$ability);
     }
 
     public function viewAny(User $actor): bool

@@ -17,7 +17,7 @@ class SubscriptionPolicy
     public function viewAny(User $actor, ?OperatorContext $ctx = null): bool
     {
         $ctx ??= app(RequestOperatorContext::class)->current;
-        if (! $ctx || ! in_array($ctx->roleKey, ['owner', 'admin', 'network-admin'], true) || ! app(ModuleAvailability::class)->active('nusanet.customer-service')) {
+        if (! $ctx || ! $ctx->allowsRoles('owner', 'admin', 'network-admin') || ! app(ModuleAvailability::class)->active('nusanet.customer-service')) {
             return false;
         }
         try {
@@ -33,7 +33,7 @@ class SubscriptionPolicy
     {
         $ctx ??= app(RequestOperatorContext::class)->current;
 
-        return $ctx && in_array($ctx->roleKey, ['owner', 'admin'], true) && $this->viewAny($actor, $ctx);
+        return $ctx && $ctx->allowsRoles('owner', 'admin') && $this->viewAny($actor, $ctx);
     }
 
     public function create(User $actor, ?OperatorContext $ctx = null): bool

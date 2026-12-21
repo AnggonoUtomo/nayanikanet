@@ -1,5 +1,11 @@
 # NusaNet Cloud — Cetak Biru Proyek dan Pegangan Pengembangan MVP
 
+## Tambahan disetujui — Akses penuh Super System, 21 Desember 2026
+
+Pengguna mengonfirmasi **Super System — akun developer** sebagai peran dengan seluruh menu dan hak akses tanpa pembatasan role/permission. [TASK-NN-UI-006/CHANGE_REQUEST](../../tasks/plans/TASK-NN-UI-006/CHANGE_REQUEST.md) mengganti penolakan tenant langsung bagi peran ini. Super System aktif/terverifikasi dapat memilih operator aktif tanpa membership tambahan dan mengelola data operator tersebut. Semua menu tersedia sebelum pemilihan; halaman tenant meminta pilihan operator terlebih dahulu. Super Admin dan empat peran tenant tetap mengikuti kewenangan semula.
+
+Pengecualian ini tidak berlaku selama impersonasi: akun efektif dan batas dukungan tetap menjadi acuan. Isolasi operator, validasi data/status, perlindungan Owner terakhir, audit dan keselamatan jaringan tetap berlaku. Kontrol berizin bagi akun lain wajib tidak dirender bila Policy menolak. Tidak ada peran, membership, VS atau cakupan bisnis baru.
+
 ## Tambahan disetujui ? API Android pelanggan, 19 Desember 2026
 
 TASK-NN-API-001/CHANGE_REQUEST disetujui melalui instruksi pengguna "setuju bro. lanjutkan". Pengecualian terbatas terhadap portal pelanggan dan akses API yang sebelumnya hanya Web: REST `/api/customer/v1` untuk autentikasi serta pembacaan profil, langganan, tagihan terbit dan pembayaran sendiri oleh pelanggan akhir. Owner/Admin mengelola akses melalui popup; kode Android, portal Web pelanggan, pendaftaran publik, pembayaran baru dan operasi router tidak termasuk. Ketentuan lama di bawah tetap berlaku di luar pengecualian ini.

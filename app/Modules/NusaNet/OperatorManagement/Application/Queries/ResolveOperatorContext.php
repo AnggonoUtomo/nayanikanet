@@ -6,6 +6,7 @@ use App\Core\Features\ModuleAvailability;
 use App\Modules\NusaNet\OperatorManagement\Domain\Contracts\OperatorAccess;
 use App\Modules\NusaNet\OperatorManagement\Domain\OperatorContext;
 use App\Modules\NusaNet\OperatorManagement\Infrastructure\Persistence\Models\Operator;
+use App\Modules\System\AccessControl\Domain\AccessRules;
 use App\Modules\System\Impersonation\Application\Actions\StartImpersonation;
 use App\Modules\System\Impersonation\Domain\ImpersonationContext;
 use App\Modules\System\Impersonation\Domain\ImpersonationScope;
@@ -20,11 +21,21 @@ class ResolveOperatorContext
     {
         $fresh = User::find($actor->id);
         if (! is_string($operatorId) || ! Str::isUlid($operatorId) || ! $fresh?->is_active || $fresh->needsEmailVerification()
-            || ! app(ModuleAvailability::class)->active('nusanet.operator-management')
-            || $fresh->hasAnyRole(['super-system', 'super-admin'])) {
+            || ! app(ModuleAvailability::class)->active('nusanet.operator-management')) {
             throw new AuthorizationException('Konteks operator tidak tersedia.');
         }
         $support = app(ImpersonationContext::class);
+        if (AccessRules::system($fresh) && ! $support->session) {
+            $operator = Operator::find($operatorId);
+            if ($operator?->status !== 'ACTIVE') {
+                throw new AuthorizationException('Konteks operator tidak tersedia.');
+            }
+
+            return new OperatorContext($operator->id, $fresh->id, AccessRules::SYSTEM);
+        }
+        if ($fresh->hasAnyRole(AccessRules::RESERVED)) {
+            throw new AuthorizationException('Konteks operator tidak tersedia.');
+        }
         if ($support->session) {
             $session = ImpersonationSession::find($support->session->id);
             $original = $support->original ? User::find($support->original->id) : null;

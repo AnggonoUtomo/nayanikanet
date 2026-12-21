@@ -1,5 +1,9 @@
 # Indeks Tugas
 
+## Perubahan terbaru - akses penuh Super System
+
+[TASK-NN-UI-006](tasks/plans/TASK-NN-UI-006/REPORT.md) selesai/PASS sebagai perubahan VS-008 yang disetujui pengguna. Super System/developer memiliki semua izin/menu dan dapat memilih operator tanpa membership; akun lain tetap tanpa tautan yang ditolak Policy. Bukti 41 kasus PHP unik, 32 komponen, tipe/build/Pint dan browser lulus, data bisnis tetap. Perubahan mengganti perilaku Super System pada UI-005; Super Admin tetap. Commit lokal tanpa push, selesai 19/25. Android/lab VS-019 tetap ditunda.
+
 ## Perbaikan terbaru - menu developer sesuai konteks
 
 [TASK-NN-UI-005](tasks/plans/TASK-NN-UI-005/REPORT.md) selesai/PASS sebagai penerimaan lanjutan VS-008: konteks operator diverifikasi sebelum izin tenant dikirim; sidebar/palet/tindakan memakai izin efektif yang sama. Developer tanpa konteks tidak melihat menu Operator. Tes otorisasi/dukungan serta browser developer dan Owner lulus; seluruh izin Super System/data bisnis tetap. Commit lokal tanpa push baru. Jumlah selesai 19/25; Android/lab VS-019 tetap ditunda, VS-020–024 belum dibuka.

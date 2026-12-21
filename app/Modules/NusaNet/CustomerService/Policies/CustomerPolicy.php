@@ -17,7 +17,7 @@ class CustomerPolicy
     public function viewAny(User $actor, ?OperatorContext $context = null): bool
     {
         $context ??= app(RequestOperatorContext::class)->current;
-        if (! $context || ! in_array($context->roleKey, ['owner', 'admin'], true) || ! app(ModuleAvailability::class)->active('nusanet.customer-service')) {
+        if (! $context || ! $context->allowsRoles('owner', 'admin') || ! app(ModuleAvailability::class)->active('nusanet.customer-service')) {
             return false;
         }
         try {

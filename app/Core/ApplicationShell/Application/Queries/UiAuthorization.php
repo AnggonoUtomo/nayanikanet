@@ -3,9 +3,11 @@
 namespace App\Core\ApplicationShell\Application\Queries;
 
 use App\Core\Modules\ModuleCatalog;
+use App\Modules\NusaNet\OperatorManagement\Application\Queries\NusaNetUiAuthorization;
 use App\Modules\NusaNet\OperatorManagement\Application\Queries\ResolveOperatorContext;
 use App\Modules\NusaNet\OperatorManagement\Domain\RequestOperatorContext;
 use App\Modules\System\AccessControl\Application\Queries\PermissionRegistry;
+use App\Modules\System\AccessControl\Domain\AccessRules;
 use App\Modules\System\AuditLog\Infrastructure\Persistence\Models\AuditLog;
 use App\Modules\System\GlobalSettings\Infrastructure\Persistence\Models\GlobalSetting;
 use App\Modules\System\Impersonation\Domain\ImpersonationContext;
@@ -29,9 +31,16 @@ class UiAuthorization
         $permissions = array_keys(app(PermissionRegistry::class)->definitions());
 
         $context = app(ImpersonationContext::class);
-        $hasOperatorContext = $this->hasOperatorContext($actor);
+        if (AccessRules::system($actor) && ! $context->session && ! $actor->needsEmailVerification()) {
+            sort($permissions);
 
-        return collect($permissions)->unique()->filter(fn (string $permission) => (! str_starts_with($permission, 'tenant.') || $hasOperatorContext)
+            return $permissions;
+        }
+        $hasOperatorContext = $this->hasOperatorContext($actor);
+        $domain = app(NusaNetUiAuthorization::class);
+
+        return collect($permissions)->unique()->filter(fn (string $permission) => (! str_starts_with($permission, 'tenant.') || ($hasOperatorContext && $domain->allows($actor, app(RequestOperatorContext::class)->current, $permission)))
+                && (! str_starts_with($permission, 'platform.') || $domain->allows($actor, null, $permission))
                 && (! $context->session || ($permission !== 'system.tokens.view' && (str_ends_with($permission, '.view') || str_ends_with($permission, '.view_sensitive') || ($permission === 'tenant.settings.update' && $context->allowsWrite('tenant.settings.update')) || ($permission === 'system.notifications.bulk_read' && $context->writableNotifications())))) && Gate::forUser($actor)->allows($permission)
                 && match ($permission) {
                     'system.modules.view' => Gate::forUser($actor)->allows('viewAny', ModuleCatalog::class),

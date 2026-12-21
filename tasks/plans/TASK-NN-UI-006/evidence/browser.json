@@ -1,0 +1,70 @@
+{
+  "status": "PASS",
+  "catatan": "Sesi developer dan Admin Jaringan terpisah. Hanya pemilihan konteks operator dicatat pada audit; tidak mengirim transaksi bisnis atau perintah router.",
+  "developer_selection_result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Script ran on page and returned:\n```json\n{\"url\":\"http://nayanikabillingnet.test/tenant/subscriptions\",\"title\":\"Langganan — NusaNet Cloud\",\"heading\":\"Langganan\",\"buttons\":[\"Kolom\",\"Simpan tampilan\",\"Atur ulang\",\"Nomor layanan\",\"Pelanggan\",\"Paket\",\"Status bisnis\",\"Awal penagihan\",\"Harga tersalin\",\"\",\"\",\"1\",\"\",\"\"],\"links\":[{\"label\":\"Beranda\",\"path\":\"/dashboard\"},{\"label\":\"Operator\",\"path\":\"/platform/operators\"},{\"label\":\"Koneksi jaringan\",\"path\":\"/platform/network-connections\"},{\"label\":\"Connector\",\"path\":\"/platform/connectors\"},{\"label\":\"Beranda Operator\",\"path\":\"/tenant\"},{\"label\":\"Pelanggan\",\"path\":\"/tenant/customers\"},{\"label\":\"Paket internet\",\"path\":\"/tenant/packages\"},{\"label\":\"Langganan\",\"path\":\"/tenant/subscriptions\"},{\"label\":\"Tagihan\",\"path\":\"/tenant/invoices\"},{\"label\":\"Pembayaran\",\"path\":\"/tenant/payments\"},{\"label\":\"Laporan penagihan\",\"path\":\"/tenant/billing-report\"},{\"label\":\"Koneksi jaringan\",\"path\":\"/tenant/network-connections\"},{\"label\":\"Pemasangan Connector\",\"path\":\"/tenant/connectors\"},{\"label\":\"Tugas Jaringan\",\"path\":\"/tenant/connector-jobs\"},{\"label\":\"Router\",\"path\":\"/tenant/routers\"},{\"label\":\"Pengguna Operator\",\"path\":\"/tenant/members\"},{\"label\":\"Pengaturan Operator\",\"path\":\"/tenant/settings\"},{\"label\":\"Pengguna\",\"path\":\"/system/users\"},{\"label\":\"Peran dan izin\",\"path\":\"/system/access/roles\"},{\"label\":\"Izin\",\"path\":\"/system/access/permissions\"},{\"label\":\"Pengaturan Global\",\"path\":\"/system/settings\"},{\"label\":\"Log Masuk\",\"path\":\"/system/login-logs\"},{\"label\":\"Log Audit\",\"path\":\"/system/audit-logs\"},{\"label\":\"Impersonasi\",\"path\":\"/system/impersonation\"},{\"label\":\"Registri Modul\",\"path\":\"/system/modules\"},{\"label\":\"Kesehatan Sistem\",\"path\":\"/system/health\"},{\"label\":\"Profil saya\",\"path\":\"/account/profile\"},{\"label\":\"Notifikasi\",\"path\":\"/account/notifications\"},{\"label\":\"Token API\",\"path\":\"/account/tokens\"},{\"label\":\"Akses saya\",\"path\":\"/account/access\"},{\"label\":\"Ruang kerja\",\"path\":\"/dashboard\"}],\"overflow\":false}\n```"
+      }
+    ]
+  },
+  "developer_desktop": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Script ran on page and returned:\n```json\n{\"url\":\"http://nayanikabillingnet.test/tenant/subscriptions\",\"title\":\"Langganan — NusaNet Cloud\",\"groups\":[\"Ruang kerja\",\"Platform\",\"Operator\",\"Sistem\",\"Akun\"],\"tenantLinks\":[{\"label\":\"Beranda Operator\",\"path\":\"/tenant\"},{\"label\":\"Pelanggan\",\"path\":\"/tenant/customers\"},{\"label\":\"Paket internet\",\"path\":\"/tenant/packages\"},{\"label\":\"Langganan\",\"path\":\"/tenant/subscriptions\"},{\"label\":\"Tagihan\",\"path\":\"/tenant/invoices\"},{\"label\":\"Pembayaran\",\"path\":\"/tenant/payments\"},{\"label\":\"Laporan penagihan\",\"path\":\"/tenant/billing-report\"},{\"label\":\"Koneksi jaringan\",\"path\":\"/tenant/network-connections\"},{\"label\":\"Pemasangan Connector\",\"path\":\"/tenant/connectors\"},{\"label\":\"Tugas Jaringan\",\"path\":\"/tenant/connector-jobs\"},{\"label\":\"Router\",\"path\":\"/tenant/routers\"},{\"label\":\"Pengguna Operator\",\"path\":\"/tenant/members\"},{\"label\":\"Pengaturan Operator\",\"path\":\"/tenant/settings\"}],\"actions\":[\"Tambah langganan\"],\"overflow\":false}\n```"
+      }
+    ]
+  },
+  "developer_palette": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Script ran on page and returned:\n```json\n{\"url\":\"http://nayanikabillingnet.test/tenant/subscriptions\",\"dialog\":\"Palet perintahCari halaman yang tersedia untuk akun Anda atau buka panduan.LanggananOperator↑↓ PilihEnter BukaEsc Tutup\",\"options\":[\"LanggananOperator\"]}\n```"
+      }
+    ]
+  },
+  "developer_mobile_menu": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Script ran on page and returned:\n```json\n{\"viewport\":320,\"tenantLinks\":[\"Beranda Operator\",\"Pelanggan\",\"Paket internet\",\"Langganan\",\"Tagihan\",\"Pembayaran\",\"Laporan penagihan\",\"Koneksi jaringan\",\"Pemasangan Connector\",\"Tugas Jaringan\",\"Router\",\"Pengguna Operator\",\"Pengaturan Operator\"],\"overflow\":false}\n```"
+      }
+    ]
+  },
+  "developer_select_mobile": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Script ran on page and returned:\n```json\n{\"url\":\"http://nayanikabillingnet.test/tenant/select?reset=1\",\"width\":320,\"heading\":\"Pilih operator\",\"text\":\"Pilih operator\\n\\nSuper System memiliki seluruh hak akses. Pilih operator untuk menentukan data yang akan dikelola.\\n\\nPintasan\\nCtrl K Palet perintah\\nG → D Beranda\\nG → U Pengguna\\nG → R Peran dan izin\\nG → I Izin\\n? Panduan halaman ini\\nOperator Contoh NusaNet · DEMO-NUSANET\\nSuper System · Operator aktif\\nMasuk ruang operator\\nOperator Pembanding NusaNet · PEMBANDING-NUSANET\\nSuper System · Operator aktif\\nMasuk ruang operator\",\"overflow\":false,\"buttonWidths\":[218,218]}\n```"
+      }
+    ]
+  },
+  "developer_invoices": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Script ran on page and returned:\n```json\n{\"url\":\"http://nayanikabillingnet.test/tenant/invoices\",\"title\":\"Tagihan — NusaNet Cloud\",\"actions\":[\"Buat tagihan bulanan\",\"Nomor tagihan\"],\"hasRupiah\":true,\"overflow\":false}\n```"
+      }
+    ]
+  },
+  "developer_routers": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Script ran on page and returned:\n```json\n{\"url\":\"http://nayanikabillingnet.test/tenant/routers\",\"title\":\"Router — NusaNet Cloud\",\"actions\":[{\"label\":\"Daftarkan router\",\"disabled\":true}],\"overflow\":false}\n```"
+      }
+    ]
+  },
+  "network_admin": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Script ran on page and returned:\n```json\n{\"url\":\"http://nayanikabillingnet.test/tenant/subscriptions\",\"title\":\"Langganan — NusaNet Cloud\",\"customerLinks\":[],\"forbiddenActions\":[],\"rupiahShown\":false,\"overflow\":false}\n```"
+      }
+    ]
+  },
+  "console": "Tidak ada error, peringatan atau issue pada halaman akhir kedua sesi.",
+  "catatan_router": "Daftarkan router tersedia bagi Super System tetapi nonaktif karena belum ada profil/connector yang memenuhi syarat. Ini keadaan data, bukan penolakan role/permission. Tombol tidak ditekan."
+}

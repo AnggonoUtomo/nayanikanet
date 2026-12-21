@@ -1,0 +1,16 @@
+python agent/scripts/check-plan tasks\plans\TASK-NN-UI-006
+PASS structural; human must verify approval, scope, dependencies, contracts, and risk.
+
+python agent/scripts/check-report tasks\plans\TASK-NN-UI-006
+PASS structural; human must verify approval, scope, dependencies, contracts, and risk.
+PASS structural; human must inspect evidence and actual source diff.
+
+python agent/scripts/validate-blueprint
+PASS: blueprint structure, counts, links, traceability, and scripts validated.
+
+git diff --check
+PASS
+
+Tinjauan kode: pengecualian tunggal Super System, konteks server diverifikasi ulang, Policy tenant/platform untuk akun lain, seluruh navigasi, batas impersonasi, isolasi operator/audit, pengalihan nama rute serta regex reference dan penolakan nilai tidak sah diperiksa. Tidak ada temuan penghalang yang tersisa.
+
+Sumber nusacore: HEAD 5a0f6f2, status bersih diperiksa baca-saja 21 Desember 2026. Tidak ada push pada tugas ini.

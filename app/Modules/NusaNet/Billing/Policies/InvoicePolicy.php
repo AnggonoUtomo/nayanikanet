@@ -17,7 +17,7 @@ class InvoicePolicy
     public function viewAny(User $actor, ?OperatorContext $ctx = null): bool
     {
         $ctx ??= app(RequestOperatorContext::class)->current;
-        if (! $ctx || ! in_array($ctx->roleKey, ['owner', 'admin', 'cashier'], true) || ! app(ModuleAvailability::class)->active('nusanet.billing')) {
+        if (! $ctx || ! $ctx->allowsRoles('owner', 'admin', 'cashier') || ! app(ModuleAvailability::class)->active('nusanet.billing')) {
             return false;
         }
         try {
@@ -38,11 +38,11 @@ class InvoicePolicy
     {
         $ctx ??= app(RequestOperatorContext::class)->current;
 
-        return $ctx && in_array($ctx->roleKey, ['owner', 'admin'], true) && $this->generate($actor, $ctx);
+        return $ctx && $ctx->allowsRoles('owner', 'admin') && $this->generate($actor, $ctx);
     }
 
     public function void(User $actor, ?OperatorContext $ctx = null): bool
     {
-        return $this->publish($actor,$ctx);
+        return $this->publish($actor, $ctx);
     }
 }

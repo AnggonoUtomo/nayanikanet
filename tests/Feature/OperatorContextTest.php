@@ -30,7 +30,8 @@ class OperatorContextTest extends TestCase
         $this->get('/tenant/settings')->assertRedirect('/login');
         $this->actingAs($actor)->withSession(['current_operator_id' => $operator->id])->get('/tenant/settings')->assertForbidden();
         app(SyncPermissionRegistry::class)->execute();
-        $actor->assignRole('super-system');
+        $actor->assignRole('super-admin');
+        $actor->givePermissionTo('tenant.settings.view');
         $this->assertTrue($actor->can('tenant.settings.view'));
         $this->get('/tenant/settings')->assertForbidden();
         $this->assertFalse(Gate::forUser($actor)->allows('viewAny', OperatorSetting::class));

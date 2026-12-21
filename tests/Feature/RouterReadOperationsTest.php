@@ -101,6 +101,14 @@ class RouterReadOperationsTest extends TestCase
         $f = $this->fixture();
         $a = app(ManageRouters::class);
         $input = ['name' => 'Utama', 'connector_id' => $f['r']['connector_id'], 'network_connection_id' => $f['p']->id, 'reference' => 'router-a', 'request_key' => (string) Str::uuid()];
+        foreach (["router-a\n", 'Router-a', '-router', 'router a', str_repeat('a', 65)] as $invalid) {
+            try {
+                $a->create($f['network'], $f['networkContext'], [...$input, 'reference' => $invalid]);
+                $this->fail('Referensi tidak sah harus ditolak.');
+            } catch (ValidationException $exception) {
+                $this->assertArrayHasKey('reference', $exception->errors());
+            }
+        }
         $r = $a->create($f['network'], $f['networkContext'], $input);
         $this->assertSame($r->id, $a->create($f['network'], $f['networkContext'], $input)->id);
         $this->register($f, 'router-b');
@@ -235,11 +243,11 @@ class RouterReadOperationsTest extends TestCase
         $this->postJson('https://localhost/api/connector/v1/router-jobs/'.$lease['id'].'/result', $wire, ['Authorization' => 'Bearer '.$f['r']['credential']])->assertUnauthorized();
         $other = $this->fixture();
         try {
-            app(ManageRouters::class)->request($other['network'],$other['networkContext'],$r->id,['type' => 'ROUTER_INSPECT', 'revision' => $r->fresh()->revision, 'reason' => 'Target tenant berbeda', 'request_key' => (string) Str::uuid()]);
+            app(ManageRouters::class)->request($other['network'], $other['networkContext'], $r->id, ['type' => 'ROUTER_INSPECT', 'revision' => $r->fresh()->revision, 'reason' => 'Target tenant berbeda', 'request_key' => (string) Str::uuid()]);
             $this->fail('Lintas tenant');
         } catch (ModelNotFoundException) {
             $this->assertTrue(true);
         }
-        $this->assertStringNotContainsString('JANGAN-SIMPAN',json_encode(DB::table('router_observations')->get()));
+        $this->assertStringNotContainsString('JANGAN-SIMPAN', json_encode(DB::table('router_observations')->get()));
     }
 }

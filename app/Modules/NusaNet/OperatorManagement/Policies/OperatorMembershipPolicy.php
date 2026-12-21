@@ -16,7 +16,7 @@ class OperatorMembershipPolicy
     public function viewAny(User $actor, ?OperatorContext $context = null): bool
     {
         $context ??= app(RequestOperatorContext::class)->current;
-        if (! $context || ! in_array($context->roleKey, ['owner', 'admin'], true)) {
+        if (! $context || ! $context->allowsRoles('owner', 'admin')) {
             return false;
         }
         try {
@@ -38,7 +38,7 @@ class OperatorMembershipPolicy
         if (! $this->manage($actor, $context)) {
             return false;
         }
-        if ($context->roleKey === 'owner') {
+        if ($context->allowsRoles('owner')) {
             return in_array($role, ['owner', 'admin', 'cashier', 'network-admin'], true);
         }
 

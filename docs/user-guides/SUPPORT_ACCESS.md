@@ -1,4 +1,12 @@
-# Dukungan operator melalui impersonasi
+# Akses Super System dan dukungan operator
+
+## Akses langsung Super System
+
+Akun developer dengan peran **Super System** melihat seluruh menu dan mempunyai seluruh hak akses sistem. Buka menu operator, misalnya **Langganan**. Bila belum memilih operator, aplikasi menampilkan **Pilih operator**. Pilih **Masuk ruang operator** pada operator aktif yang ingin dikelola; aplikasi melanjutkan halaman tujuan. Pemilihan tercatat pada audit. Tidak perlu menambah peran atau keanggotaan operator pada akun developer.
+
+Untuk berpindah, buka **Beranda Operator → Pilih operator**. Data selalu mengikuti operator yang dipilih. Aturan status transaksi, keabsahan data, Owner terakhir dan keselamatan perangkat tetap berlaku. Operator tidak aktif dikelola melalui menu platform **Operator**. Akun Super Admin tidak menerima akses langsung ini.
+
+## Dukungan melalui impersonasi
 
 Masuk sebagai Super System atau Super Admin pusat, lalu buka **Impersonasi**. Pilih operator aktif, kemudian akun anggota yang akan dibantu. Pilihan menampilkan nama dan peran nyata: Owner, Admin, Kasir, atau Admin Jaringan. Akun pusat tidak menjadi anggota tenant dan tidak menerima empat peran tenant.
 

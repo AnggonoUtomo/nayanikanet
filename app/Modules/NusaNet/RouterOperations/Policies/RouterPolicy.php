@@ -17,7 +17,7 @@ class RouterPolicy
     public function viewAny(User $actor, ?OperatorContext $ctx = null): bool
     {
         $ctx ??= app(RequestOperatorContext::class)->current;
-        if (! $ctx || ! in_array($ctx->roleKey, ['owner', 'network-admin'], true) || ! app(ModuleAvailability::class)->active('nusanet.router-operations')) {
+        if (! $ctx || ! $ctx->allowsRoles('owner', 'network-admin') || ! app(ModuleAvailability::class)->active('nusanet.router-operations')) {
             return false;
         }
         try {
@@ -33,7 +33,7 @@ class RouterPolicy
     {
         $ctx ??= app(RequestOperatorContext::class)->current;
 
-        return ! app(ImpersonationContext::class)->session && $ctx?->roleKey === 'network-admin' && $this->viewAny($actor, $ctx);
+        return ! app(ImpersonationContext::class)->session && $ctx?->allowsRoles('network-admin') && $this->viewAny($actor, $ctx);
     }
 
     public function inspect(User $actor, ?OperatorContext $ctx = null): bool

@@ -16,7 +16,7 @@ class OperatorSettingsPolicy
     public function viewAny(User $actor, ?OperatorContext $context = null): bool
     {
         $context ??= app(RequestOperatorContext::class)->current;
-        if (! $context || ! in_array($context->roleKey, ['owner', 'admin'], true)) {
+        if (! $context || ! $context->allowsRoles('owner', 'admin')) {
             return false;
         }
         try {
@@ -37,6 +37,6 @@ class OperatorSettingsPolicy
     {
         $context ??= app(RequestOperatorContext::class)->current;
 
-        return ! app(ImpersonationContext::class)->session && $context?->roleKey === 'owner' && $this->viewAny($actor, $context);
+        return ! app(ImpersonationContext::class)->session && $context?->allowsRoles('owner') && $this->viewAny($actor, $context);
     }
 }
