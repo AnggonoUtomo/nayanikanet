@@ -1,13 +1,15 @@
 # Pengguna Operator dan peran tetap
 
+Keadaan akses terkini: Super System mempunyai seluruh izin dan dapat bekerja langsung setelah memilih operator aktif, tanpa menjadi anggota tambahan. Super Admin tidak otomatis memperoleh hak tenant. Dalam impersonasi, hak mengikuti target dan batas sesi dukungan. Lihat [panduan siklus kerja lengkap](USER_GUIDE.md) untuk alur lintas modul dan PDF peran.
+
 Buka Beranda Operator → Pengguna Operator. Daftar hanya memuat anggota operator aktif yang sedang dipilih. Tampilan tabel tersimpan bersifat pribadi dan terikat operator.
 
 | Peran | Akses yang sudah tersedia |
 |---|---|
 | Owner | Semua pengaturan operator; tambah/kelola empat peran |
 | Admin | Profil/penagihan/koneksi bawaan, baca metode pembayaran; kelola Kasir dan Admin Jaringan |
-| Kasir | Beranda operator; fitur tagihan/pembayaran menyusul tahap terkait |
-| Admin Jaringan | Beranda operator; fitur jaringan menyusul tahap terkait |
+| Kasir | Baca/simulasi/draf tagihan, pembayaran, kuitansi dan laporan; tidak menerbitkan tagihan atau membatalkan pembayaran |
+| Admin Jaringan | Langganan tanpa nominal, profil koneksi, connector, diagnostik dan router baca sesuai batas tahap VS-019 |
 
 Pilih **Tambah pengguna** untuk akun baru yang wajib mengaktifkan email. Kata sandi awal harus kuat dan dibagikan secara pribadi. Untuk pengguna global yang sudah aktif dan terverifikasi, pilih **Gunakan akun aktif terverifikasi** dan isi email tepat; identitas, kata sandi serta peran global pengguna tidak berubah. Akun pusat tidak dapat ditetapkan sebagai anggota. Pengguna dapat menjadi anggota beberapa operator, dengan satu keanggotaan unik per operator.
 

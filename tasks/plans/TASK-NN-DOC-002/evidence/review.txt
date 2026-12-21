@@ -1,0 +1,13 @@
+Tinjauan lima sisi: ketepatan alur, keterbacaan, arsitektur, keamanan dan kinerja.
+
+Controller tipis memakai Query sumber dokumentasi; tidak membaca data tenant dinamis. Endpoint membutuhkan auth:web dan Gate identitas. Tujuh nama PDF dibatasi daftar tetap, Content-Type PDF, no-store privat dan nosniff. Tidak ada masukan jalur unduhan atau HTML pengguna.
+
+Middleware hanya pada indeks panduan: membaca pilihan operator dari sesi server dan memanggil ResolveOperatorContext aktual. Konteks tidak sah tidak dipakai; buku tetap dapat dibaca tanpa menambah izin. Tidak mengubah Policy, keanggotaan atau resolver domain. Uji pemalsuan konteks lulus.
+
+UI memakai komponen/tema aplikasi, label terhubung kontrol, tabel gulir lokal, gambar dengan alt/keterangan/peran dan anchor bab. Pilihan bacaan tidak mengubah akses; dokumen hanya berisi contoh aman. Gambar dan naskah di-escape, tidak ada dangerouslySetInnerHTML. Pencarian lokal atas 31 bab, gambar lazy dan PDF terpisah dari bundel.
+
+Matriks dan langkah dibandingkan dengan Policy serta panduan modul: Owner membatalkan pembayaran, Admin baca pembayaran, Kasir draf tanpa menerbitkan, Admin Jaringan tanpa nominal. Super System satu peran seluruh izin, operator aktif wajib, impersonasi mengikuti target. Pembayaran tidak menulis router; VS-019/lab dan VS-020-024 tetap dibatasi.
+
+Seluruh 248 halaman final dirender/nonblank, seluruh lembar kontak final ditinjau, termasuk sampul, daftar isi, tabel, gambar dan halaman akhir. Tidak ada teks/gambar terpotong oleh tata letak PDF; screenshot merekam viewport aplikasi dan bukan seluruh halaman panjang.
+
+Tidak ada temuan penghalang tersisa.

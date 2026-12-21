@@ -1,5 +1,7 @@
 # Layanan berlangganan
 
+Keadaan akses terkini: Super System mempunyai seluruh izin dan dapat bekerja langsung setelah memilih operator aktif, tanpa menjadi anggota tambahan. Super Admin tidak otomatis memperoleh hak tenant. Dalam impersonasi, hak mengikuti target dan batas sesi dukungan. Lihat [panduan siklus kerja lengkap](USER_GUIDE.md) untuk alur lintas modul dan PDF peran.
+
 Owner dan Admin membuat serta mengelola layanan. Admin Jaringan dapat membaca layanan/lokasi/paket dan status bisnis, tanpa nominal harga, catatan pelanggan atau tindakan perubahan. Kasir belum memperoleh akses langganan pada tahap ini. Dalam sesi dukungan, pengguna pusat hanya membaca sesuai peran target.
 
 ## Membuat layanan
@@ -8,7 +10,7 @@ Owner dan Admin membuat serta mengelola layanan. Admin Jaringan dapat membaca la
 2. Pada bagian **Langganan pelanggan**, pilih **Tambah langganan**. Pilih lokasi pelanggan, paket dan bulan awal penagihan pada popup, lalu **Buat layanan tertunda**. Tombol Tambah langganan pada daftar langganan mengarahkan ke daftar pelanggan untuk memilih pelanggan terlebih dahulu.
 3. Layanan baru berstatus **Tertunda**. Satu pelanggan dan satu lokasi dapat mempunyai beberapa layanan. Harga, kode, nama dan label kecepatan paket disalin oleh server; perubahan katalog berikutnya tidak mengubah salinan tersebut.
 
-Awal penagihan memakai tanggal pertama bulan yang dipilih, dengan siklus bulanan tetap. Belum ada penerbitan tagihan atau perhitungan prorata pada tahap ini. Jangan memasukkan harga dari luar katalog. Bila koneksi terputus saat membuat layanan, simpan kembali pada popup yang sama agar kunci permintaan tetap sama; server tidak membuat layanan ganda. Jika halaman sudah ditutup, periksa daftar sebelum membuat layanan baru.
+Awal penagihan memakai tanggal pertama bulan yang dipilih, dengan siklus bulanan tetap. [Tagihan bulanan](INVOICES.md) dan [pembayaran](PAYMENTS.md) sudah tersedia melalui alur terpisah; tidak ada prorata. Jangan memasukkan harga dari luar katalog. Bila koneksi terputus saat membuat layanan, simpan kembali pada popup yang sama agar kunci permintaan tetap sama; server tidak membuat layanan ganda. Jika halaman sudah ditutup, periksa daftar sebelum membuat layanan baru.
 
 ## Memperbaiki data dan mengubah status
 

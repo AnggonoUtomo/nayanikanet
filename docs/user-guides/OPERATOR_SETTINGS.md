@@ -1,12 +1,12 @@
 # Panduan Pengaturan Operator
 
-## Ketersediaan pada VS-004
+## Ketersediaan saat ini
 
-Formulir dan penyimpanan pengaturan sudah tersedia, tetapi akses operator pada aplikasi biasa masih ditolak sampai keanggotaan nyata disambungkan pada tahap berikutnya. Ini berlaku juga bagi Super System dan Super Admin. Jangan memberi akun pusat peran Owner/Admin untuk melewati batas ini. Pendaftaran operator/Owner yang dapat digunakan dituju pada VS-006; impersonasi tenant lengkap pada VS-008.
+Pengaturan dapat digunakan Owner/Admin dengan keanggotaan dan operator aktif. Super System mempunyai seluruh izin dan memilih operator aktif tanpa keanggotaan tambahan. Super Admin tidak otomatis menerima hak tenant. Jangan menempelkan peran Owner/Admin pada akun pusat untuk melewati batas akses. Lihat [alur lengkap](USER_GUIDE.md#pengaturan) dan [matriks peran](USER_GUIDE.md#matriks-peran).
 
 Pengaturan Global tetap dapat digunakan untuk kebutuhan platform. Pengaturan Operator memakai tabel dan konteks tersendiri, bukan menambah data tenant ke Pengaturan Global. Tangkapan layar pengujian menggunakan data uji dan bukan sesi tenant nyata.
 
-## Mengubah pengaturan setelah akses operator tersedia
+## Mengubah pengaturan
 
 1. Buka **Pengaturan Operator** dan periksa nama/kode operator pada judul.
 2. Pilih kelompok **Profil usaha**, **Penagihan**, **Metode pembayaran**, atau **Koneksi bawaan**.

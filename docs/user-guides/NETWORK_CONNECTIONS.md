@@ -16,7 +16,7 @@ Pusat memilih **Catat penyiapan** dan meninjau semua persyaratan mode. Connector
 
 **Verifikasi tanpa perubahan** hanya boleh menghasilkan bukti dari pemeriksa server yang terikat operator/profil/konfigurasi. Bukti lulus berlaku lima menit dan aktivasi memeriksa ulang kesesuaiannya. Hasil gagal, salah identitas, usang atau belum diketahui tidak dapat mengaktifkan profil. Hasil pemeriksaan lama tidak boleh mengalahkan penonaktifan atau pemeriksaan baru.
 
-**Pada VS-015, pemeriksa jalur aktual belum tersedia.** Verifikasi aplikasi menghasilkan **Belum diketahui** dan profil tetap belum aktif. Pemasangan connector serta pelaksanaan jalur tunnel/Direct API-SSL disambungkan pada tahap terkait. Keberhasilan pemeriksa pengujian bukan bukti koneksi router nyata. Tombol **Aktifkan profil** hanya muncul ketika ada bukti lulus yang benar-benar sah.
+**Keadaan terkini:** Local Connector sudah mempunyai pemasangan, sinyal dan diagnostik bertanda identitas sebagai bukti verifikasi sesuai revisi. Jalur Secure Tunnel/Direct API-SSL belum diterapkan (VS-021/022 belum dibuka). Pengujian perangkat nyata VS-019 masih ditunda; hasil contoh/pemeriksa pengujian bukan bukti router produksi. Tombol **Aktifkan profil** hanya muncul ketika ada bukti lulus yang benar-benar sah. Lihat [alur koneksi](USER_GUIDE.md#koneksi) dan [batas router](USER_GUIDE.md#router).
 
 Pusat dapat **Nonaktifkan profil** dengan alasan. Tindakan ini mencabut kelayakan profil untuk digunakan; tidak mengubah router atau memutus pelanggan secara otomatis. Profil lain tidak dinonaktifkan secara massal. Satu router/satu profil aktif diatur saat modul router tersedia.
 

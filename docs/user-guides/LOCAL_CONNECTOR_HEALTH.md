@@ -1,7 +1,7 @@
 # Sinyal berkala dan layanan Local Connector
 
 Acuan VS-019: program terkini 0.4.0, pembacaan router terpisah tanpa penulisan. Lihat [protokol baca router](../connector/ROUTER_READ_PROTOCOL.md). Bagian VS-016/017/018 di bawah tetap menjelaskan cakupan tahapnya.
-Gunakan program **0.3.0**, seri sinyal kompatibel **0.2.x/0.3.x/protokol 1**, pada Windows atau Linux amd64. Ikuti [pemasangan identitas](LOCAL_CONNECTOR_SETUP.md) dahulu. Program lama 0.1.0 masih dapat memasangkan/memeriksa identitas, tetapi tidak memenuhi versi minimum untuk sinyal dan penulisan. Checksum unduhan bukan tanda tangan penerbit.
+Gunakan program terkini **0.4.0** pada Windows atau Linux amd64. Seri sinyal kompatibel **0.2.x/0.3.x/0.4.x, protokol 1**; diagnostik dan pembacaan router memiliki syarat versi tersendiri. Ikuti [pemasangan identitas](LOCAL_CONNECTOR_SETUP.md) dahulu. Program lama 0.1.0 tidak memenuhi versi minimum sinyal. Checksum unduhan bukan tanda tangan penerbit. Pengujian perangkat nyata dan penggunaan lapangan Linux belum dinyatakan lulus.
 
 ## Membaca kondisi
 

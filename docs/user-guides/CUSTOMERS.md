@@ -1,5 +1,7 @@
 # Pelanggan dan impor CSV
 
+Keadaan akses terkini: Super System mempunyai seluruh izin dan dapat bekerja langsung setelah memilih operator aktif, tanpa menjadi anggota tambahan. Super Admin tidak otomatis memperoleh hak tenant. Dalam impersonasi, hak mengikuti target dan batas sesi dukungan. Lihat [panduan siklus kerja lengkap](USER_GUIDE.md) untuk alur lintas modul dan PDF peran.
+
 Masuk sebagai Owner atau Admin, pilih operator, lalu buka **Pelanggan**. Daftar, pencarian dan penyaring hanya memuat pelanggan operator aktif. Kasir dan Admin Jaringan belum mempunyai akses pengelolaan pelanggan pada tahap ini. Pada sesi dukungan, pengguna pusat hanya boleh membaca sesuai peran target; tombol perubahan dan impor tidak ditampilkan.
 
 Pilih **Tambah pelanggan** untuk membuka dialog popup di tengah layar dan mengisi nomor, nama, telepon, catatan dan status. Nomor diubah menjadi huruf besar dan harus unik pada operator tersebut. Nomor yang sudah dihapus tetap dicadangkan. Telepon memuat 7–15 angka; tanda tambah awal, spasi, kurung dan tanda hubung boleh digunakan. Jangan memasukkan kredensial perangkat ke catatan.

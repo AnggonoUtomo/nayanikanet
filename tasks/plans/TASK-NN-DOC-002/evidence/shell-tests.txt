@@ -1,0 +1,2 @@
+php artisan test --compact --filter=ApplicationShellTest
+PASS: 10 kasus, 148 pemeriksaan. Bukti tetap sah; setelah pengujian hanya middleware indeks panduan dan komponen halaman panduan yang disempurnakan, tidak mengubah perilaku lama.

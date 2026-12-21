@@ -3,6 +3,7 @@
 @import './tokens.css';
 @import './shell.css';
 @import './components.css';
+@import './manual.css';
 @source '../js';
 
 /* Seluruh area gulir, termasuk portal dialog, tabel dan navigasi. */

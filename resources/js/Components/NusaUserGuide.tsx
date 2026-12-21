@@ -2,7 +2,10 @@ import { BookOpen, ImageOff, Keyboard, X } from 'lucide-react';
 import { Dialog } from 'radix-ui';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { workspaceGuide } from '../Support/WorkspaceGuides';
+import { workspaceGuide, workspaceGuideChapter } from '../Support/WorkspaceGuides';
+import { Link, usePage } from '@inertiajs/react';
+import { route } from 'ziggy-js';
+import type { FoundationPageProps } from '../Types';
 import { shortcutLabel, type WorkspaceCommand } from '../Support/WorkspaceCommands';
 import NusaEmptyState from './NusaEmptyState';
 
@@ -15,6 +18,7 @@ export default function NusaUserGuide({ title, component, permissions, commands,
     title: string; component: string; permissions: readonly string[]; commands: WorkspaceCommand[]; open: boolean; onOpenChange: (open: boolean) => void;
 }) {
     const guide = workspaceGuide(component, permissions);
+    const { ziggy } = usePage<FoundationPageProps>().props;
     const [mounted, setMounted] = useState(false);
     useEffect(() => setMounted(true), []);
     const shortcuts = [{ keys: 'Ctrl K', label: 'Buka palet perintah' }, ...commands.filter(command => command.shortcut).map(command => ({ keys: shortcutLabel(command.shortcut!), label: command.label })),
@@ -23,6 +27,7 @@ export default function NusaUserGuide({ title, component, permissions, commands,
         <Dialog.Portal><Dialog.Overlay className="workspace-dialog-overlay" /><Dialog.Content className="user-guide-panel">
             <header className="guide-heading"><span className="guide-symbol"><BookOpen size={22} /></span><div><p>PANDUAN RUANG KERJA</p><Dialog.Title>{guide?.title ?? title}</Dialog.Title></div><Dialog.Close asChild><button className="icon-button" aria-label="Tutup panduan"><X size={20} /></button></Dialog.Close></header>
             <div className="guide-body"><Dialog.Description>{guide?.intro ?? 'Panduan untuk halaman ini belum tersedia bagi akun Anda.'}</Dialog.Description>
+                <div className="guide-manual-links"><Link className="secondary-button" href={`${route('guide.index', undefined, false, ziggy)}#${workspaceGuideChapter(component)}`} onClick={() => onOpenChange(false)}>Baca alur lengkap</Link><a className="text-button" href={route('guide.pdf', { edition: 'lengkap' }, false, ziggy)}>Unduh panduan PDF</a></div>
                 {guide ? <><GuideImage key={guide.image} image={guide.image} alt={guide.alt} caption={guide.caption} />
                     <h3>Langkah penggunaan</h3><ol className="guide-steps">{guide.steps.map(step => <li key={step.title}><strong>{step.title}</strong><p>{step.body}</p></li>)}</ol>
                     <aside className="guide-example"><strong>Contoh penggunaan</strong><p>{guide.example}</p></aside>{guide.note && <p className="guide-note">{guide.note}</p>}

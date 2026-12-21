@@ -1,5 +1,7 @@
 # Lokasi pemasangan dan paket internet
 
+Keadaan akses terkini: Super System mempunyai seluruh izin dan dapat bekerja langsung setelah memilih operator aktif, tanpa menjadi anggota tambahan. Super Admin tidak otomatis memperoleh hak tenant. Dalam impersonasi, hak mengikuti target dan batas sesi dukungan. Lihat [panduan siklus kerja lengkap](USER_GUIDE.md) untuk alur lintas modul dan PDF peran.
+
 Owner dan Admin dapat mengelola lokasi dan paket pada operator aktif. Kasir dan Admin Jaringan belum mempunyai akses pengelolaan pada tahap ini. Dalam sesi dukungan, petugas pusat hanya membaca sesuai peran target; tindakan perubahan disembunyikan dan ditolak server.
 
 ## Lokasi pelanggan
@@ -10,11 +12,11 @@ Pelanggan harus aktif untuk menerima lokasi baru atau perubahan lokasi. **Hapus*
 
 ## Paket internet
 
-Buka **Paket internet**, lalu **Tambah paket** atau tekan **N**. Isi kode unik per operator, nama, label kecepatan, harga bulanan, status dan deskripsi. Kode otomatis menjadi huruf besar. Harga memakai bilangan bulat rupiah antara 0 dan 999999999999, tanpa titik, koma atau pecahan; contoh **150000** berarti Rp150.000.
+Buka **Paket internet**, lalu **Tambah paket** atau tekan **N**. Isi kode unik per operator, nama, label kecepatan, harga bulanan, status dan deskripsi. Kode otomatis menjadi huruf besar. Harga memakai bilangan bulat rupiah antara 0 dan 999999999999. Isian menampilkan titik ribuan dan mengirim digit bulat; contoh **150000** ditampilkan sebagai **150.000**, berarti Rp150.000. Pecahan dan huruf ditolak.
 
 Pilih **Ubah** pada baris paket untuk memperbarui data atau mengganti status Aktif/Nonaktif, lalu **Simpan paket**. Paket yang masih dipakai layanan dapat dinonaktifkan; layanan lama tetap tercatat tanpa perubahan status, harga tersalin atau konfigurasi jaringan. Paket nonaktif dipertahankan untuk riwayat dan tidak dapat dipilih untuk layanan baru. Paket tidak dihapus.
 
-Perubahan harga tidak mengubah salinan harga yang telah disimpan sebelumnya. Layanan berlangganan memakai salinan harga tersebut; lihat [panduan langganan](SUBSCRIPTIONS.md). Penerbitan tagihan mengikuti tahap berikutnya. Label kecepatan hanya keterangan, tidak mengatur atau menjamin kecepatan router. Tabel menyediakan pencarian minimal tiga karakter, penyaring status, pengurutan, paginasi dan tampilan pribadi.
+Perubahan harga tidak mengubah salinan harga yang telah disimpan sebelumnya. Layanan berlangganan memakai salinan harga tersebut; lihat [panduan langganan](SUBSCRIPTIONS.md) dan [tagihan bulanan](INVOICES.md). Label kecepatan hanya keterangan, tidak mengatur atau menjamin kecepatan router. Tabel menyediakan pencarian minimal tiga karakter, penyaring status, pengurutan, paginasi dan tampilan pribadi.
 
 Impor CSV pelanggan masih mewajibkan **package_code kosong**, karena impor hanya membuat pelanggan; paket dipilih pada popup langganan setelah lokasi dicatat. Paket dicatat terpisah melalui katalog. Tidak ada lokasi, langganan atau pemetaan router yang dibuat otomatis oleh impor pelanggan.
 

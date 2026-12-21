@@ -1,7 +1,10 @@
 <?php
 
+use App\Core\ApplicationShell\Application\Queries\UserGuide;
+use App\Core\ApplicationShell\Http\Middleware\ShareGuideOperatorContext;
 use App\Core\ApplicationShell\Http\NotificationController;
 use App\Core\ApplicationShell\Http\ShellController;
+use App\Core\ApplicationShell\Http\UserGuideController;
 use App\Core\Tables\Http\TableExportController;
 use App\Core\Tables\Http\TableViewController;
 use Illuminate\Support\Facades\Route;
@@ -9,6 +12,8 @@ use Illuminate\Support\Facades\Route;
 Route::middleware(['web', 'auth:web', 'throttle:application-shell'])->group(function (): void {
     Route::get('/dashboard', [ShellController::class, 'dashboard'])->name('dashboard');
     Route::get('/account/profile', [ShellController::class, 'profile'])->name('profile.show');
+    Route::get('/account/guide', [UserGuideController::class, 'index'])->middleware(ShareGuideOperatorContext::class)->name('guide.index');
+    Route::get('/account/guide/pdf/{edition}', [UserGuideController::class, 'download'])->whereIn('edition', UserGuide::EDITIONS)->name('guide.pdf');
     Route::patch('/account/preferences', [ShellController::class, 'updatePreferences'])->name('preferences.update');
     Route::get('/account/notifications', [NotificationController::class, 'index'])->name('notifications.index');
     Route::post('/account/notifications/bulk-read', [NotificationController::class, 'bulkRead'])->name('notifications.bulk-read');

@@ -1,0 +1,367 @@
+{
+    "title":  "Panduan pengguna NusaNet Cloud",
+    "edition":  "21 Desember 2026",
+    "sourceRevision":  "21105e2",
+    "sourceSha256":  "0e8d21793272f65df601d81a31c8e6c660f480041476504807a0f25d2d77443c",
+    "images":  [
+                   {
+                       "id":  "panduan",
+                       "file":  "/guides/manual/01-panduan.png",
+                       "sha256":  "54fc5f87b6e7c3a89b61a8aedc6992b951621625171981513dc2085b89703937",
+                       "bytes":  95983
+                   },
+                   {
+                       "id":  "operator",
+                       "file":  "/guides/manual/02-operator.png",
+                       "sha256":  "67e3deaffcb5be648eccf332e3586960dc32f03946cfb445a4fcf2939557db46",
+                       "bytes":  63291
+                   },
+                   {
+                       "id":  "paket",
+                       "file":  "/guides/manual/03-paket.png",
+                       "sha256":  "24e1d5ed852c5dac5ab816c0cfcaf68624e4a459546a7ed2a33c9b4dd6413f5a",
+                       "bytes":  71023
+                   },
+                   {
+                       "id":  "pelanggan",
+                       "file":  "/guides/manual/04-pelanggan.png",
+                       "sha256":  "bb43b9e804be6247077afb0c239e24c33be5401165319cf6bc9a14bd6acebae0",
+                       "bytes":  26679
+                   },
+                   {
+                       "id":  "langganan",
+                       "file":  "/guides/manual/05-langganan.png",
+                       "sha256":  "2fd076233a044a018d48fa5182fd5886bca0a21868d09b1eeee6730c199ba72e",
+                       "bytes":  73453
+                   },
+                   {
+                       "id":  "tagihan",
+                       "file":  "/guides/manual/06-tagihan.png",
+                       "sha256":  "2b7dd6f7c390b1207ecc486f65ab394204d5c786a907d75d3bcf837a86ae6f09",
+                       "bytes":  69836
+                   },
+                   {
+                       "id":  "pembayaran",
+                       "file":  "/guides/manual/07-pembayaran.png",
+                       "sha256":  "0b0148a75ab3d562da2e0ce5706c3de35abef096558a49aab2427624dec4082e",
+                       "bytes":  69811
+                   },
+                   {
+                       "id":  "kuitansi",
+                       "file":  "/guides/manual/08-kuitansi.png",
+                       "sha256":  "97f4b3f9ad5ad8f9a67239a5a648045e07fb7e9855f0968858537aa4387dda29",
+                       "bytes":  62111
+                   },
+                   {
+                       "id":  "laporan",
+                       "file":  "/guides/manual/09-laporan.png",
+                       "sha256":  "e36b1350fe584b00201a2c85aaf040ff6ea6bf7f4c2e9637b81ba95d6be85a0c",
+                       "bytes":  79607
+                   },
+                   {
+                       "id":  "koneksi",
+                       "file":  "/guides/manual/10-koneksi.png",
+                       "sha256":  "b06a0c5edd62791ccd72fb12e0af9b464b3cc2a8181d44fa1231060974dc3115",
+                       "bytes":  82581
+                   },
+                   {
+                       "id":  "diagnostik",
+                       "file":  "/guides/manual/11-diagnostik.png",
+                       "sha256":  "9a9ddd14aac972fb0c26bf2c26b1fb25f7b9244427ee62e532c6070424b8a830",
+                       "bytes":  77887
+                   },
+                   {
+                       "id":  "router",
+                       "file":  "/guides/manual/12-router.png",
+                       "sha256":  "a79ca449392763495a1b52ee3a5bc682b44dfdec46d85d20b7ebb08588c1298b",
+                       "bytes":  72794
+                   }
+               ],
+    "publications":  [
+                         {
+                             "edition":  "lengkap",
+                             "file":  "output/pdf/user-guide/panduan-lengkap.pdf",
+                             "chapters":  [
+                                              "mulai",
+                                              "alur-umum",
+                                              "matriks-peran",
+                                              "masuk",
+                                              "pusat",
+                                              "pengaturan",
+                                              "anggota",
+                                              "paket",
+                                              "pelanggan",
+                                              "impor",
+                                              "lokasi",
+                                              "langganan",
+                                              "tagihan",
+                                              "penerbitan",
+                                              "pembayaran",
+                                              "kuitansi",
+                                              "laporan",
+                                              "koneksi",
+                                              "connector",
+                                              "diagnostik",
+                                              "router",
+                                              "android",
+                                              "penutupan",
+                                              "pemeliharaan",
+                                              "peran-super-system",
+                                              "peran-super-admin",
+                                              "peran-owner",
+                                              "peran-admin",
+                                              "peran-kasir",
+                                              "peran-admin-jaringan",
+                                              "kendala"
+                                          ],
+                             "images":  [
+                                            "panduan",
+                                            "operator",
+                                            "paket",
+                                            "pelanggan",
+                                            "langganan",
+                                            "tagihan",
+                                            "pembayaran",
+                                            "kuitansi",
+                                            "laporan",
+                                            "koneksi",
+                                            "diagnostik",
+                                            "router"
+                                        ],
+                             "bytes":  951250,
+                             "sha256":  "f8b39e683594a6462387fe6287dce1ae1e102ed40e1e94b2dc5c63d5d5023d9e",
+                             "pageCount":  50,
+                             "nonblankPages":  50
+                         },
+                         {
+                             "edition":  "super-system",
+                             "file":  "output/pdf/user-guide/panduan-super-system.pdf",
+                             "chapters":  [
+                                              "mulai",
+                                              "alur-umum",
+                                              "matriks-peran",
+                                              "masuk",
+                                              "pusat",
+                                              "pengaturan",
+                                              "anggota",
+                                              "paket",
+                                              "pelanggan",
+                                              "impor",
+                                              "lokasi",
+                                              "langganan",
+                                              "tagihan",
+                                              "penerbitan",
+                                              "pembayaran",
+                                              "kuitansi",
+                                              "laporan",
+                                              "koneksi",
+                                              "connector",
+                                              "diagnostik",
+                                              "router",
+                                              "android",
+                                              "penutupan",
+                                              "pemeliharaan",
+                                              "peran-super-system",
+                                              "kendala"
+                                          ],
+                             "images":  [
+                                            "panduan",
+                                            "operator",
+                                            "paket",
+                                            "pelanggan",
+                                            "langganan",
+                                            "tagihan",
+                                            "pembayaran",
+                                            "kuitansi",
+                                            "laporan",
+                                            "koneksi",
+                                            "diagnostik",
+                                            "router"
+                                        ],
+                             "bytes":  895568,
+                             "sha256":  "39506707339a690ffbe73a251fa2528b8e479eca90a145c810a95dcba87d54a2",
+                             "pageCount":  45,
+                             "nonblankPages":  45
+                         },
+                         {
+                             "edition":  "super-admin",
+                             "file":  "output/pdf/user-guide/panduan-super-admin.pdf",
+                             "chapters":  [
+                                              "mulai",
+                                              "alur-umum",
+                                              "matriks-peran",
+                                              "masuk",
+                                              "pusat",
+                                              "koneksi",
+                                              "connector",
+                                              "diagnostik",
+                                              "pemeliharaan",
+                                              "peran-super-admin",
+                                              "kendala"
+                                          ],
+                             "images":  [
+                                            "panduan",
+                                            "operator",
+                                            "koneksi",
+                                            "diagnostik"
+                                        ],
+                             "bytes":  406156,
+                             "sha256":  "5fddfb76be54c7a757c38cb6b18acfe61dca9f66fa9ae85ab063cec60f3d6ebb",
+                             "pageCount":  22,
+                             "nonblankPages":  22
+                         },
+                         {
+                             "edition":  "owner",
+                             "file":  "output/pdf/user-guide/panduan-owner.pdf",
+                             "chapters":  [
+                                              "mulai",
+                                              "alur-umum",
+                                              "matriks-peran",
+                                              "masuk",
+                                              "pengaturan",
+                                              "anggota",
+                                              "paket",
+                                              "pelanggan",
+                                              "impor",
+                                              "lokasi",
+                                              "langganan",
+                                              "tagihan",
+                                              "penerbitan",
+                                              "pembayaran",
+                                              "kuitansi",
+                                              "laporan",
+                                              "koneksi",
+                                              "connector",
+                                              "diagnostik",
+                                              "router",
+                                              "android",
+                                              "penutupan",
+                                              "pemeliharaan",
+                                              "peran-owner",
+                                              "kendala"
+                                          ],
+                             "images":  [
+                                            "panduan",
+                                            "operator",
+                                            "paket",
+                                            "pelanggan",
+                                            "langganan",
+                                            "tagihan",
+                                            "pembayaran",
+                                            "kuitansi",
+                                            "laporan",
+                                            "koneksi",
+                                            "diagnostik",
+                                            "router"
+                                        ],
+                             "bytes":  884411,
+                             "sha256":  "ec50603c69be6fd85d20fb3860d062736423b3ed7b85d2963e59d3f494e8f0ab",
+                             "pageCount":  44,
+                             "nonblankPages":  44
+                         },
+                         {
+                             "edition":  "admin",
+                             "file":  "output/pdf/user-guide/panduan-admin.pdf",
+                             "chapters":  [
+                                              "mulai",
+                                              "alur-umum",
+                                              "matriks-peran",
+                                              "masuk",
+                                              "pengaturan",
+                                              "anggota",
+                                              "paket",
+                                              "pelanggan",
+                                              "impor",
+                                              "lokasi",
+                                              "langganan",
+                                              "tagihan",
+                                              "penerbitan",
+                                              "pembayaran",
+                                              "kuitansi",
+                                              "laporan",
+                                              "koneksi",
+                                              "android",
+                                              "penutupan",
+                                              "pemeliharaan",
+                                              "peran-admin",
+                                              "kendala"
+                                          ],
+                             "images":  [
+                                            "panduan",
+                                            "operator",
+                                            "paket",
+                                            "pelanggan",
+                                            "langganan",
+                                            "tagihan",
+                                            "pembayaran",
+                                            "kuitansi",
+                                            "laporan",
+                                            "koneksi"
+                                        ],
+                             "bytes":  751478,
+                             "sha256":  "fe4e867bee4084d4f6880f713733f0217afd05dfc6dded92b815f223d3edda27",
+                             "pageCount":  38,
+                             "nonblankPages":  38
+                         },
+                         {
+                             "edition":  "kasir",
+                             "file":  "output/pdf/user-guide/panduan-kasir.pdf",
+                             "chapters":  [
+                                              "mulai",
+                                              "alur-umum",
+                                              "matriks-peran",
+                                              "masuk",
+                                              "tagihan",
+                                              "penerbitan",
+                                              "pembayaran",
+                                              "kuitansi",
+                                              "laporan",
+                                              "pemeliharaan",
+                                              "peran-kasir",
+                                              "kendala"
+                                          ],
+                             "images":  [
+                                            "panduan",
+                                            "operator",
+                                            "tagihan",
+                                            "pembayaran",
+                                            "kuitansi",
+                                            "laporan"
+                                        ],
+                             "bytes":  490145,
+                             "sha256":  "1fb33dcdbab3afc23cda4edc740a462baca95b8f1ceff43239ced659b0b9c00d",
+                             "pageCount":  24,
+                             "nonblankPages":  24
+                         },
+                         {
+                             "edition":  "admin-jaringan",
+                             "file":  "output/pdf/user-guide/panduan-admin-jaringan.pdf",
+                             "chapters":  [
+                                              "mulai",
+                                              "alur-umum",
+                                              "matriks-peran",
+                                              "masuk",
+                                              "langganan",
+                                              "koneksi",
+                                              "connector",
+                                              "diagnostik",
+                                              "router",
+                                              "pemeliharaan",
+                                              "peran-admin-jaringan",
+                                              "kendala"
+                                          ],
+                             "images":  [
+                                            "panduan",
+                                            "operator",
+                                            "langganan",
+                                            "koneksi",
+                                            "diagnostik",
+                                            "router"
+                                        ],
+                             "bytes":  510522,
+                             "sha256":  "3fd0b3f71dbd34621b4cbfc8dd08c1d34ac9e6c880a2535b93b1e6751c9d99da",
+                             "pageCount":  25,
+                             "nonblankPages":  25
+                         }
+                     ]
+}

@@ -1,5 +1,17 @@
 # Catatan Serah Terima Sesi
 
+## Serah terima terbaru - panduan lengkap bergambar
+
+Pengguna meminta panduan siklus kerja rinci dari awal sampai akhir, umum dan menurut peran, selain di sheet juga PDF berbahasa Indonesia sederhana, lalu menambahkan screenshot. [TASK-NN-DOC-002/REPORT](tasks/plans/TASK-NN-DOC-002/REPORT.md) PASS; PLAN dibekukan dengan hash di APPROVAL sebelum implementasi. Status DRAFT pada naskah PLAN beku adalah riwayat rancangan; keputusan pelaksanaan ada pada APPROVAL dan hasil akhir pada REPORT.
+
+Sumber resources/content/user-guide.json memuat 31 bab, matriks, enam jalur peran dan 12 screenshot contoh. Halaman /account/guide tersedia pada sidebar/palet; sheet ? menautkan bab terkait dan PDF. Pilihan bacaan tidak menambah izin. Unduhan /account/guide/pdf/{edition} memerlukan staf aktif/Gate identitas dan tujuh nama tetap; token pelanggan ditolak. Middleware khusus indeks memakai ResolveOperatorContext untuk mempertahankan navigasi sesi yang sah; konteks palsu/kedaluwarsa tidak memberi hak tenant. Tidak mengubah Policy/resolver/peran/domain. Penautan bab mengikuti peristiwa navigate Inertia agar muat ulang tidak menimpa posisi bab.
+
+Tujuh PDF dalam output/pdf/user-guide: lengkap 50 halaman, Super System 45, Super Admin 22, Owner 44, Admin 38, Kasir 24, Admin Jaringan 25. Total 248 halaman dibuka/dirender/nonblank; semua lembar kontak final ditinjau. Manifest menyimpan hash sumber/gambar/PDF dan pemilihan bab. Markdown dibuat dari JSON yang sama. Pembaruan melalui node scripts/docs/build-user-guide.mjs dan powershell -File scripts/docs/render-user-guide-pages.ps1; Chrome terpasang/profil sementara workspace, tanpa dependensi baru. Petunjuk di docs/user-guides/README.md. Beberapa panduan modul lama disesuaikan dengan fitur/peran/format/versi terkini.
+
+Tes akhir panduan 5/77, publikasi/bantuan 11 kasus; shell 10/148 terpisah tetap sah. TypeScript/build klien/SSR/Pint lulus; SSR workspace sudah dimuat ulang. Browser Owner dari sheet ke bab pelanggan termasuk muat ulang, unduhan HTTPS 200; peran/pencarian, kosong, 1440/1100/320 px dan konsol bersih. Admin Jaringan tetap tanpa menu keuangan/pelanggan. Hanya GET, pembukaan popup kosong dan unduhan; 12 tabel bisnis/jaringan tetap identik, skema 30, tagihan/pembayaran 4/4, Super System satu peran/98 izin/membership nol, akun pelanggan nonaktif/audit pilihan operator tetap satu. Nusacore dibaca saja, bersih di 5a0f6f2.
+
+Empat perubahan UI sebelumnya sudah dipush sampai 21105e2. Hasil panduan dibuat commit lokal saja setelah gerbang dokumen/rahasia/manifest; belum ada otorisasi push baru. Jumlah selesai tetap 19/25. VS-019 IN_PROGRESS/NOT_VERIFIED karena uji perangkat ditunda; VS-020-024 tidak dibuka. Panduan menyatakan pemetaan MANAGED, penghentian/pemulihan router dan aplikasi Android belum tersedia. Jangan mengulang lab atau membuka VS berikutnya tanpa arahan pengguna. Catatan di bawah adalah riwayat keputusan/keadaan terdahulu.
+
 ## Serah terima terbaru - akses penuh Super System
 
 Pengguna menegaskan seluruh tautan/tombol tanpa hak wajib tersembunyi dan mengonfirmasi **Super System — akun developer** sebagai pengecualian akses penuh. [TASK-NN-UI-006/REPORT](tasks/plans/TASK-NN-UI-006/REPORT.md) PASS; CHANGE_REQUEST/APPROVAL mengikat instruksi terbaru dan PLAN beku sebelum kode. Ini mengganti batas developer pada UI-005, bukan memberikan pengecualian kepada Super Admin.

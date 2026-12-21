@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "date": "2026-12-21",
+  "sessions": [
+    "Owner contoh",
+    "Super System developer",
+    "Admin Jaringan contoh"
+  ],
+  "viewports": [
+    1440,
+    1100,
+    320
+  ],
+  "desktop_role_search": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Script ran on page and returned:\n```json\n{\"role\":\"kasir\",\"search\":\"kuitansi\",\"chapters\":[\"Mulai di sini dan cara membaca\",\"Alur usaha dari awal sampai akhir\",\"Pembagian hak dan tanggung jawab\",\"Mencatat pembayaran sebagian atau lunas\",\"Kuitansi dan koreksi pembayaran\",\"Jalur kerja Kasir\"],\"pdf\":\"/account/guide/pdf/kasir\",\"overflow\":false}\n```"
+      }
+    ]
+  },
+  "mobile_layout": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Script ran on page and returned:\n```json\n{\"viewport\":320,\"width\":320,\"chapters\":31,\"inputs\":[{\"width\":252,\"height\":44},{\"width\":252,\"height\":44}],\"missingImages\":[]}\n```"
+      }
+    ]
+  },
+  "sheet_target": "/account/guide#pelanggan",
+  "chapter_top_after_reload": 94.5625,
+  "owner_navigation_preserved": true,
+  "network_forbidden_navigation": [],
+  "pdf_browser_download": {
+    "route": "/account/guide/pdf/lengkap",
+    "status": 200,
+    "https": true
+  },
+  "console_final": "PASS; diperiksa ulang pada penutupan",
+  "business_mutations_submitted": false,
+  "router_operations": 0
+}

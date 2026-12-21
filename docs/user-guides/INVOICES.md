@@ -1,6 +1,6 @@
 # Tagihan bulanan
 
-Owner, Admin dan Kasir dapat membaca, menyimulasikan serta membuat tagihan bulanan. Owner/Admin juga menerbitkan draf dan membatalkan tagihan sesuai syarat. Admin Jaringan belum memperoleh halaman atau nominal tagihan; kelayakan pemulihan mengikuti tahap tersendiri. Pengguna pusat hanya membaca melalui sesi dukungan sesuai peran target.
+Owner, Admin dan Kasir dapat membaca, menyimulasikan serta membuat tagihan bulanan. Kasir hanya membuat draf; Owner/Admin juga menerbitkan dan membatalkan tagihan sesuai syarat. Admin Jaringan tidak memperoleh halaman atau nominal tagihan. Super System dapat bertindak langsung pada operator aktif yang dipilih; petugas pusat lain mengikuti hak target dalam sesi dukungan.
 
 ## Pengaturan dan simulasi
 
@@ -26,4 +26,4 @@ Penanda **Lewat jatuh tempo** dihitung ketika sisa positif dan tanggal setempat 
 
 ## Batas tahap ini
 
-Belum ada penjadwalan penerbitan otomatis. [Pembayaran manual dan kuitansi](PAYMENTS.md) tersedia melalui rincian tagihan; laporan/ekspor dan kelayakan pemulihan menjadi VS-014. Pembuatan, penerbitan dan pembatalan tagihan tidak mengubah status langganan atau router. Tidak ada perubahan nominal atau penghapusan tagihan melalui aplikasi.
+Belum ada penjadwalan penerbitan otomatis. [Pembayaran manual dan kuitansi](PAYMENTS.md) tersedia melalui rincian tagihan; [laporan dan kelayakan](USER_GUIDE.md#laporan) sudah tersedia. Pembuatan, penerbitan dan pembatalan tagihan tidak mengubah status langganan atau router. Tidak ada perubahan nominal atau penghapusan tagihan melalui aplikasi.

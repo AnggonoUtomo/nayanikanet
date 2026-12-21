@@ -1,5 +1,11 @@
 # Status - NusaNet Cloud
 
+## Keadaan terbaru - panduan lengkap bergambar, 21 Desember 2026
+
+[TASK-NN-DOC-002](tasks/plans/TASK-NN-DOC-002/REPORT.md) PASS sebagai penyempurnaan bantuan VS-003: 31 bab siklus kerja, enam jalur peran, 12 screenshot nyata data contoh, halaman Akun > Panduan pengguna dengan daftar isi/pencarian/pilihan peran, tautan bab dari sheet dan tujuh PDF. Panduan lengkap 50 halaman; keenam PDF peran 45/22/44/38/24/25 halaman. Seluruh 248 halaman dapat dibuka, dirender dan tidak kosong; lembar kontak final ditinjau. Isi aplikasi/Markdown/PDF memakai satu sumber. Izin staf, penolakan token pelanggan/nama unduhan liar, konteks navigasi yang diperiksa ulang, build/tipe dan browser 320 px lulus. Dua belas tabel bisnis/jaringan tetap identik; tidak ada transaksi atau operasi router.
+
+Sebelum tugas ini, empat perbaikan UI sudah dipush sampai 21105e2. Panduan disimpan sebagai commit lokal tanpa otorisasi push baru. Selesai tetap 19/25; VS-019 IN_PROGRESS/NOT_VERIFIED dengan pengujian perangkat ditunda, VS-020-024 belum dibuka, aplikasi/mockup Android ditunda. Batas tahap dijelaskan dalam panduan. Catatan di bawah adalah riwayat dan dapat memuat keadaan push lama.
+
 ## Keadaan terbaru - akses penuh Super System, 21 Desember 2026
 
 [TASK-NN-UI-006](tasks/plans/TASK-NN-UI-006/REPORT.md) PASS berdasarkan klarifikasi pengguna: **Super System/developer** mempunyai seluruh 98 izin dan 26 menu modul aktif. Dapat memilih operator aktif tanpa membership dan membuka seluruh halaman tenant; pilihan dicatat pada audit. Akun lain tetap mengikuti Policy aktual, bukan hanya izin tersimpan. Super Admin dan batas impersonasi tetap. Keputusan ini mengganti penolakan tenant langsung bagi developer pada UI-005; lihat permintaan perubahan/AGENTS/ADR-005 terbaru.

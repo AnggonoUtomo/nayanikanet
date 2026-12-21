@@ -1,11 +1,13 @@
 # Pembayaran manual dan kuitansi
 
+Keadaan akses terkini: Super System mempunyai seluruh izin dan dapat bekerja langsung setelah memilih operator aktif, tanpa menjadi anggota tambahan. Super Admin tidak otomatis memperoleh hak tenant. Dalam impersonasi, hak mengikuti target dan batas sesi dukungan. Lihat [panduan siklus kerja lengkap](USER_GUIDE.md) untuk alur lintas modul dan PDF peran.
+
 Owner dan Kasir mencatat pembayaran. Owner membatalkan dengan alasan. Admin membaca pembayaran/kuitansi/bukti tanpa tindakan penulisan. Admin Jaringan tidak memperoleh nominal/menu pembayaran. Pengguna pusat membaca sesuai target dalam dukungan tanpa menulis pembayaran.
 
 ## Mencatat pembayaran
 
 1. Buka **Tagihan**, pilih tagihan terbit yang belum lunas, lalu **Catat pembayaran**. Tombol pada daftar Pembayaran mengarahkan ke pemilihan tagihan tersebut.
-2. Periksa pelanggan, nomor dan sisa. Isi rupiah bulat tanpa pemisah; **Isi sebesar sisa tagihan** mengisi pelunasan.
+2. Periksa pelanggan, nomor dan sisa. Isi rupiah bulat; pemisah ribuan ditampilkan otomatis dan data dikirim sebagai digit bulat. Pecahan/huruf ditolak. **Isi sebesar sisa tagihan** mengisi pelunasan.
 3. Pilih metode yang diizinkan operator dan tanggal yang tidak melewati hari ini pada zona waktu operator. Referensi opsional maksimal 120 karakter tanpa data rahasia. Referensi dibandingkan tanpa membedakan huruf besar/kecil dan tidak dapat dipakai ulang, termasuk setelah pembatalan.
 4. Bukti opsional JPEG/PNG/WebP/PDF maksimal 2 MiB disimpan privat dan tidak dapat diganti/hapus setelah konfirmasi.
 5. Pilih **Konfirmasi pembayaran**, lalu periksa rincian dan kuitansi.
@@ -32,4 +34,4 @@ Pembayaran Dibatalkan tidak menerbitkan kuitansi baru. Dokumen yang sudah diceta
 
 ## Batas fitur
 
-Hanya tunai/transfer manual yang diizinkan Pengaturan Operator. Tidak ada gerbang pembayaran, rekonsiliasi bank, kelebihan pembayaran atau saldo kredit. Pembayaran/pembatalan tidak mengubah layanan/router. Kegagalan router tidak membatalkan pembayaran. Laporan dan kelayakan pemulihan mengikuti VS-014.
+Hanya tunai/transfer manual yang diizinkan Pengaturan Operator. Tidak ada gerbang pembayaran, rekonsiliasi bank otomatis, kelebihan pembayaran atau saldo kredit. Pembayaran/pembatalan tidak mengubah layanan/router. Kegagalan router tidak membatalkan pembayaran. [Laporan dan kelayakan](USER_GUIDE.md#laporan) sudah tersedia; pemulihan router manual belum tersedia.

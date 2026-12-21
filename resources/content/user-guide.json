@@ -1,0 +1,1419 @@
+{
+  "title": "Panduan pengguna NusaNet Cloud",
+  "edition": "21 Desember 2026",
+  "version": "1.0",
+  "sourceRevision": "21105e2",
+  "description": "Siklus kerja dari awal sampai akhir, langkah per peran, screenshot dan pemeriksaan hasil.",
+  "roles": [
+    {
+      "id": "lengkap",
+      "label": "Panduan lengkap",
+      "description": "Semua tahap dan seluruh peran."
+    },
+    {
+      "id": "super-system",
+      "label": "Super System",
+      "description": "Akses penuh sistem dan operator, tetap mengikuti aturan bisnis."
+    },
+    {
+      "id": "super-admin",
+      "label": "Super Admin",
+      "description": "Pengelolaan pusat dan kesiapan koneksi operator."
+    },
+    {
+      "id": "owner",
+      "label": "Owner",
+      "description": "Penanggung jawab usaha dan keuangan operator."
+    },
+    {
+      "id": "admin",
+      "label": "Admin",
+      "description": "Administrasi pelanggan, layanan dan tagihan."
+    },
+    {
+      "id": "kasir",
+      "label": "Kasir",
+      "description": "Penerimaan pembayaran dan penerbitan kuitansi."
+    },
+    {
+      "id": "admin-jaringan",
+      "label": "Admin Jaringan",
+      "description": "Penyiapan koneksi dan pembacaan perangkat."
+    }
+  ],
+  "chapters": [
+    {
+      "id": "mulai",
+      "title": "Mulai di sini dan cara membaca",
+      "audiences": [
+        "super-system",
+        "super-admin",
+        "owner",
+        "admin",
+        "kasir",
+        "admin-jaringan"
+      ],
+      "intro": "Panduan ini menjelaskan pekerjaan dari penyiapan usaha sampai penutupan layanan. Baca alur umum dahulu, kemudian ikuti jalur peran Anda. Contoh memakai data demo, bukan transaksi yang harus dibuat ulang.",
+      "actor": "Seluruh staf. Pelanggan akhir memakai identitas API terpisah; bukan akun staf.",
+      "prerequisite": "Akun staf aktif dan sudah memverifikasi email. Peran dan izin telah diberikan oleh penanggung jawab.",
+      "menu": "Akun > Panduan pengguna. Tombol ? pada halaman membuka bantuan singkat.",
+      "steps": [
+        {
+          "title": "Pilih bacaan",
+          "body": "Pilih Panduan lengkap atau nama peran. Pilihan bacaan hanya menyaring penjelasan; tidak mengganti akun, operator atau hak akses. Ketik kata pada Cari panduan untuk mencari isi bab."
+        },
+        {
+          "title": "Buka bab yang diperlukan",
+          "body": "Gunakan daftar isi. Tautan Baca alur lengkap pada panel ? menuju bab yang berkaitan dengan halaman saat ini. Unduh PDF lengkap atau PDF sesuai peran untuk dibaca tanpa koneksi."
+        },
+        {
+          "title": "Kenali gambar dan status",
+          "body": "Setiap screenshot bernomor memuat kondisi contoh dan peran pengambil gambar. Data contoh tidak membuktikan router nyata sudah bekerja. Label belum tersedia berarti fitur belum dapat dipakai, bukan tombol yang tersembunyi."
+        },
+        {
+          "title": "Simpan catatan pekerjaan",
+          "body": "Catat nomor pelanggan, langganan, tagihan atau kuitansi saat meminta bantuan. Jangan mengirim kata sandi, token, kunci privat, bukti transfer lengkap atau konfigurasi router ke ruang percakapan umum."
+        }
+      ],
+      "result": "Anda menemukan langkah dan pemeriksaan hasil untuk pekerjaan yang sesuai tanggung jawab.",
+      "check": "Nama operator dan akun pada aplikasi benar; Anda membaca edisi 21 Desember 2026.",
+      "problem": "Jika menu tidak muncul, periksa Akses saya dan operator aktif. Jangan memakai URL tebakan atau akun bersama untuk melewati pembatasan.",
+      "notes": [
+        "Menu dan tombol tanpa izin tidak ditampilkan. Informasi yang boleh dibaca masih dapat muncul sebagai teks. Kontrol dapat nonaktif selama proses atau ketika isian belum valid.",
+        "Screenshot diambil melalui halaman baca atau pembukaan popup tanpa menyimpan transaksi. Tidak ada tindakan perangkat pada penyusunan panduan."
+      ],
+      "image": "panduan"
+    },
+    {
+      "id": "alur-umum",
+      "title": "Alur usaha dari awal sampai akhir",
+      "audiences": [
+        "super-system",
+        "super-admin",
+        "owner",
+        "admin",
+        "kasir",
+        "admin-jaringan"
+      ],
+      "intro": "Urutan ini menjadi pegangan bersama agar administrasi, keuangan dan jaringan tidak tercampur. Satu pelanggan dapat mempunyai beberapa lokasi dan beberapa layanan.",
+      "actor": "Pusat, Owner, Admin, Kasir dan Admin Jaringan sesuai pembagian tugas.",
+      "prerequisite": "Operator telah disetujui dan penanggung jawab setiap tahap diketahui.",
+      "menu": "Operator, Pengaturan operator, Pelanggan, Paket, Langganan, Tagihan, Pembayaran, Laporan penagihan dan menu jaringan.",
+      "steps": [
+        {
+          "title": "Siapkan akses dan usaha",
+          "body": "Pusat membuat operator beserta Owner. Owner mengaktifkan akun, memeriksa profil dan aturan penagihan, lalu memberi akses staf. Admin Jaringan menyiapkan koneksi secara terpisah."
+        },
+        {
+          "title": "Daftarkan layanan",
+          "body": "Owner/Admin membuat paket, pelanggan dan lokasi. Buat langganan berstatus Tertunda, periksa salinan harga dan bulan mulai, kemudian aktifkan ketika keputusan usaha sudah benar."
+        },
+        {
+          "title": "Tagih dan terima uang",
+          "body": "Simulasikan tagihan bulanan, simpan draf, periksa lalu terbitkan. Owner/Kasir mencatat penerimaan yang benar-benar diterima. Pembayaran dapat beberapa kali sampai sisa nol. Serahkan kuitansi untuk pembayaran terkonfirmasi."
+        },
+        {
+          "title": "Pantau dan koreksi",
+          "body": "Periksa laporan serta piutang. Koreksi pembayaran melalui pembatalan beralasan oleh Owner; jangan mengedit riwayat. Ubah status langganan berdasarkan keputusan usaha. Pembayaran tidak memulihkan router otomatis."
+        },
+        {
+          "title": "Akhiri dengan jejak lengkap",
+          "body": "Akhiri langganan, selesaikan kewajiban yang masih sah, arsipkan pelanggan bila semua layanan selesai, dan pertahankan tagihan/kuitansi. Penutupan operator oleh pusat tidak menghapus riwayat."
+        }
+      ],
+      "result": "Satu rangkaian dapat ditelusuri: operator > pelanggan > lokasi > langganan > tagihan > pembayaran > kuitansi > laporan.",
+      "check": "Status langganan, status pembayaran dan kondisi router diperiksa masing-masing; ketiganya tidak dianggap sama.",
+      "problem": "Jika proses terputus, muat ulang rincian dan cari hasil terakhir sebelum mengulang. Jangan membuat transaksi pengganti hanya karena pesan berhasil belum terlihat.",
+      "notes": [
+        "Contoh lintas bab: paket Rp150.000 per bulan, periode 1 Januari 2027, pembayaran Rp100.000 lalu Rp50.000. Angka dan tanggal hanya ilustrasi."
+      ]
+    },
+    {
+      "id": "matriks-peran",
+      "title": "Pembagian hak dan tanggung jawab",
+      "audiences": [
+        "super-system",
+        "super-admin",
+        "owner",
+        "admin",
+        "kasir",
+        "admin-jaringan"
+      ],
+      "intro": "Tabel menjelaskan peran bawaan. Izin aktual diperiksa server; penyesuaian izin dapat mengubah menu yang terlihat. Super System tetap satu peran dengan seluruh izin, bukan gabungan beberapa peran yang ditempelkan.",
+      "actor": "Penanggung jawab akses dan seluruh pemakai.",
+      "prerequisite": "Akun terverifikasi dan operator aktif untuk pekerjaan tenant.",
+      "menu": "Akun > Akses saya; Pengguna; Peran; Pengguna Operator.",
+      "steps": [
+        {
+          "title": "Periksa identitas aktif",
+          "body": "Baca nama akun dan operator sebelum bertindak. Pengguna staf bersifat global; keanggotaan operator menentukan tempat dan peran kerjanya."
+        },
+        {
+          "title": "Beri hak secukupnya",
+          "body": "Owner mengelola seluruh peran operator. Admin hanya mengelola Kasir dan Admin Jaringan. Jangan memakai Super System untuk pekerjaan kasir harian."
+        },
+        {
+          "title": "Bedakan bacaan dan tindakan",
+          "body": "Membaca PDF suatu peran tidak memberi hak peran tersebut. Saat impersonasi, akun mengikuti hak pengguna yang sedang diwakili; akhiri impersonasi untuk kembali ke kewenangan asli."
+        }
+      ],
+      "result": "Setiap pekerjaan mempunyai pelaksana dan pemberi persetujuan yang jelas.",
+      "check": "Periksa Akses saya setelah perubahan; muat ulang halaman bila menu belum mengikuti kondisi terbaru.",
+      "problem": "Jika hak yang tampil tidak sesuai, hubungi Owner atau pengelola pusat. Jangan menaikkan peran sendiri.",
+      "table": {
+        "headers": [
+          "Peran",
+          "Pekerjaan utama",
+          "Batas yang perlu diingat"
+        ],
+        "rows": [
+          [
+            "Super System",
+            "Seluruh menu sistem, pusat dan operator yang dipilih.",
+            "Tetap tunduk validasi, jejak audit dan batas fitur yang sudah tersedia."
+          ],
+          [
+            "Super Admin",
+            "Operator pusat dan persetujuan/penyiapan koneksi sesuai izin.",
+            "Tidak otomatis menerima akses tenant atau pengaturan sistem penuh."
+          ],
+          [
+            "Owner",
+            "Usaha, anggota, pelanggan, layanan, tagihan, pembayaran, laporan.",
+            "Jaringan: profil dan connector; tugas baca/ekspor dan router baca. Tidak meminta penemuan PPP sebagai Owner."
+          ],
+          [
+            "Admin",
+            "Pelanggan, lokasi, paket, langganan, draf/penerbitan/pembatalan tagihan.",
+            "Pembayaran dan metode pembayaran hanya baca; anggota terbatas Kasir/Admin Jaringan."
+          ],
+          [
+            "Kasir",
+            "Baca tagihan, membuat draf tagihan, mencatat pembayaran, kuitansi dan laporan.",
+            "Tidak menerbitkan tagihan, membatalkan pembayaran atau mengelola pelanggan/jaringan."
+          ],
+          [
+            "Admin Jaringan",
+            "Profil koneksi, connector, diagnostik, pendaftaran dan pembacaan router.",
+            "Langganan hanya baca tanpa nominal; tidak menerima menu keuangan atau pengelolaan pelanggan."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "masuk",
+      "title": "Aktivasi, masuk dan memilih operator",
+      "audiences": [
+        "super-system",
+        "super-admin",
+        "owner",
+        "admin",
+        "kasir",
+        "admin-jaringan"
+      ],
+      "intro": "Akun staf harus aktif dan emailnya terverifikasi. Akun pelanggan Android tidak dapat dipakai untuk masuk ke ruang kerja staf.",
+      "actor": "Staf dan pengundang akun.",
+      "prerequisite": "Alamat email yang benar dan undangan aktivasi atau akun yang sudah sah.",
+      "menu": "Halaman masuk; email aktivasi; Pilih operator; Profil saya.",
+      "steps": [
+        {
+          "title": "Aktifkan akun",
+          "body": "Buka email aktivasi, periksa pengirim dan ikuti tautannya. Tautan aktivasi berlaku 60 menit. Bila kedaluwarsa, minta pengiriman ulang melalui alur aktivasi yang tersedia; jangan membuat akun kedua."
+        },
+        {
+          "title": "Masuk secara pribadi",
+          "body": "Gunakan email dan kata sandi sendiri. Bila lupa kata sandi, gunakan pemulihan pada halaman masuk. Jangan mengirim kata sandi lewat tangkapan layar atau membagikan sesi."
+        },
+        {
+          "title": "Pilih operator yang benar",
+          "body": "Staf memilih operator dari keanggotaan aktifnya. Super System dapat memilih operator aktif tanpa menjadi anggota. Bila membuka halaman operator tanpa konteks, pilih operator lalu kembali ke halaman tujuan."
+        },
+        {
+          "title": "Periksa ruang kerja",
+          "body": "Cocokkan operator pada judul/penunjuk konteks, nama akun dan Akses saya. Gunakan Ctrl+K untuk mencari menu yang diizinkan, ? untuk bantuan, dan Esc untuk menutup dialog."
+        },
+        {
+          "title": "Akhiri sesi",
+          "body": "Keluar setelah selesai, terutama pada komputer bersama. Ganti operator melalui pemilih yang tersedia sebelum mengerjakan data usaha lain."
+        }
+      ],
+      "result": "Ruang kerja menampilkan menu sesuai akun dan operator aktif.",
+      "check": "Tidak ada penanda impersonasi yang tidak Anda maksudkan. Operator tujuan sesuai dokumen kerja.",
+      "problem": "Tidak ada pilihan operator: minta Owner memeriksa keanggotaan dan status operator. Operator ditangguhkan/ditutup tidak dapat dipakai untuk kegiatan biasa. Permintaan simpan tanpa konteks ditolak; pilih konteks dari antarmuka lalu ulangi setelah memeriksa hasil.",
+      "image": "operator"
+    },
+    {
+      "id": "pusat",
+      "title": "Membuat dan mengelola operator",
+      "audiences": [
+        "super-system",
+        "super-admin"
+      ],
+      "intro": "Operator adalah usaha RT/RW Net pengguna aplikasi. Owner adalah staf penanggung jawab usaha tersebut, bukan peran pusat.",
+      "actor": "Super Admin sesuai izin; Super System memiliki seluruh izin.",
+      "prerequisite": "Data usaha, kode operator unik, nama/email Owner dan jalur penyerahan akses privat.",
+      "menu": "Platform > Operator.",
+      "steps": [
+        {
+          "title": "Buat operator",
+          "body": "Pilih tambah operator, isi kode, nama dan zona waktu. Isi identitas Owner dan kata sandi awal yang kuat sesuai validasi. Periksa email sebelum menyimpan karena aktivasi dikirim ke alamat itu."
+        },
+        {
+          "title": "Pantau aktivasi",
+          "body": "Catat operator dan Owner yang dibuat. Kondisi awal dapat Draf atau Menunggu aktivasi; tunggu Owner memverifikasi email. Pengiriman ulang aktivasi tidak berarti membuat operator/Owner baru."
+        },
+        {
+          "title": "Aktifkan sesuai kesiapan",
+          "body": "Buka rincian dan baca status serta syarat yang ditampilkan. Owner harus aktif dan terverifikasi sebelum operasi yang mensyaratkannya. Gunakan alasan yang jelas pada perubahan status."
+        },
+        {
+          "title": "Kelola penangguhan",
+          "body": "Penangguhan membatasi akses operasional operator. Ini tidak menghentikan router, tidak membatalkan pembayaran dan tidak menghapus tagihan."
+        },
+        {
+          "title": "Tutup secara terkendali",
+          "body": "Penutupan bersifat akhir dan mempertahankan riwayat. Selesaikan penghalang yang ditampilkan; data operasional dapat membuat penutupan ditolak. Jangan menghapus data untuk memaksa lolos."
+        }
+      ],
+      "result": "Operator memiliki Owner sah dan status yang dapat ditelusuri melalui audit.",
+      "check": "Periksa kode, zona waktu, status Owner dan status operator pada rincian; pastikan tidak ada entri ganda.",
+      "problem": "Email sudah digunakan atau perubahan ditolak: baca kesalahan dan periksa pengguna yang sudah ada. Jangan mengganti identitas orang lain untuk melanjutkan."
+    },
+    {
+      "id": "pengaturan",
+      "title": "Menyiapkan profil dan aturan operator",
+      "audiences": [
+        "super-system",
+        "owner",
+        "admin"
+      ],
+      "intro": "Pengaturan operator hanya berlaku pada usaha yang dipilih. Pengaturan Global mengatur aplikasi secara menyeluruh dan merupakan kewenangan sistem.",
+      "actor": "Owner dan Admin untuk profil/penagihan; metode pembayaran diubah Owner. Super System dapat mengelola semuanya.",
+      "prerequisite": "Operator aktif, profil usaha dan keputusan tanggal penagihan sudah disepakati.",
+      "menu": "Operator > Pengaturan operator.",
+      "steps": [
+        {
+          "title": "Lengkapi profil",
+          "body": "Periksa nama usaha, alamat dan zona waktu. Gunakan informasi yang ingin muncul pada dokumen pelanggan. Jangan memasukkan kata sandi router atau token ke catatan usaha."
+        },
+        {
+          "title": "Atur jadwal bulanan",
+          "body": "Tentukan hari terbit dan jatuh tempo antara 1-28; jatuh tempo tidak boleh sebelum hari terbit. Masa tenggang 0-31 hari adalah data kebijakan, bukan pemicu pemutusan otomatis."
+        },
+        {
+          "title": "Periksa penomoran",
+          "body": "Atur awalan nomor tagihan dan kuitansi, maksimal 20 karakter huruf besar/angka/garis bawah/tanda hubung. Awalan awal INV dan KWT. Riwayat dokumen yang sudah dibuat tidak ditulis ulang."
+        },
+        {
+          "title": "Pilih metode penerimaan",
+          "body": "Owner mengaktifkan Tunai dan/atau Transfer manual; setidaknya satu metode harus aktif. Admin membaca daftar ini. Ini pencatatan penerimaan manual, bukan gerbang pembayaran."
+        },
+        {
+          "title": "Simpan dan periksa ulang",
+          "body": "Muat ulang pengaturan setelah simpan. Mode koneksi bawaan hanya metadata pilihan; belum memasang program atau membuka koneksi perangkat."
+        }
+      ],
+      "result": "Profil, jadwal dan metode penerimaan tersedia untuk transaksi berikutnya.",
+      "check": "Buat keputusan tanggal sebelum menghasilkan tagihan; rincian tagihan menyimpan salinan aturan saat dibuat.",
+      "problem": "Jika perubahan bersamaan ditolak, muat ulang lalu bandingkan versi terbaru; jangan menimpa hasil staf lain."
+    },
+    {
+      "id": "anggota",
+      "title": "Mengundang dan mengelola staf",
+      "audiences": [
+        "super-system",
+        "owner",
+        "admin"
+      ],
+      "intro": "Satu identitas staf dapat bekerja pada beberapa operator. Perubahan keanggotaan tidak sama dengan mengganti akun global.",
+      "actor": "Owner: semua peran operator. Admin: Kasir dan Admin Jaringan. Super System: seluruh izin.",
+      "prerequisite": "Operator aktif, email staf benar dan peran disetujui penanggung jawab.",
+      "menu": "Operator > Pengguna Operator.",
+      "steps": [
+        {
+          "title": "Undang orang yang benar",
+          "body": "Cari email terlebih dahulu. Untuk staf baru, ikuti popup pembuatan/undangan dan minta aktivasi email. Untuk akun global yang sudah aktif/terverifikasi, tambahkan keanggotaan tanpa mengubah identitas atau kata sandinya."
+        },
+        {
+          "title": "Tentukan peran",
+          "body": "Pilih Owner, Admin, Kasir atau Admin Jaringan sesuai batas pelaksana. Admin tidak dapat membuat Owner/Admin atau menaikkan haknya sendiri. Akun pusat yang dicadangkan tidak dijadikan anggota operator."
+        },
+        {
+          "title": "Periksa hasil",
+          "body": "Pastikan anggota tercatat satu kali pada operator yang benar, status aktif dan peran sesuai. Minta staf keluar/masuk atau memuat ulang bila hak berubah."
+        },
+        {
+          "title": "Akhiri akses dengan benar",
+          "body": "Tangguhkan atau nonaktifkan keanggotaan yang tidak diperlukan. Dampaknya terbatas pada operator ini. Sistem menjaga agar Owner aktif terakhir tidak hilang; siapkan pengganti lebih dahulu."
+        }
+      ],
+      "result": "Staf dapat masuk pada operator yang dituju dengan hak yang diperlukan.",
+      "check": "Uji melalui akun staf sendiri atau impersonasi yang sah; menu tanpa izin tersembunyi.",
+      "problem": "Jika email sama tetapi orang berbeda, hentikan dan minta koreksi identitas melalui pengelola akun global. Jangan memakai akun orang lama untuk staf baru."
+    },
+    {
+      "id": "paket",
+      "title": "Membuat paket internet",
+      "audiences": [
+        "super-system",
+        "owner",
+        "admin"
+      ],
+      "intro": "Paket adalah katalog nama, kecepatan dan biaya bulanan. Label kecepatan di sini tidak memprogram profil RouterOS.",
+      "actor": "Owner/Admin; Super System pada operator terpilih.",
+      "prerequisite": "Harga bulanan rupiah bulat dan kode paket yang disepakati.",
+      "menu": "Operator > Paket internet.",
+      "steps": [
+        {
+          "title": "Tambah paket",
+          "body": "Buka tambah paket. Isi kode unik huruf besar, nama yang mudah dikenali, label kecepatan dan biaya bulanan. Contoh: RUMAH20, Rumah 20 Mbps, 20 Mbps, Rp150.000."
+        },
+        {
+          "title": "Periksa angka",
+          "body": "Masukkan rupiah bulat; komponen menampilkan pemisah ribuan. Rentang biaya 0-999.999.999.999 rupiah. Jangan memakai pecahan. Biaya nol diizinkan dan harus memang sesuai keputusan usaha."
+        },
+        {
+          "title": "Simpan lalu gunakan",
+          "body": "Pastikan paket aktif dan dapat dipilih saat membuat langganan baru. Langganan menyimpan salinan nama, label dan harga paket."
+        },
+        {
+          "title": "Ubah atau nonaktifkan",
+          "body": "Perubahan harga paket tidak mengubah salinan harga langganan lama. Nonaktifkan paket agar tidak ditawarkan pada pemilihan baru; riwayat layanan tetap ada."
+        }
+      ],
+      "result": "Paket aktif siap dipilih tanpa mengubah perangkat atau harga langganan lama.",
+      "check": "Bandingkan harga pada rincian langganan setelah memilih paket; jangan hanya melihat harga katalog terbaru.",
+      "problem": "Kode sudah dipakai: cari paket lama atau gunakan kode baru yang disepakati. Jangan menonaktifkan/membuat ulang untuk mengubah riwayat.",
+      "image": "paket"
+    },
+    {
+      "id": "pelanggan",
+      "title": "Mendaftarkan dan mengubah pelanggan",
+      "audiences": [
+        "super-system",
+        "owner",
+        "admin"
+      ],
+      "intro": "Pelanggan menyimpan identitas administrasi. Alamat pemasangan dicatat sebagai lokasi terpisah; layanan dicatat sebagai langganan.",
+      "actor": "Owner/Admin; Super System pada operator terpilih.",
+      "prerequisite": "Nomor pelanggan unik, nama dan nomor telepon yang benar.",
+      "menu": "Operator > Pelanggan.",
+      "steps": [
+        {
+          "title": "Cari sebelum menambah",
+          "body": "Cari nomor, nama atau telepon untuk menghindari data rangkap. Nomor pelanggan yang pernah dipakai tetap dicadangkan meskipun datanya dihapus secara lunak."
+        },
+        {
+          "title": "Isi popup pelanggan",
+          "body": "Pilih tambah pelanggan. Isi nomor unik huruf besar, nama, telepon dan catatan seperlunya. Telepon 7-15 digit; tanda +, spasi, kurung dan tanda hubung dapat digunakan sesuai validasi. Jangan menyimpan rahasia."
+        },
+        {
+          "title": "Simpan dan periksa",
+          "body": "Pastikan pelanggan tampil dengan identitas yang benar dan status Aktif. Tambah/edit pelanggan menggunakan popup, bukan sheet. Pembuatan pelanggan belum membuat lokasi, langganan atau tagihan."
+        },
+        {
+          "title": "Ubah secara terkendali",
+          "body": "Buka ubah dari baris/rincian, periksa perubahan, lalu simpan. Bila data sudah diubah staf lain, muat ulang sebelum memperbarui. Perubahan identitas tidak menulis ulang salinan dokumen keuangan lama."
+        }
+      ],
+      "result": "Pelanggan siap diberi lokasi dan layanan.",
+      "check": "Buka rincian pelanggan, cocokkan nomor/nama/telepon dan operator. Pastikan belum ada pelanggan duplikat.",
+      "problem": "Status Arsip membuat pelanggan tidak memenuhi syarat layanan aktif baru. Untuk mengarsipkan pelanggan yang masih mempunyai layanan berjalan, akhiri layanan lebih dahulu sesuai bab penutupan.",
+      "image": "pelanggan"
+    },
+    {
+      "id": "impor",
+      "title": "Mengimpor pelanggan dari CSV",
+      "audiences": [
+        "super-system",
+        "owner",
+        "admin"
+      ],
+      "intro": "Impor hanya membuat pelanggan. Paket, lokasi dan layanan tidak dibuat otomatis.",
+      "actor": "Owner/Admin dengan izin impor; Super System.",
+      "prerequisite": "Berkas CSV UTF-8, dipisahkan koma, maksimal 1 MiB dan 1.000 baris data.",
+      "menu": "Pelanggan > Impor pelanggan.",
+      "steps": [
+        {
+          "title": "Siapkan berkas",
+          "body": "Gunakan kolom number,name,phone,notes,status,package_code. Status ACTIVE atau ARCHIVED. Biarkan package_code kosong karena impor ini belum membuat layanan. Hindari formula spreadsheet dan rahasia pada isian."
+        },
+        {
+          "title": "Periksa pratinjau",
+          "body": "Unggah lalu baca baris valid, gagal dan alasan. Pratinjau belum menyimpan pelanggan dan berlaku 15 menit; pemuatan ulang dapat menghilangkannya."
+        },
+        {
+          "title": "Simpan baris valid",
+          "body": "Setelah memeriksa operator dan jumlah, simpan hasil yang valid. Simpan ringkasan hasil sebagai pegangan. Mengunggah ulang berkas identik tidak dimaksudkan membuat pelanggan ganda."
+        },
+        {
+          "title": "Perbaiki yang gagal saja",
+          "body": "Unduh/baca kesalahan, buat berkas perbaikan hanya untuk baris gagal, lalu ulangi pratinjau. Jangan mencampur ulang baris yang sudah berhasil dengan nomor baru."
+        }
+      ],
+      "result": "Pelanggan valid tersimpan satu kali; kesalahan dapat diperbaiki tanpa menggandakan hasil baik.",
+      "check": "Cocokkan jumlah berhasil dan nomor pelanggan pada daftar. Lanjutkan pembuatan lokasi secara terpisah.",
+      "problem": "Pratinjau kedaluwarsa atau sesi putus: unggah ulang dan periksa hasil lama dahulu. Jangan menganggap unggahan berarti data sudah tersimpan."
+    },
+    {
+      "id": "lokasi",
+      "title": "Menambahkan lokasi pemasangan",
+      "audiences": [
+        "super-system",
+        "owner",
+        "admin"
+      ],
+      "intro": "Lokasi membedakan beberapa alamat layanan milik pelanggan yang sama.",
+      "actor": "Owner/Admin; Super System.",
+      "prerequisite": "Pelanggan aktif dan alamat pemasangan yang sudah dikonfirmasi.",
+      "menu": "Pelanggan > rincian pelanggan > Lokasi.",
+      "steps": [
+        {
+          "title": "Buka pelanggan yang tepat",
+          "body": "Cocokkan nomor pelanggan sebelum menambah lokasi. Satu pelanggan dapat mempunyai beberapa lokasi."
+        },
+        {
+          "title": "Isi popup lokasi",
+          "body": "Isi nama/label, alamat dan catatan yang memang diperlukan. Jangan menulis kata sandi Wi-Fi/PPPoE/router pada catatan umum."
+        },
+        {
+          "title": "Periksa hasil",
+          "body": "Simpan lalu pastikan lokasi berada di pelanggan dan operator yang benar. Lokasi tidak dapat dipindahkan ke pelanggan lain lewat pengubahan biasa."
+        },
+        {
+          "title": "Jaga riwayat",
+          "body": "Ubah alamat untuk kebutuhan administrasi berikutnya. Lokasi dengan riwayat langganan tidak dihapus begitu saja; data dokumen sebelumnya tetap dipertahankan."
+        }
+      ],
+      "result": "Lokasi aktif tersedia saat membuat langganan pelanggan tersebut.",
+      "check": "Label dan alamat sesuai pemasangan, tanpa duplikat yang membingungkan.",
+      "problem": "Salah pelanggan: jangan melanjutkan pembuatan layanan. Perbaiki data yang belum bersejarah melalui tindakan yang diizinkan atau minta penanggung jawab meninjau."
+    },
+    {
+      "id": "langganan",
+      "title": "Membuat, mengaktifkan dan mengakhiri langganan",
+      "audiences": [
+        "super-system",
+        "owner",
+        "admin",
+        "admin-jaringan"
+      ],
+      "intro": "Langganan mengikat pelanggan, lokasi, paket, harga salinan dan bulan mulai. Admin Jaringan hanya membaca informasi yang diizinkan; nominal dan catatan keuangan disembunyikan.",
+      "actor": "Owner/Admin mengubah; Admin Jaringan membaca; Super System mengelola pada operator terpilih.",
+      "prerequisite": "Pelanggan dan lokasi aktif, paket aktif, bulan pertama dan harga telah diperiksa.",
+      "menu": "Pelanggan > rincian > Langganan pelanggan; Operator > Langganan.",
+      "steps": [
+        {
+          "title": "Buat dalam popup",
+          "body": "Pilih tambah langganan dari pelanggan, pilih lokasi dan paket, lalu bulan mulai penagihan. Baca salinan nama, kecepatan dan harga sebelum simpan. Status awal Tertunda (PENDING)."
+        },
+        {
+          "title": "Periksa sebelum aktif",
+          "body": "Saat Tertunda, data awal lokasi/paket/bulan masih dapat diperbaiki; pelanggan induk tidak dipindahkan. Memilih paket yang sama mempertahankan harga salinan, memilih paket berbeda mengambil salinan harga paket baru."
+        },
+        {
+          "title": "Ubah status dengan alasan",
+          "body": "Gunakan tindakan status yang diizinkan dan alasan 5-500 karakter. Tertunda dapat menjadi Aktif atau Diakhiri. Aktif dapat Ditangguhkan atau Diakhiri. Ditangguhkan dapat Aktif kembali atau Diakhiri. Diakhiri bersifat akhir."
+        },
+        {
+          "title": "Pisahkan keputusan usaha dari perangkat",
+          "body": "Aktif berarti memenuhi syarat bisnis untuk penagihan bila syarat lain lengkap. Perubahan status tidak mengubah router, tidak menghasilkan/membatalkan tagihan dan tidak mencatat pembayaran."
+        },
+        {
+          "title": "Periksa setelah gangguan",
+          "body": "Muat ulang rincian sebelum mengulang simpan. Permintaan ulang pada popup yang sama memakai pengaman duplikasi; bila popup sudah ditutup, cari hasil yang ada sebelum membuat baru."
+        }
+      ],
+      "result": "Status dan bulan mulai tercatat dengan jejak alasan, tanpa perubahan perangkat.",
+      "check": "Paket/harga pada langganan adalah salinan yang benar. Setelah aktif, data awal tidak diedit seperti draf. Diakhiri tidak dapat dipulihkan.",
+      "problem": "Langganan tidak masuk simulasi: periksa status Aktif, pelanggan Aktif dan bulan mulai tidak sesudah periode tagihan. Jangan membuat langganan pengganti hanya untuk memaksa tagihan muncul.",
+      "notes": [
+        "Tidak ada prorata: satu siklus adalah satu bulan tetap. Menangguhkan sekarang tidak merekonstruksi keadaan pada bulan lalu."
+      ],
+      "image": "langganan"
+    },
+    {
+      "id": "tagihan",
+      "title": "Simulasi dan pembuatan tagihan bulanan",
+      "audiences": [
+        "super-system",
+        "owner",
+        "admin",
+        "kasir"
+      ],
+      "intro": "Tagihan dibentuk melalui proses bulanan yang dijalankan staf. Belum ada penjadwal otomatis pembuatan tagihan.",
+      "actor": "Owner/Admin membuat draf atau menerbitkan; Kasir membuat draf saja; Super System seluruh izin.",
+      "prerequisite": "Aturan operator benar, pelanggan/langganan aktif dan bulan mulai sesuai.",
+      "menu": "Operator > Tagihan > Buat tagihan bulanan.",
+      "steps": [
+        {
+          "title": "Pilih periode",
+          "body": "Pilih bulan tagihan. Contoh Januari 2027 berarti periode 1 Januari 2027. Pilih Draf untuk pemeriksaan awal; pilihan penerbitan hanya muncul bagi pemegang izin."
+        },
+        {
+          "title": "Simulasikan dahulu",
+          "body": "Jalankan simulasi lalu periksa jumlah yang memenuhi syarat, sudah ada dan total nominal. Simulasi belum menyimpan tagihan atau mengambil nomor. Langganan Tertunda/Ditangguhkan/Diakhiri dan pelanggan Arsip dilewati."
+        },
+        {
+          "title": "Periksa salinan dan tanggal",
+          "body": "Harga berasal dari langganan, bukan harga katalog terbaru. Tagihan menyimpan salinan pelanggan, lokasi, paket, harga dan tanggal. Nilai bulanan utuh; tidak ada prorata atau pajak tambahan otomatis."
+        },
+        {
+          "title": "Simpan satu kali",
+          "body": "Simpan sesuai mode yang dipilih dan tunggu ringkasan hasil. Sistem menjaga satu tagihan per operator/langganan/periode, termasuk saat proses bersamaan atau percobaan ulang."
+        },
+        {
+          "title": "Cocokkan hasil",
+          "body": "Cari periode dan nomor tagihan. Baca jumlah baru/dilewati. Tagihan yang sudah dibatalkan tetap mengikat kombinasi periode tersebut; generator tidak membuat pengganti otomatis."
+        }
+      ],
+      "result": "Draf atau tagihan terbit tersimpan tanpa duplikasi.",
+      "check": "Cocokkan total simulasi dan hasil. Untuk periode lampau, kelayakan dihitung dari status data sekarang, bukan rekonstruksi historis status layanan.",
+      "problem": "Jika koneksi terputus setelah simpan, cari hasil berdasarkan periode/langganan sebelum menjalankan lagi. Jangan mengubah nomor/bulan untuk menghindari pengaman duplikasi.",
+      "image": "tagihan"
+    },
+    {
+      "id": "penerbitan",
+      "title": "Menerbitkan, membaca dan membatalkan tagihan",
+      "audiences": [
+        "super-system",
+        "owner",
+        "admin",
+        "kasir"
+      ],
+      "intro": "Draf belum merupakan piutang terbit. Status dan sisa harus dibaca sebelum menerima uang atau melakukan koreksi.",
+      "actor": "Owner/Admin menerbitkan dan membatalkan; Kasir membaca; Super System seluruh izin.",
+      "prerequisite": "Draf sudah ditinjau atau tagihan terbit yang sah dipilih.",
+      "menu": "Tagihan > rincian tagihan.",
+      "steps": [
+        {
+          "title": "Tinjau rincian",
+          "body": "Cocokkan pelanggan/lokasi, periode, nominal dan jatuh tempo. Informasi pada tagihan adalah salinan saat pembentukan, sehingga perubahan profil/paket berikutnya tidak mengganti sejarah."
+        },
+        {
+          "title": "Terbitkan draf",
+          "body": "Pemegang izin memilih penerbitan dan mengisi alasan 5-500 karakter. Tagihan bernilai positif menjadi Belum dibayar; nilai nol langsung Lunas tanpa pembayaran palsu."
+        },
+        {
+          "title": "Baca status dengan benar",
+          "body": "Draf: belum terbit. Belum dibayar: masih seluruh kewajiban. Sebagian: ada penerimaan sah dan sisa. Lunas: sisa nol. Dibatalkan: tidak lagi dihitung sebagai piutang aktif."
+        },
+        {
+          "title": "Batalkan hanya bila memenuhi syarat",
+          "body": "Pembatalan tagihan memerlukan alasan dan hanya untuk Draf/Belum dibayar tanpa pembayaran terkonfirmasi. Tagihan Sebagian/Lunas tidak dibatalkan melalui jalan pintas ini."
+        },
+        {
+          "title": "Periksa keterlambatan",
+          "body": "Tagihan positif tersisa dianggap lewat jatuh tempo setelah tanggal jatuh tempo dalam zona operator. Masa tenggang tidak menggeser label keterlambatan dan tidak memutus layanan otomatis."
+        }
+      ],
+      "result": "Tagihan berada pada status yang tepat dan dapat ditelusuri alasannya.",
+      "check": "Kasir hanya menerima pembayaran tagihan terbit dengan sisa positif, bukan draf atau tagihan batal.",
+      "problem": "Tindakan batal tidak muncul atau ditolak: periksa izin dan penerimaan yang sudah tercatat. Minta Owner meninjau koreksi pembayaran terlebih dahulu bila memang salah; jangan menghapus sejarah."
+    },
+    {
+      "id": "pembayaran",
+      "title": "Mencatat pembayaran sebagian atau lunas",
+      "audiences": [
+        "super-system",
+        "owner",
+        "admin",
+        "kasir"
+      ],
+      "intro": "Catat hanya uang yang sudah diterima dan diverifikasi. Satu pembayaran ditujukan ke satu tagihan; pembayaran sebagian diizinkan dan kelebihan dilarang.",
+      "actor": "Owner/Kasir mencatat; Admin hanya membaca; Super System seluruh izin.",
+      "prerequisite": "Tagihan terbit belum lunas, metode penerimaan aktif dan bukti penerimaan telah dicek.",
+      "menu": "Tagihan > Catat pembayaran; daftar Pembayaran membantu mencari riwayat.",
+      "steps": [
+        {
+          "title": "Pilih tagihan yang benar",
+          "body": "Cocokkan nomor tagihan, pelanggan, periode dan sisa terbaru. Jangan memakai nama saja bila pelanggan mempunyai beberapa langganan."
+        },
+        {
+          "title": "Isi popup pembayaran",
+          "body": "Masukkan rupiah bulat positif paling banyak sebesar sisa. Gunakan Isi sebesar sisa tagihan jika memang diterima lunas. Pilih Tunai/Transfer manual, tanggal tidak melebihi hari ini pada zona operator, dan referensi bila ada."
+        },
+        {
+          "title": "Lampirkan bukti bila perlu",
+          "body": "Bukti opsional JPEG, PNG, WebP atau PDF maksimal 2 MiB. Periksa berkas benar dan tidak memuat rahasia yang tidak diperlukan. Bukti disimpan privat dan tidak diedit setelah konfirmasi."
+        },
+        {
+          "title": "Periksa lalu konfirmasi",
+          "body": "Bandingkan dengan uang/bukti yang diterima. Referensi maksimal 120 karakter dan tidak boleh dipakai ulang tanpa membedakan huruf besar/kecil, termasuk riwayat yang dibatalkan. Simpan dan tunggu nomor pembayaran."
+        },
+        {
+          "title": "Baca hasil",
+          "body": "Pembayaran terkonfirmasi mengurangi sisa tagihan. Contoh Rp150.000 dibayar Rp100.000 menyisakan Rp50.000; pembayaran berikutnya Rp50.000 menjadikannya Lunas. Terbitkan kuitansi untuk masing-masing penerimaan."
+        }
+      ],
+      "result": "Penerimaan, pelaksana dan sisa tercatat; tidak ada perubahan otomatis pada langganan atau router.",
+      "check": "Buka rincian pembayaran dan tagihan setelah simpan. Pastikan tidak lebih bayar dan tanggal/metode benar.",
+      "problem": "Koneksi terputus: muat ulang daftar dan cari nomor/referensi sebelum ulang. Pengaman popup sama menghindari penerimaan ganda; perbedaan isi dengan kunci lama ditolak. Proses bersamaan dapat membuat sisa berubah, maka baca ulang.",
+      "notes": [
+        "Pembayaran terkonfirmasi tidak dibatalkan karena router gagal. Pembayaran juga tidak otomatis memulihkan layanan."
+      ],
+      "image": "pembayaran"
+    },
+    {
+      "id": "kuitansi",
+      "title": "Kuitansi dan koreksi pembayaran",
+      "audiences": [
+        "super-system",
+        "owner",
+        "admin",
+        "kasir"
+      ],
+      "intro": "Kuitansi membuktikan satu penerimaan terkonfirmasi. Koreksi pembayaran dilakukan dengan pembatalan beralasan, bukan mengganti nilai lama.",
+      "actor": "Owner/Kasir mengakses kuitansi sesuai izin; Admin membaca. Pembatalan pembayaran hanya Owner/Super System.",
+      "prerequisite": "Pembayaran terkonfirmasi telah ditemukan dan ditinjau.",
+      "menu": "Pembayaran > rincian > Kuitansi / bukti; tindakan pembatalan bila berwenang.",
+      "steps": [
+        {
+          "title": "Serahkan kuitansi",
+          "body": "Buka kuitansi pembayaran terkonfirmasi. Cocokkan nomor, penerima, tanggal, metode dan jumlah. Gunakan Cetak lalu Simpan sebagai PDF dari peramban, atau unduh HTML untuk salinan dokumen."
+        },
+        {
+          "title": "Pahami angka historis",
+          "body": "Sisa saat pembayaran dicatat adalah keadaan saat penerimaan itu dibuat. Angka tersebut dapat berbeda dengan sisa tagihan sekarang setelah penerimaan lain atau pembatalan."
+        },
+        {
+          "title": "Unduh bukti secara sah",
+          "body": "Akses bukti dari tindakan privat pada pembayaran. Jangan membuat URL publik atau menyebarkan berkas pelanggan ke orang yang tidak berhak."
+        },
+        {
+          "title": "Koreksi bersama Owner",
+          "body": "Bila pembayaran benar-benar salah, Owner membuka pembatalan dan mengisi alasan 5-500 karakter. Nominal/metode/tanggal lama tidak ditimpa. Sisa tagihan dihitung ulang; contoh membatalkan Rp50.000 dari tagihan lunas Rp150.000 membuat sisa Rp50.000 lagi."
+        },
+        {
+          "title": "Tandai salinan lama",
+          "body": "Pembayaran batal tetap tersimpan dengan bukti/audit, tetapi tidak memberi kuitansi baru. Salinan PDF/HTML yang sudah dibawa keluar tidak dapat ditarik otomatis; konfirmasikan status terkini bila dipakai kembali."
+        }
+      ],
+      "result": "Pelanggan menerima bukti yang benar dan koreksi mempertahankan jejak.",
+      "check": "Pastikan status pembayaran Terkonfirmasi, bukan Dibatalkan. Kasir tidak menerima tombol pembatalan pembayaran.",
+      "problem": "Kuitansi tidak tersedia: periksa status dan hak. Jangan mengonfirmasi ulang pembayaran batal memakai permintaan lama; riwayat permintaan lama tetap mengarah ke hasil batal.",
+      "image": "kuitansi"
+    },
+    {
+      "id": "laporan",
+      "title": "Memeriksa dasbor, piutang dan laporan",
+      "audiences": [
+        "super-system",
+        "owner",
+        "admin",
+        "kasir"
+      ],
+      "intro": "Laporan membantu menindaklanjuti kewajiban, bukan mengganti pencocokan uang di kas/bank. Admin Jaringan memperoleh ringkasan kelayakan tanpa nominal pada dasbor jaringan.",
+      "actor": "Owner/Admin/Kasir dan Super System sesuai izin laporan.",
+      "prerequisite": "Tagihan/pembayaran sudah ditinjau; operator dan periode benar.",
+      "menu": "Dasbor operator; Laporan penagihan.",
+      "steps": [
+        {
+          "title": "Pilih cakupan",
+          "body": "Atur periode, status dan pencarian. Ringkasan menghitung seluruh baris yang lolos penyaring, bukan hanya halaman tabel yang terlihat."
+        },
+        {
+          "title": "Baca angka dengan definisinya",
+          "body": "Piutang memakai tagihan terbit yang relevan; Draf/Dibatalkan dikecualikan. Penerimaan hanya memakai pembayaran terkonfirmasi. Tren enam periode dikelompokkan menurut periode tagihan, bukan laporan arus kas tanggal uang masuk."
+        },
+        {
+          "title": "Baca umur piutang",
+          "body": "Tanggal acuan membagi belum jatuh tempo, 1-7, 8-30 dan lebih dari 30 hari. Ini pengelompokan umur, bukan rekonstruksi saldo historis pada tanggal lampau. Masa tenggang tidak mengubah definisi lewat jatuh tempo."
+        },
+        {
+          "title": "Muat ulang sebelum bertindak",
+          "body": "Perhatikan waktu pengamatan; hasil lebih dari lima menit perlu dimuat ulang. Penanda ketidaksesuaian saldo perlu ditinjau, bukan dikoreksi otomatis."
+        },
+        {
+          "title": "Ekspor seperlunya",
+          "body": "Pilih kolom dan penyaring sebelum ekspor CSV, maksimal 10.000 baris. Tautan unduh bertanda akses berlaku 10 menit dan diperiksa kembali. Ekspor tidak memuat bukti transfer atau catatan rahasia."
+        }
+      ],
+      "result": "Daftar tindak lanjut mempunyai periode, sisa dan waktu pemeriksaan yang jelas.",
+      "check": "Cocokkan beberapa nomor tagihan dengan rincian; jangan menyamakan ringkasan per halaman dan total tersaring.",
+      "problem": "Tautan ekspor kedaluwarsa: buat permintaan ekspor baru sesuai hak. Perbedaan angka: periksa penyaring, status batal dan pengelompokan periode sebelum menyimpulkan data hilang.",
+      "notes": [
+        "Kelayakan layanan mempertimbangkan seluruh tagihan terbit layanan, lintas periode. Tidak punya tagihan bukan berarti sudah membayar; sisa nol pun tetap memerlukan keputusan pemulihan manual."
+      ],
+      "image": "laporan"
+    },
+    {
+      "id": "koneksi",
+      "title": "Profil koneksi dan persetujuan pusat",
+      "audiences": [
+        "super-system",
+        "owner",
+        "admin-jaringan",
+        "super-admin",
+        "admin"
+      ],
+      "intro": "Profil koneksi mencatat cara operator terhubung. Persetujuan profil tidak sama dengan koneksi aktif atau router sehat.",
+      "actor": "Owner/Admin Jaringan mengajukan; pusat meninjau/menyiapkan/mengaktifkan sesuai izin. Admin membaca.",
+      "prerequisite": "Topologi, mode koneksi dan penanggung jawab lokal diketahui; tidak memasukkan rahasia ke cloud.",
+      "menu": "Operator > Koneksi jaringan; Platform > Koneksi jaringan.",
+      "steps": [
+        {
+          "title": "Pilih mode dan isi metadata",
+          "body": "Local Connector adalah program lokal dengan koneksi keluar HTTPS. Secure Tunnel mencatat identitas peer, bukan kunci privat. Direct API-SSL memerlukan host/port publik, daftar sumber yang diizinkan dan verifikasi TLS."
+        },
+        {
+          "title": "Ajukan dan tinjau",
+          "body": "Simpan draf, lengkapi lalu ajukan. Pusat meninjau dan menyetujui penyiapan atau menolak dengan alasan. Perbaiki penolakan lalu ajukan ulang; perubahan revisi membuat bukti lama tidak otomatis sah."
+        },
+        {
+          "title": "Siapkan sesuai mode",
+          "body": "Daftar periksa penyiapan adalah catatan kesiapan. Local Connector berlanjut ke pemasangan; mode lain memerlukan jalur implementasi tersendiri. Dilarang memakai allowlist terbuka, melewati TLS atau menulis kata sandi/token di metadata."
+        },
+        {
+          "title": "Verifikasi bukti terbaru",
+          "body": "Untuk Local Connector, diagnostik bertanda identitas dan sinyal segar menjadi bukti server. Bukti terikat operator/profil/revisi dan berlaku segar lima menit; gagal, tidak diketahui atau kedaluwarsa tidak boleh dianggap berhasil."
+        },
+        {
+          "title": "Aktifkan secara terpisah",
+          "body": "Pusat mengaktifkan hanya setelah syarat lolos. Menonaktifkan profil membatasi jalur aplikasi; tidak menulis router, memutus pelanggan atau membatalkan pembayaran."
+        }
+      ],
+      "result": "Profil mempunyai status, revisi dan bukti kesiapan yang dapat diperiksa.",
+      "check": "Periksa mode, revisi, waktu sinyal, hasil verifikasi dan aktivasi; jangan mengandalkan label persetujuan saja.",
+      "problem": "Secure Tunnel dan Direct API-SSL belum mempunyai jalur transportasi siap pakai pada tahap ini (VS-021/022 belum dibuka). Metadata dapat dicatat, tetapi jangan menjanjikan koneksi berfungsi. Contoh profil pada screenshot belum aktif.",
+      "image": "koneksi"
+    },
+    {
+      "id": "connector",
+      "title": "Memasang, memantau dan mencabut connector",
+      "audiences": [
+        "super-system",
+        "owner",
+        "admin-jaringan",
+        "super-admin"
+      ],
+      "intro": "Local Connector menyimpan identitas perangkat dan kredensial router di komputer operator. Versi publikasi saat panduan disusun 0.4.0, protokol 1.",
+      "actor": "Owner/Admin Jaringan melakukan pemasangan tenant; pusat mengelola token/pencabutan sesuai izin.",
+      "prerequisite": "Profil disetujui, komputer khusus Windows/Linux amd64, HTTPS tepercaya, DNS dan jam akurat. Ikuti petunjuk paket unduhan untuk sistem operasi.",
+      "menu": "Connector lokal; pada pusat Connector seluruh operator.",
+      "steps": [
+        {
+          "title": "Unduh paket resmi",
+          "body": "Unduh program dari aplikasi dan cocokkan checksum paket. Gunakan direktori privat dan akun layanan khusus. Paket Linux sudah dibangun tetapi belum dinyatakan lulus penggunaan lapangan; belum ada pembaruan otomatis atau tanda tangan penerbit OS."
+        },
+        {
+          "title": "Inisialisasi dan pasangkan",
+          "body": "Jalankan init dengan alamat HTTPS cloud serta identitas operator/profil dari aplikasi. Minta token pemasangan lalu jalankan pair dan masukkan token melalui masukan standar yang diminta program, bukan argumen atau URL. Token sekali pakai berlaku 10 menit; penerbitan baru membatalkan token lama yang belum dipakai."
+        },
+        {
+          "title": "Periksa identitas dan sinyal",
+          "body": "Jalankan identity dan cocokkan sidik identitas. Ini tidak membuktikan sinyal atau router sehat. heartbeat mengirim satu sinyal; run menjalankan siklus sekitar 30-33 detik; jobs menjalankan satu siklus tugas. Jalankan satu proses per identitas."
+        },
+        {
+          "title": "Pantau keadaan",
+          "body": "ONLINE berarti sinyal sah paling lama 90 detik; STALE 90-300 detik; OFFLINE lebih dari 300 detik atau belum ada sinyal. Versi tidak cocok membatasi operasi. READY/DEGRADED menjelaskan kondisi program lokal, bukan kepastian kondisi pelanggan."
+        },
+        {
+          "title": "Tangani putus atau penggantian",
+          "body": "Proses mengulang gangguan sementara secara bertahap, maksimal sekitar 60 detik ditambah variasi kecil. Penolakan permanen seperti pencabutan/versi/profil memerlukan pemeriksaan, bukan loop paksa. Untuk pengganti, cabut instalasi lama dan gunakan direktori identitas baru; jangan menimpa identitas lama."
+        }
+      ],
+      "result": "Identitas connector cocok dan status sinyal dapat dipantau tanpa mengirim rahasia router ke cloud.",
+      "check": "Program memakai akun OS pemilik penyimpanan privat. Windows memakai perlindungan DPAPI; Linux memakai berkas terenkripsi dan izin berkas yang ketat.",
+      "problem": "Tidak ONLINE: periksa proses, DNS, TLS, jam dan pencabutan. Jangan melewati pemeriksaan sertifikat. Pencabutan tidak mengubah router atau transaksi keuangan. Jangan memotret popup token."
+    },
+    {
+      "id": "diagnostik",
+      "title": "Meminta dan membaca diagnostik connector",
+      "audiences": [
+        "super-system",
+        "owner",
+        "admin-jaringan",
+        "super-admin"
+      ],
+      "intro": "Diagnostik memeriksa program lokal melalui daftar operasi yang diizinkan. Ini bukan eksekusi perintah bebas dan bukan pengendalian layanan pelanggan.",
+      "actor": "Admin Jaringan membuat/membatalkan tugas; Owner membaca/mengekspor. Pusat mengikuti izin diagnostik.",
+      "prerequisite": "Connector seri 0.3.x/0.4.x yang sah, profil disetujui dan revisi yang sesuai.",
+      "menu": "Tugas Jaringan; rincian instalasi dari area pusat bila diizinkan.",
+      "steps": [
+        {
+          "title": "Baca kondisi sebelum meminta",
+          "body": "Buka tugas terakhir dan waktu sinyal. Jangan membuat permintaan baru karena hasil lama belum tampil tanpa memeriksa status."
+        },
+        {
+          "title": "Minta diagnostik bila berhak",
+          "body": "Pilih instalasi/profil dan isi alasan. Tugas mempunyai batas waktu sekitar 10 menit; peminjaman kerja paling lama 60 detik. Permintaan baru dapat menggantikan tugas lama yang belum selesai."
+        },
+        {
+          "title": "Ikuti status sampai jelas",
+          "body": "Menunggu/menunggu koneksi berarti belum ada hasil pasti. Berjalan menunjukkan proses telah dimulai. Perlu pemeriksaan berarti hasil belum pasti setelah kemungkinan pelaksanaan. Selesai/Gagal/Dibatalkan/Digantikan memiliki makna berbeda."
+        },
+        {
+          "title": "Batalkan sesuai syarat",
+          "body": "Batalkan hanya melalui tindakan yang tersedia dengan alasan dan data terbaru. Tugas yang mungkin sudah berjalan tidak diulang membabi buta. Keputusan baru tidak boleh dikalahkan hasil tugas lama."
+        },
+        {
+          "title": "Unduh hasil aman",
+          "body": "JSON hasil hanya berisi identitas teknis aman, kode, versi, platform, kondisi penyimpanan dan waktu. Tidak memuat alamat, nama pengguna, kata sandi, catatan bebas atau balasan mentah router."
+        }
+      ],
+      "result": "Ada bukti diagnostik yang terikat identitas/revisi dan waktu, atau status ketidakpastian yang jujur.",
+      "check": "Cocokkan instalasi, revisi profil, tugas terbaru dan waktu kedaluwarsa.",
+      "problem": "Perlu pemeriksaan/putus setelah konfirmasi: jangan menganggap gagal pasti lalu mengulang. Baca hasil terbaru dan minta penanggung jawab meninjau.",
+      "image": "diagnostik"
+    },
+    {
+      "id": "router",
+      "title": "Mendaftarkan dan membaca router: batas uji",
+      "audiences": [
+        "super-system",
+        "owner",
+        "admin-jaringan"
+      ],
+      "intro": "Tahap VS-019 masih dalam pengerjaan dan pengujian perangkat nyata ditunda pengguna. Tampilan dan hasil contoh bukan penerimaan perangkat produksi. Seluruh penemuan hanya membaca.",
+      "actor": "Admin Jaringan mendaftarkan/memeriksa/menemukan PPP; Owner hanya membaca ringkasan. Super System mempunyai izin yang tersedia.",
+      "prerequisite": "Untuk penggunaan yang kelak diuji: connector 0.4.x, profil aktif, diagnostik/sinyal sah, akun RouterOS baca saja dan API-SSL tepercaya. Kondisi demo saat ini belum memenuhi kesiapan produksi.",
+      "menu": "Router; rincian router; tugas pembacaan.",
+      "steps": [
+        {
+          "title": "Siapkan kredensial secara lokal",
+          "body": "Administrator perangkat menyimpan rahasia menggunakan secret-put sesuai petunjuk paket pada komputer connector. Masukkan nilai lewat masukan standar dan simpan referensinya. Cloud hanya menerima referensi, bukan alamat/kata sandi."
+        },
+        {
+          "title": "Daftarkan metadata",
+          "body": "Pemegang izin membuka popup pendaftaran, memilih connector dan referensi rahasia yang tepat, serta nama router. Pendaftaran belum memeriksa kemampuan perangkat."
+        },
+        {
+          "title": "Pahami pemeriksaan baca",
+          "body": "Pemeriksaan hanya membaca identitas, versi tepat, model, waktu hidup, sidik perangkat dan kemampuan PPP. Penemuan dapat membaca profil, akun PPP lokal dan sesi aktif PPPoE; kata sandi tidak dibaca."
+        },
+        {
+          "title": "Baca hasil secara terbatas",
+          "body": "Hasil dapat Belum diuji, Terbatas, Tidak terjangkau, Tidak didukung, Konflik identitas atau Perlu pemeriksaan. Data lama/tidak terjangkau tidak boleh disimpulkan pelanggan sedang terputus."
+        },
+        {
+          "title": "Tunggu penerimaan perangkat",
+          "body": "RouterOS 6/7 membutuhkan pengujian versi/model/jalur nyata. RouterOS 5, Hotspot dan RADIUS tidak termasuk. Penemuan belum mengadopsi pemetaan MANAGED atau menulis router."
+        }
+      ],
+      "result": "Metadata dan pembacaan terbatas dapat ditinjau, dengan status pengujian yang terbuka.",
+      "check": "Periksa waktu pengamatan, versi tepat, identitas dan catatan keterbatasan. Owner tidak memperoleh daftar akun/sesi PPP yang hanya diizinkan bagi petugas jaringan.",
+      "problem": "Batas pembacaan, koneksi atau validasi gagal: hasil tidak dianggap daftar lengkap. Jangan menonaktifkan TLS, menjalankan perintah bebas atau menguji tulis pada router produksi.",
+      "notes": [
+        "Penghentian/pemulihan PPP manual per pelanggan belum tersedia (VS-024 belum dibuka). Jangan mencari tombolnya atau memakai perubahan status langganan sebagai pengganti operasi router."
+      ],
+      "image": "router"
+    },
+    {
+      "id": "android",
+      "title": "Memberi akses API kepada pelanggan",
+      "audiences": [
+        "super-system",
+        "owner",
+        "admin"
+      ],
+      "intro": "REST API adalah jalur pertukaran data untuk aplikasi Android pelanggan. Kode Android dan portal web pelanggan belum dibuat. API yang tersedia hanya autentikasi dan pembacaan data pelanggan sendiri.",
+      "actor": "Owner/Admin mengelola akses; pelanggan memakai identitas customer_accounts terpisah dari staf.",
+      "prerequisite": "Pelanggan aktif dan identitas penerima akses sudah diverifikasi secara manual.",
+      "menu": "Pelanggan > rincian > Akses aplikasi pelanggan > popup pengelolaan.",
+      "steps": [
+        {
+          "title": "Siapkan akses",
+          "body": "Buka panel akses pelanggan yang benar. Pilih pengaktifan/pengaturan yang tersedia. Buat kata sandi minimal 12 karakter dengan huruf besar, huruf kecil dan angka. Jangan memakai kata sandi PPPoE/router atau kata sandi staf."
+        },
+        {
+          "title": "Serahkan informasi privat",
+          "body": "Berikan kode operator, nomor pelanggan dan kata sandi melalui jalur privat yang telah diverifikasi. Tidak ada pengiriman OTP/SMS/email otomatis atau pendaftaran publik pada cakupan ini."
+        },
+        {
+          "title": "Jelaskan batas pelanggan",
+          "body": "Pelanggan hanya dapat membaca profil, langganan, tagihan dan pembayaran miliknya sesuai API. Tidak dapat mengubah keuangan, melakukan pembayaran melalui API atau mengoperasikan router."
+        },
+        {
+          "title": "Pulihkan atau cabut akses",
+          "body": "Reset kata sandi jika benar-benar diminta pemilik; seluruh token lama dicabut. Menonaktifkan akses juga mencabut seluruh token. Periksa status panel setelah simpan."
+        }
+      ],
+      "result": "Akses pelanggan dapat disiapkan untuk integrasi Android tanpa memberikan hak staf.",
+      "check": "Tidak ada akun / Nonaktif / Aktif menunjukkan keadaan akses. Jumlah token valid bukan jumlah perangkat yang sedang daring.",
+      "problem": "Login pelanggan ditolak pada halaman staf adalah benar. Bila akses API gagal, periksa operator, nomor pelanggan, status aktif dan kata sandi melalui jalur dukungan privat; jangan menyalin token ke panduan/screenshot."
+    },
+    {
+      "id": "penutupan",
+      "title": "Menangguhkan, mengakhiri dan mengarsipkan",
+      "audiences": [
+        "super-system",
+        "owner",
+        "admin"
+      ],
+      "intro": "Penutupan administrasi harus mempertahankan kewajiban dan riwayat. Status pelanggan/layanan tidak boleh digunakan untuk menyembunyikan piutang.",
+      "actor": "Owner/Admin mengelola layanan/pelanggan; pusat mengelola status operator; jaringan meninjau perangkat pada tahap yang tersedia.",
+      "prerequisite": "Permintaan pelanggan sah dan seluruh langganan/tagihan/penerimaan sudah diperiksa.",
+      "menu": "Langganan; rincian pelanggan; Tagihan; Pembayaran; Operator pusat.",
+      "steps": [
+        {
+          "title": "Tinjau kewajiban dan layanan",
+          "body": "Daftar seluruh layanan pelanggan, status dan tagihan terbitnya. Sepakati keputusan usaha dan alasan. Pembayaran tidak otomatis mengaktifkan kembali layanan yang ditangguhkan."
+        },
+        {
+          "title": "Ubah status layanan",
+          "body": "Tangguhkan bila sementara atau akhiri bila final, melalui alur status dan alasan yang benar. Berakhir tidak dapat dipulihkan. Perubahan ini tidak membatalkan tagihan lama atau menulis router."
+        },
+        {
+          "title": "Selesaikan catatan keuangan",
+          "body": "Terima pelunasan kewajiban yang sah. Bila ada kesalahan, lakukan koreksi melalui tindakan yang diizinkan dan alasan, bukan menghapus transaksi."
+        },
+        {
+          "title": "Arsipkan pelanggan",
+          "body": "Setelah semua layanan berakhir, arsipkan pelanggan jika memang tidak dipakai lagi. Penghapusan lunak hanya tersedia bila tidak memiliki sejarah yang menghalangi, termasuk lokasi/layanan. Nomor lama tetap dicadangkan."
+        },
+        {
+          "title": "Tutup akses dan usaha bila perlu",
+          "body": "Nonaktifkan akses API pelanggan yang tidak diperlukan. Owner meninjau anggota staf. Pusat dapat menangguhkan/menutup operator sesuai syarat; riwayat tetap ada dan penutupan dapat ditolak karena data operasional."
+        }
+      ],
+      "result": "Status usaha, akses dan keuangan selaras tanpa menghapus jejak atau mengklaim pemutusan perangkat.",
+      "check": "Tidak ada layanan berjalan sebelum arsip. Tagihan/pembayaran/kuitansi tetap dapat ditelusuri sesuai hak.",
+      "problem": "Tindakan arsip/tutup ditolak: baca penghalang dan tinjau bersama Owner/pusat. Jangan menghapus basis data atau menonaktifkan pengaman."
+    },
+    {
+      "id": "pemeliharaan",
+      "title": "Keamanan, bantuan dan pemeliharaan",
+      "audiences": [
+        "super-system",
+        "super-admin",
+        "owner",
+        "admin",
+        "kasir",
+        "admin-jaringan"
+      ],
+      "intro": "Pemeliharaan menjaga akses serta riwayat. Operasi sistem seperti pemulihan cadangan memerlukan pengelola yang berwenang dan keputusan terpisah.",
+      "actor": "Semua staf menjaga akunnya; Super System mengelola pengaturan global, kesehatan sistem, audit dan cadangan sesuai fasilitas sistem.",
+      "prerequisite": "Penanggung jawab dan jalur bantuan telah diketahui.",
+      "menu": "Profil saya; Akses saya; Notifikasi; untuk pengelola: Pengaturan, Audit, Log masuk, Kesehatan sistem dan Cadangan.",
+      "steps": [
+        {
+          "title": "Jaga akun dan privasi",
+          "body": "Gunakan akun pribadi, kata sandi kuat, email benar dan keluar dari komputer bersama. Periksa aktivitas masuk yang tidak dikenal. Jangan membagikan dokumen pelanggan di saluran publik."
+        },
+        {
+          "title": "Periksa daftar rutin",
+          "body": "Owner memeriksa staf aktif, penerimaan, piutang dan status layanan. Admin memeriksa kelengkapan pelanggan/draf. Kasir mencocokkan penerimaan dengan kas/bank. Admin Jaringan membaca sinyal dan tugas tanpa menganggapnya kondisi pelanggan."
+        },
+        {
+          "title": "Minta bantuan dengan bukti aman",
+          "body": "Sertakan nomor dokumen, operator, waktu kejadian, tindakan dan pesan kesalahan yang sudah dibersihkan. Screenshot tidak boleh memuat kata sandi, token, kunci privat atau bukti transfer yang tidak diperlukan."
+        },
+        {
+          "title": "Gunakan audit dan cadangan secara sah",
+          "body": "Pengelola sistem meninjau audit/log serta kesehatan layanan. Cadangan diambil/disimpan pada tempat aman. Jangan memulihkan cadangan, mengubah konfigurasi global atau menghapus data hanya untuk mencoba panduan."
+        },
+        {
+          "title": "Bedakan dukungan dan transaksi",
+          "body": "Impersonasi adalah mewakili akun lain untuk bantuan sesuai izin dan jejak audit. Baca penanda akun yang sedang diwakili, batasi pada kebutuhan, lalu akhiri. Hak target tetap berlaku, termasuk penyembunyian menu."
+        }
+      ],
+      "result": "Masalah dapat dilaporkan tanpa membuka rahasia atau merusak data.",
+      "check": "Setiap penerimaan memiliki bukti; setiap koreksi mempunyai alasan; perubahan akses mempunyai penanggung jawab.",
+      "problem": "Jika hasil simpan tidak pasti, baca ulang dokumen sebelum mengulang. Jika status perangkat tidak diketahui, tulis Belum diketahui dan lanjutkan pemeriksaan oleh petugas jaringan."
+    },
+    {
+      "id": "peran-super-system",
+      "title": "Jalur kerja Super System",
+      "audiences": [
+        "super-system"
+      ],
+      "intro": "Pengelola teknis tertinggi memakai satu peran Super System dengan seluruh izin sistem.",
+      "actor": "Super System",
+      "prerequisite": "Akun aktif, operator yang benar bila bekerja di tenant, dan bab umum sudah dipahami.",
+      "menu": "Menu yang muncul mengikuti izin aktual akun.",
+      "steps": [
+        {
+          "title": "Awal hari",
+          "body": "Masuk sebagai akun developer yang sah. Periksa kesehatan sistem, audit penting dan status operator. Jangan bekerja dalam impersonasi tanpa menyadari penanda target."
+        },
+        {
+          "title": "Siapkan pusat",
+          "body": "Periksa konfigurasi global, email, akun pusat dan pembagian izin melalui menu sistem. Buat/tinjau operator serta Owner sesuai bab pusat."
+        },
+        {
+          "title": "Masuk konteks usaha",
+          "body": "Pilih operator aktif sebelum membuka pelanggan/tagihan/jaringan. Tidak perlu membuat keanggotaan Owner/Admin untuk akun ini. Periksa operator setiap berganti tugas."
+        },
+        {
+          "title": "Bantu sampai selesai",
+          "body": "Gunakan bab usaha/keuangan/jaringan sesuai masalah. Akses penuh tidak melewati batas nilai pembayaran, status final, revisi data, keselamatan jaringan atau fitur yang belum dibuat."
+        },
+        {
+          "title": "Tutup pekerjaan",
+          "body": "Periksa audit hasil, akhiri impersonasi bila ada, simpan bukti aman dan keluar. Jangan memakai akses ini sebagai akun kasir bersama."
+        }
+      ],
+      "result": "Pekerjaan peran selesai dengan hasil yang dapat diperiksa dan diserahkan ke peran berikutnya.",
+      "check": "Gunakan bab teknis terkait pada daftar isi untuk rincian syarat, validasi dan penanganan kendala.",
+      "problem": "Hak tidak sesuai: periksa Akses saya dan minta penanggung jawab meninjau. Memilih bacaan peran lain tidak mengubah hak akun."
+    },
+    {
+      "id": "peran-super-admin",
+      "title": "Jalur kerja Super Admin",
+      "audiences": [
+        "super-admin"
+      ],
+      "intro": "Pengelola pusat mendampingi kesiapan operator dan koneksi, mengikuti izin yang diberikan.",
+      "actor": "Super Admin",
+      "prerequisite": "Akun aktif, operator yang benar bila bekerja di tenant, dan bab umum sudah dipahami.",
+      "menu": "Menu yang muncul mengikuti izin aktual akun.",
+      "steps": [
+        {
+          "title": "Siapkan operator",
+          "body": "Periksa kode/nama/zona waktu dan Owner. Buat operator bila berhak, pantau email aktivasi dan status; jangan membuat Owner rangkap saat aktivasi tertunda."
+        },
+        {
+          "title": "Tinjau koneksi",
+          "body": "Baca pengajuan, mode dan revisi. Setujui/tolak dengan alasan yang dapat diperbaiki. Persetujuan bukan aktivasi."
+        },
+        {
+          "title": "Periksa pemasangan",
+          "body": "Kelola token/instalasi sesuai izin, baca sinyal dan diagnostik segar. Jangan menyalin token ke laporan atau menganggap ONLINE berarti router siap."
+        },
+        {
+          "title": "Verifikasi dan tindak lanjut",
+          "body": "Aktifkan profil hanya bila bukti server sah dan seluruh syarat lolos. Tandai jalur Tunnel/Direct dan uji perangkat yang belum tersedia."
+        },
+        {
+          "title": "Selesaikan dukungan",
+          "body": "Gunakan impersonasi hanya bila memiliki izin dan diperlukan, dengan hak target. Akhiri bantuan dan catat nomor operator/tugas. Tidak otomatis dapat mengelola data tenant langsung."
+        }
+      ],
+      "result": "Pekerjaan peran selesai dengan hasil yang dapat diperiksa dan diserahkan ke peran berikutnya.",
+      "check": "Gunakan bab teknis terkait pada daftar isi untuk rincian syarat, validasi dan penanganan kendala.",
+      "problem": "Hak tidak sesuai: periksa Akses saya dan minta penanggung jawab meninjau. Memilih bacaan peran lain tidak mengubah hak akun."
+    },
+    {
+      "id": "peran-owner",
+      "title": "Jalur kerja Owner",
+      "audiences": [
+        "owner"
+      ],
+      "intro": "Pemilik usaha memegang keputusan operasional, keuangan dan pembagian tugas staf.",
+      "actor": "Owner",
+      "prerequisite": "Akun aktif, operator yang benar bila bekerja di tenant, dan bab umum sudah dipahami.",
+      "menu": "Menu yang muncul mengikuti izin aktual akun.",
+      "steps": [
+        {
+          "title": "Siapkan usaha",
+          "body": "Aktifkan akun, pilih operator, lengkapi profil, jadwal, awalan nomor dan metode pembayaran. Undang Admin, Kasir dan Admin Jaringan sesuai kebutuhan."
+        },
+        {
+          "title": "Siapkan penjualan",
+          "body": "Buat paket, pelanggan, lokasi dan langganan. Periksa harga/bulan mulai sebelum mengaktifkan. Delegasikan administrasi ke Admin."
+        },
+        {
+          "title": "Jalankan siklus bulanan",
+          "body": "Periksa simulasi dan draf, terbitkan tagihan yang benar. Kasir menerima uang; Owner dapat mencatat dan membatalkan pembayaran beralasan bila memang salah."
+        },
+        {
+          "title": "Tinjau hasil harian",
+          "body": "Cocokkan kuitansi/penerimaan, baca laporan dan piutang. Periksa penangguhan/pemulihan administratif secara terpisah dari pembayaran dan router."
+        },
+        {
+          "title": "Kelola jaringan dan akhir layanan",
+          "body": "Ajukan profil dan pasang connector bersama petugas jaringan. Owner membaca tugas/router sesuai hak, tidak meminta penemuan PPP. Akhiri layanan/arsipkan bila sah dan pertahankan riwayat."
+        }
+      ],
+      "result": "Pekerjaan peran selesai dengan hasil yang dapat diperiksa dan diserahkan ke peran berikutnya.",
+      "check": "Gunakan bab teknis terkait pada daftar isi untuk rincian syarat, validasi dan penanganan kendala.",
+      "problem": "Hak tidak sesuai: periksa Akses saya dan minta penanggung jawab meninjau. Memilih bacaan peran lain tidak mengubah hak akun."
+    },
+    {
+      "id": "peran-admin",
+      "title": "Jalur kerja Admin",
+      "audiences": [
+        "admin"
+      ],
+      "intro": "Admin menjaga kelengkapan pelanggan, layanan dan tagihan; penerimaan uang menjadi tugas Owner/Kasir.",
+      "actor": "Admin",
+      "prerequisite": "Akun aktif, operator yang benar bila bekerja di tenant, dan bab umum sudah dipahami.",
+      "menu": "Menu yang muncul mengikuti izin aktual akun.",
+      "steps": [
+        {
+          "title": "Awal pekerjaan",
+          "body": "Masuk, pilih operator dan baca perubahan/notifikasi. Tinjau profil/aturan penagihan; metode pembayaran hanya baca."
+        },
+        {
+          "title": "Kelola data pelanggan",
+          "body": "Cari sebelum tambah. Gunakan popup untuk pelanggan, lokasi dan langganan; impor melalui pratinjau jika diperlukan. Periksa paket aktif dan harga salinan."
+        },
+        {
+          "title": "Proses tagihan",
+          "body": "Simulasikan periode, buat draf lalu terbitkan setelah benar. Batalkan tagihan hanya bila memenuhi syarat dan dengan alasan; jangan memaksakan pada yang telah menerima pembayaran."
+        },
+        {
+          "title": "Dukung staf dan pelanggan",
+          "body": "Kelola anggota Kasir/Admin Jaringan saja. Siapkan/reset/nonaktifkan akses API pelanggan melalui popup dengan verifikasi identitas."
+        },
+        {
+          "title": "Tutup pekerjaan",
+          "body": "Baca pembayaran/kuitansi dan laporan untuk tindak lanjut. Serahkan koreksi pembayaran ke Owner. Jaringan hanya baca sesuai menu yang tersedia; tidak memasangkan connector sebagai Admin."
+        }
+      ],
+      "result": "Pekerjaan peran selesai dengan hasil yang dapat diperiksa dan diserahkan ke peran berikutnya.",
+      "check": "Gunakan bab teknis terkait pada daftar isi untuk rincian syarat, validasi dan penanganan kendala.",
+      "problem": "Hak tidak sesuai: periksa Akses saya dan minta penanggung jawab meninjau. Memilih bacaan peran lain tidak mengubah hak akun."
+    },
+    {
+      "id": "peran-kasir",
+      "title": "Jalur kerja Kasir",
+      "audiences": [
+        "kasir"
+      ],
+      "intro": "Kasir menerima uang, mencatat penerimaan yang benar dan memberikan kuitansi.",
+      "actor": "Kasir",
+      "prerequisite": "Akun aktif, operator yang benar bila bekerja di tenant, dan bab umum sudah dipahami.",
+      "menu": "Menu yang muncul mengikuti izin aktual akun.",
+      "steps": [
+        {
+          "title": "Periksa awal",
+          "body": "Pilih operator dan cari tagihan yang sudah terbit. Cocokkan nomor pelanggan, periode dan sisa. Menu pelanggan/paket/langganan bukan pengelolaan Kasir."
+        },
+        {
+          "title": "Bila perlu siapkan draf",
+          "body": "Kasir dapat menjalankan simulasi dan membuat draf tagihan bulanan. Minta Owner/Admin memeriksa serta menerbitkan sebelum menerima pembayaran."
+        },
+        {
+          "title": "Verifikasi uang",
+          "body": "Periksa kas masuk atau mutasi transfer sesuai kebijakan. Pilih tagihan tepat, isi jumlah paling banyak sebesar sisa, metode, tanggal dan referensi."
+        },
+        {
+          "title": "Simpan dan serahkan kuitansi",
+          "body": "Konfirmasi satu kali, baca nomor pembayaran dan sisa baru, lalu cetak/simpan kuitansi. Pembayaran sebagian masing-masing memiliki kuitansi sendiri."
+        },
+        {
+          "title": "Rekonsiliasi dan koreksi",
+          "body": "Cocokkan laporan penerimaan dengan kas/bank. Jika salah, minta Owner membatalkan dengan alasan; Kasir tidak mempunyai tombol batal pembayaran. Jangan membuat penerimaan negatif atau memakai tagihan lain sebagai penyeimbang."
+        }
+      ],
+      "result": "Pekerjaan peran selesai dengan hasil yang dapat diperiksa dan diserahkan ke peran berikutnya.",
+      "check": "Gunakan bab teknis terkait pada daftar isi untuk rincian syarat, validasi dan penanganan kendala.",
+      "problem": "Hak tidak sesuai: periksa Akses saya dan minta penanggung jawab meninjau. Memilih bacaan peran lain tidak mengubah hak akun."
+    },
+    {
+      "id": "peran-admin-jaringan",
+      "title": "Jalur kerja Admin Jaringan",
+      "audiences": [
+        "admin-jaringan"
+      ],
+      "intro": "Petugas jaringan menyiapkan jalur koneksi dan membaca perangkat sesuai tahap yang tersedia, tanpa mengakses nominal penagihan.",
+      "actor": "Admin Jaringan",
+      "prerequisite": "Akun aktif, operator yang benar bila bekerja di tenant, dan bab umum sudah dipahami.",
+      "menu": "Menu yang muncul mengikuti izin aktual akun.",
+      "steps": [
+        {
+          "title": "Periksa operator dan status",
+          "body": "Baca dasbor serta langganan tanpa harga. Kondisi administratif tidak sama dengan kondisi PPP pada router."
+        },
+        {
+          "title": "Siapkan koneksi",
+          "body": "Buat/ajukan profil metadata yang benar. Tunggu persetujuan pusat sebelum memasangkan connector. Simpan rahasia router di perangkat lokal, bukan cloud."
+        },
+        {
+          "title": "Jaga program lokal",
+          "body": "Periksa versi, identitas, proses tunggal, jam/TLS dan sinyal. Minta diagnostik dengan alasan, lalu baca hasil terbaru. Cabut instalasi lama bila mengganti perangkat."
+        },
+        {
+          "title": "Hormati batas pengujian",
+          "body": "Router baca masih VS-019 dan uji perangkat nyata ditunda. Pahami daftar prasyarat pendaftaran/pemeriksaan/penemuan PPP; jangan menjalankan tindakan pada router produksi untuk mengikuti panduan."
+        },
+        {
+          "title": "Laporkan hasil yang pasti",
+          "body": "Sertakan versi/model/waktu/kode hasil yang aman. Tidak terjangkau berarti belum diketahui. Belum ada pemetaan MANAGED atau penghentian/pemulihan router per pelanggan pada tahap ini."
+        }
+      ],
+      "result": "Pekerjaan peran selesai dengan hasil yang dapat diperiksa dan diserahkan ke peran berikutnya.",
+      "check": "Gunakan bab teknis terkait pada daftar isi untuk rincian syarat, validasi dan penanganan kendala.",
+      "problem": "Hak tidak sesuai: periksa Akses saya dan minta penanggung jawab meninjau. Memilih bacaan peran lain tidak mengubah hak akun."
+    },
+    {
+      "id": "kendala",
+      "title": "Kendala umum dan istilah penting",
+      "audiences": [
+        "super-system",
+        "super-admin",
+        "owner",
+        "admin",
+        "kasir",
+        "admin-jaringan"
+      ],
+      "intro": "Gunakan pemeriksaan sederhana ini sebelum meminta bantuan. Jangan menyelesaikan masalah dengan menghapus data, membagi akun atau mematikan pengaman.",
+      "actor": "Seluruh staf.",
+      "prerequisite": "Nomor dokumen, operator dan waktu kejadian diketahui.",
+      "menu": "Bantuan ?; Panduan pengguna; Akses saya; halaman rincian terkait.",
+      "steps": [
+        {
+          "title": "Menu/tombol hilang",
+          "body": "Periksa peran, izin, operator aktif dan penanda impersonasi. Tidak semua peran mengerjakan semua tahap. Tombol dapat tidak muncul karena tidak berhak; tindakan juga dapat tidak tersedia karena status datanya memang tidak memenuhi syarat."
+        },
+        {
+          "title": "Data tampak berbeda",
+          "body": "Cek operator, penyaring, periode dan halaman tabel. Muat ulang. Harga langganan dan identitas dokumen adalah salinan, sehingga bisa berbeda dari katalog/profil terbaru."
+        },
+        {
+          "title": "Simpan ditolak atau hasil tidak pasti",
+          "body": "Baca pesan validasi, sisa tagihan atau revisi terbaru. Cari hasil terdahulu terlebih dahulu. Jangan mengulang pembayaran/penulisan perangkat tanpa mengetahui hasil sebelumnya."
+        },
+        {
+          "title": "Lunas tetapi layanan belum pulih",
+          "body": "Lunas adalah kondisi tagihan. Periksa status langganan dan tugas jaringan secara terpisah. Fitur pemulihan router manual belum tersedia pada tahap ini; jangan menjanjikan pemulihan otomatis."
+        },
+        {
+          "title": "Koneksi/hasil perangkat terlambat",
+          "body": "Periksa sinyal, versi dan waktu pengamatan. UNKNOWN berarti belum diketahui; PENDING_CONNECTION berarti menunggu koneksi. Data contoh dan status ONLINE connector bukan bukti perangkat sehat."
+        }
+      ],
+      "result": "Laporan kendala berisi fakta aman yang dapat ditindaklanjuti.",
+      "check": "Sebutkan apa yang diharapkan, apa yang terjadi, nomor terkait dan waktu; bersihkan rahasia pada screenshot.",
+      "problem": "Jika masih buntu, berhenti pada tindakan yang tidak pasti dan hubungi penanggung jawab. Riwayat keuangan harus tetap utuh.",
+      "table": {
+        "headers": [
+          "Istilah",
+          "Arti sederhana"
+        ],
+        "rows": [
+          [
+            "Operator / tenant",
+            "Usaha pengguna aplikasi; datanya dibatasi dari usaha lain."
+          ],
+          [
+            "Konteks operator",
+            "Usaha yang sedang dipilih saat staf bekerja."
+          ],
+          [
+            "Izin / permission",
+            "Hak khusus untuk membaca atau melakukan tindakan."
+          ],
+          [
+            "Popup / dialog",
+            "Kotak isian di tengah layar; tambah/edit pelanggan menggunakan bentuk ini."
+          ],
+          [
+            "Sheet",
+            "Panel bantuan dari sisi layar; bukan formulir tambah pelanggan."
+          ],
+          [
+            "Salinan / snapshot",
+            "Data yang disimpan saat peristiwa dibuat agar riwayat tidak berubah mengikuti katalog."
+          ],
+          [
+            "Audit",
+            "Jejak siapa melakukan apa dan kapan."
+          ],
+          [
+            "Token",
+            "Rahasia akses yang harus diperlakukan seperti kata sandi."
+          ],
+          [
+            "Connector",
+            "Program lokal penghubung cloud dengan lingkungan operator."
+          ],
+          [
+            "TLS / API-SSL",
+            "Koneksi terenkripsi dengan pemeriksaan sertifikat."
+          ],
+          [
+            "PPPoE / PPP",
+            "Layanan autentikasi koneksi pelanggan pada RouterOS yang dibaca pada cakupan ini."
+          ],
+          [
+            "VS",
+            "Bagian fitur yang diselesaikan dari sisi server sampai antarmuka dan penerimaannya."
+          ],
+          [
+            "MANAGED",
+            "Pemetaan perangkat yang kelak diadopsi secara sah; belum tersedia pada tahap ini."
+          ]
+        ]
+      }
+    }
+  ],
+  "images": {
+    "panduan": {
+      "number": 1,
+      "file": "/guides/manual/01-panduan.png",
+      "caption": "Halaman panduan lengkap dengan daftar isi dan pilihan peran.",
+      "actor": "Super System",
+      "alt": "Halaman panduan lengkap dengan daftar isi dan pilihan peran."
+    },
+    "operator": {
+      "number": 2,
+      "file": "/guides/manual/02-operator.png",
+      "caption": "Pemilihan operator aktif sebelum mengakses pekerjaan tenant.",
+      "actor": "Super System",
+      "alt": "Pemilihan operator aktif sebelum mengakses pekerjaan tenant."
+    },
+    "paket": {
+      "number": 3,
+      "file": "/guides/manual/03-paket.png",
+      "caption": "Katalog paket contoh dengan harga bulanan dalam rupiah.",
+      "actor": "Owner",
+      "alt": "Katalog paket contoh dengan harga bulanan dalam rupiah."
+    },
+    "pelanggan": {
+      "number": 4,
+      "file": "/guides/manual/04-pelanggan.png",
+      "caption": "Popup tambah pelanggan; periksa nomor, nama, telepon dan status sebelum menyimpan.",
+      "actor": "Owner",
+      "alt": "Formulir tambah pelanggan dalam popup pada akun Owner contoh."
+    },
+    "langganan": {
+      "number": 5,
+      "file": "/guides/manual/05-langganan.png",
+      "caption": "Daftar langganan beserta status dan harga salinan.",
+      "actor": "Owner",
+      "alt": "Daftar langganan beserta status dan harga salinan."
+    },
+    "tagihan": {
+      "number": 6,
+      "file": "/guides/manual/06-tagihan.png",
+      "caption": "Tagihan bulanan contoh dengan periode, status dan sisa.",
+      "actor": "Owner",
+      "alt": "Tagihan bulanan contoh dengan periode, status dan sisa."
+    },
+    "pembayaran": {
+      "number": 7,
+      "file": "/guides/manual/07-pembayaran.png",
+      "caption": "Riwayat pembayaran contoh untuk ditelusuri sebelum mencatat ulang.",
+      "actor": "Owner",
+      "alt": "Riwayat pembayaran contoh untuk ditelusuri sebelum mencatat ulang."
+    },
+    "kuitansi": {
+      "number": 8,
+      "file": "/guides/manual/08-kuitansi.png",
+      "caption": "Kuitansi pembayaran contoh dengan nominal dan sisa pada saat penerimaan.",
+      "actor": "Owner",
+      "alt": "Rincian penerimaan contoh dan akses kuitansi yang sah."
+    },
+    "laporan": {
+      "number": 9,
+      "file": "/guides/manual/09-laporan.png",
+      "caption": "Laporan penagihan contoh dengan penyaring dan ringkasan.",
+      "actor": "Owner",
+      "alt": "Laporan penagihan contoh dengan penyaring dan ringkasan."
+    },
+    "koneksi": {
+      "number": 10,
+      "file": "/guides/manual/10-koneksi.png",
+      "caption": "Profil koneksi contoh; tidak ada klaim koneksi perangkat aktif.",
+      "actor": "Super System",
+      "alt": "Profil koneksi contoh; tidak ada klaim koneksi perangkat aktif."
+    },
+    "diagnostik": {
+      "number": 11,
+      "file": "/guides/manual/11-diagnostik.png",
+      "caption": "Daftar tugas connector contoh dan waktu/status pengamatan.",
+      "actor": "Admin Jaringan",
+      "alt": "Daftar tugas connector contoh dan waktu/status pengamatan."
+    },
+    "router": {
+      "number": 12,
+      "file": "/guides/manual/12-router.png",
+      "caption": "Daftar router contoh dengan batas hasil yang belum diuji.",
+      "actor": "Admin Jaringan",
+      "alt": "Daftar router contoh dengan batas hasil yang belum diuji."
+    }
+  }
+}

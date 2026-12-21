@@ -1,5 +1,9 @@
 # Indeks Tugas
 
+## Perubahan terbaru - panduan siklus kerja dan PDF
+
+[TASK-NN-DOC-002](tasks/plans/TASK-NN-DOC-002/REPORT.md) selesai/PASS, penyempurnaan VS-003 sesuai permintaan langsung pengguna beserta screenshot. 31 bab, 12 gambar contoh, enam jalur peran, halaman penuh dan bantuan sheet, naskah tunggal, tujuh PDF/248 halaman terperiksa. Lima kasus PHP/77 pemeriksaan dan 11 JavaScript lulus; bukti lama shell 10/148 tetap sah, tipe/build/format/browser terarah lulus. Status VS tetap 19/25, lab VS-019 dan Android ditunda. Commit lokal saja; origin/main sudah 21105e2 sebelum tugas ini. Riwayat di bawah mempertahankan keadaan saat masing-masing tugas ditutup.
+
 ## Perubahan terbaru - akses penuh Super System
 
 [TASK-NN-UI-006](tasks/plans/TASK-NN-UI-006/REPORT.md) selesai/PASS sebagai perubahan VS-008 yang disetujui pengguna. Super System/developer memiliki semua izin/menu dan dapat memilih operator tanpa membership; akun lain tetap tanpa tautan yang ditolak Policy. Bukti 41 kasus PHP unik, 32 komponen, tipe/build/Pint dan browser lulus, data bisnis tetap. Perubahan mengganti perilaku Super System pada UI-005; Super Admin tetap. Commit lokal tanpa push, selesai 19/25. Android/lab VS-019 tetap ditunda.

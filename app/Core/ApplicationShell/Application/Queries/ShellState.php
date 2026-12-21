@@ -20,6 +20,7 @@ class ShellState
                 ['route' => 'notifications.index', 'label' => 'Notifikasi', 'icon' => 'bell', 'group' => 'Akun']];
             $navigation = [...$navigation, ...app(ModuleNavigation::class)->for($user)];
             $navigation[] = ['route' => 'access.self', 'label' => 'Akses saya', 'icon' => 'shield', 'group' => 'Akun'];
+            $navigation[] = ['route' => 'guide.index', 'label' => 'Panduan pengguna', 'icon' => 'guide', 'group' => 'Akun'];
         }
 
         return ['preferences' => $preferences?->toArray() ?? [...UiPreferences::DEFAULTS, 'theme' => app(SettingsValues::class)->get('ui.theme'), 'accent' => app(SettingsValues::class)->get('ui.accent')],

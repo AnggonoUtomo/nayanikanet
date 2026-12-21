@@ -1,3 +1,11 @@
+# Tugas berikutnya - setelah panduan pengguna lengkap
+
+[TASK-NN-DOC-002](tasks/plans/TASK-NN-DOC-002/REPORT.md) PASS. Pengguna dapat membuka Akun > Panduan pengguna atau bantuan ? menuju bab terkait; PDF lengkap dan keenam peran dapat diunduh. Panduan memuat 31 bab/12 screenshot, semua 248 halaman PDF terperiksa. Hasil dibuat commit lokal, tanpa push baru. Empat perbaikan UI sebelumnya sudah dipush sampai 21105e2. Tunggu arahan pengguna berikutnya; jangan mulai tugas domain baru otomatis.
+
+Jumlah selesai tetap 19/25. VS-019 IN_PROGRESS/NOT_VERIFIED, lab perangkat ditunda pengguna; VS-020-024 belum dibuka dan mockup/aplikasi Android ditunda. Tidak ada perubahan data bisnis atau operasi perangkat. Untuk memperbarui panduan, ubah sumber JSON lalu gunakan generator/renderer dan pemeriksaan terarah pada docs/user-guides/README.md. Jangan menyunting naskah/PDF hasil secara terpisah.
+
+## Riwayat arahan sebelumnya
+
 # Tugas berikutnya - setelah akses penuh Super System
 
 [TASK-NN-UI-006](tasks/plans/TASK-NN-UI-006/REPORT.md) PASS. Pengguna mengonfirmasi Super System/developer untuk akses penuh, bukan Super Admin. Seluruh menu tersedia; tenant meminta operator aktif yang dipilih tanpa membership tambahan, dengan audit. Akun lain memakai Policy efektif untuk menyembunyikan kontrol terlarang. Keputusan terbaru mengganti batas developer pada UI-005; jangan mengembalikannya. Tes terarah/browser/build lulus, data bisnis tetap. Hasil dibuat commit lokal, belum ada otorisasi push; origin/main 028bfe3. Periksa Git untuk hash terbaru. Selesai 19/25, Android/lab VS-019 ditunda dan VS-020–024 belum dibuka. Tunggu instruksi pengguna berikutnya.

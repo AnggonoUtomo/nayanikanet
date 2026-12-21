@@ -1,0 +1,32 @@
+{
+    "status": "PASS",
+    "database": "nayanikanet",
+    "legacy_tables_identical": [
+        "invoices",
+        "payments",
+        "subscriptions",
+        "customers",
+        "service_locations",
+        "internet_packages",
+        "network_connections",
+        "connection_events",
+        "connection_verifications",
+        "routers",
+        "router_read_jobs",
+        "router_observations"
+    ],
+    "invoices": 4,
+    "payments": 4,
+    "schema": 30,
+    "customer_account_active": false,
+    "router_contacted": false,
+    "business_mutations_submitted": false,
+    "super_system_accounts": 1,
+    "super_system_roles": [
+        "super-system"
+    ],
+    "super_system_permissions": 98,
+    "super_system_memberships": 0,
+    "context_selection_audits": 1,
+    "context_selection_label": "Operator dipilih oleh Super System"
+}
