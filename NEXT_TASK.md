@@ -1,4 +1,8 @@
-# Tugas berikutnya - setelah perbaikan format selesai
+# Tugas berikutnya - setelah perbaikan menu developer
+
+[TASK-NN-UI-005](tasks/plans/TASK-NN-UI-005/REPORT.md) PASS: izin tenant hanya dikirim dengan konteks operator yang sah, dan navigasi memakai izin efektif yang sama dengan komponen tindakan. Developer tidak lagi melihat menu Operator/Langganan di luar konteks; peran dan izin tersimpan tetap. Tes otorisasi/dukungan dan penerimaan browser lulus. Hasil dibuat commit lokal, tanpa otorisasi push baru; origin/main tetap 028bfe3. Periksa Git untuk commit terbaru. Jumlah selesai tetap 19/25; Android/lab VS-019 tetap ditunda dan VS-020–024 tidak dibuka. Tunggu instruksi pengguna berikutnya.
+
+## Riwayat setelah perbaikan format
 
 [TASK-NN-UI-004](tasks/plans/TASK-NN-UI-004/REPORT.md) PASS: rupiah/tanggal/periode/jam dan isian nominal kini mudah dibaca; kontrak data dan izin tetap. [TASK-NN-UI-003](tasks/plans/TASK-NN-UI-003/REPORT.md) sebelumnya juga selesai. Keduanya dibuat commit lokal, belum ada otorisasi push baru; origin/main terakhir 028bfe3. Periksa Git/REPORT sebelum melanjutkan dan gunakan kembali bukti yang tidak terdampak.
 

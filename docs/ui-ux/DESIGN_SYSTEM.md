@@ -17,6 +17,8 @@ Pola wajib:
 
 Gunakan `NusaPermissionLink` untuk tautan ke halaman berizin. Properti `permission` wajib berisi izin halaman tujuan dari `auth.permissions`, yaitu keputusan efektif Gate/Policy untuk akun dan konteks operator aktif. Tambahkan `allOf` bila tautan tindakan juga memerlukan izin tindakan lain. Contoh: tautan Catat pembayaran memerlukan `tenant.invoices.view` dan `tenant.payments.create`.
 
+Sidebar dan palet memakai hasil `UiAuthorization` yang sama dengan komponen tindakan. Izin `tenant.*` hanya dikirim bila konteks operator aktif lolos `ResolveOperatorContext`; seluruh izin tersimpan milik Super System tidak otomatis memberikan konteks operator. Di luar konteks tersebut menu operator disembunyikan. Gunakan Impersonasi dengan sasaran/peran operator yang sah untuk dukungan. Jangan membangun menu dari izin tersimpan atau pemeriksaan Gate umum saja. Lihat [perbaikan konteks developer](../../tasks/plans/TASK-NN-UI-005/REPORT.md).
+
 Tanpa izin, komponen tidak menghasilkan elemen tautan/tombol, alamat tujuan atau titik fokus. Tautan tindakan hilang sepenuhnya. Untuk nomor/nama data yang tetap boleh dibaca, gunakan `fallback` berisi teks biasa. Jangan memberikan tautan atau tombol sebagai pengganti. `NusaPermissionGuard` tetap digunakan untuk tombol dan kumpulan tindakan; jangan hanya menonaktifkan kontrol karena kekurangan izin.
 
 Penerusan properti Inertia dan `ref` tetap tersedia. Pembatasan pada komponen ini tidak menggantikan Policy/Gate di server. Tautan pribadi seperti profil, notifikasi dan keluar mengikuti kewenangan akun masing-masing; tidak memerlukan peran tenant tambahan. Lihat [laporan perbaikan](../../tasks/plans/TASK-NN-UI-003/REPORT.md).

@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "catatan": "Pemeriksaan pada akun contoh lokal; tidak menyimpan transaksi bisnis atau memulai dukungan/router.",
+  "developer_desktop": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Script ran on page and returned:\n```json\n{\"url\":\"http://nayanikabillingnet.test/dashboard\",\"viewport\":1440,\"tenantLinks\":[],\"groups\":[\"Ruang kerja\",\"Platform\",\"Sistem\",\"Akun\"],\"overflow\":false}\n```"
+      }
+    ]
+  },
+  "developer_palette": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Script ran on page and returned:\n```json\n{\"url\":\"http://nayanikabillingnet.test/dashboard\",\"viewport\":1440,\"tenantLinks\":0,\"palette\":\"Palet perintahCari halaman yang tersedia untuk akun Anda atau buka panduan.Tidak ada perintah yang cocok. Coba nama halaman lain.↑↓ PilihEnter BukaEsc Tutup\",\"options\":0}\n```"
+      }
+    ]
+  },
+  "developer_mobile": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Script ran on page and returned:\n```json\n{\"viewport\":320,\"dialog\":null,\"tenantLinks\":[],\"navText\":\"RUANG KERJA\\n\\nBeranda\\n\\nPLATFORM\\n\\nOperator\\nKoneksi jaringan\\nConnector\\nSISTEM\\nPengguna\\nPeran dan izin\\nIzin\\nPengaturan Global\\nLog Masuk\\nLog Audit\\nImpersonasi\\nRegistri Modul\\nKesehatan Sistem\\n\\nAKUN\\n\\nProfil saya\\nNotifikasi\\nToken API\\nAkses saya\",\"overflow\":false}\n```"
+      }
+    ]
+  },
+  "developer_direct_denied": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Script ran on page and returned:\n```json\n{\"url\":\"http://nayanikabillingnet.test/tenant/subscriptions\",\"title\":\"Akses tidak diizinkan — NusaNet Cloud\",\"text\":\"403\\n\\nAkses tidak diizinkan\\n\\nAkun Anda belum memiliki izin untuk membuka halaman ini.\\n\\nKembali ke beranda\"}\n```"
+      }
+    ]
+  },
+  "developer_http": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Emulating viewport: {\"isMobile\":false,\"hasTouch\":false,\"isLandscape\":false,\"width\":1440,\"height\":950}\n## Network requests\nShowing 1-1 of 1 (Page 1 of 1).\nreqid=24 GET http://nayanikabillingnet.test/tenant/subscriptions [403]"
+      }
+    ]
+  },
+  "owner": {
+    "url": "https://nayanikabillingnet.test/tenant/subscriptions",
+    "title": "Langganan — NusaNet Cloud",
+    "heading": "Langganan",
+    "subscriptionSidebar": [
+      "Langganan"
+    ],
+    "catatan": "Halaman dan tautan sidebar tetap tersedia pada sesi Owner yang sah."
+  },
+  "developer_console_final": "Tidak ada error/peringatan/issue setelah kembali ke dasbor. HTTP 403 pada uji penolakan dicatat terpisah.",
+  "screenshot": "developer-mobile.png"
+}

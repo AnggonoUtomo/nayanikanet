@@ -2,6 +2,7 @@
 
 namespace App\Core\Modules;
 
+use App\Core\ApplicationShell\Application\Queries\UiAuthorization;
 use App\Core\Features\ModuleAvailability;
 use App\Modules\System\Impersonation\Domain\ImpersonationContext;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
@@ -13,13 +14,14 @@ class ModuleNavigation
     public function for(User $user): array
     {
         $availability = app(ModuleAvailability::class);
+        $permissions = app(UiAuthorization::class)->for($user);
         $items = [];
         foreach ($availability->manifests() as $key => $manifest) {
             if (! $availability->active($key)) {
                 continue;
             }
             foreach ($manifest['navigation'] as $nav) {
-                if (! Route::has($nav['route']) || ! Gate::forUser($user)->allows($nav['permission'])
+                if (! Route::has($nav['route']) || ! in_array($nav['permission'], $permissions, true)
                     || (($nav['outside_impersonation'] ?? false) && app(ImpersonationContext::class)->session)
                     || (isset($nav['ability']) && ! Gate::forUser($user)->allows($nav['ability'], $nav['subject'] ?? []))) {
                     continue;

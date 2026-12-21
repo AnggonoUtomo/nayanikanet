@@ -3,7 +3,11 @@
 namespace Tests\Feature;
 
 use App\Core\ApplicationShell\Application\Queries\UiAuthorization;
+use App\Core\Modules\ModuleNavigation;
 use App\Http\Middleware\HandleInertiaRequests;
+use App\Modules\NusaNet\OperatorManagement\Application\Queries\ResolveOperatorContext;
+use App\Modules\NusaNet\OperatorManagement\Domain\OperatorContext;
+use App\Modules\NusaNet\OperatorManagement\Domain\RequestOperatorContext;
 use App\Modules\NusaNet\OperatorManagement\Infrastructure\Persistence\Models\Operator;
 use App\Modules\NusaNet\OperatorManagement\Infrastructure\Persistence\Models\OperatorMembership;
 use App\Modules\System\AccessControl\Application\Actions\SyncPermissionRegistry;
@@ -17,6 +21,63 @@ use Tests\TestCase;
 class UiAuthorizationTest extends TestCase
 {
     use DatabaseTransactions;
+
+    public function test_super_system_keeps_all_assigned_permissions_but_no_tenant_links_without_a_valid_context(): void
+    {
+        app(SyncPermissionRegistry::class)->execute();
+        $developer = User::factory()->create();
+        $developer->assignRole('super-system');
+        $assigned = $developer->getAllPermissions()->pluck('name')->sort()->values()->all();
+        $this->assertContains('tenant.subscriptions.view', $assigned);
+        $this->assertTrue(Gate::forUser($developer)->allows('tenant.subscriptions.view'));
+
+        $this->actingAs($developer)->get('/dashboard')->assertOk()->assertInertia(fn (Assert $page) => $page
+            ->where('auth.permissions', function ($permissions) {
+                $this->assertContains('platform.operators.view', collect($permissions)->all());
+                $this->assertFalse(collect($permissions)->contains(fn ($permission) => str_starts_with($permission, 'tenant.')));
+
+                return true;
+            })
+            ->where('ui.navigation', function ($items) {
+                $this->assertContains('operators.index', collect($items)->pluck('route')->all());
+                $this->assertFalse(collect($items)->contains(fn ($item) => str_starts_with($item['permission'] ?? '', 'tenant.')));
+
+                return true;
+            }));
+        $this->get('/tenant/subscriptions')->assertForbidden();
+        $this->assertSame($assigned, $developer->fresh()->getAllPermissions()->pluck('name')->sort()->values()->all());
+        $this->assertSame(['super-system'], $developer->fresh()->getRoleNames()->all());
+    }
+
+    public function test_tenant_ui_rejects_missing_foreign_and_revoked_contexts_even_when_feature_permissions_are_assigned(): void
+    {
+        app(SyncPermissionRegistry::class)->execute();
+        $operator = Operator::factory()->create(['status' => 'ACTIVE']);
+        $owner = User::factory()->create();
+        $membership = OperatorMembership::create(['operator_id' => $operator->id, 'user_id' => $owner->id, 'role_key' => 'owner', 'status' => 'ACTIVE']);
+        $owner->givePermissionTo('tenant.subscriptions.view');
+        $state = app(RequestOperatorContext::class);
+        $valid = app(ResolveOperatorContext::class)->resolve($owner, $operator->id);
+        $state->current = $valid;
+        $this->assertContains('tenant.subscriptions.view', app(UiAuthorization::class)->for($owner));
+        $this->assertContains('tenant.subscriptions.index', collect(app(ModuleNavigation::class)->for($owner))->pluck('route')->all());
+
+        $other = User::factory()->create();
+        foreach ([null, new OperatorContext($operator->id, $other->id, 'owner')] as $context) {
+            $state->current = $context;
+            $this->assertNotContains('tenant.subscriptions.view', app(UiAuthorization::class)->for($owner));
+            $this->assertNotContains('tenant.subscriptions.index', collect(app(ModuleNavigation::class)->for($owner))->pluck('route')->all());
+        }
+        $state->current = $valid;
+        $membership->update(['status' => 'SUSPENDED']);
+        $this->assertNotContains('tenant.subscriptions.view', app(UiAuthorization::class)->for($owner));
+        $this->assertNotContains('tenant.subscriptions.index', collect(app(ModuleNavigation::class)->for($owner))->pluck('route')->all());
+        $membership->update(['status' => 'ACTIVE']);
+        $operator->update(['status' => 'SUSPENDED']);
+        $this->assertNotContains('tenant.subscriptions.view', app(UiAuthorization::class)->for($owner));
+        $this->assertNotContains('tenant.subscriptions.index', collect(app(ModuleNavigation::class)->for($owner))->pluck('route')->all());
+        $state->current = null;
+    }
 
     public function test_ui_receives_only_registered_effective_permissions_and_no_role_or_model_details(): void
     {
@@ -83,19 +144,22 @@ class UiAuthorizationTest extends TestCase
                         $this->assertSame($canManage, in_array($permission, $permissions, true), $role.': '.$permission);
                     }
                     $this->assertSame($role === 'owner', in_array('tenant.settings.update_payment_methods', $permissions, true));
+                    $this->assertSame($role !== 'cashier', in_array('tenant.subscriptions.view', $permissions, true));
 
                     return true;
                 })
-                ->where('ui.navigation', function ($items) use ($canManage) {
+                ->where('ui.navigation', function ($items) use ($canManage, $role) {
                     $routes = collect($items)->pluck('route')->all();
                     $this->assertContains('tenant.dashboard', $routes);
                     $this->assertSame($canManage, in_array('tenant.settings.index', $routes, true));
                     $this->assertSame($canManage, in_array('tenant.members.index', $routes, true));
                     $this->assertNotContains('operators.index', $routes);
                     $this->assertNotContains('users.index', $routes);
+                    $this->assertSame($role !== 'cashier', in_array('tenant.subscriptions.index', $routes, true));
 
                     return true;
                 }));
+            $this->get('/tenant/subscriptions')->assertStatus($role === 'cashier' ? 403 : 200);
             if (! $canManage) {
                 $this->get('/tenant/settings')->assertForbidden();
                 $this->get('/tenant/members')->assertForbidden();

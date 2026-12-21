@@ -3,6 +3,8 @@
 namespace App\Core\ApplicationShell\Application\Queries;
 
 use App\Core\Modules\ModuleCatalog;
+use App\Modules\NusaNet\OperatorManagement\Application\Queries\ResolveOperatorContext;
+use App\Modules\NusaNet\OperatorManagement\Domain\RequestOperatorContext;
 use App\Modules\System\AccessControl\Application\Queries\PermissionRegistry;
 use App\Modules\System\AuditLog\Infrastructure\Persistence\Models\AuditLog;
 use App\Modules\System\GlobalSettings\Infrastructure\Persistence\Models\GlobalSetting;
@@ -11,6 +13,7 @@ use App\Modules\System\Impersonation\Infrastructure\ImpersonationSession;
 use App\Modules\System\LoginLog\Infrastructure\Persistence\Models\LoginLog;
 use App\Modules\System\SystemHealth\Application\Queries\SystemDiagnostics;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Notifications\DatabaseNotification;
 use Illuminate\Support\Facades\Gate;
 
@@ -26,8 +29,10 @@ class UiAuthorization
         $permissions = array_keys(app(PermissionRegistry::class)->definitions());
 
         $context = app(ImpersonationContext::class);
+        $hasOperatorContext = $this->hasOperatorContext($actor);
 
-        return collect($permissions)->unique()->filter(fn (string $permission) => (! $context->session || ($permission !== 'system.tokens.view' && (str_ends_with($permission, '.view') || str_ends_with($permission, '.view_sensitive') || ($permission === 'tenant.settings.update' && $context->allowsWrite('tenant.settings.update')) || ($permission === 'system.notifications.bulk_read' && $context->writableNotifications())))) && Gate::forUser($actor)->allows($permission)
+        return collect($permissions)->unique()->filter(fn (string $permission) => (! str_starts_with($permission, 'tenant.') || $hasOperatorContext)
+                && (! $context->session || ($permission !== 'system.tokens.view' && (str_ends_with($permission, '.view') || str_ends_with($permission, '.view_sensitive') || ($permission === 'tenant.settings.update' && $context->allowsWrite('tenant.settings.update')) || ($permission === 'system.notifications.bulk_read' && $context->writableNotifications())))) && Gate::forUser($actor)->allows($permission)
                 && match ($permission) {
                     'system.modules.view' => Gate::forUser($actor)->allows('viewAny', ModuleCatalog::class),
                     'system.health.view' => Gate::forUser($actor)->allows('viewAny', SystemDiagnostics::class),
@@ -45,5 +50,20 @@ class UiAuthorization
                     default => true,
                 })
             ->sort()->values()->all();
+    }
+
+    private function hasOperatorContext(User $actor): bool
+    {
+        $context = app(RequestOperatorContext::class)->current;
+        if (! $context) {
+            return false;
+        }
+        try {
+            app(ResolveOperatorContext::class)->authorize($actor, $context);
+
+            return true;
+        } catch (AuthorizationException) {
+            return false;
+        }
     }
 }

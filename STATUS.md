@@ -1,5 +1,11 @@
 # Status - NusaNet Cloud
 
+## Keadaan terbaru - menu developer sesuai konteks, 21 Desember 2026
+
+[TASK-NN-UI-005](tasks/plans/TASK-NN-UI-005/REPORT.md) PASS: sumber izin tampilan kini memerlukan konteks operator sah untuk seluruh izin tenant; sidebar/palet memakai sumber yang sama. Developer tanpa konteks tidak melihat Langganan/menu Operator. Satu peran Super System dan seluruh izin tersimpan tetap; Policy/penolakan URL langsung tetap berlaku.
+
+Sebanyak 17 kasus unik otorisasi/dukungan lulus melalui pengujian terarah dan pemulihan fixture. Browser developer 1440/320 px/palet/HTTP 403 serta Owner Langganan lulus; konsol dasbor bersih. Dua belas tabel bisnis/jaringan tetap identik, tanpa transaksi atau router. Commit lokal tanpa push baru; origin/main tetap 028bfe3. Jumlah selesai 19/25; Android/lab VS-019 ditunda, VS-020–024 belum dibuka. Ringkasan di bawah mempertahankan riwayat sebelumnya.
+
 ## Keadaan terbaru - format rupiah/tanggal, 21 Desember 2026
 
 [TASK-NN-UI-004](tasks/plans/TASK-NN-UI-004/REPORT.md) PASS: format rupiah, tanggal, periode dan jam berzona dipusatkan; tabel/rincian/popup, kuitansi serta tanggal sistem memakai penyajian Indonesia. Isian harga/pembayaran bertitik ribuan tetap mengirim digit rupiah bulat. Masukan pecahan/huruf menampilkan galat dan tidak dapat dikonfirmasi. Izin sensitif dan tautan tersembunyi tetap berlaku.

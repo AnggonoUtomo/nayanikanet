@@ -1,5 +1,15 @@
 # Catatan Serah Terima Sesi
 
+## Serah terima terbaru - menu developer sesuai konteks
+
+Pengguna melaporkan sidebar Langganan terlihat pada developer tetapi halaman ditolak. [TASK-NN-UI-005/REPORT](tasks/plans/TASK-NN-UI-005/REPORT.md) PASS sebagai perbaikan VS-008; instruksi langsung menjadi persetujuan perbaikan terbatas, PLAN dibekukan sebelum kode diubah dan check-plan lulus.
+
+Akar masalah: Gate fitur umum menerima seluruh izin Super System, sedangkan halaman tenant memerlukan konteks operator sah. UiAuthorization kini mensyaratkan RequestOperatorContext yang disahkan ResolveOperatorContext untuk izin tenant. ModuleNavigation memakai hasil UiAuthorization, sama dengan komponen/palet, dengan batas rute/modul/Policy tambahan tetap. Jangan mengembalikan pemeriksaan sidebar ke izin tersimpan/Gate umum saja. Peran Super System tetap satu/seluruh izin; tidak menambah membership, mengubah Policy atau melonggarkan penolakan URL.
+
+Dua regresi merah direproduksi dahulu. Pengujian awal UiAuthorization/TenantSupport meluluskan 16/17; satu fixture keliru memakai INACTIVE. Diganti SUSPENDED, dua kasus terdampak lulus/116 pemeriksaan. Total 17 kasus unik lulus; jangan mengulang suite lama tanpa perubahan risiko. Pint akhir lulus sesudah perapian spasi/impor; JavaScript/build tidak berubah. Browser developer terpisah: desktop/320 px tanpa tautan tenant, palet Langganan kosong, URL langsung HTTP 403. Owner tetap membuka Langganan; empat peran/impersonasi dibuktikan PHP. Konsol dasbor akhir bersih.
+
+Dua belas tabel bisnis/jaringan identik, tagihan/pembayaran tetap 4/4, skema 30, akun pelanggan contoh nonaktif. Sumber nusacore bersih di 5a0f6f2, hanya dibaca. Tidak ada transaksi bisnis, migrasi, dependensi atau operasi router. Hasil dibuat commit lokal; UI-003/UI-004 juga masih lokal, origin/main 028bfe3, belum ada otorisasi push baru. Muat ulang halaman untuk navigasi terbaru. Jumlah selesai tetap 19/25; Android/lab VS-019 ditunda dan VS-020–024 belum dibuka. Bagian di bawah adalah riwayat.
+
 ## Serah terima terbaru - format rupiah dan tanggal selesai
 
 Instruksi langsung pengguna: "buat semua bisa dibaca manusia, nominal rupiah dan tanggal". [TASK-NN-UI-004/REPORT](tasks/plans/TASK-NN-UI-004/REPORT.md) PASS; PLAN beku 96df14024a3a39a51a3a40b9a2f75d3aebe1e164482bea97ca9a993a3b2c1bb5 dan APPROVAL mengikat perbaikan penyajian sebelum implementasi. Penerimaan lanjutan VS-003, bukan VS baru.
