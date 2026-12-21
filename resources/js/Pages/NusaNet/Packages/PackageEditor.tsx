@@ -1,3 +1,5 @@
+import NusaRupiahInput from '../../../Components/NusaRupiahInput';
+import { formatRupiah } from '../../../Support/DisplayFormat';
 import { useForm, usePage } from '@inertiajs/react';
 import { useState } from 'react';
 import { toast } from 'sonner';
@@ -8,7 +10,7 @@ import useUnsavedChanges from '../../../Hooks/useUnsavedChanges';
 import type { FoundationPageProps } from '../../../Types';
 
 export type InternetPackage = { id: string; code: string; name: string; speed_label: string; monthly_price: number; active: boolean; description: string | null; revision: number; in_use: boolean };
-export const rupiah = (value: number) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(value);
+export const rupiah = formatRupiah;
 
 export default function PackageEditor({ item, onClose }: { item: InternetPackage | null; onClose: () => void }) {
     const { ziggy } = usePage<FoundationPageProps>().props;
@@ -27,7 +29,7 @@ export default function PackageEditor({ item, onClose }: { item: InternetPackage
         <NusaFormField id="package-code" label="Kode paket" required error={form.errors.code} description="Unik per operator. Gunakan huruf, angka, titik, garis bawah atau tanda hubung.">{control => <input {...control} name="code" maxLength={40} value={form.data.code} onChange={e => form.setData('code', e.target.value)} />}</NusaFormField>
         <NusaFormField id="package-name" label="Nama paket" required error={form.errors.name}>{control => <input {...control} name="name" maxLength={120} value={form.data.name} onChange={e => form.setData('name', e.target.value)} />}</NusaFormField>
         <NusaFormField id="package-speed" label="Label kecepatan" required error={form.errors.speed_label} description="Contoh: 20 Mbps. Label ini tidak mengatur atau menjamin kecepatan router.">{control => <input {...control} name="speed_label" maxLength={80} value={form.data.speed_label} onChange={e => form.setData('speed_label', e.target.value)} />}</NusaFormField>
-        <NusaFormField id="package-price" label="Harga bulanan (Rp)" required error={form.errors.monthly_price} description="Isi angka tanpa titik, koma atau pecahan. Contoh: 150000.">{control => <input {...control} name="monthly_price" inputMode="numeric" pattern="[0-9]+" maxLength={12} value={form.data.monthly_price} onChange={e => form.setData('monthly_price', e.target.value)} />}</NusaFormField>
+        <NusaFormField id="package-price" label="Harga bulanan (Rp)" required error={form.errors.monthly_price} description="Contoh: Rp150.000. Pemisah ribuan ditampilkan otomatis; tanpa pecahan.">{control => <NusaRupiahInput {...control} name="monthly_price" value={form.data.monthly_price} onValueChange={value => form.setData('monthly_price', value)} />}</NusaFormField>
         <NusaFormField id="package-active" label="Status paket" required error={form.errors.active}>{control => <select {...control} name="active" value={form.data.active ? 'active' : 'inactive'} onChange={e => form.setData('active', e.target.value === 'active')}><option value="active">Aktif</option><option value="inactive">Nonaktif</option></select>}</NusaFormField>
         <NusaFormField id="package-description" label="Deskripsi" error={form.errors.description}>{control => <textarea {...control} className="catalog-textarea" name="description" rows={3} maxLength={2000} value={form.data.description} onChange={e => form.setData('description', e.target.value)} />}</NusaFormField>
     </NusaFormSheet>;

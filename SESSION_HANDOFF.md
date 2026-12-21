@@ -1,5 +1,17 @@
 # Catatan Serah Terima Sesi
 
+## Serah terima terbaru - format rupiah dan tanggal selesai
+
+Instruksi langsung pengguna: "buat semua bisa dibaca manusia, nominal rupiah dan tanggal". [TASK-NN-UI-004/REPORT](tasks/plans/TASK-NN-UI-004/REPORT.md) PASS; PLAN beku 96df14024a3a39a51a3a40b9a2f75d3aebe1e164482bea97ca9a993a3b2c1bb5 dan APPROVAL mengikat perbaikan penyajian sebelum implementasi. Penerimaan lanjutan VS-003, bukan VS baru.
+
+Support/DisplayFormat.ts menjadi acuan rupiah, tanggal kalender, periode dan stempel waktu. Tanggal kalender tidak digeser; kejadian memakai zona eksplisit, zona operator bila tersedia dan WIB untuk sistem. NusaRupiahInput menampilkan ribuan sambil mengirim digit mentah. Koma/teks tidak sah dipertahankan dengan galat native/ARIA dan nilai kiriman kosong; posisi kursor terjaga. Penghitungan, Policy, izin sensitif, API/OpenAPI, CSV dan nilai formulir tanggal tetap kontrak lama. Kuitansi HTML memakai Carbon locale id secara eksplisit.
+
+Bukti 47 kasus JavaScript terkait lulus, tambahan rincian/kuitansi 1 dan zona operator 1 lulus terpisah; enam kasus isian dijalankan ulang sesudah temuan browser. PHP kuitansi 1/8, Pint, TypeScript/build akhir dan browser lulus. Jangan ulang seluruh suite yang tidak berubah. Masalah koma menjadi 255 diperbaiki; penerimaan sempat memakai bundle browser lama, lalu hard reload memastikan bundle akhir. Ketik 25,5 sekarang tetap 25,5/tidak sah/konfirmasi nonaktif; 25000 menjadi 25.000, penyuntingan tengah 215.000 mempertahankan kursor 2 dan kelebihan bayar diblokir UI.
+
+Owner desktop 1440/seluler 320 membuktikan tabel/rincian/kuitansi/popup; Admin Jaringan tetap tanpa nominal. HTTPS kuitansi dan unduhan 200/konsol bersih. Isi unduhan tidak tersedia lewat DevTools; isi templat dibuktikan PHP, pencetakan/PDF fisik belum diuji. Peringatan unduhan HTTP lokal dicatat dan HTTPS berhasil tanpa melewati verifikasi sertifikat. Dua belas tabel lama identik, tagihan 4/pembayaran 4/skema 30/akun pelanggan contoh nonaktif tetap. Tidak ada transaksi disimpan atau router dihubungi.
+
+Hasil disimpan commit lokal setelah pemeriksaan dokumen/manifest/rahasia. Perbaikan tautan c679fc6 juga belum dipush; origin/main terakhir 028bfe3. Periksa Git untuk hash hasil format. Tidak ada otorisasi push baru. Jumlah selesai 19/25, Android/lab VS-019 ditunda, VS-020-024 belum dibuka. Bagian di bawah mempertahankan riwayat sebelumnya.
+
 ## Serah terima terbaru - perbaikan tautan selesai, 21 Desember 2026
 
 Instruksi langsung pengguna mengotorisasi perbaikan visibilitas link/button pada fitur yang sudah tersedia, dengan mockup Android ditunda. [TASK-NN-UI-003/REPORT](tasks/plans/TASK-NN-UI-003/REPORT.md) PASS; PLAN beku e6dcc1dc5c13cc6bc6248b1680ab54d8ce1c8d3b27e519100516be81b40128f2 dan APPROVAL mencatat pesan pengguna sebelum implementasi. Ini perbaikan VS-008, bukan pembukaan VS baru.

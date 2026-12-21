@@ -1,3 +1,4 @@
+import { formatDateTime } from '../../../Support/DisplayFormat';
 import { Head, useForm, usePage } from '@inertiajs/react';
 import { CheckCircle2, ShieldAlert, UsersRound } from 'lucide-react';
 import { useRoute } from 'ziggy-js';
@@ -13,7 +14,7 @@ import type { FoundationPageProps } from '../../../Types';
 import type { TablePayload } from '../../../Types/tables';
 
 type Session = { operator:string;role:string;canStop:boolean;id: string; original_actor: string; target: string; reason: string; mode: string; status: string; started_at: string; ended_at: string | null };
-const time = (value: string) => new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Jakarta' }).format(new Date(value));
+const time = (value: string) => formatDateTime(value);
 
 export default function Index() {
     const { table, targets, summary, ziggy, maxMinutes } = usePage<FoundationPageProps & { table: TablePayload<Session>; targets: { id: string; name: string; operator_id:string;operator_name:string;operator_code:string;role:string }[]; maxMinutes:number; summary: { active: number; ended: number; denied: number } }>().props;

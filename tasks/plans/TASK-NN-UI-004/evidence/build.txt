@@ -1,0 +1,248 @@
+
+> build
+> vite build && vite build --ssr
+
+vite v8.4.2 building client environment for production...
+transforming...
+✓ 3012 modules transformed.
+rendering chunks...
+computing gzip size...
+public/build/manifest.json                                 50.48 kB │ gzip:   4.70 kB
+public/build/assets/app-DlytBpxq.css                      121.02 kB │ gzip:  22.30 kB
+public/build/assets/CustomerTypes-BHC88ijc.js               0.05 kB │ gzip:   0.07 kB
+public/build/assets/users-BXoc4zjD.js                       0.09 kB │ gzip:   0.10 kB
+public/build/assets/PaymentTypes-Dk8PNXYt.js                0.11 kB │ gzip:   0.12 kB
+public/build/assets/OperatorTypes-BqRCa6JN.js               0.13 kB │ gzip:   0.13 kB
+public/build/assets/PlatformIndex-B2AUaYV9.js               0.15 kB │ gzip:   0.15 kB
+public/build/assets/PlatformIndex-Czczi3oe.js               0.15 kB │ gzip:   0.15 kB
+public/build/assets/login-logs-DDRMedcP.js                  0.16 kB │ gzip:   0.14 kB
+public/build/assets/InvoiceTypes-Cj6v0zB-.js                0.16 kB │ gzip:   0.17 kB
+public/build/assets/x-B9Qba6WQ.js                           0.19 kB │ gzip:   0.17 kB
+public/build/assets/FormNavigation-Dbq6OWsT.js              0.20 kB │ gzip:   0.17 kB
+public/build/assets/arrow-left-Bs_1B9oE.js                  0.20 kB │ gzip:   0.18 kB
+public/build/assets/NusaStatusBadge-DH0Wc_lh.js             0.23 kB │ gzip:   0.19 kB
+public/build/assets/rotate-ccw-jfAE8yh2.js                  0.24 kB │ gzip:   0.21 kB
+public/build/assets/NusaPermissionLink-B_E1jijQ.js          0.24 kB │ gzip:   0.19 kB
+public/build/assets/circle-check-BWxmIeGp.js                0.25 kB │ gzip:   0.21 kB
+public/build/assets/mail-D6RElRSD.js                        0.25 kB │ gzip:   0.22 kB
+public/build/assets/upload-iaE_3Tvb.js                      0.27 kB │ gzip:   0.22 kB
+public/build/assets/download-C4wkhzrd.js                    0.27 kB │ gzip:   0.22 kB
+public/build/assets/archive-CNr0pcDw.js                     0.29 kB │ gzip:   0.23 kB
+public/build/assets/send-DvApU9WM.js                        0.30 kB │ gzip:   0.24 kB
+public/build/assets/SubscriptionTypes-BlFtGNsI.js           0.30 kB │ gzip:   0.23 kB
+public/build/assets/users-round-BKMnkvqO.js                 0.31 kB │ gzip:   0.25 kB
+public/build/assets/mail-check--trmF_h9.js                  0.32 kB │ gzip:   0.25 kB
+public/build/assets/refresh-cw-BCcFTTND.js                  0.36 kB │ gzip:   0.25 kB
+public/build/assets/save-DWGZUpSc.js                        0.36 kB │ gzip:   0.25 kB
+public/build/assets/trash-BScYOSGu.js                       0.38 kB │ gzip:   0.25 kB
+public/build/assets/key-round-wDz8Flaa.js                   0.39 kB │ gzip:   0.28 kB
+public/build/assets/NusaPermissionGuard-Dj1guzeo.js         0.40 kB │ gzip:   0.26 kB
+public/build/assets/sliders-horizontal-CSuo8gD3.js          0.46 kB │ gzip:   0.26 kB
+public/build/assets/EligibilityNotice-BwOU142N.js           0.52 kB │ gzip:   0.36 kB
+public/build/assets/NusaRupiahInput-Cmg7ScV7.js             0.71 kB │ gzip:   0.45 kB
+public/build/assets/useUnsavedChanges-GF_O79ho.js           0.73 kB │ gzip:   0.43 kB
+public/build/assets/Types-DiNPxnFS.js                       0.85 kB │ gzip:   0.54 kB
+public/build/assets/NusaFormField-D1iel7Rp.js               0.87 kB │ gzip:   0.41 kB
+public/build/assets/SnapshotNotice-fLX0qQVa.js              0.88 kB │ gzip:   0.54 kB
+public/build/assets/EmailVerificationPanel-BX64BX-N.js      0.98 kB │ gzip:   0.54 kB
+public/build/assets/Form-C8GwnQnV.js                        1.05 kB │ gzip:   0.61 kB
+public/build/assets/NusaStatCard-DrTQDwUY.js                1.11 kB │ gzip:   0.54 kB
+public/build/assets/IdentityLayout-UYllUhHb.js              1.18 kB │ gzip:   0.57 kB
+public/build/assets/Http-DRtZl83t.js                        1.18 kB │ gzip:   0.61 kB
+public/build/assets/Select-E6-TKlOI.js                      1.18 kB │ gzip:   0.63 kB
+public/build/assets/RevokeDialog-DTV1Y5Qa.js                1.31 kB │ gzip:   0.78 kB
+public/build/assets/Index-Bd49Xuo2.js                       1.32 kB │ gzip:   0.69 kB
+public/build/assets/Permissions-BZmX2VNd.js                 1.44 kB │ gzip:   0.81 kB
+public/build/assets/ConnectionTypes-BJ4oq_3Y.js             1.55 kB │ gzip:   0.84 kB
+public/build/assets/RoleEditor-Bi6Z6suL.js                  1.62 kB │ gzip:   0.92 kB
+public/build/assets/PermissionMatrix-16NhD1rA.js            1.70 kB │ gzip:   0.79 kB
+public/build/assets/PaymentVoidDialog-C2VNkJVr.js           1.73 kB │ gzip:   1.00 kB
+public/build/assets/UserFormContainer-BCtw9PQa.js           1.74 kB │ gzip:   0.82 kB
+public/build/assets/VerifyEmail-CU0sy2b5.js                 1.83 kB │ gzip:   0.92 kB
+public/build/assets/InvoiceActionDialog-1v5iirDG.js         1.85 kB │ gzip:   1.05 kB
+public/build/assets/Effective-dDn5iGYY.js                   1.87 kB │ gzip:   0.91 kB
+public/build/assets/Create-uj3Opgl7.js                      1.93 kB │ gzip:   0.96 kB
+public/build/assets/Index-DVJ2GZ0d.js                       1.97 kB │ gzip:   0.97 kB
+public/build/assets/SubscriptionStatusDialog-giClc2R-.js    1.97 kB │ gzip:   1.11 kB
+public/build/assets/SubscriptionPanel-B5CyFE5p.js           2.06 kB │ gzip:   0.90 kB
+public/build/assets/Index-CX_OmRsa.js                       2.08 kB │ gzip:   0.97 kB
+public/build/assets/PermissionGrid-Bxz_dKc9.js              2.10 kB │ gzip:   0.89 kB
+public/build/assets/Index-B6rrSsTq.js                       2.11 kB │ gzip:   0.98 kB
+public/build/assets/DisplayFormat-DyXadfnp.js               2.25 kB │ gzip:   0.95 kB
+public/build/assets/Index-DzBrXz-v.js                       2.28 kB │ gzip:   1.05 kB
+public/build/assets/Members-DKX3ueaX.js                     2.32 kB │ gzip:   1.13 kB
+public/build/assets/UserRolesEditor-DO7uOrdL.js             2.35 kB │ gzip:   1.15 kB
+public/build/assets/SettingsFields-CiyImgP_.js              2.35 kB │ gzip:   1.02 kB
+public/build/assets/UserActions-C_agjb6Y.js                 2.44 kB │ gzip:   1.24 kB
+public/build/assets/ConnectionActionDialog-BOUvDSOT.js      2.51 kB │ gzip:   1.35 kB
+public/build/assets/PasswordPanel-Sx3nKObx.js               2.53 kB │ gzip:   1.09 kB
+public/build/assets/Index-BKo-Pa7f.js                       2.55 kB │ gzip:   1.22 kB
+public/build/assets/Index-DCzJjToA.js                       2.57 kB │ gzip:   1.14 kB
+public/build/assets/Show-LkhlWwEG.js                        2.66 kB │ gzip:   1.10 kB
+public/build/assets/Welcome-ByCTKWvB.js                     2.67 kB │ gzip:   1.00 kB
+public/build/assets/Index-Yvk-x7f3.js                       2.72 kB │ gzip:   1.28 kB
+public/build/assets/Receipt-yhTAobh0.js                     2.78 kB │ gzip:   1.02 kB
+public/build/assets/CustomerEditor-BSXXCIeC.js              2.91 kB │ gzip:   1.29 kB
+public/build/assets/Index-CeNKdwJC.js                       2.95 kB │ gzip:   1.41 kB
+public/build/assets/Notifications-QCKMqZlE.js               3.13 kB │ gzip:   1.41 kB
+public/build/assets/AccessPreview-nmVHTCWF.js               3.19 kB │ gzip:   1.24 kB
+public/build/assets/createLucideIcon-pAQhoMTG.js            3.23 kB │ gzip:   1.56 kB
+public/build/assets/Index-DcTw_Rd1.js                       3.26 kB │ gzip:   1.42 kB
+public/build/assets/Profile-CcW3VlPU.js                     3.30 kB │ gzip:   1.33 kB
+public/build/assets/Login-Bc-b6ZPX.js                       3.31 kB │ gzip:   1.39 kB
+public/build/assets/Show-DlsH9G5P.js                        3.31 kB │ gzip:   1.43 kB
+public/build/assets/NusaFormSheet-mhdlXPYz.js               3.39 kB │ gzip:   1.51 kB
+public/build/assets/Show-6YCeewjV.js                        3.47 kB │ gzip:   1.22 kB
+public/build/assets/MembershipEditor-DnmgptPt.js            3.50 kB │ gzip:   1.40 kB
+public/build/assets/PackageEditor-BNNZuWwh.js               3.53 kB │ gzip:   1.50 kB
+public/build/assets/NusaConfirmDialog-BbMmcdvz.js           3.61 kB │ gzip:   1.37 kB
+public/build/assets/SubscriptionEditor-CuQDhdv3.js          3.67 kB │ gzip:   1.62 kB
+public/build/assets/RoleMatrix-D7RleTZP.js                  3.70 kB │ gzip:   1.53 kB
+public/build/assets/Show-CL7EW_NZ.js                        3.72 kB │ gzip:   1.40 kB
+public/build/assets/PaymentEditor-BczjdjLP.js               3.77 kB │ gzip:   1.70 kB
+public/build/assets/Roles-C-ADW5kS.js                       3.79 kB │ gzip:   1.60 kB
+public/build/assets/Show-DLG4s9nV.js                        3.96 kB │ gzip:   1.44 kB
+public/build/assets/GenerateDialog-D_iTYaHr.js              4.11 kB │ gzip:   2.01 kB
+public/build/assets/Index-D2XXraxC.js                       4.18 kB │ gzip:   1.82 kB
+public/build/assets/Show-CZSrM2bK.js                        4.34 kB │ gzip:   1.70 kB
+public/build/assets/ConnectionEditor-BoolHdoC.js            4.43 kB │ gzip:   1.87 kB
+public/build/assets/CustomerAccessPanel-wCDURLvZ.js         4.49 kB │ gzip:   1.77 kB
+public/build/assets/TokenDialog-dGi00zam.js                 4.67 kB │ gzip:   2.08 kB
+public/build/assets/LocationPanel-DOt9XMB0.js               4.87 kB │ gzip:   1.85 kB
+public/build/assets/Index-BOdF9Gaz.js                       5.04 kB │ gzip:   2.38 kB
+public/build/assets/Settings-BUA3I0fd.js                    5.27 kB │ gzip:   2.25 kB
+public/build/assets/Dashboard-DCBQ5YMK.js                   5.56 kB │ gzip:   2.00 kB
+public/build/assets/Index-CReY3kIc.js                       5.87 kB │ gzip:   2.36 kB
+public/build/assets/Show-D33sbTz4.js                        5.96 kB │ gzip:   1.87 kB
+public/build/assets/Show-sMxrHewK.js                        6.00 kB │ gzip:   2.11 kB
+public/build/assets/Import-l2Ix9POI.js                      6.55 kB │ gzip:   2.50 kB
+public/build/assets/Dashboard-cTPtr6-B.js                   6.68 kB │ gzip:   2.37 kB
+public/build/assets/EmailPanel-C8IM0Cjh.js                  7.10 kB │ gzip:   2.42 kB
+public/build/assets/Index-Bp2HdalT.js                       7.27 kB │ gzip:   2.59 kB
+public/build/assets/Index-CPm0FhiV.js                       7.72 kB │ gzip:   2.94 kB
+public/build/assets/Tokens-CSKV55q7.js                      7.90 kB │ gzip:   3.16 kB
+public/build/assets/Index-vUTxsG2r.js                       8.04 kB │ gzip:   2.93 kB
+public/build/assets/Index-DEU-e84A.js                       9.63 kB │ gzip:   3.56 kB
+public/build/assets/BackupPanel-_PUga4yf.js                 9.83 kB │ gzip:   3.51 kB
+public/build/assets/Index-D7x0d-gO.js                      10.66 kB │ gzip:   3.79 kB
+public/build/assets/UserEditor-Cy8Dx6fw.js                 11.94 kB │ gzip:   4.70 kB
+public/build/assets/dist-mEllNdmA.js                       18.31 kB │ gzip:   6.24 kB
+public/build/assets/NusaDataTable-D2o2AEBp.js              19.56 kB │ gzip:   6.60 kB
+public/build/assets/dist-DzbSto5L.js                       41.59 kB │ gzip:  14.17 kB
+public/build/assets/NusaPageHeader-D7vnNg6Q.js            150.96 kB │ gzip:  46.69 kB
+public/build/assets/app-BtR_YgPI.js                       399.21 kB │ gzip: 124.82 kB
+
+✓ built in 1.66s
+Inertia SSR entry: resources/js/app.tsx
+vite v8.4.2 building ssr environment for production...
+transforming...
+✓ 133 modules transformed.
+rendering chunks...
+computing gzip size...
+bootstrap/ssr/ssr-manifest.json                            13.55 kB │ gzip:  2.28 kB
+bootstrap/ssr/assets/CustomerTypes-6NiapboQ.js              0.21 kB │ gzip:  0.17 kB │ map:   0.54 kB
+bootstrap/ssr/assets/users-TZPYmCmv.js                      0.23 kB │ gzip:  0.19 kB │ map:   0.74 kB
+bootstrap/ssr/assets/OperatorTypes-BLAa8GmJ.js              0.29 kB │ gzip:  0.23 kB │ map:   0.56 kB
+bootstrap/ssr/assets/PaymentTypes-CnxTgpVf.js               0.32 kB │ gzip:  0.23 kB │ map:   1.12 kB
+bootstrap/ssr/assets/PlatformIndex-BmD1LnGD.js              0.33 kB │ gzip:  0.25 kB │ map:   0.40 kB
+bootstrap/ssr/assets/PlatformIndex-DfHvFQIF.js              0.34 kB │ gzip:  0.25 kB │ map:   0.55 kB
+bootstrap/ssr/assets/login-logs-CRlNCBBG.js                 0.39 kB │ gzip:  0.25 kB │ map:   0.87 kB
+bootstrap/ssr/assets/InvoiceTypes-BmXH5mJC.js               0.39 kB │ gzip:  0.29 kB │ map:   1.25 kB
+bootstrap/ssr/assets/rolldown-runtime-D3KUYPsf.js           0.41 kB │ gzip:  0.28 kB
+bootstrap/ssr/assets/NusaStatusBadge-DrUW_GC-.js            0.41 kB │ gzip:  0.28 kB │ map:   0.65 kB
+bootstrap/ssr/assets/FormNavigation-C4QUju4V.js             0.43 kB │ gzip:  0.28 kB │ map:   0.88 kB
+bootstrap/ssr/assets/NusaPermissionLink-DIpkarXE.js         0.49 kB │ gzip:  0.30 kB │ map:   0.85 kB
+bootstrap/ssr/assets/SubscriptionTypes-DDQzzUk-.js          0.61 kB │ gzip:  0.36 kB │ map:   1.61 kB
+bootstrap/ssr/assets/EligibilityNotice-WjWX54Ov.js          0.80 kB │ gzip:  0.47 kB │ map:   0.99 kB
+bootstrap/ssr/assets/NusaPermissionGuard-DX2M_lNT.js        0.88 kB │ gzip:  0.40 kB │ map:   1.96 kB
+bootstrap/ssr/assets/Types-BjT7v-Ct.js                      1.15 kB │ gzip:  0.68 kB │ map:   2.52 kB
+bootstrap/ssr/assets/NusaRupiahInput-DgSI3zq7.js            1.34 kB │ gzip:  0.65 kB │ map:   2.40 kB
+bootstrap/ssr/assets/useUnsavedChanges-D6FLodhm.js          1.35 kB │ gzip:  0.60 kB │ map:   2.20 kB
+bootstrap/ssr/assets/SnapshotNotice-BJpmljse.js             1.42 kB │ gzip:  0.72 kB │ map:   1.97 kB
+bootstrap/ssr/assets/NusaFormField-BO2QYm6Y.js              1.44 kB │ gzip:  0.59 kB │ map:   2.27 kB
+bootstrap/ssr/assets/EmailVerificationPanel-BNveGzdN.js     1.59 kB │ gzip:  0.73 kB │ map:   2.03 kB
+bootstrap/ssr/assets/Form-BmwWvXcy.js                       1.75 kB │ gzip:  0.82 kB │ map:   2.57 kB
+bootstrap/ssr/assets/NusaStatCard-TXRidRwi.js               1.77 kB │ gzip:  0.69 kB │ map:   2.46 kB
+bootstrap/ssr/assets/Http-BrX7YvvM.js                       1.83 kB │ gzip:  0.82 kB │ map:   2.35 kB
+bootstrap/ssr/assets/Select-BQQIziKM.js                     1.94 kB │ gzip:  0.86 kB │ map:   2.60 kB
+bootstrap/ssr/assets/IdentityLayout-BgBP1cDF.js             2.03 kB │ gzip:  0.80 kB │ map:   2.68 kB
+bootstrap/ssr/assets/ConnectionTypes-B8Yxcp7y.js            2.06 kB │ gzip:  1.01 kB │ map:   3.75 kB
+bootstrap/ssr/assets/Index-2jb_I-FW.js                      2.15 kB │ gzip:  0.91 kB │ map:   3.01 kB
+bootstrap/ssr/assets/RevokeDialog-CKBzGbMS.js               2.18 kB │ gzip:  1.04 kB │ map:   3.01 kB
+bootstrap/ssr/assets/Permissions-CW0OroGM.js                2.21 kB │ gzip:  1.03 kB │ map:   3.15 kB
+bootstrap/ssr/assets/RoleEditor-CU0bVjiB.js                 2.57 kB │ gzip:  1.19 kB │ map:   4.01 kB
+bootstrap/ssr/assets/PaymentVoidDialog-B2S_J3QS.js          2.64 kB │ gzip:  1.23 kB │ map:   3.74 kB
+bootstrap/ssr/assets/VerifyEmail-BpT0-0-h.js                2.75 kB │ gzip:  1.16 kB │ map:   3.54 kB
+bootstrap/ssr/assets/InvoiceActionDialog-BUdYNGpb.js        2.79 kB │ gzip:  1.29 kB │ map:   4.00 kB
+bootstrap/ssr/assets/PermissionMatrix-CNgGy4Pr.js           2.83 kB │ gzip:  1.07 kB │ map:   4.05 kB
+bootstrap/ssr/assets/Index-CTSCwGqw.js                      2.95 kB │ gzip:  1.21 kB │ map:   4.02 kB
+bootstrap/ssr/assets/NusaConfirmDialog-COO577Mv.js          2.96 kB │ gzip:  1.01 kB │ map:   4.44 kB
+bootstrap/ssr/assets/UserFormContainer-BGpzKY73.js          2.97 kB │ gzip:  1.14 kB │ map:   3.76 kB
+bootstrap/ssr/assets/Effective-Cm7USNBJ.js                  3.04 kB │ gzip:  1.20 kB │ map:   4.24 kB
+bootstrap/ssr/assets/Create-B_bIviRQ.js                     3.06 kB │ gzip:  1.24 kB │ map:   4.04 kB
+bootstrap/ssr/assets/Index-D2UnxFwd.js                      3.15 kB │ gzip:  1.21 kB │ map:   4.15 kB
+bootstrap/ssr/assets/SubscriptionStatusDialog-CD4pvNWx.js   3.20 kB │ gzip:  1.41 kB │ map:   4.44 kB
+bootstrap/ssr/assets/UserActions-DIq4DY-8.js                3.30 kB │ gzip:  1.32 kB │ map:   5.06 kB
+bootstrap/ssr/assets/Index-NAy78YdN.js                      3.37 kB │ gzip:  1.25 kB │ map:   4.49 kB
+bootstrap/ssr/assets/SubscriptionPanel-B3gqKQQe.js          3.40 kB │ gzip:  1.17 kB │ map:   4.20 kB
+bootstrap/ssr/assets/Index-BiGyLbmJ.js                      3.44 kB │ gzip:  1.31 kB │ map:   4.56 kB
+bootstrap/ssr/assets/Members-M7GMri9G.js                    3.56 kB │ gzip:  1.39 kB │ map:   4.77 kB
+bootstrap/ssr/assets/DisplayFormat-C4qfRjEx.js              3.59 kB │ gzip:  1.28 kB │ map:   6.81 kB
+bootstrap/ssr/assets/PermissionGrid-C957BX8Q.js             3.60 kB │ gzip:  1.25 kB │ map:   4.73 kB
+bootstrap/ssr/assets/Show-DB9Ystbi.js                       3.66 kB │ gzip:  1.18 kB │ map:   4.37 kB
+bootstrap/ssr/assets/SettingsFields-BBm8FmJZ.js             3.68 kB │ gzip:  1.29 kB │ map:   5.83 kB
+bootstrap/ssr/assets/UserRolesEditor-oREtTvjE.js            3.81 kB │ gzip:  1.49 kB │ map:   5.40 kB
+bootstrap/ssr/assets/Index-B8c8Hp8N.js                      3.81 kB │ gzip:  1.42 kB │ map:   5.03 kB
+bootstrap/ssr/assets/ConnectionActionDialog-Dq5MLz3A.js     3.82 kB │ gzip:  1.64 kB │ map:   5.35 kB
+bootstrap/ssr/assets/PasswordPanel-CHo_bJf2.js              3.84 kB │ gzip:  1.32 kB │ map:   5.14 kB
+bootstrap/ssr/assets/Index-Bu5m2UVk.js                      4.01 kB │ gzip:  1.53 kB │ map:   5.30 kB
+bootstrap/ssr/assets/Welcome-Ln8b-1-_.js                    4.16 kB │ gzip:  1.27 kB │ map:   5.28 kB
+bootstrap/ssr/assets/Index-B-7yPBPS.js                      4.37 kB │ gzip:  1.63 kB │ map:   5.85 kB
+bootstrap/ssr/assets/Receipt-BYN79jI-.js                    4.38 kB │ gzip:  1.31 kB │ map:   5.01 kB
+bootstrap/ssr/assets/Index-CRg03E3R.js                      4.41 kB │ gzip:  1.73 kB │ map:   5.75 kB
+bootstrap/ssr/assets/Profile-COi4Oh12.js                    4.48 kB │ gzip:  1.42 kB │ map:   5.65 kB
+bootstrap/ssr/assets/CustomerEditor-9ZSKX9BK.js             4.65 kB │ gzip:  1.58 kB │ map:   6.52 kB
+bootstrap/ssr/assets/Notifications-ClxZpnUD.js              4.96 kB │ gzip:  1.77 kB │ map:   6.93 kB
+bootstrap/ssr/assets/AccessPreview-BjqJUpJV.js              5.15 kB │ gzip:  1.59 kB │ map:   6.71 kB
+bootstrap/ssr/assets/Index-B4xqBaoy.js                      5.19 kB │ gzip:  1.80 kB │ map:   6.66 kB
+bootstrap/ssr/assets/Login-Dm5awqMA.js                      5.38 kB │ gzip:  1.78 kB │ map:   6.59 kB
+bootstrap/ssr/assets/PackageEditor-DnaKX59j.js              5.47 kB │ gzip:  1.82 kB │ map:   7.65 kB
+bootstrap/ssr/assets/Show-Dtt20Jve.js                       5.53 kB │ gzip:  1.57 kB │ map:   6.52 kB
+bootstrap/ssr/assets/Show-DbtmloSa.js                       5.58 kB │ gzip:  1.83 kB │ map:   6.58 kB
+bootstrap/ssr/assets/NusaFormSheet-Bgo-JCVf.js              5.62 kB │ gzip:  1.89 kB │ map:   8.19 kB
+bootstrap/ssr/assets/PaymentEditor-D7mZef2a.js              5.63 kB │ gzip:  2.00 kB │ map:   7.55 kB
+bootstrap/ssr/assets/MembershipEditor-DUNsL9p1.js           5.64 kB │ gzip:  1.77 kB │ map:   7.44 kB
+bootstrap/ssr/assets/Index-BAv2voVx.js                      5.71 kB │ gzip:  1.90 kB │ map:   7.71 kB
+bootstrap/ssr/assets/Show-BqKMraA9.js                       5.86 kB │ gzip:  1.75 kB │ map:   7.37 kB
+bootstrap/ssr/assets/SubscriptionEditor-BQpRVRNS.js         5.89 kB │ gzip:  2.06 kB │ map:   7.88 kB
+bootstrap/ssr/assets/RoleMatrix-BskXrk18.js                 6.08 kB │ gzip:  2.01 kB │ map:   7.83 kB
+bootstrap/ssr/assets/Roles-DHQC03iS.js                      6.09 kB │ gzip:  2.01 kB │ map:   8.02 kB
+bootstrap/ssr/assets/GenerateDialog-BRO02ADE.js             6.29 kB │ gzip:  2.45 kB │ map:   8.82 kB
+bootstrap/ssr/assets/Show-q294VdKe.js                       6.30 kB │ gzip:  1.83 kB │ map:   7.73 kB
+bootstrap/ssr/assets/CustomerAccessPanel-Dja9almZ.js        6.63 kB │ gzip:  2.15 kB │ map:   9.25 kB
+bootstrap/ssr/assets/Show-DoZbSqT_.js                       6.83 kB │ gzip:  2.12 kB │ map:   9.06 kB
+bootstrap/ssr/assets/ConnectionEditor-B2b40lpR.js           7.07 kB │ gzip:  2.33 kB │ map:   9.55 kB
+bootstrap/ssr/assets/TokenDialog-pB6v26JE.js                7.35 kB │ gzip:  2.60 kB │ map:  10.01 kB
+bootstrap/ssr/assets/Index-CE4mWgYh.js                      7.52 kB │ gzip:  2.86 kB │ map:   9.93 kB
+bootstrap/ssr/assets/LocationPanel-D5eLXlZL.js              7.82 kB │ gzip:  2.37 kB │ map:  10.78 kB
+bootstrap/ssr/assets/Settings-BBIJPiY4.js                   8.24 kB │ gzip:  2.77 kB │ map:  12.04 kB
+bootstrap/ssr/assets/Index-DrHgiktd.js                      8.68 kB │ gzip:  2.61 kB │ map:  11.29 kB
+bootstrap/ssr/assets/Show-CV_Www90.js                       8.92 kB │ gzip:  2.54 kB │ map:  10.68 kB
+bootstrap/ssr/assets/Dashboard-BZhFztEt.js                  9.01 kB │ gzip:  2.52 kB │ map:  10.59 kB
+bootstrap/ssr/assets/Show-DrEF2N_P.js                       9.59 kB │ gzip:  2.38 kB │ map:  11.59 kB
+bootstrap/ssr/assets/Import-B7TXdjiF.js                    10.41 kB │ gzip:  3.09 kB │ map:  13.15 kB
+bootstrap/ssr/assets/Dashboard-BB44UPF-.js                 10.61 kB │ gzip:  2.96 kB │ map:  13.05 kB
+bootstrap/ssr/assets/EmailPanel-G-DwhiGw.js                11.41 kB │ gzip:  2.94 kB │ map:  14.01 kB
+bootstrap/ssr/assets/Index-CSQgJ9UC.js                     11.74 kB │ gzip:  3.52 kB │ map:  14.39 kB
+bootstrap/ssr/assets/Index-CCybt41P.js                     11.98 kB │ gzip:  3.14 kB │ map:  14.09 kB
+bootstrap/ssr/assets/Index-CE0GFDEr.js                     12.48 kB │ gzip:  3.56 kB │ map:  17.48 kB
+bootstrap/ssr/assets/Tokens-CGNtNGkS.js                    13.44 kB │ gzip:  3.99 kB │ map:  16.80 kB
+bootstrap/ssr/assets/BackupPanel-D7yXVU21.js               14.75 kB │ gzip:  4.05 kB │ map:  19.23 kB
+bootstrap/ssr/assets/Index-CpDkZ3ti.js                     15.00 kB │ gzip:  4.22 kB │ map:  20.65 kB
+bootstrap/ssr/assets/Index-B3ODzyEr.js                     15.67 kB │ gzip:  4.53 kB │ map:  20.69 kB
+bootstrap/ssr/assets/UserEditor-BYpWEAnG.js                19.48 kB │ gzip:  5.77 kB │ map:  30.69 kB
+bootstrap/ssr/assets/NusaDataTable-Drrr-N-p.js             29.56 kB │ gzip:  7.49 kB │ map:  42.16 kB
+bootstrap/ssr/app.js                                       42.02 kB │ gzip: 12.39 kB │ map:  62.85 kB
+bootstrap/ssr/assets/NusaPageHeader-CDu6gmIr.js            91.58 kB │ gzip: 23.43 kB │ map: 122.11 kB
+
+✓ built in 1.30s

@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "verified_on": "2026-12-21",
+  "owner_desktop": {
+    "viewport": 1440,
+    "content_width": 1430,
+    "invoice_dates": ["10 Februari 2027", "10 Januari 2027", "10 Desember 2026"],
+    "amount_examples": ["Rp150.000", "Rp50.000", "Rp0"],
+    "raw_iso_dates_in_visible_invoice_text": false,
+    "console_error_warning_issue_count": 0
+  },
+  "owner_mobile": {
+    "viewport": 320,
+    "content_width": 320,
+    "payment_dialog_width": 304,
+    "typed_integer": "25000",
+    "formatted_integer": "25.000",
+    "typed_decimal": "25,5",
+    "decimal_display_preserved": "25,5",
+    "decimal_native_validity": false,
+    "decimal_message": "Gunakan rupiah bulat tanpa pecahan atau huruf.",
+    "decimal_confirmation_disabled": true,
+    "middle_edit_value": "215.000",
+    "middle_edit_caret": 2,
+    "overpayment_confirmation_disabled": true,
+    "date_hint": "21 Desember 2026",
+    "receipt_date": "17 Desember 2026",
+    "receipt_period": "Februari 2027",
+    "receipt_amount": "Rp75.000",
+    "console_error_warning_issue_count": 0,
+    "draft_discarded_without_saving": true
+  },
+  "network_admin_mobile": {
+    "viewport": 320,
+    "content_width": 320,
+    "human_subscription_period_visible": true,
+    "sensitive_amount_visible": false
+  },
+  "receipt_download": {
+    "https_http_status": 200,
+    "https_browser_warning_count": 0,
+    "download_body_extracted_by_devtools": false,
+    "html_template_render_verified_by": "ReceiptDisplayFormatTest",
+    "initial_http_warning": "INSECURE_DOWNLOAD_LOCAL_HTTP"
+  },
+  "recovery": {
+    "initial_decimal_bug": "25,5 became 255 without visible validation error",
+    "final_decimal_bug": "FIXED_AND_VERIFIED_WITH_NATIVE_BROWSER_INPUT",
+    "stale_client_bundle_after_build": "RECOVERED_BY_EXPLICIT_RELOAD_IGNORE_CACHE",
+    "beforeunload_test_draft": "ACCEPTED_WITHOUT_SUBMITTING",
+    "initial_invoice_link_review": "TARGET_CONFIRMED_FROM_FRESH_SNAPSHOT_THEN_CLICK_ALLOWED"
+  },
+  "business_mutations_submitted": false,
+  "router_contacted": false
+}

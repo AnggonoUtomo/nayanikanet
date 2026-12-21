@@ -1,9 +1,10 @@
+import { formatDateTime } from '../Support/DisplayFormat';
 import { Activity, RefreshCw } from 'lucide-react';
 import NusaEmptyState from './NusaEmptyState';
 import NusaStatusBadge from './NusaStatusBadge';
 import type { ActivityPayload } from '../Types/activity';
 
-const dateLabel = (value: string) => new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Jakarta' }).format(new Date(value));
+const dateLabel = (value: string) => formatDateTime(value);
 
 export default function NusaActivityTimeline({ activity, loading = false, error = '', onRetry }: { activity: ActivityPayload; loading?: boolean; error?: string; onRetry?: () => void }) {
     if (activity.state === 'forbidden') return null;

@@ -1,0 +1,24 @@
+{
+    "status": "PASS",
+    "database": "nayanikanet",
+    "legacy_tables_identical": [
+        "invoices",
+        "payments",
+        "subscriptions",
+        "customers",
+        "service_locations",
+        "internet_packages",
+        "network_connections",
+        "connection_events",
+        "connection_verifications",
+        "routers",
+        "router_read_jobs",
+        "router_observations"
+    ],
+    "invoices": 4,
+    "payments": 4,
+    "schema": 30,
+    "customer_account_active": false,
+    "router_contacted": false,
+    "business_mutations_submitted": false
+}

@@ -1,3 +1,4 @@
+import { formatDateTime } from '../../../Support/DisplayFormat';
 import { Head, router, usePage } from '@inertiajs/react';
 import { Activity, CircleAlert, CircleCheck, RefreshCw, ShieldAlert } from 'lucide-react';
 import { useState } from 'react';
@@ -16,7 +17,7 @@ export default function Index() {
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState('');
     const refresh = () => { if (busy) return; router.reload({ only: ['diagnostics'], showProgress: false, onStart: () => { setBusy(true); setError(''); }, onFinish: () => setBusy(false), onNetworkError: () => { setError('Koneksi terputus. Hasil terakhir tetap ditampilkan.'); return false; }, onHttpException: () => { setError('Diagnostik belum dapat dimuat. Coba lagi.'); return false; } }); };
-    const checkedAt = new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium', timeStyle: 'medium', timeZone: 'Asia/Jakarta' }).format(new Date(diagnostics.checked_at));
+    const checkedAt = formatDateTime(diagnostics.checked_at);
     return <ApplicationLayout title="Kesehatan Sistem" commands={[{ id: 'health.refresh', label: 'Segarkan diagnostik', group: 'Halaman ini', icon: 'health', shortcut: 'alt+r', run: refresh }]}><Head title="Kesehatan Sistem" />
         <NusaPageHeader icon="health" title="Kesehatan Sistem" description="Diagnostik status layanan inti berdasarkan bukti yang tersedia." eyebrow="NUSANET / SISTEM" actions={<button type="button" className="primary-button" disabled={busy} onClick={refresh}><RefreshCw size={17} />{busy ? 'Memeriksa…' : 'Segarkan diagnostik'}</button>} />
         <div className="access-stat-grid"><NusaStatCard title="Pemeriksaan sehat" value={diagnostics.summary.healthy} description={'Dari ' + diagnostics.checks.length + ' pemeriksaan'} icon={<CircleCheck size={18} />} /><NusaStatCard title="Perlu perhatian" value={diagnostics.summary.warning} description="Bukti belum tersedia atau perlu ditinjau" icon={<CircleAlert size={18} />} /><NusaStatCard title="Kegagalan" value={diagnostics.summary.critical} description="Pemeriksaan kritis yang gagal" icon={<ShieldAlert size={18} />} /></div>

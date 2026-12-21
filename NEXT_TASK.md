@@ -1,8 +1,8 @@
-# Tugas berikutnya - setelah perbaikan tautan selesai
+# Tugas berikutnya - setelah perbaikan format selesai
 
-[TASK-NN-UI-003](tasks/plans/TASK-NN-UI-003/REPORT.md) PASS: tautan/tombol tanpa hak akses tidak dirender; informasi baca yang sah tetap sebagai teks. Hasil dibuat commit lokal, belum ada otorisasi push baru. API pelanggan 028bfe3 sudah dipush sebelumnya. Periksa Git dan REPORT sebelum melanjutkan; jangan mengulang bukti yang tidak terdampak.
+[TASK-NN-UI-004](tasks/plans/TASK-NN-UI-004/REPORT.md) PASS: rupiah/tanggal/periode/jam dan isian nominal kini mudah dibaca; kontrak data dan izin tetap. [TASK-NN-UI-003](tasks/plans/TASK-NN-UI-003/REPORT.md) sebelumnya juga selesai. Keduanya dibuat commit lokal, belum ada otorisasi push baru; origin/main terakhir 028bfe3. Periksa Git/REPORT sebelum melanjutkan dan gunakan kembali bukti yang tidak terdampak.
 
-Mockup Android ditunda atas instruksi terbaru pengguna. VS-025 tetap selesai, jumlah selesai 19/25. Tidak membuka pekerjaan baru otomatis. Panduan penggunaan komponen ada pada [sistem desain](docs/ui-ux/DESIGN_SYSTEM.md); dokumentasi API pada [panduan API](docs/api/CUSTOMER_API.md).
+Jumlah selesai tetap 19/25. Mockup Android tetap ditunda pengguna. VS-019 tetap IN_PROGRESS/NOT_VERIFIED dengan lab ditunda; tidak membuka VS-020-024 otomatis. Panduan komponen/format ada pada [sistem desain](docs/ui-ux/DESIGN_SYSTEM.md). Tunggu instruksi berikutnya.
 
 ## Penerimaan VS-019 yang ditunda
 

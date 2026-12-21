@@ -9,14 +9,17 @@ import { renderToStaticMarkup } from 'react-dom/server';
 const cache = resolve('node_modules/.cache'); await mkdir(cache, { recursive: true });
 const temporary = await mkdtemp(resolve(cache, 'nusacore-permissions-')); const files = [];
 after(async () => { for (const file of files) await unlink(file); await rmdir(temporary); });
+let displayFormatModule = '';
 async function load(path, replacements = []) {
     let source = await readFile(path, 'utf8');
+    for (const alias of ['../../../Support/DisplayFormat', '../../Support/DisplayFormat', '../Support/DisplayFormat']) source = source.replaceAll("'" + alias + "'", JSON.stringify(displayFormatModule));
     for (const [from, to] of replacements) source = source.replace(from, to);
     const filename = resolve(temporary, `${files.length}.mjs`); files.push(filename);
     await writeFile(filename, (await transformWithOxc(source, path, { jsx: { runtime: 'automatic' } })).code);
     const url = pathToFileURL(filename).href; return { url, module: await import(url) };
 }
 
+displayFormatModule = (await load('resources/js/Support/DisplayFormat.ts')).url;
 const permissions = await load('resources/js/Support/Permissions.ts');
 const { module: { workspaceGuide } } = await load('resources/js/Support/WorkspaceGuides.ts', [['./Permissions',permissions.url]]);
 const empty = await load('resources/js/Components/NusaEmptyState.tsx');

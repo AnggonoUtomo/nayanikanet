@@ -1,3 +1,4 @@
+import { formatDateTime } from '../../../Support/DisplayFormat';
 import { Head, router, usePage } from '@inertiajs/react';
 import { Check, CheckCheck } from 'lucide-react';
 import { useState } from 'react';
@@ -27,7 +28,7 @@ export default function Notifications() {
             if (column === 'message') return <span className="notification-table-message">{item.message}</span>;
             if (column === 'category') return <NusaStatusBadge tone={item.category === 'success' ? 'success' : item.category === 'warning' ? 'warning' : 'info'}>{({ info: 'Informasi', success: 'Berhasil', warning: 'Perhatian' })[item.category]}</NusaStatusBadge>;
             if (column === 'read_at') return <span className="notification-read-status" data-unread={!item.read_at}>{!item.read_at && <span aria-hidden="true" />}{item.read_at ? 'Sudah dibaca' : 'Belum dibaca'}</span>;
-            if (column === 'created_at') return <time className="table-date" dateTime={item.created_at}>{new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Jakarta' }).format(new Date(item.created_at))}</time>;
+            if (column === 'created_at') return <time className="table-date" dateTime={item.created_at}>{formatDateTime(item.created_at)}</time>;
             return null;
         }} rowActions={impersonation ? undefined : item => !item.read_at ? <button className="icon-button" disabled={processing} aria-label={`Tandai dibaca: ${item.title}`} onClick={() => router.patch(route('notifications.read', item.id), {}, options)}><Check size={17} /></button> : <CheckCheck className="table-read-icon" size={17} aria-label="Sudah dibaca" />} />
     </ApplicationLayout>;

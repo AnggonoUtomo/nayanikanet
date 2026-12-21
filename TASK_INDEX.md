@@ -1,5 +1,9 @@
 # Indeks Tugas
 
+## Perbaikan tampilan terbaru - format nominal/tanggal
+
+[TASK-NN-UI-004](tasks/plans/TASK-NN-UI-004/REPORT.md) selesai/PASS sebagai penerimaan lanjutan VS-003: format rupiah/tanggal/periode/jam, isian nominal, kuitansi Web/HTML dan tanggal sistem. Tes terarah serta browser lulus; data bisnis tetap. Hasil dan perbaikan tautan c679fc6 masih lokal, API 028bfe3 sudah dipush sebelumnya. Jumlah selesai tetap 19/25. Android/lab VS-019 ditunda, VS-020-024 tidak dibuka. Bagian selanjutnya adalah riwayat.
+
 ## Perbaikan tampilan terbaru - 21 Desember 2026
 
 [TASK-NN-UI-003](tasks/plans/TASK-NN-UI-003/REPORT.md) selesai/PASS sebagai penerimaan lanjutan VS-008: komponen tautan bersama, 33 tautan domain dan tautan token dasbor mengikuti izin efektif. Pengujian komponen/TypeScript/build/browser lulus. Commit lokal tanpa push baru; API 028bfe3 sudah dipush sebelumnya. Jumlah selesai tetap 19/25. Android dan lab VS-019 tetap ditunda; VS-020-024 tidak dibuka. Posisi Git pada ringkasan lama di bawah adalah riwayat.

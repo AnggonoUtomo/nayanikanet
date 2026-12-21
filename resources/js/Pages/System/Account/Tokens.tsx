@@ -1,3 +1,4 @@
+import { formatDateTime } from '../../../Support/DisplayFormat';
 import { Head, Link, router, useForm, usePage, useRemember } from '@inertiajs/react';
 import { useRef, useState } from 'react';
 import { useRoute } from 'ziggy-js';
@@ -23,7 +24,7 @@ const labels: Record<string, string> = { 'profile:read': 'Membaca profil sendiri
     'profile:write': 'Mengubah profil sendiri', 'users:read': 'Melihat pengguna', 'users:create': 'Membuat pengguna', 'users:update': 'Mengubah pengguna',
     'roles:read': 'Melihat peran', 'permissions:read': 'Melihat dan memeriksa izin', 'settings:read': 'Membaca pengaturan yang diizinkan',
     'login-logs:read': 'Melihat Log Masuk', 'audit-logs:read': 'Melihat Log Audit', 'modules:read': 'Melihat metadata modul', 'health:read': 'Melihat status kesehatan minimum' };
-const dateLabel = (value: string | null) => value ? new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Jakarta' }).format(new Date(value)) : 'Belum pernah';
+const dateLabel = (value: string | null) => value ? formatDateTime(value) : 'Belum pernah';
 
 export default function Tokens() {
     const page = usePage<TokenProps>();

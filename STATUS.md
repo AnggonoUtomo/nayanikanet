@@ -1,5 +1,13 @@
 # Status - NusaNet Cloud
 
+## Keadaan terbaru - format rupiah/tanggal, 21 Desember 2026
+
+[TASK-NN-UI-004](tasks/plans/TASK-NN-UI-004/REPORT.md) PASS: format rupiah, tanggal, periode dan jam berzona dipusatkan; tabel/rincian/popup, kuitansi serta tanggal sistem memakai penyajian Indonesia. Isian harga/pembayaran bertitik ribuan tetap mengirim digit rupiah bulat. Masukan pecahan/huruf menampilkan galat dan tidak dapat dikonfirmasi. Izin sensitif dan tautan tersembunyi tetap berlaku.
+
+Pengujian 47 kasus JavaScript terkait dan dua kasus tambahan lulus terpisah, enam kasus isian diperiksa ulang setelah temuan browser, PHP kuitansi 1/8, TypeScript/build klien/SSR/Pint dan browser Owner/Admin Jaringan 1440/320 px lulus. HTTPS kuitansi/unduhan 200, konsol akhir bersih. Dua belas tabel bisnis/jaringan lama identik; empat tagihan/empat pembayaran dan skema 30 tetap. Tidak ada penyimpanan transaksi, migrasi atau operasi router.
+
+Hasil dibuat commit lokal; perbaikan tautan c679fc6 juga masih lokal, origin/main terakhir 028bfe3. Belum ada otorisasi push baru. Jumlah selesai tetap 19/25, Android dan lab VS-019 ditunda pengguna; VS-020-024 tidak dibuka. Ringkasan tahap lama di bawah adalah riwayat.
+
 ## Keadaan terbaru - perbaikan tautan, 21 Desember 2026
 
 [TASK-NN-UI-003](tasks/plans/TASK-NN-UI-003/REPORT.md) PASS: 33 tautan pada 21 berkas tampilan NusaNet kini memeriksa izin tujuan melalui NusaPermissionLink. Tautan tindakan tanpa izin tidak dirender; nomor/nama yang sah tetap teks biasa. Tautan Token API dasbor juga memerlukan izin efektif. Peran, Policy, data bisnis dan API tidak berubah.

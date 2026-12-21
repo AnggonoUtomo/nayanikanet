@@ -1,0 +1,14 @@
+✔ rupiah memakai pemisah ribuan tanpa pecahan atau pembulatan diam-diam (1.4962ms)
+✔ tanggal kalender dan periode memakai nama bulan lengkap tanpa pergeseran hari (0.5994ms)
+✔ waktu kejadian menyebut zona dan menangani peralihan hari (1.3614ms)
+✔ format konsisten pada zona proses SSR dan browser yang berbeda (164.35ms)
+✔ isian rupiah memisahkan tampilan dari digit yang dikirim (0.6357ms)
+✔ isian rupiah dirender ramah baca dengan atribut bidang dan galat (8.5613ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 511.817

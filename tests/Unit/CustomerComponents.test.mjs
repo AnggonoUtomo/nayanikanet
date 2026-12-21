@@ -18,9 +18,11 @@ async function file(source) {
 }
 async function load(path, replacements = {}) {
     let source = await readFile(path, 'utf8');
+    for (const alias of ['../../../Support/DisplayFormat', '../../Support/DisplayFormat', '../Support/DisplayFormat']) source = source.replaceAll("'" + alias + "'", JSON.stringify(displayFormatModule));
     for (const [from, to] of Object.entries(replacements)) source = source.replaceAll(from, to);
     return file((await transformWithOxc(source, path, { jsx: { runtime: 'automatic' } })).code);
 }
+const displayFormatModule = await file((await transformWithOxc(await readFile('resources/js/Support/DisplayFormat.ts', 'utf8'), 'format.ts')).code);
 const inertia = await file(`import {createElement} from 'react'; export const router={}; export const usePage=()=>globalThis.__customerPage; export const useForm=data=>({data,errors:{},processing:false}); export const Head=()=>null; export const Link=({children,href})=>createElement('a',{href},children);`);
 const route = await file(`export const useRoute=()=>name=>'/'+name;`);
 const layout = await file(`export default ({children})=>children;`);
@@ -33,7 +35,8 @@ const permissionLink = await load('resources/js/Components/NusaPermissionLink.ts
 const { default: PermissionLink } = await import(permissionLink);
 const badge = await load('resources/js/Components/NusaStatusBadge.tsx');
 const types = await load('resources/js/Pages/NusaNet/Customers/CustomerTypes.ts');
-const common = { '../../../Components/NusaPermissionLink': permissionLink, '@inertiajs/react': inertia, 'ziggy-js': route, '../../../Layouts/ApplicationLayout': layout, '../../../Components/NusaPageHeader': header, '../../../Components/NusaPermissionGuard': guard, '../../../Components/NusaStatusBadge': badge, './CustomerEditor': hidden, './CustomerTypes': types };
+const rupiahInput = await load('resources/js/Components/NusaRupiahInput.tsx');
+const common = { '../../../Components/NusaRupiahInput': rupiahInput, '../../../Components/NusaPermissionLink': permissionLink, '@inertiajs/react': inertia, 'ziggy-js': route, '../../../Layouts/ApplicationLayout': layout, '../../../Components/NusaPageHeader': header, '../../../Components/NusaPermissionGuard': guard, '../../../Components/NusaStatusBadge': badge, './CustomerEditor': hidden, './CustomerTypes': types };
 const { default: Index } = await import(await load('resources/js/Pages/NusaNet/Customers/Index.tsx', { ...common, '../../../Components/NusaDataTable': dataTable }));
 const catalogCommon = { ...common, '../../../Components/NusaConfirmDialog': hidden, '../../../Components/NusaFormField': hidden, '../../../Components/NusaFormSheet': hidden, '../../../Hooks/useUnsavedChanges': hidden };
 const accessPanelModule = await load('resources/js/Pages/NusaNet/Customers/CustomerAccessPanel.tsx', catalogCommon);
@@ -370,4 +373,27 @@ test('sel tabel menyembunyikan href tanpa menghilangkan nomor transaksi', () => 
     assert.doesNotMatch(html, /href="\/tenant.invoices.show"/);
     actor(['tenant.payments.view', 'tenant.invoices.view']);
     assert.match(renderToStaticMarkup(createElement(PaymentIndex, props)), /href="\/tenant.invoices.show"/);
+});
+
+test('rincian tagihan dan kuitansi memakai rupiah serta tanggal Indonesia', () => {
+    actor(['tenant.invoices.view', 'tenant.payments.view', 'tenant.payments.receipt']);
+    const data = { ...invoice, status: 'UNPAID', issue_at: '2026-12-01', due_at: '2026-12-21', grace_until: '2026-12-25', subscription_id: 'sub' };
+    const detail = renderToStaticMarkup(createElement(InvoiceShow, { invoice: data, items: [] }));
+    assert.match(detail, /21 Desember 2026/);
+    assert.match(detail, /25 Desember 2026/);
+    assert.match(detail, /Rp150\.000/);
+    assert.doesNotMatch(detail, /2026-12-21/);
+    const payment = { id: 'pay', receipt_number: 'KWT-UJI', paid_at: '2026-12-21', amount: 100000, method: 'cash', receipt_snapshot: { period: '2026-12', outstanding_after: 50000 } };
+    const receipt = renderToStaticMarkup(createElement(Receipt, { payment }));
+    assert.match(receipt, /21 Desember 2026/);
+    assert.match(receipt, /Desember 2026/);
+    assert.match(receipt, /Rp100\.000/);
+    assert.match(receipt, /Rp50\.000/);
+});
+
+test('penanda waktu dasbor mengikuti zona operator dengan nama bulan lengkap', () => {
+    actor(['tenant.workspace.view']);
+    const overview = { customers: 1, subscriptions: 1, observed_at: '2026-12-21T17:30:00Z', stale_at: '2026-12-21T17:35:00Z', period: '2026-12', services: [] };
+    const html = renderToStaticMarkup(createElement(TenantDashboard, { operator: { ...props.operator, timezone: 'Asia/Makassar' }, role: 'Owner', overview }));
+    assert.match(html, /22 Desember 2026, 01\.30\.00 WITA/);
 });

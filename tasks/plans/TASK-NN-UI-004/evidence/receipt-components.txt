@@ -1,0 +1,9 @@
+✔ rincian tagihan dan kuitansi memakai rupiah serta tanggal Indonesia (15.9666ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 634.5674

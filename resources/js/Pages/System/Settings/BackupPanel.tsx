@@ -1,3 +1,4 @@
+import { formatDateTime } from '../../../Support/DisplayFormat';
 import { router, useForm, usePage } from '@inertiajs/react';
 import { Archive, Download, HardDriveDownload, RotateCcw } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
@@ -15,7 +16,7 @@ export type BackupWorkspace = {
     archives: BackupRecord[];
     operations: { id: string; type: string; status: string; created_at: string; finished_at: string | null; message: string }[];
 };
-const date = (value: string) => new Date(value).toLocaleString('id-ID');
+const date = (value: string) => formatDateTime(value);
 const labels: Record<string, string> = { manual: 'Manual', automatic: 'Otomatis', safety: 'Pengaman restore', import: 'Diunggah', restore: 'Restore', queued: 'Menunggu', running: 'Berjalan', completed: 'Selesai', failed: 'Gagal' };
 
 export default function BackupPanel({ backups, onDirtyChange }: { backups: BackupWorkspace; onDirtyChange: (dirty: boolean) => void }) {

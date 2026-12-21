@@ -19,9 +19,11 @@ async function moduleFile(source) {
 }
 async function load(path, replacements = {}) {
     let source = await readFile(path, 'utf8');
+    for (const alias of ['../../../Support/DisplayFormat', '../../Support/DisplayFormat', '../Support/DisplayFormat']) source = source.replaceAll("'" + alias + "'", JSON.stringify(displayFormatModule));
     for (const [from, to] of Object.entries(replacements)) source = source.replaceAll(from, to);
     return import(await moduleFile((await transformWithOxc(source, path, { jsx: { runtime: 'automatic' } })).code));
 }
+const displayFormatModule = await moduleFile((await transformWithOxc(await readFile('resources/js/Support/DisplayFormat.ts', 'utf8'), 'format.ts')).code);
 const inertia = await moduleFile(`
     import { createElement } from 'react';
     export const usePage = () => globalThis.__visibilityPage;

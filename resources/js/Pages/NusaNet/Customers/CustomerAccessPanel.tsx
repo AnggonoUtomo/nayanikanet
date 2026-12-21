@@ -1,3 +1,4 @@
+import { formatDateTime } from '../../../Support/DisplayFormat';
 import { useForm, usePage } from '@inertiajs/react';
 import { useState } from 'react';
 import { toast } from 'sonner';
@@ -47,7 +48,7 @@ export default function CustomerAccessPanel({ access, customer, operator }: { ac
     return <section className="shell-card settings-editor"><h2>Akses aplikasi pelanggan</h2>
         <NusaStatusBadge tone={access.is_active ? 'success' : 'neutral'}>{access.is_active ? 'Akses aktif' : access.exists ? 'Akses nonaktif' : 'Belum dibuat'}</NusaStatusBadge>
         <p>Pelanggan masuk memakai kode operator <strong>{operator.code}</strong> dan nomor pelanggan <strong>{customer.customer_number}</strong>. Akses hanya untuk melihat data miliknya sendiri.</p>
-        <dl className="settings-fields"><div><dt>Perangkat dengan token berlaku</dt><dd>{access.active_devices}</dd></div><div><dt>Kata sandi terakhir diperbarui</dt><dd>{access.password_changed_at ? `${new Date(access.password_changed_at).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' })} WIB` : 'Belum tersedia'}</dd></div></dl>
+        <dl className="settings-fields"><div><dt>Perangkat dengan token berlaku</dt><dd>{access.active_devices}</dd></div><div><dt>Kata sandi terakhir diperbarui</dt><dd>{access.password_changed_at ? formatDateTime(access.password_changed_at) : 'Belum tersedia'}</dd></div></dl>
         <NusaPermissionGuard permission="tenant.customer-access.manage"><div className="page-actions">
             {!access.is_active && customer.status === 'ACTIVE' && <button type="button" className="primary-button" onClick={() => setAction('enable')}>Aktifkan akses Android</button>}
             {access.is_active && <><button type="button" className="secondary-button" onClick={() => setAction('reset')}>Ganti kata sandi pelanggan</button><button type="button" className="secondary-button danger-text" onClick={() => setAction('disable')}>Nonaktifkan akses Android</button></>}

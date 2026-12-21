@@ -1,3 +1,4 @@
+import { formatDateTime } from '../../../Support/DisplayFormat';
 import { Head, useForm, usePage } from '@inertiajs/react';
 import { Clock3, Layers3, Save, Settings2, SlidersHorizontal } from 'lucide-react';
 import { useEffect, useRef, useState, type RefObject } from 'react';
@@ -78,7 +79,7 @@ export default function Index() {
     const [group, setGroup] = useState(section === 'backup' && backups ? 'backup' : section === 'email' && email ? 'email' : 'appearance');
     const formRef = useRef<HTMLFormElement>(null);
     const canUpdate = !['backup', 'email'].includes(group) && (group === 'features' ? settings.canUpdateFeatures : settings.canUpdate);
-    const lastChanged = settings.summary.updated_at ? new Date(settings.summary.updated_at).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : 'Belum diubah';
+    const lastChanged = settings.summary.updated_at ? formatDateTime(settings.summary.updated_at) : 'Belum diubah';
     return <ApplicationLayout title="Pengaturan Global" commands={[{ id: 'settings.save', label: 'Simpan pengaturan', group: 'Halaman ini', icon: 'settings', shortcut: 'ctrl+s', available: canUpdate, permission: group === 'features' ? 'system.features.update' : 'system.settings.update', run: () => formRef.current?.requestSubmit() }]}><Head title="Pengaturan Global" /><NusaPermissionGuard permission="system.settings.view">
         <NusaPageHeader icon="settings" title="Pengaturan Global" description="Konfigurasi terpusat yang tervalidasi." eyebrow="NUSANET / SISTEM" shortcuts={[...(canUpdate ? [{ keys: 'Ctrl S', label: 'Simpan pengaturan' }] : []), { keys: '?', label: 'Panduan' }]} />
         <div className="access-stat-grid"><NusaStatCard title="Kelompok pengaturan" value={settings.summary.groups} description="Dikelompokkan menurut kebutuhan" icon={<Layers3 size={18} />} /><NusaStatCard title="Nilai terkelola" value={settings.summary.settings} description="Terdaftar dan bertipe dari kode" icon={<Settings2 size={18} />} /><NusaStatCard title="Perubahan terakhir" value={lastChanged} description="Waktu Indonesia Barat (WIB)" icon={<Clock3 size={18} />} /></div>

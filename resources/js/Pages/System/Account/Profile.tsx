@@ -1,3 +1,4 @@
+import { formatDate } from '../../../Support/DisplayFormat';
 import { useState } from 'react';
 import UserEditor from '../Users/UserEditor';
 import PasswordPanel from './PasswordPanel';
@@ -12,7 +13,7 @@ import ApplicationLayout from '../../../Layouts/ApplicationLayout';
 import type { FoundationPageProps } from '../../../Types';
 
 interface ProfileProps extends FoundationPageProps { profile: ManagedUser & { roles: string[]; last_login_at: string | null; created_at: string | null; email_verified_at: string | null } }
-const date = (value: string | null) => value ? new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' }).format(new Date(value)) : 'Belum tersedia';
+const date = (value: string | null) => value ? formatDate(value) : 'Belum tersedia';
 
 export default function Profile() {
     const { auth, profile, impersonation } = usePage<ProfileProps>().props;

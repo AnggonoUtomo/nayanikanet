@@ -22,3 +22,16 @@ Tanpa izin, komponen tidak menghasilkan elemen tautan/tombol, alamat tujuan atau
 Penerusan properti Inertia dan `ref` tetap tersedia. Pembatasan pada komponen ini tidak menggantikan Policy/Gate di server. Tautan pribadi seperti profil, notifikasi dan keluar mengikuti kewenangan akun masing-masing; tidak memerlukan peran tenant tambahan. Lihat [laporan perbaikan](../../tasks/plans/TASK-NN-UI-003/REPORT.md).
 
 Referensi visual `react.tailwind-admin.com` hanya sebagai inspirasi, bukan sumber kode/aset.
+
+## Format rupiah dan tanggal
+
+Gunakan fungsi pada `resources/js/Support/DisplayFormat.ts` untuk teks yang dibaca pengguna:
+
+- `formatRupiah(150000)` menjadi **Rp150.000**, tanpa pecahan atau pembulatan diam-diam. Nilai kosong, pecahan atau angka tidak aman ditampilkan sebagai tanda pisah.
+- `formatDate('2026-12-21')` menjadi **21 Desember 2026**. Tanggal kalender tidak digeser mengikuti zona komputer.
+- `formatMonth('2026-12')` menjadi **Desember 2026** untuk periode penagihan.
+- `formatDateTime(...)` memakai tanggal/jam Indonesia dan menyebut WIB, WITA atau WIT. Zona baku sistem adalah Asia/Jakarta; teruskan zona operator jika tersedia. Stempel waktu sumber tanpa offset mengikuti UTC, sesuai zona aplikasi.
+
+Gunakan `NusaRupiahInput` pada isian nominal. Tampilan memakai pemisah ribuan, sedangkan `onValueChange` memberikan digit rupiah bulat bagi formulir. Pecahan/huruf tetap terlihat dengan pesan kesalahan dan tidak dikirim sebagai nominal yang telah diubah maknanya. Batas 12 digit mengikuti aturan domain; pemeriksaan sisa pembayaran tetap berlaku. Posisi kursor, label, galat dan papan ketik numerik dipertahankan.
+
+Nilai `date`, `month`, atribut `dateTime`, penyimpanan dan kontrak API tetap memakai format teknis; berikan petunjuk tanggal Indonesia pada formulir. Ekspor CSV tetap cocok untuk pengolahan data. Kuitansi Web/cetak dan HTML unduhan memakai nama bulan Indonesia. Lihat [laporan format](../../tasks/plans/TASK-NN-UI-004/REPORT.md).
