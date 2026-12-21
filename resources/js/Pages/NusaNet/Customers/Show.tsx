@@ -1,4 +1,5 @@
-import { Head, Link, useForm, usePage } from '@inertiajs/react';
+import NusaPermissionLink from '../../../Components/NusaPermissionLink';
+import { Head, useForm, usePage } from '@inertiajs/react';
 import { useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { useRoute } from 'ziggy-js';
@@ -29,7 +30,7 @@ export default function Show({ operator, customer, locations = [], subscriptions
     };
     return <ApplicationLayout title="Rincian pelanggan"><Head title={customer.name} />
         <NusaPageHeader title={customer.name} icon="users" eyebrow="NUSANET / PELANGGAN" description={`${operator.name} · ${customer.customer_number}`} actions={<><NusaPermissionGuard permission="tenant.customers.update"><button className="primary-button" onClick={() => setEditing(true)}>Ubah pelanggan</button>{customer.status === 'ACTIVE' && <button className="secondary-button" onClick={() => { form.clearErrors(); setConfirm('archive'); }}>Arsipkan</button>}</NusaPermissionGuard><NusaPermissionGuard permission="tenant.customers.delete"><button className="secondary-button danger-text" onClick={() => { form.clearErrors(); setConfirm('delete'); }}>Hapus pelanggan</button></NusaPermissionGuard></>} />
-        <Link ref={fallback} className="text-button" href={route('tenant.customers.index')}>Kembali ke pelanggan</Link>
+        <NusaPermissionLink permission="tenant.customers.view" ref={fallback} className="text-button" href={route('tenant.customers.index')}>Kembali ke pelanggan</NusaPermissionLink>
         <section className="shell-card settings-editor"><h2>Identitas pelanggan</h2><NusaStatusBadge tone={customer.status === 'ACTIVE' ? 'success' : 'neutral'}>{customerStatus(customer.status)}</NusaStatusBadge><dl className="settings-fields"><div><dt>Nomor pelanggan</dt><dd>{customer.customer_number}</dd></div><div><dt>Nama</dt><dd>{customer.name}</dd></div><div><dt>Telepon</dt><dd>{customer.phone}</dd></div><div><dt>Catatan</dt><dd className="customer-notes">{customer.notes || 'Belum ada catatan.'}</dd></div></dl></section>
         <LocationPanel customer={customer} locations={locations} />
         <CustomerAccessPanel access={customerAccess} customer={customer} operator={operator} />

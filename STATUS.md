@@ -1,5 +1,13 @@
 # Status - NusaNet Cloud
 
+## Keadaan terbaru - perbaikan tautan, 21 Desember 2026
+
+[TASK-NN-UI-003](tasks/plans/TASK-NN-UI-003/REPORT.md) PASS: 33 tautan pada 21 berkas tampilan NusaNet kini memeriksa izin tujuan melalui NusaPermissionLink. Tautan tindakan tanpa izin tidak dirender; nomor/nama yang sah tetap teks biasa. Tautan Token API dasbor juga memerlukan izin efektif. Peran, Policy, data bisnis dan API tidak berubah.
+
+Tes komponen 32 kasus dan satu kasus tambahan dasbor lulus terpisah, TypeScript/build klien/SSR lulus. Browser Admin Jaringan desktop/320 px tanpa tautan/tombol terlarang, akses langsung pelanggan 403; Owner tetap melihat tindakan dan tautan pembayaran yang sah. Konsol akhir bersih. Hasil dibuat commit lokal tanpa otorisasi push baru; API pada 028bfe3 sudah dipush sebelumnya.
+
+Jumlah selesai tetap 19/25. Mockup Android ditunda pengguna. VS-019 tetap IN_PROGRESS/NOT_VERIFIED dengan lab ditunda; VS-020-024 belum dibuka. Bagian VS-025 di bawah mempertahankan keadaan sebelum push API; status terbaru mengikuti bagian ini.
+
 ## Keadaan terbaru - 21 Desember 2026
 
 [VS-025 / TASK-NN-API-001](tasks/plans/TASK-NN-API-001/REPORT.md) **COMPLETE/PASS** setelah persetujuan eksplisit pengguna. API Android pelanggan menyediakan sepuluh operasi autentikasi dan pembacaan data sendiri, akun pelanggan terpisah, popup pengelolaan akses Owner/Admin, izin, audit, contoh nonaktif, OpenAPI dan panduan. Jumlah bagian fitur selesai **19/25**; tambahan VS-025 disahkan melalui permintaan perubahan, tanpa mengganti 24 VS lama.

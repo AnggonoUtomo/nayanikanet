@@ -1,0 +1,108 @@
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Index`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Index`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+✖ tautan connector tidak dirender tanpa izin halaman tujuan (862.9306ms)
+✖ tautan tambah langganan perlu izin tindakan dan halaman pelanggan (37.6997ms)
+✖ tautan catat pembayaran perlu izin tindakan dan halaman tagihan (1.9482ms)
+✖ nomor tagihan tetap teks biasa saat tautannya tidak diizinkan (128.7039ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15962.5156
+
+✖ failing tests:
+
+test at tests\Unit\CustomerComponents.test.mjs:310:1
+✖ tautan connector tidak dirender tanpa izin halaman tujuan (862.9306ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /Lihat connector|href="\/tenant.connectors.index"/. Input:
+
+  'Tugas dan diagnostik connector<section class="shell-card settings-editor"><h2>Diagnostik program lokal</h2><p>Versi tugas minimum 0.3.0, seri 0.3.x/0.4.x, protokol 1. Tugas berlaku sepuluh menit; setiap peminjaman paling lama 60 detik. Proses yang mungkin sudah berjalan tidak diulang otomatis.</p><p class="settings-preview">Hasil ini memeriksa program dan penyimpanan privat. Kondisi router tetap Belum diketahui; tidak ada penghentian atau pemulihan layanan pelanggan.</p><p>Diamati saat 21 Des 2026, 07.00.00. Muat ulang sebelum keputusan baru.</p><button type="button" class="secondary-button">Muat ulang tugas</button> <a href="/tenant.connectors.index">Lihat connector</a></section>'
+
+      at TestContext.<anonymous> (file:///C:/laragon/www/nayanikabillingnet/tests/Unit/CustomerComponents.test.mjs:313:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.start (node:internal/test_runner/test:1003:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Tugas dan diagnostik connector<section class="shell-card settings-editor"><h2>Diagnostik program lokal</h2><p>Versi tugas minimum 0.3.0, seri 0.3.x/0.4.x, protokol 1. Tugas berlaku sepuluh menit; setiap peminjaman paling lama 60 detik. Proses yang mungkin sudah berjalan tidak diulang otomatis.</p><p class="settings-preview">Hasil ini memeriksa program dan penyimpanan privat. Kondisi router tetap Belum diketahui; tidak ada penghentian atau pemulihan layanan pelanggan.</p><p>Diamati saat 21 Des 2026, 07.00.00. Muat ulang sebelum keputusan baru.</p><button type="button" class="secondary-button">Muat ulang tugas</button> <a href="/tenant.connectors.index">Lihat connector</a></section>',
+    expected: /Lihat connector|href="\/tenant.connectors.index"/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+
+test at tests\Unit\CustomerComponents.test.mjs:318:1
+✖ tautan tambah langganan perlu izin tindakan dan halaman pelanggan (37.6997ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /href="\/tenant.customers.index"/. Input:
+
+  'Langganan<a href="/tenant.customers.index"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>Tambah langganan</a><p class="settings-preview">Status bisnis terpisah dari router. Aktif tidak memastikan pelanggan tersambung; Ditangguhkan tidak memastikan akun router sudah dinonaktifkan.</p><p class="field-description">Untuk membuat layanan, pilih Tambah langganan, buka rincian pelanggan, lalu gunakan popup pada bagian Langganan pelanggan.</p>'
+
+      at TestContext.<anonymous> (file:///C:/laragon/www/nayanikabillingnet/tests/Unit/CustomerComponents.test.mjs:320:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Langganan<a href="/tenant.customers.index"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>Tambah langganan</a><p class="settings-preview">Status bisnis terpisah dari router. Aktif tidak memastikan pelanggan tersambung; Ditangguhkan tidak memastikan akun router sudah dinonaktifkan.</p><p class="field-description">Untuk membuat layanan, pilih Tambah langganan, buka rincian pelanggan, lalu gunakan popup pada bagian Langganan pelanggan.</p>',
+    expected: /href="\/tenant.customers.index"/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+
+test at tests\Unit\CustomerComponents.test.mjs:327:1
+✖ tautan catat pembayaran perlu izin tindakan dan halaman tagihan (1.9482ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /Catat pembayaran/. Input:
+
+  'Pembayaran<a href="/tenant.invoices.index">Catat pembayaran</a><p class="settings-preview">Untuk mencatat pembayaran, pilih tagihan terbit yang belum lunas lalu buka rincian. Pembatalan memerlukan hak Owner dan tetap menyimpan riwayat.</p>'
+
+      at TestContext.<anonymous> (file:///C:/laragon/www/nayanikabillingnet/tests/Unit/CustomerComponents.test.mjs:329:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Pembayaran<a href="/tenant.invoices.index">Catat pembayaran</a><p class="settings-preview">Untuk mencatat pembayaran, pilih tagihan terbit yang belum lunas lalu buka rincian. Pembatalan memerlukan hak Owner dan tetap menyimpan riwayat.</p>',
+    expected: /Catat pembayaran/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+
+test at tests\Unit\CustomerComponents.test.mjs:334:1
+✖ nomor tagihan tetap teks biasa saat tautannya tidak diizinkan (128.7039ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /href="\/tenant.invoices.show"/. Input:
+
+  'KWT-UJI<a href="/tenant.payments.index">Kembali ke pembayaran</a><section class="shell-card settings-editor"><span class="nusa-status-badge" data-tone="success"><span aria-hidden="true"></span>Terkonfirmasi</span><dl class="settings-fields"><div><dt>Tagihan</dt><dd><a href="/tenant.invoices.show">INV-UJI</a></dd></div><div><dt>Pelanggan</dt><dd> · Pelanggan</dd></div><div><dt>Nominal</dt><dd>Rp 50.000</dd></div><div><dt>Metode</dt><dd>Transfer manual</dd></div><div><dt>Tanggal pembayaran</dt><dd></dd></div><div><dt>Diterima oleh</dt><dd></dd></div><div><dt>Referensi / catatan singkat</dt><dd class="customer-notes">—</dd></div></dl><p>Tidak ada bukti terlampir.</p></section><p class="settings-preview">Fakta pembayaran tidak dapat diedit atau dihapus. Pembayaran dan pembatalan tidak mengubah router.</p>'
+
+      at TestContext.<anonymous> (file:///C:/laragon/www/nayanikabillingnet/tests/Unit/CustomerComponents.test.mjs:339:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'KWT-UJI<a href="/tenant.payments.index">Kembali ke pembayaran</a><section class="shell-card settings-editor"><span class="nusa-status-badge" data-tone="success"><span aria-hidden="true"></span>Terkonfirmasi</span><dl class="settings-fields"><div><dt>Tagihan</dt><dd><a href="/tenant.invoices.show">INV-UJI</a></dd></div><div><dt>Pelanggan</dt><dd> · Pelanggan</dd></div><div><dt>Nominal</dt><dd>Rp 50.000</dd></div><div><dt>Metode</dt><dd>Transfer manual</dd></div><div><dt>Tanggal pembayaran</dt><dd></dd></div><div><dt>Diterima oleh</dt><dd></dd></div><div><dt>Referensi / catatan singkat</dt><dd class="customer-notes">—</dd></div></dl><p>Tidak ada bukti terlampir.</p></section><p class="settings-preview">Fakta pembayaran tidak dapat diedit atau dihapus. Pembayaran dan pembatalan tidak mengubah router.</p>',
+    expected: /href="\/tenant.invoices.show"/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }

@@ -1,5 +1,9 @@
 # Indeks Tugas
 
+## Perbaikan tampilan terbaru - 21 Desember 2026
+
+[TASK-NN-UI-003](tasks/plans/TASK-NN-UI-003/REPORT.md) selesai/PASS sebagai penerimaan lanjutan VS-008: komponen tautan bersama, 33 tautan domain dan tautan token dasbor mengikuti izin efektif. Pengujian komponen/TypeScript/build/browser lulus. Commit lokal tanpa push baru; API 028bfe3 sudah dipush sebelumnya. Jumlah selesai tetap 19/25. Android dan lab VS-019 tetap ditunda; VS-020-024 tidak dibuka. Posisi Git pada ringkasan lama di bawah adalah riwayat.
+
 ## Keadaan terbaru - 21 Desember 2026
 
 [VS-025 / TASK-NN-API-001](tasks/plans/TASK-NN-API-001/REPORT.md) **COMPLETE/PASS**: sepuluh operasi API pelanggan, akun terpisah, popup akses Owner/Admin, pengujian terarah/HTTPS/browser dan dokumentasi selesai. APPROVAL/permintaan perubahan APPROVED, PLAN tetap beku. Jumlah selesai **19/25**. Commit lokal tanpa push baru; origin/main terakhir 0301edd.

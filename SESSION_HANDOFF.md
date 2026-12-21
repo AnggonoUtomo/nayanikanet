@@ -1,5 +1,15 @@
 # Catatan Serah Terima Sesi
 
+## Serah terima terbaru - perbaikan tautan selesai, 21 Desember 2026
+
+Instruksi langsung pengguna mengotorisasi perbaikan visibilitas link/button pada fitur yang sudah tersedia, dengan mockup Android ditunda. [TASK-NN-UI-003/REPORT](tasks/plans/TASK-NN-UI-003/REPORT.md) PASS; PLAN beku e6dcc1dc5c13cc6bc6248b1680ab54d8ce1c8d3b27e519100516be81b40128f2 dan APPROVAL mencatat pesan pengguna sebelum implementasi. Ini perbaikan VS-008, bukan pembukaan VS baru.
+
+NusaPermissionLink memerlukan izin tujuan dan meneruskan properti/ref Inertia. Tanpa izin tidak merender kontrol/href/fokus; fallback hanya dipakai untuk nomor/nama yang sah dibaca. Sebanyak 33 tautan pada 21 berkas domain diperbaiki, termasuk tindakan yang perlu izin tindakan serta tujuan. Token API dasbor memeriksa izin efektif dan penanda server. Tidak mengubah Policy, peran, skema, seed, data bisnis, dependensi, sumber nusacore atau router.
+
+Bukti: empat kasus merah gagal sesuai harapan; percobaan awal menemukan fixture positif tanpa izin tujuan dan pemuat tes dasbor lama, keduanya dipulihkan. Seluruh 32 tes terkait lulus, ditambah satu kasus dasbor lulus terpisah; TypeScript/build klien/SSR lulus. SSR workspace dimuat ulang. Browser Admin Jaringan 1440/320 px tanpa tautan/tombol terlarang, GET pelanggan 403; Owner tetap mempunyai tautan Catat pembayaran dan rincian transaksi. Konsol halaman akhir bersih; 403 negatif dicatat terpisah.
+
+API 028bfe3 telah dipush atas instruksi pengguna pada sesi sebelumnya. Perbaikan ini disimpan commit lokal setelah gerbang dokumen/manifest/pemindaian rahasia; tidak ada otorisasi push baru. Periksa Git untuk hash commit lokal. Jumlah selesai tetap 19/25. Android serta lab VS-019 tetap ditunda, VS-020-024 tidak dibuka. Pertahankan bukti yang masih sah; ringkasan lama di bawah adalah riwayat sebelum perbaikan/push API.
+
 ## Serah terima terbaru - 21 Desember 2026, VS-025 selesai
 
 Pengguna menyetujui rancangan API pelanggan melalui "setuju bro. lanjutkan". [REPORT TASK-NN-API-001](tasks/plans/TASK-NN-API-001/REPORT.md) PASS, VS-025 COMPLETE, jumlah selesai 19/25. APPROVAL/CHANGE_REQUEST APPROVED, hash PLAN `ed504f23034de3daedcdaa865d245f17ce979fe8f9a815c1dfae7a15d573cf63` tetap utuh. Teks DRAFT dalam PLAN adalah artefak rencana beku; bukan persetujuan yang masih tertunda.

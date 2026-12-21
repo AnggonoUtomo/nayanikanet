@@ -1,4 +1,5 @@
-import { Head, Link, usePage } from '@inertiajs/react';
+import NusaPermissionLink from '../../../Components/NusaPermissionLink';
+import { Head, usePage } from '@inertiajs/react';
 import { useState } from 'react';
 import { useRoute } from 'ziggy-js';
 import ApplicationLayout from '../../../Layouts/ApplicationLayout';
@@ -17,7 +18,7 @@ export default function Show({ profile: p, platform }: { profile: Profile; platf
     const [editing, setEditing] = useState(false);
     const prefix = platform ? 'platform' : 'tenant';
     return <ApplicationLayout title="Rincian koneksi jaringan"><Head title={p.name} /><NusaPageHeader title={p.name} icon="shield" eyebrow="NUSANET / KONEKSI" description={`${p.operator_name} · ${modes[p.mode]}`} actions={<>{p.actions.map(a => <NusaPermissionGuard key={a} permission={actionPermission(a, platform)}><button className={a === 'disable' || a === 'reject' ? 'secondary-button danger-text' : 'secondary-button'} onClick={() => a === 'update' ? setEditing(true) : setAction(a)}>{actions[a]}</button></NusaPermissionGuard>)}</>} />
-        <Link className="text-button" href={route(`${prefix}.network-connections.index`)}>Kembali ke daftar koneksi</Link>
+        <NusaPermissionLink permission={`${prefix}.network-connections.view`} className="text-button" href={route(`${prefix}.network-connections.index`)}>Kembali ke daftar koneksi</NusaPermissionLink>
         <section className="shell-card settings-editor"><h2>Profil dan persyaratan</h2><dl className="settings-fields"><div><dt>Operator</dt><dd>{p.operator_code} · {p.operator_name}</dd></div><div><dt>Mode</dt><dd>{modes[p.mode]}</dd></div><div><dt>Status profil</dt><dd><NusaStatusBadge tone={p.status === 'ACTIVE' ? 'success' : 'neutral'}>{statuses[p.status] ?? p.status}</NusaStatusBadge></dd></div><div><dt>Verifikasi berhasil terakhir</dt><dd>{p.verified_at ?? 'Belum ada'}</dd></div><div><dt>Router</dt><dd>Belum didaftarkan melalui profil ini</dd></div></dl>
             {p.mode === 'local_connector' ? <p className="settings-preview">Kredensial router tetap di connector lokal. Aktivasi jalur memerlukan sinyal sehat dan diagnostik connector mutakhir. Kesehatan router diperiksa terpisah setelah pendaftaran.</p> : p.mode === 'secure_tunnel' ? <p>Identitas peer: <strong>{p.requirements.peer_identity}</strong>. Protokol jalur ditentukan setelah pemeriksaan kompatibilitas.</p> : <><dl className="settings-fields"><div><dt>Host API-SSL</dt><dd>{p.requirements.host}</dd></div><div><dt>Port</dt><dd>{p.requirements.port}</dd></div><div><dt>Sumber yang diizinkan</dt><dd className="customer-notes">{p.requirements.source_cidrs?.join('\n')}</dd></div></dl><p>Verifikasi sertifikat TLS wajib aktif. Kredensial tidak disimpan pada formulir profil.</p></>}
         </section>

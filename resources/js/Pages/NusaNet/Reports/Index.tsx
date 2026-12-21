@@ -1,4 +1,5 @@
-import { Head, Link, router, usePage } from '@inertiajs/react';
+import NusaPermissionLink from '../../../Components/NusaPermissionLink';
+import { Head, router, usePage } from '@inertiajs/react';
 import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { useRoute } from 'ziggy-js';
@@ -41,6 +42,6 @@ export default function Index({ table, exportToken }: { table: ReportTable; expo
         <div className="shell-stat-grid"><NusaStatCard title="Total diterbitkan" value={money(s.total)} description={`${s.count} tagihan sesuai penyaring`} /><NusaStatCard title="Pembayaran terkonfirmasi" value={money(s.paid)} description="Untuk tagihan terpilih, semua tanggal pembayaran" /><NusaStatCard title="Sisa tagihan" value={money(s.outstanding)} description="Draf dan tagihan batal dikecualikan" /><NusaStatCard title="Tagihan lewat tempo" value={s.overdue} description={`Dihitung pada ${table.as_of}`} /></div>
         {s.inconsistent > 0 && <p role="alert" className="settings-preview danger-text">Ada {s.inconsistent} tagihan dengan saldo yang perlu diperiksa. Laporan tidak memperbaiki data sumber secara otomatis.</p>}
         <section className="shell-card settings-editor"><h2>Umur tunggakan</h2><dl className="settings-fields">{s.aging.map(b => <div key={b.label}><dt>{b.label}</dt><dd>{money(b.amount)}</dd></div>)}</dl><p className="field-description">Ringkasan mengikuti seluruh hasil penyaring, termasuk halaman lainnya. Pembayaran batal tetap menjadi riwayat dan tidak dihitung.</p></section>
-        <NusaDataTable title="Rincian laporan penagihan" table={table} result={null} tableExport={null} defaultViewLabel="Semua tagihan terbit" searchDescription="Cari nomor tagihan atau pelanggan" renderCell={(key, row) => key === 'number' ? <Link className="table-link" href={route('tenant.invoices.show', row.id)}>{row.number}</Link> : ['total', 'paid', 'outstanding'].includes(key) ? money(Number(row[key as keyof typeof row])) : key === 'status' ? <NusaStatusBadge tone={row.status === 'PAID' ? 'success' : 'neutral'}>{invoiceStatus(row.status)}</NusaStatusBadge> : String(row[key as keyof typeof row] ?? '')} />
+        <NusaDataTable title="Rincian laporan penagihan" table={table} result={null} tableExport={null} defaultViewLabel="Semua tagihan terbit" searchDescription="Cari nomor tagihan atau pelanggan" renderCell={(key, row) => key === 'number' ? <NusaPermissionLink permission="tenant.invoices.view" fallback={row.number} className="table-link" href={route('tenant.invoices.show', row.id)}>{row.number}</NusaPermissionLink> : ['total', 'paid', 'outstanding'].includes(key) ? money(Number(row[key as keyof typeof row])) : key === 'status' ? <NusaStatusBadge tone={row.status === 'PAID' ? 'success' : 'neutral'}>{invoiceStatus(row.status)}</NusaStatusBadge> : String(row[key as keyof typeof row] ?? '')} />
     </ApplicationLayout>;
 }

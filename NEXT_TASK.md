@@ -1,8 +1,8 @@
-# Tugas berikutnya - menunggu arahan setelah API pelanggan selesai
+# Tugas berikutnya - setelah perbaikan tautan selesai
 
-[VS-025 / TASK-NN-API-001](tasks/plans/TASK-NN-API-001/REPORT.md) COMPLETE/PASS. API `/api/customer/v1` serta popup akses Owner/Admin sudah dapat digunakan. Baca [panduan API](docs/api/CUSTOMER_API.md), [OpenAPI](docs/api/customer-openapi.json) dan [panduan operator](docs/user-guides/CUSTOMER_ANDROID_ACCESS.md) untuk penggunaan/integrasi. Android App asli belum dibuat; pekerjaan Android atau perluasan API memerlukan tugas tersendiri.
+[TASK-NN-UI-003](tasks/plans/TASK-NN-UI-003/REPORT.md) PASS: tautan/tombol tanpa hak akses tidak dirender; informasi baca yang sah tetap sebagai teks. Hasil dibuat commit lokal, belum ada otorisasi push baru. API pelanggan 028bfe3 sudah dipush sebelumnya. Periksa Git dan REPORT sebelum melanjutkan; jangan mengulang bukti yang tidak terdampak.
 
-Hasil disimpan sebagai commit lokal tanpa push baru; origin/main terakhir 0301edd. Jangan mengulang tes/build yang masih sah hanya karena pergantian sesi. Periksa Git dan REPORT jika melanjutkan. Akun contoh akses pelanggan nonaktif, semua token uji dicabut. Pengguna dapat mengaktifkan akses dari rincian pelanggan memakai kata sandi privat baru.
+Mockup Android ditunda atas instruksi terbaru pengguna. VS-025 tetap selesai, jumlah selesai 19/25. Tidak membuka pekerjaan baru otomatis. Panduan penggunaan komponen ada pada [sistem desain](docs/ui-ux/DESIGN_SYSTEM.md); dokumentasi API pada [panduan API](docs/api/CUSTOMER_API.md).
 
 ## Penerimaan VS-019 yang ditunda
 

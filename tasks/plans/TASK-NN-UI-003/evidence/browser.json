@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "verified_on": "2026-12-21",
+  "network_admin": {
+    "page": "/tenant/subscriptions",
+    "desktop_width": 1440,
+    "desktop_content_width": 1430,
+    "mobile_width": 320,
+    "mobile_content_width": 320,
+    "forbidden_customer_billing_member_settings_links": 0,
+    "add_subscription_control": false,
+    "authorized_subscription_detail_links": 3,
+    "direct_customer_page_http": 403,
+    "final_console_error_warning_issue_count": 0
+  },
+  "owner": {
+    "page": "/tenant/payments",
+    "desktop_width": 1440,
+    "desktop_content_width": 1430,
+    "record_payment_link": true,
+    "invoice_detail_links": 3,
+    "payment_detail_links": 3,
+    "console_error_warning_issue_count": 0
+  },
+  "negative_scenario_console": "EXPECTED_HTTP_403_ONLY",
+  "browser_navigation_initial_timeout": "RECOVERED_WITH_30000_MS_TIMEOUT"
+}

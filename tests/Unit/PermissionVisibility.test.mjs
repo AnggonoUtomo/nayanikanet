@@ -37,7 +37,9 @@ const unsaved = await moduleFile(`export default () => submit => submit();`);
 const permission = await moduleFile((await transformWithOxc(await readFile('resources/js/Support/Permissions.ts', 'utf8'), 'permissions.ts')).code);
 const guardSource = (await readFile('resources/js/Components/NusaPermissionGuard.tsx', 'utf8')).replace('@inertiajs/react', inertia).replace('../Support/Permissions', permission);
 const guard = await moduleFile((await transformWithOxc(guardSource, 'guard.tsx', { jsx: { runtime: 'automatic' } })).code);
-const common = { '@inertiajs/react': inertia, 'ziggy-js': route, '../../../Layouts/ApplicationLayout': layout, '../../../Components/NusaPageHeader': header, '../../../Hooks/useUnsavedChanges': unsaved, '../../../Components/NusaPermissionGuard': guard };
+const permissionLinkSource = (await readFile('resources/js/Components/NusaPermissionLink.tsx', 'utf8')).replace('@inertiajs/react', inertia).replace('./NusaPermissionGuard', guard);
+const permissionLink = await moduleFile((await transformWithOxc(permissionLinkSource, 'permission-link.tsx', { jsx: { runtime: 'automatic' } })).code);
+const common = { '../../../Components/NusaPermissionLink': permissionLink, '@inertiajs/react': inertia, 'ziggy-js': route, '../../../Layouts/ApplicationLayout': layout, '../../../Components/NusaPageHeader': header, '../../../Hooks/useUnsavedChanges': unsaved, '../../../Components/NusaPermissionGuard': guard };
 const field = await moduleFile((await transformWithOxc(await readFile('resources/js/Components/NusaFormField.tsx', 'utf8'), 'field.tsx', { jsx: { runtime: 'automatic' } })).code);
 const badge = await moduleFile((await transformWithOxc(await readFile('resources/js/Components/NusaStatusBadge.tsx', 'utf8'), 'badge.tsx', { jsx: { runtime: 'automatic' } })).code);
 const fieldsSource = (await readFile('resources/js/Pages/NusaNet/OperatorManagement/SettingsFields.tsx', 'utf8')).replace('../../../Components/NusaFormField', field);
@@ -45,7 +47,8 @@ const fields = await moduleFile((await transformWithOxc(fieldsSource, 'fields.ts
 const values = await moduleFile((await transformWithOxc(await readFile('resources/js/Pages/NusaNet/OperatorManagement/SettingsForm.ts', 'utf8'), 'values.ts')).code);
 const { default: Settings } = await load('resources/js/Pages/NusaNet/OperatorManagement/Settings.tsx', { ...common, '../../../Components/NusaStatusBadge': badge, './SettingsFields': fields, './SettingsForm': values, '../../../Support/FormNavigation': await moduleFile('export const focusFirstInvalid = () => {};') });
 const { default: Fields } = await import(fields);
-const { default: Dashboard } = await load('resources/js/Pages/NusaNet/OperatorManagement/Dashboard.tsx', common);
+const dashboardPart = await moduleFile('export default () => null; export const money = value => value; export const statusLabel = value => value;');
+const { default: Dashboard } = await load('resources/js/Pages/NusaNet/OperatorManagement/Dashboard.tsx', { ...common, '../../../Components/NusaFormField': field, '../../../Components/NusaStatCard': dashboardPart, '../Reports/SnapshotNotice': dashboardPart, '../Reports/EligibilityNotice': dashboardPart, '../Invoices/InvoiceTypes': dashboardPart, '../Subscriptions/SubscriptionTypes': dashboardPart });
 const { default: Select } = await load('resources/js/Pages/NusaNet/OperatorManagement/Select.tsx', { ...common, '../../../Components/NusaFormField': field, '../../../Components/NusaStatusBadge': badge });
 const { default: Grid } = await load('resources/js/Pages/System/Access/PermissionGrid.tsx');
 const { default: Matrix } = await load('resources/js/Pages/System/Access/PermissionMatrix.tsx');
@@ -56,6 +59,7 @@ const { default: GlobalSettings } = await load('resources/js/Pages/System/Settin
 const { default: UserRoles } = await load('resources/js/Pages/System/Access/UserRolesEditor.tsx', { ...common, '../../../Components/NusaFormField': field, '../../../Components/NusaFormSheet': layout });
 const navigation = await moduleFile((await transformWithOxc(await readFile('resources/js/Support/TableNavigation.ts', 'utf8'), 'navigation.ts')).code);
 const { default: DataTable } = await load('resources/js/Components/NusaDataTable.tsx', { '@inertiajs/react': inertia, '../Hooks/useUnsavedChanges': unsaved, '../Support/TableNavigation': navigation, './NusaConfirmDialog': hidden, './NusaEmptyState': empty, './NusaFilterToolbar': hidden, './NusaFormField': field, './NusaFormSheet': hidden, './NusaPagination': hidden, './ui/overlays': hidden });
+const { default: SystemDashboard } = await load('resources/js/Pages/System/Dashboard.tsx', { '@inertiajs/react': inertia, 'ziggy-js': route, '../../Layouts/ApplicationLayout': layout, '../../Components/NusaPageHeader': header, '../../Components/NusaPermissionGuard': guard, '../../Components/WorkspaceIcon': hidden, '../../Components/NusaStatCard': hidden, '../../Components/NusaActivityTimeline': hidden });
 const render = (Component, props) => renderToStaticMarkup(createElement(Component, props));
 const actor = permissions => { globalThis.__visibilityPage = { props: { auth: { user: { id: 'actor' }, permissions }, ziggy: { location: 'http://nayanikabillingnet.test/tenant' }, impersonation: null } }; };
 const option = { id: 'read', name: 'system.users.view', label: 'Lihat pengguna', group: 'Pengguna', grantable: true };
@@ -133,4 +137,20 @@ test('pengaturan global baca saja tidak merender editor dan peran terlarang tida
     const assignment = { name: 'Pengguna', role_ids: ['protected'], options: [{ id: 'protected', name: 'Peran dilindungi', protected: true, grantable: false }] };
     assert.doesNotMatch(render(UserRoles, { assignment }), /type="checkbox"/);
     assert.match(render(UserRoles, { assignment: { ...assignment, options: [{ ...assignment.options[0], grantable: true }] } }), /type="checkbox"/);
+});
+
+
+test('tautan token dasbor membutuhkan izin efektif dan penanda server', () => {
+    const renderDashboard = () => {
+        Object.assign(globalThis.__visibilityPage.props, { summary: { active_tokens: 0 }, ui: { notifications: { unread_count: 0 } }, activity: { state: 'empty', data: [], has_more: false } });
+        return render(SystemDashboard);
+    };
+    actor([]);
+    globalThis.__visibilityPage.props.auth.canManageTokens = true;
+    assert.doesNotMatch(renderDashboard(), /href="\/tokens.index"/);
+    actor(['system.tokens.view']);
+    globalThis.__visibilityPage.props.auth.canManageTokens = true;
+    assert.match(renderDashboard(), /href="\/tokens.index"/);
+    globalThis.__visibilityPage.props.auth.canManageTokens = false;
+    assert.doesNotMatch(renderDashboard(), /href="\/tokens.index"/);
 });

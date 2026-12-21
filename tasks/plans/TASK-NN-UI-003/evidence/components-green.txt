@@ -1,0 +1,228 @@
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Index`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Index`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Index`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Import`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Import`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Index`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Index`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Index`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Index`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Index`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Index`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Index`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Index`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Index`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Index`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Dashboard`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Index`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Index`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Index`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Index`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Index`. See https://react.dev/link/warning-keys for more information.
+✔ daftar dan rincian baca saja tidak merender tombol perubahan atau impor (25.5006ms)
+✔ formulir impor dan panduan tidak ditawarkan tanpa izin; batas berkas dijelaskan (5.3575ms)
+✔ paket dan lokasi hanya merender tindakan yang diizinkan dan teks tetap aman (4.4318ms)
+✔ panduan paket mengikuti izin efektif (0.2191ms)
+✔ langganan baca jaringan menyembunyikan nominal, alasan dan tindakan meskipun props berisi nilai (39.741ms)
+✔ popup langganan dapat dibuka pada HTTP lokal tanpa crypto.randomUUID (9.001ms)
+✔ tagihan hanya merender tindakan yang diizinkan dan panduan mengikuti peran (13.8993ms)
+✔ generator tetap dapat diisi sebelum simulasi sementara tombol simpan ditahan (0.8245ms)
+✖ pembayaran menyembunyikan kontrol tanpa izin dan pembatalan menutup kuitansi baru (3.6568ms)
+✔ popup pembayaran memakai UUID server dan dapat diisi pada HTTP (1.1178ms)
+✔ laporan menyembunyikan ekspor dan panduan mengikuti izin (6.7675ms)
+✔ dasbor jaringan tidak merender nominal atau penyaring keuangan meski props salah berisi angka (3.4243ms)
+✔ profil koneksi baca saja menyembunyikan perubahan dan aktivasi palsu (4.397ms)
+✔ popup koneksi menggunakan kunci server serta menjelaskan batas rahasia dan mode (3.1364ms)
+✔ pemasangan connector menyembunyikan token dan unduhan tanpa izin serta membedakan sinyal (9.2261ms)
+✔ tugas connector menyembunyikan permintaan tanpa izin dan panduan mengikuti peran (2.2753ms)
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Index`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Index`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Index`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Index`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Index`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Index`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Index`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Show`. See https://react.dev/link/warning-keys for more information.
+✔ router menyembunyikan pendaftaran tanpa izin dan panduan mengikuti peran (25.9598ms)
+✔ akses Android menampilkan informasi baca tetapi kontrol hanya bagi pengelola (2.4264ms)
+✔ tautan connector tidak dirender tanpa izin halaman tujuan (1.5665ms)
+✔ tautan tambah langganan perlu izin tindakan dan halaman pelanggan (2.3285ms)
+✔ tautan catat pembayaran perlu izin tindakan dan halaman tagihan (1.1039ms)
+✔ nomor tagihan tetap teks biasa saat tautannya tidak diizinkan (8.8042ms)
+node:internal/test_runner/harness:121
+      throw err;
+      ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\laragon\www\nayanikabillingnet\Components\NusaFormField' imported from C:\laragon\www\nayanikabillingnet\node_modules\.cache\nusanet-visibility-puT6nN\14.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:274:11)
+    at moduleResolve (node:internal/modules/esm/resolve:864:10)
+    at defaultResolve (node:internal/modules/esm/resolve:990:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:718:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:735:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:764:52)
+    at #resolve (node:internal/modules/esm/loader:700:17)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:620:35)
+    at ModuleJob.syncLink (node:internal/modules/esm/module_job:143:33)
+    at ModuleJob.link (node:internal/modules/esm/module_job:228:17) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///C:/laragon/www/nayanikabillingnet/Components/NusaFormField'
+}
+
+Node.js v24.12.0
+✖ tests\Unit\PermissionVisibility.test.mjs (591.2338ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 21
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 848.8115
+
+✖ failing tests:
+
+test at tests\Unit\CustomerComponents.test.mjs:209:1
+✖ pembayaran menyembunyikan kontrol tanpa izin dan pembatalan menutup kuitansi baru (3.6568ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Catat pembayaran/. Input:
+
+  'Pembayaran<p class="settings-preview">Untuk mencatat pembayaran, pilih tagihan terbit yang belum lunas lalu buka rincian. Pembatalan memerlukan hak Owner dan tetap menyimpan riwayat.</p>'
+
+      at TestContext.<anonymous> (file:///C:/laragon/www/nayanikabillingnet/tests/Unit/CustomerComponents.test.mjs:215:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Pembayaran<p class="settings-preview">Untuk mencatat pembayaran, pilih tagihan terbit yang belum lunas lalu buka rincian. Pembatalan memerlukan hak Owner dan tetap menyimpan riwayat.</p>',
+    expected: /Catat pembayaran/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests\Unit\PermissionVisibility.test.mjs:1:1
+✖ tests\Unit\PermissionVisibility.test.mjs (591.2338ms)
+  'test failed'

@@ -1,4 +1,5 @@
-import { Head, Link, usePage } from '@inertiajs/react';
+import NusaPermissionLink from '../../../Components/NusaPermissionLink';
+import { Head, usePage } from '@inertiajs/react';
 import { useState } from 'react';
 import { useRoute } from 'ziggy-js';
 import NusaPageHeader from '../../../Components/NusaPageHeader';
@@ -18,7 +19,7 @@ export default function Show({ operator, subscription: service, options }: { ope
     const [target, setTarget] = useState<Status | null>(null);
     return <ApplicationLayout title="Rincian langganan"><Head title={`Langganan ${service.customer_name}`} />
         <NusaPageHeader title={`Langganan ${service.customer_name}`} eyebrow="NUSANET / LAYANAN" icon="layers" description={`${operator.name} · ${service.customer_number}`} actions={<>{service.status === 'PENDING' && options && <NusaPermissionGuard permission="tenant.subscriptions.update"><button className="secondary-button" onClick={() => setEditing(true)}>Perbaiki data awal</button></NusaPermissionGuard>}<NusaPermissionGuard permission="tenant.subscriptions.change_status">{service.transitions.map(status => <button key={status} className={`secondary-button ${status === 'TERMINATED' ? 'danger-text' : ''}`} onClick={() => setTarget(status)}>{transitionLabel(status, service.status)}</button>)}</NusaPermissionGuard></>} />
-        <Link className="text-button" href={route('tenant.subscriptions.index')}>Kembali ke langganan</Link>
+        <NusaPermissionLink permission="tenant.subscriptions.view" className="text-button" href={route('tenant.subscriptions.index')}>Kembali ke langganan</NusaPermissionLink>
         <section className="shell-card settings-editor"><h2>Identitas layanan</h2><NusaStatusBadge tone={service.status === 'ACTIVE' ? 'success' : 'neutral'}>{statusLabel(service.status)}</NusaStatusBadge><dl className="settings-fields">
             <div><dt>Nomor layanan</dt><dd className="subscription-number">{service.number}</dd></div><div><dt>Pelanggan</dt><dd>{service.customer_number} · {service.customer_name}</dd></div><div><dt>Lokasi pemasangan</dt><dd className="customer-notes">{service.location_address}</dd></div><div><dt>Paket tersalin</dt><dd>{service.package_code} · {service.package_name}</dd></div><div><dt>Label kecepatan</dt><dd>{service.speed_label}</dd></div><div><dt>Awal penagihan bulanan</dt><dd>{service.billing_start_at.slice(0, 7)} · tanggal pertama</dd></div>
             <NusaPermissionGuard permission="tenant.subscriptions.view_sensitive"><div><dt>Harga bulanan tersalin</dt><dd>{typeof service.monthly_price === 'number' ? rupiah(service.monthly_price) : '—'}</dd></div>{service.status_reason && <div><dt>Alasan perubahan terakhir</dt><dd className="customer-notes">{service.status_reason}</dd></div>}</NusaPermissionGuard>

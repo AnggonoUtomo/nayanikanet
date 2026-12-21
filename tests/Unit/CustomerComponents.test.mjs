@@ -24,14 +24,17 @@ async function load(path, replacements = {}) {
 const inertia = await file(`import {createElement} from 'react'; export const router={}; export const usePage=()=>globalThis.__customerPage; export const useForm=data=>({data,errors:{},processing:false}); export const Head=()=>null; export const Link=({children,href})=>createElement('a',{href},children);`);
 const route = await file(`export const useRoute=()=>name=>'/'+name;`);
 const layout = await file(`export default ({children})=>children;`);
-const header = await file(`export default ({title,actions})=>[title,actions];`);
+const header = await file(`import {createElement,Fragment} from 'react'; export default ({title,actions})=>createElement(Fragment,null,title,actions);`);
 const hidden = await file(`export default ()=>null;`);
+const dataTable = await file(`import {createElement} from 'react'; export default ({table,renderCell})=>createElement('div',null,...(table.data??[]).map(row=>createElement('div',{key:row.id},...Object.keys(row).map(key=>createElement('span',{key},renderCell(key,row))))));`);
 const permissions = await load('resources/js/Support/Permissions.ts');
 const guard = await load('resources/js/Components/NusaPermissionGuard.tsx', { '@inertiajs/react': inertia, '../Support/Permissions': permissions });
+const permissionLink = await load('resources/js/Components/NusaPermissionLink.tsx', { '@inertiajs/react': inertia, './NusaPermissionGuard': guard });
+const { default: PermissionLink } = await import(permissionLink);
 const badge = await load('resources/js/Components/NusaStatusBadge.tsx');
 const types = await load('resources/js/Pages/NusaNet/Customers/CustomerTypes.ts');
-const common = { '@inertiajs/react': inertia, 'ziggy-js': route, '../../../Layouts/ApplicationLayout': layout, '../../../Components/NusaPageHeader': header, '../../../Components/NusaPermissionGuard': guard, '../../../Components/NusaStatusBadge': badge, './CustomerEditor': hidden, './CustomerTypes': types };
-const { default: Index } = await import(await load('resources/js/Pages/NusaNet/Customers/Index.tsx', { ...common, '../../../Components/NusaDataTable': hidden }));
+const common = { '../../../Components/NusaPermissionLink': permissionLink, '@inertiajs/react': inertia, 'ziggy-js': route, '../../../Layouts/ApplicationLayout': layout, '../../../Components/NusaPageHeader': header, '../../../Components/NusaPermissionGuard': guard, '../../../Components/NusaStatusBadge': badge, './CustomerEditor': hidden, './CustomerTypes': types };
+const { default: Index } = await import(await load('resources/js/Pages/NusaNet/Customers/Index.tsx', { ...common, '../../../Components/NusaDataTable': dataTable }));
 const catalogCommon = { ...common, '../../../Components/NusaConfirmDialog': hidden, '../../../Components/NusaFormField': hidden, '../../../Components/NusaFormSheet': hidden, '../../../Hooks/useUnsavedChanges': hidden };
 const accessPanelModule = await load('resources/js/Pages/NusaNet/Customers/CustomerAccessPanel.tsx', catalogCommon);
 const { default: CustomerAccessPanel } = await import(accessPanelModule);
@@ -40,14 +43,14 @@ const locationModule = await load('resources/js/Pages/NusaNet/Customers/Location
 const { default: LocationPanel } = await import(locationModule);
 common['./LocationPanel'] = locationModule;
 const packageEditor = await load('resources/js/Pages/NusaNet/Packages/PackageEditor.tsx', catalogCommon);
-const { default: Packages } = await import(await load('resources/js/Pages/NusaNet/Packages/Index.tsx', { ...common, '../../../Components/NusaDataTable': hidden, './PackageEditor': packageEditor }));
+const { default: Packages } = await import(await load('resources/js/Pages/NusaNet/Packages/Index.tsx', { ...common, '../../../Components/NusaDataTable': dataTable, './PackageEditor': packageEditor }));
 const subscriptionTypes = await load('resources/js/Pages/NusaNet/Subscriptions/SubscriptionTypes.ts');
 const subscriptionCommon = { ...common, './SubscriptionTypes': subscriptionTypes, './SubscriptionEditor': hidden, './SubscriptionStatusDialog': hidden };
 const { default: RealSubscriptionEditor } = await import(await load('resources/js/Pages/NusaNet/Subscriptions/SubscriptionEditor.tsx', { ...catalogCommon, './SubscriptionTypes': subscriptionTypes }));
 const subscriptionPanel = await load('resources/js/Pages/NusaNet/Subscriptions/SubscriptionPanel.tsx', subscriptionCommon);
 common['../Subscriptions/SubscriptionPanel'] = subscriptionPanel;
 const { default: SubscriptionPanel } = await import(subscriptionPanel);
-const { default: SubscriptionIndex } = await import(await load('resources/js/Pages/NusaNet/Subscriptions/Index.tsx', { ...subscriptionCommon, '../../../Components/NusaDataTable': hidden }));
+const { default: SubscriptionIndex } = await import(await load('resources/js/Pages/NusaNet/Subscriptions/Index.tsx', { ...subscriptionCommon, '../../../Components/NusaDataTable': dataTable }));
 const { default: SubscriptionShow } = await import(await load('resources/js/Pages/NusaNet/Subscriptions/Show.tsx', subscriptionCommon));
 const { default: Show } = await import(await load('resources/js/Pages/NusaNet/Customers/Show.tsx', { ...common, '../../../Components/NusaConfirmDialog': hidden }));
 const { default: Import } = await import(await load('resources/js/Pages/NusaNet/Customers/Import.tsx', common));
@@ -61,7 +64,7 @@ const render = Component => renderToStaticMarkup(createElement(Component, props)
 
 const invoiceTypes = await load('resources/js/Pages/NusaNet/Invoices/InvoiceTypes.ts');
 const eligibilityNotice = await load('resources/js/Pages/NusaNet/Reports/EligibilityNotice.tsx', { '../../../Components/NusaStatusBadge': badge });
-const invoiceCommon = { '../Reports/EligibilityNotice': eligibilityNotice, ...common, './InvoiceTypes': invoiceTypes, './GenerateDialog': hidden, '../Payments/PaymentEditor': hidden, './InvoiceActionDialog': hidden, '../../../Components/NusaDataTable': hidden };
+const invoiceCommon = { '../Reports/EligibilityNotice': eligibilityNotice, ...common, './InvoiceTypes': invoiceTypes, './GenerateDialog': hidden, '../Payments/PaymentEditor': hidden, './InvoiceActionDialog': hidden, '../../../Components/NusaDataTable': dataTable };
 const { default: InvoiceIndex } = await import(await load('resources/js/Pages/NusaNet/Invoices/Index.tsx', invoiceCommon));
 const { default: InvoiceShow } = await import(await load('resources/js/Pages/NusaNet/Invoices/Show.tsx', invoiceCommon));
 const invoice = { id: 'invoice', number: 'INV/202612/000001', status: 'DRAFT', period: '2026-12', due_at: '2026-12-10', issue_at: '2026-12-01', grace_until: '2026-12-10', timezone: 'Asia/Jakarta', total: 150000, outstanding: 150000, snapshot: { operator_name: 'Operator contoh', customer_name: '<script>Pelanggan</script>', customer_number: 'PLG-001' } };
@@ -70,7 +73,7 @@ const invoiceSheet = await file(`export default props => { globalThis.__invoiceS
 const { default: RealGenerateDialog } = await import(await load('resources/js/Pages/NusaNet/Invoices/GenerateDialog.tsx', { ...catalogCommon, './InvoiceTypes': invoiceTypes, '../../../Components/NusaFormSheet': invoiceSheet }));
 
 const paymentTypes = await load('resources/js/Pages/NusaNet/Payments/PaymentTypes.ts');
-const paymentCommon = { ...common, './PaymentTypes': paymentTypes, '../Invoices/InvoiceTypes': invoiceTypes, './PaymentVoidDialog': hidden, '../../../Components/NusaDataTable': hidden };
+const paymentCommon = { ...common, './PaymentTypes': paymentTypes, '../Invoices/InvoiceTypes': invoiceTypes, './PaymentVoidDialog': hidden, '../../../Components/NusaDataTable': dataTable };
 const { default: PaymentIndex } = await import(await load('resources/js/Pages/NusaNet/Payments/Index.tsx', paymentCommon));
 const { default: PaymentShow } = await import(await load('resources/js/Pages/NusaNet/Payments/Show.tsx', paymentCommon));
 const { default: Receipt } = await import(await load('resources/js/Pages/NusaNet/Payments/Receipt.tsx', paymentCommon));
@@ -79,20 +82,20 @@ const { default: RealPaymentEditor } = await import(await load('resources/js/Pag
 const statCard = await load('resources/js/Components/NusaStatCard.tsx');
 const snapshotNotice = await load('resources/js/Pages/NusaNet/Reports/SnapshotNotice.tsx', {'@inertiajs/react':inertia});
 const reportField = await load('resources/js/Components/NusaFormField.tsx');
-const reportCommon = {...common, '../../../Components/NusaFormField':reportField, '../../../Components/NusaStatCard': statCard, '../Invoices/InvoiceTypes':invoiceTypes, './SnapshotNotice':snapshotNotice, '../../../Components/NusaDataTable':hidden};
+const reportCommon = {...common, '../../../Components/NusaFormField':reportField, '../../../Components/NusaStatCard': statCard, '../Invoices/InvoiceTypes':invoiceTypes, './SnapshotNotice':snapshotNotice, '../../../Components/NusaDataTable':dataTable};
 const {default:ReportIndex} = await import(await load('resources/js/Pages/NusaNet/Reports/Index.tsx', reportCommon));
 const {default:TenantDashboard} = await import(await load('resources/js/Pages/NusaNet/OperatorManagement/Dashboard.tsx', {...reportCommon, '../Reports/SnapshotNotice':snapshotNotice, '../Reports/EligibilityNotice':eligibilityNotice, '../Subscriptions/SubscriptionTypes':subscriptionTypes}));
 
 const connectionTypes=await load('resources/js/Pages/NusaNet/NetworkConnections/ConnectionTypes.ts');
-const connectionCommon={...common,'./ConnectionTypes':connectionTypes,'./ConnectionEditor':hidden,'./ConnectionActionDialog':hidden,'../../../Components/NusaDataTable':hidden};
+const connectionCommon={...common,'./ConnectionTypes':connectionTypes,'./ConnectionEditor':hidden,'./ConnectionActionDialog':hidden,'../../../Components/NusaDataTable':dataTable};
 const {default:ConnectionIndex}=await import(await load('resources/js/Pages/NusaNet/NetworkConnections/Index.tsx',connectionCommon));
 const {default:ConnectionShow}=await import(await load('resources/js/Pages/NusaNet/NetworkConnections/Show.tsx',connectionCommon));
 const {default:RealConnectionEditor}=await import(await load('resources/js/Pages/NusaNet/NetworkConnections/ConnectionEditor.tsx',{...catalogCommon,'./ConnectionTypes':connectionTypes,'../../../Components/NusaFormField':reportField,'../../../Components/NusaFormSheet':invoiceSheet}));
 
 const connectorTypes=await load('resources/js/Pages/NusaNet/Connectors/Types.ts');
-const {default:ConnectorIndex}=await import(await load('resources/js/Pages/NusaNet/Connectors/Index.tsx',{...catalogCommon,'./Types':connectorTypes,'./TokenDialog':hidden,'./RevokeDialog':hidden,'../../../Components/NusaDataTable':hidden}));
+const {default:ConnectorIndex}=await import(await load('resources/js/Pages/NusaNet/Connectors/Index.tsx',{...catalogCommon,'./Types':connectorTypes,'./TokenDialog':hidden,'./RevokeDialog':hidden,'../../../Components/NusaDataTable':dataTable}));
 
-const {default:ConnectorJobsIndex}=await import(await load('resources/js/Pages/NusaNet/ConnectorJobs/Index.tsx',{...catalogCommon,'../Connectors/Types':connectorTypes,'../../../Components/NusaDataTable':hidden}));
+const {default:ConnectorJobsIndex}=await import(await load('resources/js/Pages/NusaNet/ConnectorJobs/Index.tsx',{...catalogCommon,'../Connectors/Types':connectorTypes,'../../../Components/NusaDataTable':dataTable}));
 
 test('daftar dan rincian baca saja tidak merender tombol perubahan atau impor', () => {
     actor(['tenant.customers.view']);
@@ -156,7 +159,7 @@ test('langganan baca jaringan menyembunyikan nominal, alasan dan tindakan meskip
     assert.match(html(), /&lt;script&gt;nama/);
     assert.match(html(), /&lt;b&gt;alamat/);
     assert.doesNotMatch(render(SubscriptionIndex), /Tambah langganan/);
-    actor(['tenant.subscriptions.view', 'tenant.subscriptions.view_sensitive', 'tenant.subscriptions.create', 'tenant.subscriptions.update', 'tenant.subscriptions.change_status']);
+    actor(['tenant.subscriptions.view', 'tenant.subscriptions.view_sensitive', 'tenant.subscriptions.create', 'tenant.subscriptions.update', 'tenant.subscriptions.change_status', 'tenant.customers.view']);
     assert.match(html(), /Harga bulanan tersalin/);
     assert.match(html(), /ALASAN-PRIVAT/);
     assert.match(html(), /Perbaiki data awal/);
@@ -210,7 +213,7 @@ test('pembayaran menyembunyikan kontrol tanpa izin dan pembatalan menutup kuitan
     actor(['tenant.payments.view']);
     assert.doesNotMatch(renderToStaticMarkup(createElement(PaymentShow, { payment })), /Batalkan pembayaran|Lihat kuitansi|Unduh bukti privat/);
     assert.doesNotMatch(renderToStaticMarkup(createElement(PaymentIndex, { table: {} })), /Catat pembayaran/);
-    actor(['tenant.payments.view', 'tenant.payments.create', 'tenant.payments.receipt', 'tenant.payments.proof']);
+    actor(['tenant.payments.view', 'tenant.payments.create', 'tenant.payments.receipt', 'tenant.payments.proof', 'tenant.invoices.view']);
     assert.match(renderToStaticMarkup(createElement(PaymentIndex, { table: {} })), /Catat pembayaran/);
     const cashier = renderToStaticMarkup(createElement(PaymentShow, { payment }));
     assert.match(cashier, /Lihat kuitansi/); assert.match(cashier, /Unduh bukti privat/); assert.doesNotMatch(cashier, /Batalkan pembayaran/);
@@ -286,7 +289,7 @@ test('tugas connector menyembunyikan permintaan tanpa izin dan panduan mengikuti
 
 test('router menyembunyikan pendaftaran tanpa izin dan panduan mengikuti peran', async()=>{
  const connectorTypes019=await load('resources/js/Pages/NusaNet/Connectors/Types.ts');
- const {default:Routers019,ReadRequest}=await import(await load('resources/js/Pages/NusaNet/Routers/Index.tsx',{...catalogCommon,'../../../Components/NusaDataTable':hidden,'../../../Components/NusaPagination':hidden,'../Connectors/Types':connectorTypes019}));
+ const {default:Routers019,ReadRequest}=await import(await load('resources/js/Pages/NusaNet/Routers/Index.tsx',{...catalogCommon,'../../../Components/NusaDataTable':dataTable,'../../../Components/NusaPagination':hidden,'../Connectors/Types':connectorTypes019}));
  const props019={table:{},options:[],canCreate:true,requestKey:'contoh'};
  renderToStaticMarkup(createElement(ReadRequest,{device:{id:'router',name:'Uji',revision:1},type:'ROUTER_INSPECT',requestKey:'server-uuid',close(){}}));
  actor(['tenant.routers.view']);let html=renderToStaticMarkup(createElement(Routers019,props019));assert.doesNotMatch(html,/Daftarkan router/);assert.match(html,/Pemeriksaan tanpa perubahan/);
@@ -305,4 +308,66 @@ test('akses Android menampilkan informasi baca tetapi kontrol hanya bagi pengelo
     assert.match(renderToStaticMarkup(createElement(CustomerAccessPanel, accessProps)), /Ganti kata sandi pelanggan/);
     assert.match(renderToStaticMarkup(createElement(CustomerAccessPanel, accessProps)), /Nonaktifkan akses Android/);
     assert.equal(renderToStaticMarkup(createElement(CustomerAccessPanel, { ...accessProps, access: null })), '');
+});
+
+test('tautan connector tidak dirender tanpa izin halaman tujuan', () => {
+    const props = { table: {}, options: [], platform: false, requestKey: 'uji', observedAt: '2026-12-21T00:00:00Z', canCreate: false };
+    actor(['tenant.connector-jobs.view']);
+    assert.doesNotMatch(renderToStaticMarkup(createElement(ConnectorJobsIndex, props)), /Lihat connector|href="\/tenant.connectors.index"/);
+    actor(['tenant.connector-jobs.view', 'tenant.connectors.view']);
+    assert.match(renderToStaticMarkup(createElement(ConnectorJobsIndex, props)), /href="\/tenant.connectors.index"/);
+});
+
+test('tautan tambah langganan perlu izin tindakan dan halaman pelanggan', () => {
+    actor(['tenant.subscriptions.view', 'tenant.subscriptions.create']);
+    assert.doesNotMatch(render(SubscriptionIndex), /href="\/tenant.customers.index"/);
+    actor(['tenant.subscriptions.view', 'tenant.subscriptions.create', 'tenant.customers.view']);
+    assert.match(render(SubscriptionIndex), /href="\/tenant.customers.index"/);
+    actor(['tenant.subscriptions.view', 'tenant.customers.view']);
+    assert.doesNotMatch(render(SubscriptionIndex), /href="\/tenant.customers.index"/);
+});
+
+test('tautan catat pembayaran perlu izin tindakan dan halaman tagihan', () => {
+    actor(['tenant.payments.view', 'tenant.payments.create']);
+    assert.doesNotMatch(render(PaymentIndex), /Catat pembayaran/);
+    actor(['tenant.payments.view', 'tenant.payments.create', 'tenant.invoices.view']);
+    assert.match(render(PaymentIndex), /Catat pembayaran/);
+});
+
+test('nomor tagihan tetap teks biasa saat tautannya tidak diizinkan', () => {
+    const payment = { id: 'pay', invoice_id: 'invoice', invoice_number: 'INV-UJI', receipt_number: 'KWT-UJI', customer_name: 'Pelanggan', status: 'CONFIRMED', amount: 50000, method: 'CASH', receipt_snapshot: {}, has_proof: false };
+    const html = () => renderToStaticMarkup(createElement(PaymentShow, { payment }));
+    actor(['tenant.payments.view']);
+    assert.match(html(), /INV-UJI/);
+    assert.doesNotMatch(html(), /href="\/tenant.invoices.show"/);
+    actor(['tenant.payments.view', 'tenant.invoices.view']);
+    assert.match(html(), /href="\/tenant.invoices.show"/);
+    actor(['tenant.payments.view']);
+    assert.doesNotMatch(html(), /href="\/tenant.invoices.show"/);
+});
+
+test('komponen tautan menolak tamu, izin kosong, dan tombol tanpa izin', () => {
+    const props = { href: '/rahasia', permission: 'tenant.invoices.view', children: 'Buka rahasia', as: 'button' };
+    actor([]);
+    assert.equal(renderToStaticMarkup(createElement(PermissionLink, props)), '');
+    actor(['tenant.invoices.view']);
+    assert.match(renderToStaticMarkup(createElement(PermissionLink, props)), /Buka rahasia/);
+    assert.equal(renderToStaticMarkup(createElement(PermissionLink, { ...props, permission: '' })), '');
+    globalThis.__customerPage.props.auth.user = null;
+    assert.equal(renderToStaticMarkup(createElement(PermissionLink, props)), '');
+});
+
+test('sel tabel menyembunyikan href tanpa menghilangkan nomor transaksi', () => {
+    const props = { table: { data: [{ id: 'pay', invoice_number: 'INV-TABEL', receipt_number: 'KWT-TABEL', invoice_id: 'invoice' }] } };
+    actor([]);
+    let html = renderToStaticMarkup(createElement(PaymentIndex, props));
+    assert.match(html, /INV-TABEL/);
+    assert.match(html, /KWT-TABEL/);
+    assert.doesNotMatch(html, /<a/);
+    actor(['tenant.payments.view']);
+    html = renderToStaticMarkup(createElement(PaymentIndex, props));
+    assert.match(html, /href="\/tenant.payments.show"/);
+    assert.doesNotMatch(html, /href="\/tenant.invoices.show"/);
+    actor(['tenant.payments.view', 'tenant.invoices.view']);
+    assert.match(renderToStaticMarkup(createElement(PaymentIndex, props)), /href="\/tenant.invoices.show"/);
 });
