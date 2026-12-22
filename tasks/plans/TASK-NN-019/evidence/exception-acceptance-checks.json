@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "scope": "Penutupan dokumen VS-019 dengan pengecualian dan rencana VS-020; bukan uji perangkat baru",
+  "router_commands_sent": 0,
+  "runtime_code_changed": false,
+  "checks": [
+    {
+      "command": "python agent/scripts/check-report tasks/plans/TASK-NN-019",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true,
+      "output": "PASS structural; human must verify approval, scope, dependencies, contracts, and risk.\nPASS structural; human must inspect evidence and actual source diff."
+    },
+    {
+      "command": "python agent/scripts/validate-blueprint",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true,
+      "output": "PASS: blueprint structure, counts, links, traceability, and scripts validated."
+    },
+    {
+      "command": "python agent/scripts/check-plan tasks/plans/TASK-NN-020",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "passed": true,
+      "output": "BLOCKED: approval not recorded"
+    },
+    {
+      "command": "git diff --exit-code -- app connector resources tests",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true,
+      "output": ""
+    }
+  ]
+}

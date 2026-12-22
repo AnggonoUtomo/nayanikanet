@@ -34,6 +34,8 @@ Tidak ada persetujuan otomatis. Jangan membuka VS berikutnya sebelum laporan lul
 
 Pengecualian yang disetujui 19 Desember 2026 melalui TASK-NN-API-001/CHANGE_REQUEST: pengujian perangkat VS-019 ditunda pengguna; VS-025 API Android pelanggan dikerjakan mandiri. VS-019 tetap IN_PROGRESS/NOT_VERIFIED dan VS-020 tidak otomatis dibuka. Pengecualian ini tidak berlaku bagi VS lain.
 
+Pengecualian terbaru 22 Desember 2026 melalui TASK-NN-019/CHANGE_REQUEST: setelah pembacaan nyata RouterOS 6.49.24 dan 7.25.3 lulus, pengguna menunda pengujian sesi PPPoE dan meminta kelanjutan pekerjaan. VS-019 diterima COMPLETE dengan ACCEPTED_WITH_EXCEPTION; pengujian sesi DEFERRED_BY_USER dan baris akun/sesi nyata berisi data tetap NOT_VERIFIED. Jangan mengarang bukti atau menaikkan router LIMITED menjadi SUPPORTED. Setelah check-report VS-019 lulus, rencana VS-020 boleh dibuka; implementasinya tetap memerlukan PLAN dan APPROVAL sendiri. Pengecualian tidak mengizinkan operasi perangkat atau melewati keselamatan target/data.
+
 ## Fondasi dan arsitektur
 
 - Gunakan kode sumber NusaCore aktual sebagai dasar.

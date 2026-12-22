@@ -1,9 +1,16 @@
 # REPORT — Router dan penemuan PPP hanya baca
 
-Status: IN_PROGRESS
+Status: PASS
+Acceptance: ACCEPTED_WITH_EXCEPTION
 Task-ID: TASK-NN-019
 VS: VS-019
 Label: NUSANET-DOMAIN; NUSACORE-DELTA
+
+## Penerimaan terbaru dengan pengecualian - 22 Desember 2026
+
+Pengguna menginstruksikan penundaan pengujian sesi PPPoE dan meminta melanjutkan seolah tahap selesai. [Permintaan perubahan yang disetujui](CHANGE_REQUEST.md) mencatat keputusan tersebut. VS-019 diterima COMPLETE untuk alur proyek dengan ACCEPTED_WITH_EXCEPTION. Pembacaan nyata 6.49.24 dan 7.25.3, TLS/login, dua profil serta hasil kosong akun/sesi sudah lulus; data bisnis dan proyeksi sebelum/sesudah tetap. Pengujian sesi nyata DEFERRED_BY_USER; baris akun/sesi berisi data tetap NOT_VERIFIED, bukan PASS.
+
+REPORT PASS pada bagian terbaru berarti penerimaan pekerjaan berdasarkan bukti yang tersedia dan pengecualian pengguna, bukan klaim seluruh pengujian perangkat selesai. [Bukti penundaan](evidence/session-test-deferral.json) dipisahkan dari bukti uji. Tidak menjalankan ulang tes yang masih sah, mengubah data aplikasi/router, membuat akun/sesi PPP, atau menaikkan LIMITED menjadi SUPPORTED. Selesai proyek 20/25 dengan satu pengecualian pengujian terbuka. Setelah check-report laporan ini lulus, rencana VS-020 boleh disiapkan dengan persetujuan sendiri. Bagian selanjutnya adalah riwayat dan dapat memuat gerbang yang berlaku sebelum keputusan ini.
 
 ## Pembaruan penerimaan v7 - 22 Desember 2026
 
@@ -62,14 +69,18 @@ Cadangan privat **sebelum migrasi** pada skema 28: **182634 bita**, SHA256 **7bb
 - [x] Pengujian terarah membuktikan isolasi, multi-router, pengulangan, hasil usang dan konflik.
 - [x] Pembacaan RouterOS 6.49.24 nyata, versi/model/izin/TLS dan proyeksi sebelum/sesudah; akun/sesi kosong, baris berisi data tetap belum diterima.
 - [x] Pembacaan RouterOS 7.25.3 nyata pada perangkat yang sama sesudah upgrade, versi/model/izin/TLS dan proyeksi sebelum/sesudah; akun/sesi kosong.
-- [ ] Pembacaan baris akun dan sesi PPPoE nyata berisi data pada penerimaan perangkat.
-- [ ] Penerimaan VS-019 penuh, REPORT PASS, check-report lulus dan commit modul selesai.
+- [ ] DITUNDA PENGGUNA: pengujian sesi PPPoE; pembacaan baris akun/sesi nyata berisi data tetap NOT_VERIFIED sesuai CHANGE_REQUEST.
+- [x] Penerimaan VS-019 untuk alur proyek dengan ACCEPTED_WITH_EXCEPTION; REPORT PASS, pengujian sesi ditunda pengguna dan bukti lama dipertahankan.
 
 ## Bukti <!-- Evidence -->
 
 [Rencana](PLAN.md), [persetujuan](APPROVAL.md), [keputusan](DECISIONS.md), [PHP gagal awal](evidence/php-red.txt), [PHP awal](evidence/php-initial.txt), [pemulihan](evidence/php-recovery.txt), [batas](evidence/php-boundaries.txt), [regresi](evidence/integration-initial.txt), [dukungan/penerimaan](evidence/php-acceptance.txt), [hasil/props akhir](evidence/php-final.txt), [pendaftaran akhir](evidence/php-registration-final.txt), [Go gagal awal](evidence/go-red.txt), [Go klien](evidence/go-client.txt), [Go akhir](evidence/go-acceptance.txt), [komponen](evidence/components-final.txt), [TypeScript](evidence/typescript-acceptance.txt), [build UI](evidence/build-acceptance.txt), [Pint](evidence/pint-final.txt), [build program](evidence/build-connector-final.txt), [cadangan](evidence/backup-before.json), [migrasi testing](evidence/testing-migration.json), [pemeriksa contoh awal](evidence/application-sync-initial.json), [program aktual](evidence/program-runtime.json), [unduhan](evidence/download-http.json), [aktivasi jalur](evidence/profile-activation.json), [hasil aktual](evidence/router-program-result.json), [pencabutan](evidence/program-revoked.json), [keadaan aplikasi](evidence/runtime.json), [browser](evidence/browser.json), [desktop](evidence/router-desktop.png), [seluler](evidence/router-320.png), [popup](evidence/detail-320.png), [dokumen](evidence/document-checks.txt), [pemindaian rahasia](evidence/secret-scan.json), [manifest](evidence/manifest.json), [matriks lab](../../../docs/network/ROUTEROS_COMPATIBILITY.md).
 
 ## Serah terima <!-- Handoff -->
+
+Arahan terbaru: VS-019 diterima COMPLETE/ACCEPTED_WITH_EXCEPTION melalui CHANGE_REQUEST pengguna; sesi tetap ditunda, tidak ada klaim lab akun/sesi berisi data. check-report laporan ini lulus. Rencana VS-020 sudah DRAFT/PENDING; jangan mengimplementasikannya sebelum disetujui. Perintah menahan tahap berikut pada catatan di bawah adalah riwayat sebelum pengecualian. Tidak ada otorisasi operasi perangkat atau push baru.
+
+### Riwayat serah terima sebelum pengecualian
 
 Pembaruan 22 Desember 2026: pengguna sudah melanjutkan pengujian dan mengonfirmasi satu router lab RB951Ui-2HnD. [Pemeriksaan awal](evidence/lab-preflight-20261222.json) membuktikan TCP API-SSL 8729 terjangkau, tetapi TLS belum berhasil dan belum menerima sertifikat server. Model dan versi RouterOS 6.42.3 (stable) berdasarkan keterangan pengguna, belum dibaca dari perangkat melalui API. Versi tersebut belum kompatibel dengan connector 0.4.0 saat pemeriksaan awal. Pengguna kemudian menyetujui [TASK-NN-CONN-001](../TASK-NN-CONN-001/PLAN.md), yang menambahkan dukungan login lama pada rilis 0.4.1 melalui tes sintetis terpisah. Dukungan protokol bukan hasil percobaan autentikasi pada router nyata. Menunggu nilai Certificate serta akun baca dan CA privat. Tidak ada login/perintah baca RouterOS, perubahan konfigurasi atau data cloud. Instruksi penundaan lab di bagian historis tidak lagi menghalangi pengujian sasaran ini, tetapi seluruh syarat keselamatan dan penerimaan tetap berlaku.
 

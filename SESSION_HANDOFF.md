@@ -1,5 +1,13 @@
 # Catatan Serah Terima Sesi
 
+## Serah terima terbaru - VS-019 diterima dengan pengecualian
+
+22 Desember 2026: pengguna menunda pengujian sesi PPPoE dan meminta kelanjutan pekerjaan. [CHANGE_REQUEST](tasks/plans/TASK-NN-019/CHANGE_REQUEST.md) APPROVED; VS-019 COMPLETE dengan ACCEPTED_WITH_EXCEPTION, REPORT/check-report PASS. Bukti baca nyata 6.49.24/7.25.3 tetap; sesi DEFERRED_BY_USER dan baris akun/sesi nyata berisi data NOT_VERIFIED. Tidak ada tes baru, perubahan router/data bisnis atau promosi LIMITED menjadi SUPPORTED. Selesai 20/25 dengan pengecualian pengujian terbuka.
+
+[Rencana VS-020](tasks/plans/TASK-NN-020/PLAN.md) DRAFT dan [persetujuan](tasks/plans/TASK-NN-020/APPROVAL.md) PENDING. Cakupan: pencocokan router+username ke langganan, persetujuan/kolom disabled, pengelolaan dan pelepasan melalui popup; semua perubahan hanya pada aplikasi. Belum ada migrasi atau kode domain VS-020. Menunggu persetujuan rencana konkret sesuai AGENTS. Commit LAB-003 80acf84 masih lokal; belum ada otorisasi push baru. Bagian di bawah adalah riwayat sebelum keputusan ini.
+
+Jangan mengulang lab, membuat akun/sesi uji, memutus sesi, me-reboot atau memperluas hak connector karena instruksi penundaan. Gerbang administratif VS-019 sudah dipenuhi lewat penerimaan eksplisit dengan pengecualian, bukan lewat uji yang tidak dijalankan. PLAN beku VS-019 tetap utuh, perubahan penerimaan pada CHANGE_REQUEST terpisah. Pertanyaan persetujuan VS-020 sudah diajukan melalui permintaan teks; jangan menganggap belum ada jawaban sebagai persetujuan. Jika disetujui, ikat hash PLAN terbaru pada APPROVAL dan jalankan check-plan sebelum implementasi. Sumber aplikasi tetap 80acf84, database skema 30, tidak ada perubahan runtime pada penutupan dokumen ini.
+
 ## Serah terima terbaru - RouterOS 7 nyata lulus
 
 22 Desember 2026: TASK-NN-LAB-003 PASS. RB951Ui-2HnD/mipsbe dinaikkan pengguna ke 7.25.3 beserta wireless versi sama; cadangan baru dan checksum resmi paket lulus. Jam yang sempat keliru dikoreksi pengguna ke 22 Desember 2026/22.56.06 WIB. TLS/login read,api serta ROUTER_INSPECT dan PPP_DISCOVER melalui rilis Windows 0.4.1/aplikasi nyata lulus, satu percobaan per tugas. Dua profil, nol akun/sesi PPPoE; proyeksi sebelum/sesudah dan 13 tabel bisnis sama. Query props Admin Jaringan/Owner lulus tanpa sesi browser baru. Profil ACTIVE/router LIMITED, tanpa daemon heartbeat; identitas REVOKED lama tetap.

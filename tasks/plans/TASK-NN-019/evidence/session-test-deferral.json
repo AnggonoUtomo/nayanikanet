@@ -1,0 +1,18 @@
+{
+  "status": "DEFERRED_BY_USER",
+  "date": "2026-12-22",
+  "user_instruction": "sesi PPPoE. abaikan saja dulu bro. kita lanjut seakan-akan itu sudah selesai",
+  "acceptance": "ACCEPTED_WITH_EXCEPTION",
+  "project_progress": "VS-019 diterima untuk melanjutkan perencanaan VS-020",
+  "actual_nonempty_account_rows_verified": false,
+  "actual_nonempty_active_session_rows_verified": false,
+  "observed_profiles": 2,
+  "observed_pppoe_accounts": 0,
+  "observed_active_sessions": 0,
+  "real_router_versions_read": ["6.49.24", "7.25.3"],
+  "router_supported_status_changed": false,
+  "router_commands_sent": 0,
+  "business_data_changed": false,
+  "tests_rerun": false,
+  "prior_evidence_preserved": true
+}

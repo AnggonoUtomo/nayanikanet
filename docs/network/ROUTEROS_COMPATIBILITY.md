@@ -6,6 +6,10 @@ Catat pada setiap baris pengujian: model/arsitektur, versi RouterOS yang tepat, 
 
 Status: UNTESTED, SUPPORTED, LIMITED, UNREACHABLE, UNSUPPORTED.
 
+## Keputusan penerimaan terbaru - 22 Desember 2026
+
+Pengguna menunda pengujian sesi PPPoE dan menerima kelanjutan proyek melalui [CHANGE_REQUEST VS-019](../../tasks/plans/TASK-NN-019/CHANGE_REQUEST.md). VS-019 COMPLETE/ACCEPTED_WITH_EXCEPTION. Bukti baca 6.49.24/7.25.3 tetap lulus; sesi nyata DEFERRED_BY_USER dan baris akun/sesi berisi data tetap NOT_VERIFIED. Status dukungan kedua versi tetap LIMITED. Bagian berikut mempertahankan keadaan sebelum pengecualian; jangan menafsirkannya sebagai hasil pengujian yang baru dijalankan.
+
 ## Keadaan terbaru - 22 Desember 2026
 
 **Pembacaan nyata RouterOS 6.49.24 dan 7.25.3 lulus pada satu perangkat yang sama, dengan akun/sesi kosong; penerimaan penuh VS-019 tetap NOT_VERIFIED.** Rilis Windows connector 0.4.1/native-read/1 memakai Local Connector dan API-SSL 8729 terverifikasi. Akun efektif hanya read,api; tidak ada perintah perubahan router.

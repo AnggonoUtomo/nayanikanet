@@ -1,5 +1,9 @@
 # Keputusan pelaksanaan VS-019
 
+## Penerimaan dengan pengecualian disetujui 22 Desember 2026
+
+Pengguna meminta menunda pengujian sesi PPPoE dan melanjutkan pekerjaan. [CHANGE_REQUEST](CHANGE_REQUEST.md) mengikat keputusan ini. VS-019 COMPLETE/ACCEPTED_WITH_EXCEPTION setelah bukti baca 6.49.24 dan 7.25.3 diterima; sesi DEFERRED_BY_USER dan baris akun/sesi berisi data tetap NOT_VERIFIED. Rencana VS-020 boleh disiapkan setelah check-report, dengan persetujuan implementasi sendiri. Catatan sebelum ini adalah riwayat, bukan pembatalan pengecualian terbaru.
+
 ## Dukungan login lama disetujui 22 Desember 2026
 
 Pengguna meminta: "ok, kalo gitu tambahkan dukungan login versi lama pada connector agar router tersebut tetap bisa digunakan." [TASK-NN-CONN-001](../TASK-NN-CONN-001/PLAN.md) mencatat rencana konkret dan persetujuan perubahan terhadap batas login pada PLAN lama yang tetap beku. Connector 0.4.1 menambahkan satu balasan login lama atas tantangan sah setelah API-SSL terverifikasi, dengan login modern tetap didahulukan. Tidak ada perubahan router, pelemahan TLS, dukungan RouterOS 5 atau pembukaan VS-020. Pengujian perangkat nyata tetap terpisah; sertifikat dan akun baca privat masih diperlukan.

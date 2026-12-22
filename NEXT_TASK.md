@@ -1,3 +1,13 @@
+# Tugas berikutnya - persetujuan rencana VS-020
+
+Pengguna menunda pengujian sesi PPPoE dan meminta pekerjaan dilanjutkan. [VS-019](tasks/plans/TASK-NN-019/REPORT.md) COMPLETE/ACCEPTED_WITH_EXCEPTION melalui [CHANGE_REQUEST](tasks/plans/TASK-NN-019/CHANGE_REQUEST.md); check-report lulus. Sesi tetap DEFERRED_BY_USER, baris akun/sesi nyata berisi data tetap NOT_VERIFIED. Selesai 20/25; jangan mengubah bukti atau mengulang lab yang ditunda.
+
+[Rencana TASK-NN-020](tasks/plans/TASK-NN-020/PLAN.md) DRAFT dan APPROVAL PENDING, siap ditinjau: halaman Akun PPPoE, pencocokan langganan, konflik, persetujuan, pengelolaan kolom disabled serta pelepasan melalui popup. Pemetaan hanya disimpan pada aplikasi; tidak ada perintah perubahan RouterOS atau penghentian/pemulihan layanan. Rencana sudah memetakan RouterOperations/SubscriptionData dan persyaratan CT-033/ADR-019/WS-T14.
+
+Persetujuan implementasi VS-020 sudah diminta melalui permintaan teks karena AGENTS mewajibkan PLAN satu VS lalu APPROVAL eksplisit. Tunggu jawaban; belum ada persetujuan terhadap rencana baru ini. Setelah disetujui, bekukan rencana, perbarui hash APPROVAL, jalankan check-plan, lalu kerjakan satu fitur lengkap sesuai urutan/pengujian terarah pada PLAN. Jangan menjalankan migrasi atau menulis kode domain sebelumnya. Belum ada perubahan runtime/data/router pada penutupan pengecualian ini. Tidak ada otorisasi push baru; 80acf84 masih lokal.
+
+## Riwayat sebelum pengecualian pengguna
+
 # Tugas berikutnya - lengkapi data uji PPPoE untuk penerimaan VS-019
 
 [TASK-NN-LAB-003](tasks/plans/TASK-NN-LAB-003/REPORT.md) PASS untuk upgrade dan baca nyata RouterOS 7.25.3 pada RB951Ui-2HnD yang sama. Bukti v6 6.49.24 tetap. TLS/login read,api, inspect/discover, hasil/audit dan props peran lulus. Proyeksi PPP sebelum/sesudah serta 13 tabel bisnis sama. Dua profil, nol akun/sesi; router LIMITED, profil ACTIVE. Jangan mengulang upgrade, backup, koreksi jam atau tes yang masih sah.

@@ -24,3 +24,7 @@
 | [ADR-020](architecture/ADR-020.md) | Pencadangan/Pemulihan penuh adalah operasi platform | ACCEPTED |
 | [ADR-021](architecture/ADR-021.md) | REST/API berbasis daftar yang diizinkan | ACCEPTED |
 | [ADR-022](architecture/ADR-022.md) | Alur kerja Codex satu bagian fitur aktif | ACCEPTED |
+
+## Pengecualian penerimaan VS-019 - 22 Desember 2026
+
+[CHANGE_REQUEST TASK-NN-019](../../tasks/plans/TASK-NN-019/CHANGE_REQUEST.md) APPROVED berdasarkan instruksi langsung pengguna. VS-019 COMPLETE/ACCEPTED_WITH_EXCEPTION untuk kelanjutan proyek; sesi PPPoE nyata DEFERRED_BY_USER dan baris akun/sesi berisi data tetap NOT_VERIFIED. Tidak mengubah ADR-019, status dukungan router atau izin menulis perangkat. Rencana VS-020 memiliki persetujuan tersendiri.

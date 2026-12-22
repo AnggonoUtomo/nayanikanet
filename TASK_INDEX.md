@@ -1,5 +1,11 @@
 # Indeks Tugas
 
+## Perkembangan terbaru - VS-019 diterima dengan pengecualian
+
+22 Desember 2026: pengguna menunda pengujian sesi PPPoE dan meminta kelanjutan pekerjaan. [CHANGE_REQUEST](tasks/plans/TASK-NN-019/CHANGE_REQUEST.md) APPROVED; VS-019 COMPLETE dengan ACCEPTED_WITH_EXCEPTION, REPORT/check-report PASS. Bukti baca nyata 6.49.24/7.25.3 tetap; sesi DEFERRED_BY_USER dan baris akun/sesi nyata berisi data NOT_VERIFIED. Tidak ada tes baru, perubahan router/data bisnis atau promosi LIMITED menjadi SUPPORTED. Selesai 20/25 dengan pengecualian pengujian terbuka.
+
+[Rencana VS-020](tasks/plans/TASK-NN-020/PLAN.md) DRAFT dan [persetujuan](tasks/plans/TASK-NN-020/APPROVAL.md) PENDING. Cakupan: pencocokan router+username ke langganan, persetujuan/kolom disabled, pengelolaan dan pelepasan melalui popup; semua perubahan hanya pada aplikasi. Belum ada migrasi atau kode domain VS-020. Menunggu persetujuan rencana konkret sesuai AGENTS. Commit LAB-003 80acf84 masih lokal; belum ada otorisasi push baru. Bagian di bawah adalah riwayat sebelum keputusan ini.
+
 ## Perkembangan terbaru - RouterOS 7 nyata lulus
 
 22 Desember 2026: TASK-NN-LAB-003 PASS. RB951Ui-2HnD/mipsbe dinaikkan pengguna ke 7.25.3 beserta wireless versi sama; cadangan baru dan checksum resmi paket lulus. Jam yang sempat keliru dikoreksi pengguna ke 22 Desember 2026/22.56.06 WIB. TLS/login read,api serta ROUTER_INSPECT dan PPP_DISCOVER melalui rilis Windows 0.4.1/aplikasi nyata lulus, satu percobaan per tugas. Dua profil, nol akun/sesi PPPoE; proyeksi sebelum/sesudah dan 13 tabel bisnis sama. Query props Admin Jaringan/Owner lulus tanpa sesi browser baru. Profil ACTIVE/router LIMITED, tanpa daemon heartbeat; identitas REVOKED lama tetap.
@@ -96,8 +102,8 @@ Perbaikan penerimaan VS-008: [TASK-NN-UI-001](tasks/plans/TASK-NN-UI-001/REPORT.
 | 16 | VS-016 | Pemasangan Local Connector dan identitas instalasi | Selesai (`COMPLETE`), penerimaan lokal | [Rencana](tasks/plans/TASK-NN-016/PLAN.md); [persetujuan](tasks/plans/TASK-NN-016/APPROVAL.md); [laporan](tasks/plans/TASK-NN-016/REPORT.md) |
 | 17 | VS-017 | Sinyal berkala, versi, dan kondisi connector | Selesai (`COMPLETE`), penerimaan lokal | [Rencana](tasks/plans/TASK-NN-017/PLAN.md); [persetujuan](tasks/plans/TASK-NN-017/APPROVAL.md); [laporan](tasks/plans/TASK-NN-017/REPORT.md) |
 | 18 | VS-018 | Peminjaman tugas connector, pencegahan efek ganda, dan batas data rahasia | Selesai (`COMPLETE`), penerimaan lokal | [Rencana](tasks/plans/TASK-NN-018/PLAN.md); [persetujuan](tasks/plans/TASK-NN-018/APPROVAL.md); [laporan](tasks/plans/TASK-NN-018/REPORT.md) |
-| 19 | VS-019 | Pendaftaran router dan penemuan data tanpa perubahan melalui connector | Berjalan (`IN_PROGRESS`); lab ROS6/7 ditunda pengguna | [PLAN](tasks/plans/TASK-NN-019/PLAN.md), [APPROVAL](tasks/plans/TASK-NN-019/APPROVAL.md), [REPORT](tasks/plans/TASK-NN-019/REPORT.md) |
-| 20 | VS-020 | Pencocokan PPPoE dan kepemilikan yang dikelola | Belum dimulai (`NOT_STARTED`) | Belum tersedia |
+| 19 | VS-019 | Pendaftaran router dan penemuan data tanpa perubahan melalui connector | Selesai (`COMPLETE`), `ACCEPTED_WITH_EXCEPTION`; sesi ditunda pengguna | [PLAN](tasks/plans/TASK-NN-019/PLAN.md), [APPROVAL](tasks/plans/TASK-NN-019/APPROVAL.md), [REPORT](tasks/plans/TASK-NN-019/REPORT.md), [CHANGE_REQUEST](tasks/plans/TASK-NN-019/CHANGE_REQUEST.md) |
+| 20 | VS-020 | Pencocokan PPPoE dan kepemilikan yang dikelola | Rencana DRAFT, persetujuan PENDING (`NOT_STARTED`) | [PLAN](tasks/plans/TASK-NN-020/PLAN.md), [APPROVAL](tasks/plans/TASK-NN-020/APPROVAL.md) |
 | 21 | VS-021 | Jalur koneksi alternatif Secure Tunnel | Belum dimulai (`NOT_STARTED`) | Belum tersedia |
 | 22 | VS-022 | Alternatif Direct API-SSL dan perpindahan mode | Belum dimulai (`NOT_STARTED`) | Belum tersedia |
 | 23 | VS-023 | Penghentian dan pemulihan layanan manual di seluruh jalur koneksi | Belum dimulai (`NOT_STARTED`) | Belum tersedia |
