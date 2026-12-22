@@ -1,0 +1,28 @@
+{
+  "status": "BACKUP_INCOMPLETE",
+  "checked_date": "2026-12-22",
+  "user_report": "sudah bro",
+  "configuration_export": {
+    "file_name": "nusanet-before-6-49-24-20261222.rsc",
+    "exists": true,
+    "bytes": 10115,
+    "sha256": "bb043e0a4659abab156c5a0946c355460e411030cde93a5e21278ebb6077111e",
+    "contents_not_printed": true,
+    "restore_tested": false
+  },
+  "binary_backup": {
+    "expected_file_name": "nusanet-before-6-49-24-20261222.backup",
+    "exists_in_target_directory": false,
+    "alternate_backup_found_in_private_router_lab": false,
+    "backup_found_in_downloads": false,
+    "password_or_encryption_verified": false
+  },
+  "package": {
+    "file_name": "routeros-mipsbe-6.49.24.npk",
+    "bytes": 12400710,
+    "sha256_matches_download_record": true
+  },
+  "upload_ready": false,
+  "reboot_executed": false,
+  "next_action": "Minta pengguna mengunduh cadangan biner .backup berpassword dari Files Winbox ke folder backups yang sudah tersedia; periksa sebelum unggah/reboot."
+}

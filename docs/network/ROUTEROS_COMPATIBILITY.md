@@ -6,16 +6,21 @@ Catat pada setiap baris pengujian: model/arsitektur, versi RouterOS yang tepat, 
 
 Status: UNTESTED, SUPPORTED, LIMITED, UNREACHABLE, UNSUPPORTED.
 
-## Keadaan terbaru ? 22 Desember 2026
+## Keadaan terbaru - 22 Desember 2026
 
-**Perubahan protokol login lulus tes sintetis; penerimaan perangkat nyata tetap NOT_VERIFIED.** Connector 0.4.1 mendukung login modern dan satu balasan login lama ketika server API-SSL terverifikasi mengirim tantangan sah. RouterOS 5 tetap di luar cakupan. Tidak ada pelemahan TLS, perintah tulis atau perubahan kontrak native-read/1.
+**Pembacaan nyata RouterOS 6.49.24 lulus dengan keterbatasan data kosong; penerimaan penuh VS-019 tetap NOT_VERIFIED.** Rilis Windows connector 0.4.1/native-read/1 memakai Local Connector dan API-SSL 8729 terverifikasi. Akun efektif hanya read,api; tidak ada perintah perubahan router.
 
-| Sasaran | Sumber versi/model | Jalur | Hasil |
-|---|---|---|---|
-| RB951Ui-2HnD, RouterOS 6.42.3 (stable) | Keterangan pengguna; belum dibaca API | Lab / API-SSL 8729 | TCP terjangkau; TLS belum berhasil; login/pembacaan NOT_VERIFIED |
-| Perangkat RouterOS 7 | Belum tersedia | Local Connector / API-SSL | NOT_RUN |
+| Sasaran | Sumber versi/model | Hasil |
+|---|---|---|
+| RB951Ui-2HnD/mipsbe, RouterOS 6.49.24 long-term | Dibaca langsung melalui API, sesuai hasil Winbox pengguna | LIMITED: TLS 1.2, CA/nama/masa berlaku/sidik benar; login, pemeriksaan perangkat dan penemuan PPP COMPLETED; dua profil, nol akun/sesi |
+| Router yang sama sebelum pembaruan, 6.42.3 stable | Winbox pengguna; tidak berhasil dibaca API | TLS handshake gagal; tidak login/perintah API pada versi ini |
+| Perangkat RouterOS 7 | Belum tersedia | NOT_RUN |
 
-Server TLS sintetis meniru login lama 6.42.3 serta login modern 6.43/6.49.18/7.18.2. Tes juga menolak tantangan cacat/berulang, kata sandi salah dan sertifikat/nama TLS tidak sah. Bukti ini hanya interoperabilitas perangkat lunak; lihat [laporan perubahan](../../tasks/plans/TASK-NN-CONN-001/REPORT.md). Syarat akun baca, sertifikat CA tepercaya dan pembacaan sebelum/sesudah tetap berlaku. Satu perangkat belum membuktikan ROS6 dan ROS7.
+Alur aplikasi nyata mencakup identitas connector baru, diagnostik bertanda tangan, verifikasi/aktivasi profil, lease/ack/hasil dan audit. Proyeksi profil/akun serta sidik sebelum/sesudah sama; 13 tabel bisnis identik. Owner menerima hasil perangkat tanpa daftar PPP/tombol permintaan, Admin Jaringan menerima dua profil. Pemeriksaan Query ini bukan sesi browser baru. Lihat [laporan lab](../../tasks/plans/TASK-NN-LAB-001/REPORT.md) dan [bukti aplikasi](../../tasks/plans/TASK-NN-LAB-001/evidence/cloud-read-20261222.json).
+
+Akun/sesi kosong tidak membuktikan pembacaan baris PPPoE berisi data nyata. RouterOS 7 belum diuji; satu perangkat tidak membuktikan seluruh keluarga versi. Pengaktifan/penonaktifan akun dan pengakhiran sesi tidak diuji pada VS-019. Status aplikasi tetap LIMITED, tanpa promosi otomatis menjadi SUPPORTED. Dua waktu selesai awal salah zona dan dipertahankan sebagai riwayat; tipe tanggal diperbaiki dan satu penemuan PPP berikutnya selesai dengan waktu yang benar.
+
+Tes sintetis login lama 6.42.3 dan modern 6.43/6.49.18/7.18.2 pada [laporan perangkat lunak](../../tasks/plans/TASK-NN-CONN-001/REPORT.md) tetap terpisah; tidak ada klaim login lama berhasil pada perangkat nyata.
 
 ## Riwayat VS-019 — 19 Desember 2026
 

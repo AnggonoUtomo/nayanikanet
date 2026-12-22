@@ -1,0 +1,13 @@
+{
+  "status": "USER_REPORTED_EXPORT_SYNTAX_ERROR",
+  "received_date": "2026-12-22",
+  "command": "/certificate export-certificate nusanet-lab-ca-20261222 type=pem file-name=nusanet-lab-ca-20261222",
+  "error": "expected end of command (line 1 column 66)",
+  "error_token": "file-name",
+  "public_ca_download": "NOT_VERIFIED",
+  "correction": "/certificate export-certificate nusanet-lab-ca-20261222 type=pem",
+  "expected_default_filename": "cert_export_nusanet-lab-ca-20261222.crt",
+  "next_action": "Ekspor ulang CA publik tanpa file-name/export-passphrase, lalu periksa daftar berkas; jangan membuat ulang sertifikat atau mengulang pengaitan layanan tanpa membaca kondisinya.",
+  "correction_result": "NOT_VERIFIED",
+  "service_binding": "NOT_CONFIRMED"
+}

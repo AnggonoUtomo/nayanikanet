@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "checked_date": "2026-12-22",
+  "reported_error": "Pengguna tidak dapat mengakses skrip karena izin Windows.",
+  "root_cause": "ACL dibuat untuk akun proses sandbox Codex; Explorer/Winbox berjalan pada akun Windows interaktif yang berbeda.",
+  "fix": {
+    "scope": [
+      "credentials",
+      "connector-state"
+    ],
+    "interactive_user_rights": "Modify, diwariskan ke berkas/subfolder",
+    "allowed_principals": [
+      "Akun Windows interaktif pemilik Explorer/Winbox",
+      "Akun sandbox Codex",
+      "SYSTEM"
+    ],
+    "broad_access_granted": false,
+    "vault_resealed_with_same_password_for_interactive_windows_user": true
+  },
+  "verification": {
+    "setup_script_readable_from_interactive_user_context": true,
+    "scoped_folder_acl_checked": true,
+    "dpapi_roundtrip_under_interactive_windows_user": true,
+    "roundtrip_password_matches_existing_setup_script": true,
+    "password_rotated": false,
+    "secret_printed": false,
+    "router_login_attempted": false,
+    "router_commands_sent": 0
+  },
+  "implementation_note": "Set-Acl terhadap ACL lama gagal karena SeSecurityPrivilege; pembaruan DACL terarah dengan icacls berhasil, kemudian akses diuji dari konteks pengguna interaktif.",
+  "next_action": "Pengguna melanjutkan unggah/impor skrip yang sama pada Winbox. Connector memakai akun Windows interaktif yang sama dengan pemilik vault DPAPI."
+}

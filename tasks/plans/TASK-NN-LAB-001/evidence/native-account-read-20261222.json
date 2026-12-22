@@ -1,0 +1,29 @@
+{
+  "architecture": "mipsbe",
+  "base_commit": "7754bcd",
+  "capabilities": {
+    "active": true,
+    "profile": true,
+    "secret": true
+  },
+  "checked_at": "2026-12-22T11:52:57Z",
+  "cloud_data_changed": false,
+  "code": "COMPLETED",
+  "device_fingerprint_present": true,
+  "effective_policy": {
+    "api": true,
+    "read": true
+  },
+  "exact_read_api_policy": true,
+  "execution": "Salinan fungsi baca connector tanpa perubahan",
+  "login_attempted": true,
+  "model": "RB951Ui-2HnD",
+  "pppoe_active_count": 0,
+  "pppoe_secrets_count": 0,
+  "profiles_count": 2,
+  "router_write_commands_sent": 0,
+  "secret_printed": false,
+  "status": "PASS",
+  "tls_and_login_verified": true,
+  "version": "6.49.24 (long-term)"
+}

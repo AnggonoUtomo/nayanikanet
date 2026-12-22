@@ -1,0 +1,143 @@
+{
+    "status": "PASS",
+    "checked_at": "2026-12-22T12:10:06+00:00",
+    "connector_version": "0.4.1",
+    "client": "native-read\/1",
+    "operator_id": "01m9zem639qwadhp3jjttexkvy",
+    "profile_id": "01maesxze5s6ec1f744xrhst7d",
+    "connector_id": "01MAESY1TH6CYDW7CMYHY76C0R",
+    "router_id": "01maet03exaemq7zpvyh23g4tr",
+    "profile_status": "ACTIVE",
+    "router_status": "LIMITED",
+    "jobs": [
+        {
+            "id": "01maet044kdec86x81hrqf3ew3",
+            "type": "ROUTER_INSPECT",
+            "status": "SUCCEEDED",
+            "code": "COMPLETED",
+            "attempts": 1,
+            "acknowledged_at": "2026-12-22 19:05:54+07",
+            "finished_at": "2026-12-22 12:05:55+07"
+        },
+        {
+            "id": "01maet9qw9q3hag66sjzxb3m12",
+            "type": "PPP_DISCOVER",
+            "status": "SUCCEEDED",
+            "code": "COMPLETED",
+            "attempts": 1,
+            "acknowledged_at": "2026-12-22 19:06:00+07",
+            "finished_at": "2026-12-22 12:06:01+07"
+        },
+        {
+            "id": "01maetgppxj7x6p9vvb5bn1xat",
+            "type": "PPP_DISCOVER",
+            "status": "SUCCEEDED",
+            "code": "COMPLETED",
+            "attempts": 1,
+            "acknowledged_at": "2026-12-22 19:09:49+07",
+            "finished_at": "2026-12-22 19:09:50+07"
+        }
+    ],
+    "observations": [
+        {
+            "job_id": "01maet044kdec86x81hrqf3ew3",
+            "code": "COMPLETED",
+            "version": "6.49.24 (long-term)",
+            "model": "RB951Ui-2HnD",
+            "profiles_count": 0,
+            "secrets_count": 0,
+            "active_count": 0
+        },
+        {
+            "job_id": "01maet9qw9q3hag66sjzxb3m12",
+            "code": "COMPLETED",
+            "version": "6.49.24 (long-term)",
+            "model": "RB951Ui-2HnD",
+            "profiles_count": 2,
+            "secrets_count": 0,
+            "active_count": 0
+        },
+        {
+            "job_id": "01maetgppxj7x6p9vvb5bn1xat",
+            "code": "COMPLETED",
+            "version": "6.49.24 (long-term)",
+            "model": "RB951Ui-2HnD",
+            "profiles_count": 2,
+            "secrets_count": 0,
+            "active_count": 0
+        }
+    ],
+    "comparison": {
+        "profiles_unchanged": true,
+        "secrets_unchanged": true,
+        "fingerprint_unchanged": true,
+        "active_counts": {
+            "before": 0,
+            "after": 0
+        },
+        "scope": "Proyeksi kolom PPP yang diizinkan connector; bukan seluruh konfigurasi router."
+    },
+    "business_tables_unchanged": {
+        "operators": true,
+        "operator_memberships": true,
+        "operator_settings": true,
+        "customers": true,
+        "service_locations": true,
+        "internet_packages": true,
+        "subscriptions": true,
+        "invoices": true,
+        "invoice_items": true,
+        "invoice_sequences": true,
+        "payments": true,
+        "receipt_sequences": true,
+        "customer_accounts": true
+    },
+    "props": {
+        "network-admin": {
+            "row_present": true,
+            "code": "COMPLETED",
+            "status": "LIMITED",
+            "profiles_count": 2,
+            "secrets_count": 0,
+            "active_count": 0,
+            "can_inspect": true,
+            "can_discover": true
+        },
+        "owner": {
+            "row_present": true,
+            "code": "COMPLETED",
+            "status": "LIMITED",
+            "profiles_count": 0,
+            "secrets_count": 0,
+            "active_count": 0,
+            "can_inspect": false,
+            "can_discover": false
+        }
+    },
+    "audit_events": [
+        "router.registered",
+        "router.requested",
+        "router.acknowledged",
+        "router.leased",
+        "router.observed",
+        "router.requested",
+        "router.leased",
+        "router.acknowledged",
+        "router.observed",
+        "router.requested",
+        "router.acknowledged",
+        "router.leased",
+        "router.observed"
+    ],
+    "router_write_commands_sent": 0,
+    "secret_printed": false,
+    "timezone_fix_job_id": "01maetgppxj7x6p9vvb5bn1xat",
+    "historical_finished_at_issue": "Dua tugas awal memiliki finished_at bergeser tujuh jam; riwayat tidak diubah. Tugas terakhir setelah perbaikan mempertahankan waktu sebenarnya.",
+    "browser_run": false,
+    "routeros7": "NOT_RUN",
+    "limits": [
+        "Tidak ada akun atau sesi PPPoE nyata; penerimaan baris berisi data PPP belum terbukti.",
+        "HTTP 409 awal terjadi pada heartbeat detik sama dari pembantu uji; aturan server tetap.",
+        "Tugas awal tetap dipakai karena belum dipinjam dan belum kedaluwarsa; tidak ada pengulangan pelaksanaan."
+    ]
+}

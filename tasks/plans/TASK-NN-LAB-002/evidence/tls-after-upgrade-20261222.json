@@ -1,0 +1,19 @@
+{
+  "ca_file_bytes": 1139,
+  "ca_file_verified": true,
+  "ca_fingerprint_matches_winbox": true,
+  "ca_not_after": "2027-12-22T11:00:15Z",
+  "checked_at": "2026-12-22T11:38:43Z",
+  "cipher_suite": "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+  "global_trust_store_changed": false,
+  "login_attempted": false,
+  "minimum_tls": "1.2",
+  "router_commands_sent": 0,
+  "server_fingerprint_matches_winbox": true,
+  "server_name_verified": true,
+  "server_not_after": "2027-12-22T11:00:50Z",
+  "status": "PASS",
+  "tls_verified": true,
+  "tls_version": "TLS 1.2",
+  "verified_chain_count": 1
+}

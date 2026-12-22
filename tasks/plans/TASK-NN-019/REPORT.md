@@ -5,6 +5,16 @@ Task-ID: TASK-NN-019
 VS: VS-019
 Label: NUSANET-DOMAIN; NUSACORE-DELTA
 
+## Pembaruan penerimaan - 22 Desember 2026
+
+[TASK-NN-LAB-001](../TASK-NN-LAB-001/REPORT.md) PASS untuk penyiapan dan baca nyata RB951Ui-2HnD/mipsbe/6.49.24 long-term. TLS/login read,api, identitas/kemampuan, ROUTER_INSPECT dan PPP_DISCOVER melalui rilis Windows 0.4.1 serta aplikasi aktual lulus. Dua profil, nol akun/sesi PPPoE; tiga hasil COMPLETED satu percobaan, audit dan props peran sah. Proyeksi PPP awal/akhir serta 13 tabel bisnis tetap. Profil lab baru ACTIVE, router LIMITED, lima instalasi lama tetap REVOKED. Tidak ada perintah perubahan router atau daemon heartbeat.
+
+Ditemukan finished_at bergeser tujuh jam karena belum dicast tanggal. Perbaikan RouterReadJob sesuai cakupan pengelolaan hasil VS-019 menambah immutable_datetime. Tes reproduksi gagal tepat 25.200 detik; tiga tes terarah hasil/idempotensi/kedaluwarsa PASS/26 pemeriksaan pada nayanikanet_testing. Satu pembacaan nyata tambahan membuktikan konfirmasi 19.09.49 WIB/selesai 19.09.50 WIB. Dua waktu historis salah tidak diubah. Sumber Go/paket tetap, tanpa pengulangan Go/build/browser yang tidak terdampak. Pint hanya pada dua berkas terkait.
+
+Bukti: [hasil perangkat/aplikasi](../TASK-NN-LAB-001/evidence/cloud-read-20261222.json), [tes gagal](evidence/timezone-red-20261222.txt), [tes lulus](evidence/timezone-green-20261222.txt), [matriks versi](../../../docs/network/ROUTEROS_COMPATIBILITY.md). Browser historis di bawah bukan sesi baru. Log pemasangan TASK-NN-LAB-002 sudah diterima dan laporan pembaruan PASS. VS-019 IN_PROGRESS/NOT_VERIFIED: RouterOS 7 dan akun/sesi PPP nyata berisi data belum diterima. Selesai 19/25, VS-020 belum dibuka, tanpa push.
+
+## Riwayat penerimaan sebelumnya
+
 Catatan terbaru 19 Desember 2026: pengguna menunda pengujian dan meminta REST API untuk Android pelanggan. Penerimaan perangkat di bawah tetap belum terverifikasi; status laporan tidak berubah. Fokus baru dicatat pada [rencana API pelanggan](../TASK-NN-API-001/PLAN.md) dan permintaan perubahannya. Pengujian lab dilanjutkan hanya ketika pengguna menghendakinya.
 
 ## Hasil <!-- Result -->
@@ -44,7 +54,7 @@ Cadangan privat **sebelum migrasi** pada skema 28: **182634 bita**, SHA256 **7bb
 - [x] Sisi server, UI, Policy/izin, audit, contoh, panduan dan pengujian perangkat lunak tersedia.
 - [x] Tidak ada penulisan router atau pemetaan otomatis; rahasia tetap lokal.
 - [x] Pengujian terarah membuktikan isolasi, multi-router, pengulangan, hasil usang dan konflik.
-- [ ] Pembacaan perangkat lab RouterOS 6 nyata, versi/model/izin/TLS tepat dan keadaan sebelum/sesudah.
+- [x] Pembacaan RouterOS 6.49.24 nyata, versi/model/izin/TLS dan proyeksi sebelum/sesudah; akun/sesi kosong, baris berisi data tetap belum diterima.
 - [ ] Pembacaan perangkat lab RouterOS 7 nyata, versi/model/izin/TLS tepat dan keadaan sebelum/sesudah.
 - [ ] Penerimaan VS-019 penuh, REPORT PASS, check-report lulus dan commit modul selesai.
 

@@ -1,0 +1,14 @@
+{
+  "ca_file_bytes": 1139,
+  "ca_file_verified": true,
+  "ca_fingerprint_matches_winbox": true,
+  "ca_not_after": "2027-12-22T11:00:15Z",
+  "checked_at": "2026-12-22T11:10:56Z",
+  "error": "remote error: tls: handshake failure",
+  "global_trust_store_changed": false,
+  "login_attempted": false,
+  "minimum_tls": "1.2",
+  "router_commands_sent": 0,
+  "status": "FAIL",
+  "tls_verified": false
+}

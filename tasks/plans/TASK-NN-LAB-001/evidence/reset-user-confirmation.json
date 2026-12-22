@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-22",
+  "status": "USER_REPORTED",
+  "source": "Pesan pengguna: ok bro, saya sudah hard reset via perangkatnya tadi",
+  "reset_method": "PHYSICAL_BUTTON",
+  "reset_initiated_by_agent": false,
+  "reset_repeat_required": false,
+  "factory_configuration_read_back": false,
+  "backup_before_reset": "NOT_VERIFIED",
+  "router_clock": "NOT_READ",
+  "tls_setup": "NOT_STARTED",
+  "staff_or_customer_data_changed": false,
+  "limitations": "Reset fisik/konfigurasi dilaporkan pengguna telah dilakukan sebelum pengujian awal. Konfigurasi pabrik lengkap belum diverifikasi langsung. Pemeriksaan koneksi terbaru tidak membuktikan ada reset baru.",
+  "clarification": "Pengguna menjelaskan reset konfigurasi dilakukan sebelum router disambungkan untuk pengujian awal; bukan reset baru setelah penyiapan rencana lab.",
+  "reset_timing": "BEFORE_INITIAL_CONNECTION_REPORTED_BY_USER",
+  "new_reset_after_plan": "NOT_REPORTED"
+}

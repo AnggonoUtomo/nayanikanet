@@ -1,0 +1,42 @@
+{
+  "status": "USER_REPORTED_ISSUED",
+  "received_date": "2026-12-22",
+  "ca": {
+    "name": "nusanet-lab-ca-20261222",
+    "authority": true,
+    "private_key_present_on_router": true,
+    "trusted": true,
+    "key_size": 2048,
+    "days_valid": 365,
+    "key_usage": [
+      "key-cert-sign",
+      "crl-sign"
+    ],
+    "invalid_before": "2026-12-22T18:00:15+07:00",
+    "invalid_after": "2027-12-22T18:00:15+07:00"
+  },
+  "server": {
+    "name": "nusanet-lab-api-20261222",
+    "issued": true,
+    "private_key_present_on_router": true,
+    "trusted_as_authority": false,
+    "key_size": 2048,
+    "days_valid": 365,
+    "key_usage": [
+      "digital-signature",
+      "key-encipherment",
+      "tls-server"
+    ],
+    "san_matches_confirmed_target": true,
+    "issuer_matches_lab_ca": true,
+    "invalid_before": "2026-12-22T18:00:50+07:00",
+    "invalid_after": "2027-12-22T18:00:50+07:00"
+  },
+  "connector_source_verified_locally": true,
+  "source_route_is_direct_ethernet": true,
+  "service_binding": "NOT_CONFIRMED",
+  "public_ca_download": "NOT_VERIFIED",
+  "tls_login": "NOT_VERIFIED",
+  "private_keys_exported": false,
+  "next_action": "Kaitkan sertifikat server ke API-SSL dengan sumber komputer connector yang telah diverifikasi; ekspor CA publik tanpa kunci dan unduh ke folder privat lokal."
+}

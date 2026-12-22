@@ -1,0 +1,82 @@
+{
+  "status": "USER_REPORTED",
+  "received_date": "2026-12-22",
+  "source": "/system package print without-paging yang dikirim pengguna",
+  "packages": [
+    {
+      "name": "routeros-mipsbe",
+      "version": "6.42.3",
+      "disabled": false,
+      "scheduled": null
+    },
+    {
+      "name": "system",
+      "version": "6.42.3",
+      "disabled": false,
+      "scheduled": null
+    },
+    {
+      "name": "ipv6",
+      "version": "6.42.3",
+      "disabled": true,
+      "scheduled": null
+    },
+    {
+      "name": "wireless",
+      "version": "6.42.3",
+      "disabled": false,
+      "scheduled": null
+    },
+    {
+      "name": "hotspot",
+      "version": "6.42.3",
+      "disabled": false,
+      "scheduled": null
+    },
+    {
+      "name": "dhcp",
+      "version": "6.42.3",
+      "disabled": false,
+      "scheduled": null
+    },
+    {
+      "name": "mpls",
+      "version": "6.42.3",
+      "disabled": false,
+      "scheduled": null
+    },
+    {
+      "name": "routing",
+      "version": "6.42.3",
+      "disabled": false,
+      "scheduled": null
+    },
+    {
+      "name": "ppp",
+      "version": "6.42.3",
+      "disabled": false,
+      "scheduled": null
+    },
+    {
+      "name": "security",
+      "version": "6.42.3",
+      "disabled": false,
+      "scheduled": null
+    },
+    {
+      "name": "advanced-tools",
+      "version": "6.42.3",
+      "disabled": false,
+      "scheduled": null
+    }
+  ],
+  "selection": {
+    "package_kind": "routeros-mipsbe bundle",
+    "version": "6.49.24",
+    "architecture": "mipsbe",
+    "file_name": "routeros-mipsbe-6.49.24.npk"
+  },
+  "preserve_existing_package_configuration": true,
+  "backup_before_upgrade": "NOT_VERIFIED",
+  "upgrade_installed": false
+}

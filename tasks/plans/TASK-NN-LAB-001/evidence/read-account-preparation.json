@@ -1,0 +1,20 @@
+{
+  "status": "PREPARED_NOT_EXECUTED",
+  "prepared_date": "2026-12-22",
+  "username": "nusanet-lab-read",
+  "group": "nusanet-lab-readonly",
+  "policy": [
+    "read",
+    "api"
+  ],
+  "source_restricted_to_verified_connector": true,
+  "password_generated_locally": true,
+  "password_printed_or_sent_to_chat": false,
+  "vault": "Windows DPAPI, connector 0.4.1 secret-put melalui stdin",
+  "private_directories_acl": "Pemilik Windows dan SYSTEM",
+  "temporary_setup_script_created": true,
+  "setup_checks_model_version_and_name_collisions": true,
+  "setup_removes_its_temporary_router_file_after_success": true,
+  "router_account_created": false,
+  "login_attempted": false
+}

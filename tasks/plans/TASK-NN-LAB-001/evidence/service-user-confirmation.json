@@ -1,0 +1,19 @@
+{
+  "status": "USER_REPORTED",
+  "received_date": "2026-12-22",
+  "source": "Hasil perintah Terminal Winbox yang dikirim pengguna",
+  "api_ssl": {
+    "enabled": true,
+    "port": 8729,
+    "address_restriction": "NONE",
+    "certificate": "none"
+  },
+  "certificates_count": 0,
+  "target_user_exists": false,
+  "target_group_exists": false,
+  "certificate_issuance": "NOT_CONFIRMED",
+  "admin_password_status": "NOT_VERIFIED",
+  "changes_executed_by_agent": false,
+  "tls_login": "NOT_VERIFIED",
+  "next_action": "Jika admin masih memakai kata sandi bawaan/kosong, ganti secara privat; buat CA dan sertifikat server lab sesuai rencana, tunggu penandatanganan selesai lalu baca ulang sebelum mengaitkan layanan."
+}

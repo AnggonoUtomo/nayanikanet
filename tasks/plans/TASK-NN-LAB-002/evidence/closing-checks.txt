@@ -1,0 +1,3 @@
+﻿tasks/plans/TASK-NN-LAB-001: PASS structural; human must verify approval, scope, dependencies, contracts, and risk. PASS structural; human must inspect evidence and actual source diff.
+tasks/plans/TASK-NN-LAB-002: PASS structural; human must verify approval, scope, dependencies, contracts, and risk. PASS structural; human must inspect evidence and actual source diff.
+PASS: blueprint structure, counts, links, traceability, and scripts validated.

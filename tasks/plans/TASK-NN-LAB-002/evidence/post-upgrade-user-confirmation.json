@@ -1,0 +1,120 @@
+{
+  "status": "USER_REPORTED_UPGRADE_SUCCEEDED",
+  "received_date": "2026-12-22",
+  "resource": {
+    "uptime": "1m18s",
+    "version": "6.49.24 (long-term)",
+    "build_time": "Dec/08/2026 09:29:58",
+    "factory_software": "6.34.4",
+    "free_memory_mib": 102.3,
+    "total_memory_mib": 128,
+    "cpu_count": 1,
+    "cpu_frequency_mhz": 600,
+    "cpu_load_percent": 11,
+    "free_hdd_space_mib": 109.7,
+    "total_hdd_space_mib": 128,
+    "bad_blocks_percent": 0,
+    "architecture_name": "mipsbe",
+    "board_name": "RB951Ui-2HnD"
+  },
+  "packages": [
+    {
+      "name": "routeros-mipsbe",
+      "version": "6.49.24",
+      "disabled": false,
+      "scheduled": null
+    },
+    {
+      "name": "system",
+      "version": "6.49.24",
+      "disabled": false,
+      "scheduled": null
+    },
+    {
+      "name": "ipv6",
+      "version": "6.49.24",
+      "disabled": true,
+      "scheduled": null
+    },
+    {
+      "name": "wireless",
+      "version": "6.49.24",
+      "disabled": false,
+      "scheduled": null
+    },
+    {
+      "name": "hotspot",
+      "version": "6.49.24",
+      "disabled": false,
+      "scheduled": null
+    },
+    {
+      "name": "mpls",
+      "version": "6.49.24",
+      "disabled": false,
+      "scheduled": null
+    },
+    {
+      "name": "routing",
+      "version": "6.49.24",
+      "disabled": false,
+      "scheduled": null
+    },
+    {
+      "name": "ppp",
+      "version": "6.49.24",
+      "disabled": false,
+      "scheduled": null
+    },
+    {
+      "name": "dhcp",
+      "version": "6.49.24",
+      "disabled": false,
+      "scheduled": null
+    },
+    {
+      "name": "security",
+      "version": "6.49.24",
+      "disabled": false,
+      "scheduled": null
+    },
+    {
+      "name": "advanced-tools",
+      "version": "6.49.24",
+      "disabled": false,
+      "scheduled": null
+    }
+  ],
+  "clock": {
+    "time": "18:36:29",
+    "date": "2026-12-22",
+    "time_zone_name": "Asia/Jakarta",
+    "gmt_offset": "+07:00"
+  },
+  "api_ssl": {
+    "enabled": true,
+    "port": 8729,
+    "certificate": "nusanet-lab-api-20261222",
+    "source_matches_verified_connector_only": true,
+    "tls_version_setting": "any"
+  },
+  "certificates": {
+    "ca_present": true,
+    "server_present": true,
+    "ca_flags": [
+      "K",
+      "L",
+      "A",
+      "T"
+    ],
+    "server_flags": [
+      "K",
+      "I"
+    ],
+    "server_san_matches_target": true
+  },
+  "installation_log": "USER_REPORTED_CONFIRMED; lihat installation-log-user-confirmation.json",
+  "agent_performed_upload_or_reboot": false,
+  "tls_after_upgrade": "Lihat tls-after-upgrade-20261222.json; PASS",
+  "api_login_attempted": false
+}

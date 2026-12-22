@@ -1,0 +1,22 @@
+{
+  "status": "USER_REPORTED_AND_LOCAL_FILE_FOUND",
+  "received_date": "2026-12-22",
+  "api_ssl": {
+    "enabled": true,
+    "port": 8729,
+    "source_restricted_to_verified_connector": true,
+    "certificate": "nusanet-lab-api-20261222"
+  },
+  "ca_export": {
+    "result": "USER_REPORTED_SUCCEEDED",
+    "format": "PEM_PUBLIC_CERTIFICATE",
+    "file_name": "cert_export_nusanet-lab-ca-20261222.crt",
+    "router_file_bytes": 1139,
+    "download_reported_by_user": true,
+    "local_file_found": true,
+    "local_file_bytes": 1139
+  },
+  "export_syntax_correction": "file-name dihapus; nama otomatis router dipertahankan.",
+  "tls_probe_result": "Lihat tls-preflight-20261222.json",
+  "login_attempted": false
+}

@@ -3,3 +3,6 @@
 
 # Rencana VS-006 disetujui sebagai bita CRLF; pertahankan hash persetujuan asli.
 tasks/plans/TASK-NN-006/PLAN.md -text whitespace=cr-at-eol
+
+# Rencana pembaruan lab disetujui sebagai bita CRLF; pertahankan hash aslinya.
+tasks/plans/TASK-NN-LAB-002/PLAN.md -text whitespace=cr-at-eol

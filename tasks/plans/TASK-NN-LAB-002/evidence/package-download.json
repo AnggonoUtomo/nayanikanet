@@ -1,0 +1,15 @@
+{
+  "status": "DOWNLOADED_NOT_INSTALLED",
+  "version": "6.49.24",
+  "architecture": "mipsbe",
+  "file_name": "routeros-mipsbe-6.49.24.npk",
+  "source": "https://download.mikrotik.com/routeros/6.49.24/routeros-mipsbe-6.49.24.npk",
+  "http_status": 200,
+  "https_certificate_verification": "DEFAULT_ENABLED",
+  "bytes": 12400710,
+  "sha256": "7b212bc29aad332f8a48216871dd3c80e65c143f669694ef5062284a88af06ea",
+  "official_checksum_comparison": "NOT_VERIFIED",
+  "vendor_package_signature": "NOT_VERIFIED_BEFORE_INSTALL",
+  "uploaded_to_router": false,
+  "reboot_executed": false
+}

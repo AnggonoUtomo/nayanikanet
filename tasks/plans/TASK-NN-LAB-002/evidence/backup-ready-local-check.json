@@ -1,0 +1,31 @@
+{
+  "status": "LOCAL_BACKUP_FILES_PRESENT",
+  "checked_date": "2026-12-22",
+  "user_report": "udah bro",
+  "binary_backup": {
+    "file_name": "nusanet-before-6-49-24-20261222.backup",
+    "exists": true,
+    "bytes": 49443,
+    "sha256": "dd825eca22b7cb9aeb1d997d73517e78e250387e6a481b09a944a9e037f66c95",
+    "contents_not_printed": true,
+    "decryption_or_restore_attempted": false,
+    "password_or_encryption_independently_verified": false
+  },
+  "configuration_export": {
+    "file_name": "nusanet-before-6-49-24-20261222.rsc",
+    "exists": true,
+    "bytes": 10115,
+    "sha256": "bb043e0a4659abab156c5a0946c355460e411030cde93a5e21278ebb6077111e",
+    "contents_not_printed": true,
+    "restore_tested": false
+  },
+  "package": {
+    "file_name": "routeros-mipsbe-6.49.24.npk",
+    "bytes": 12400710,
+    "sha256_matches_download_record": true
+  },
+  "local_upload_prerequisites_met": true,
+  "uploaded_to_router": "NOT_CONFIRMED",
+  "reboot_executed": "NOT_CONFIRMED",
+  "next_action": "Pengguna mengunggah hanya paket NPK yang ditentukan melalui Winbox, memeriksa unggahan selesai lalu reboot pemasangan yang sudah disetujui; baca ulang versi/paket sesudah tersambung kembali."
+}

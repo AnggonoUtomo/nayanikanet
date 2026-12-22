@@ -1,0 +1,21 @@
+{
+  "status": "USER_REPORTED_INSTALLATION_LOG_CONFIRMED",
+  "received_date": "2026-12-22",
+  "source": "Hasil Terminal Winbox yang dikirim pengguna",
+  "command": "/log print without-paging where message~\"install|upgrade\"",
+  "entries": [
+    {
+      "time": "18:35:03",
+      "topics": [
+        "system",
+        "info"
+      ],
+      "message": "installed routeros-mipsbe-6.49.24"
+    }
+  ],
+  "date_context": "22 Desember 2026 berdasarkan pembacaan jam router sebelumnya; baris log ini hanya memuat jam.",
+  "confirms": "Paket routeros-mipsbe-6.49.24 tercatat terpasang pada perangkat lab yang sama.",
+  "limits": "Hasil dikirim pengguna, bukan pembacaan log langsung oleh agen. Bukan bukti pemulihan cadangan atau penerimaan RouterOS 7.",
+  "router_commands_sent_by_agent_this_turn": 0,
+  "secret_printed": false
+}

@@ -1,3 +1,25 @@
+# Tugas berikutnya - melengkapi penerimaan perangkat VS-019
+
+TASK-NN-LAB-001 PASS: akun baca, TLS/login, diagnostik/aktivasi dan pembacaan perangkat/PPP melalui aplikasi nyata lulus pada RB951Ui-2HnD/6.49.24. Dua profil tersedia, akun/sesi PPPoE nol. Tiga tugas selesai satu percobaan; router LIMITED. Perbaikan waktu selesai tugas lulus tiga tes/26 pemeriksaan serta satu pembacaan perangkat tambahan. Tiga belas tabel bisnis tetap; sumber/paket connector tidak berubah. [Laporan lab](tasks/plans/TASK-NN-LAB-001/REPORT.md).
+
+TASK-NN-LAB-002 juga PASS. Pengguna mengirim log pemasangan pukul 18.35.03 yang cocok dengan routeros-mipsbe-6.49.24; bukti sudah dicatat. Jangan mengulang pembaruan/reboot atau meminta ulang log/izin.
+
+1. Gunakan bukti perangkat yang sudah lulus; tidak ada pekerjaan penyiapan akun, sertifikat atau pembaruan yang tersisa.
+2. Lengkapi sasaran RouterOS 7 lab yang diotorisasi dan data PPP nyata berisi akun/sesi. Belum ada izin membuat akun PPP uji atau memindahkan router ini ke v7. Gunakan [matriks](docs/network/ROUTEROS_COMPATIBILITY.md); jangan mengarang bukti.
+3. Setelah seluruh penerimaan VS-019 lulus, jalankan check-report sebelum membuka VS-020. Saat ini VS-019 tetap IN_PROGRESS/NOT_VERIFIED dan selesai 19/25.
+
+Profil/connector/router lab baru dipertahankan untuk pengguna pada operator DEMO-NUSANET. Tidak ada layanan heartbeat otomatis, sehingga sinyal akan usang setelah program berhenti. Kredensial tetap lokal di vault DPAPI akun Windows interaktif; gunakan state privat yang dicatat dalam SESSION_HANDOFF. Jangan mengulang impor akun/reset/sertifikat, memakai identitas REVOKED atau skrip lama skema 29. Aplikasi skema 30. Perubahan lokal tanpa push; izin push baru belum ada.
+
+## Riwayat arahan sebelumnya
+
+# Tugas berikutnya - persetujuan prasyarat API-SSL lab
+
+Pengguna melaporkan Certificate layanan api-ssl bernilai none dan Available From 0.0.0.0/0. Port 8729 terjangkau, tetapi connector tetap memerlukan sertifikat server yang dapat diverifikasi. [TASK-NN-LAB-001](tasks/plans/TASK-NN-LAB-001/PLAN.md) adalah rencana konkret penambahan CA/sertifikat server khusus lab, pengaitan api-ssl dan akun baca read,api. APPROVAL masih PENDING karena perubahan router belum disetujui; jangan melaksanakannya atau menganggap jawaban none sebagai persetujuan. Winbox sudah dibuka pengguna; alat saat ini tidak menyediakan kendali Winbox langsung. Nilai Available From sudah diketahui; waktu dan nama sertifikat/akun yang sudah ada masih perlu diperiksa sebelum perubahan. Jangan menganggap 0.0.0.0/0 sebagai bukti router terbuka ke Internet karena firewall tetap menentukan akses jaringan.
+
+Tidak ada perubahan konfigurasi, login atau perintah baca router pada tahap ini. Kode connector 0.4.1 sudah selesai pada commit lokal 7754bcd, belum dipush. VS-019 tetap IN_PROGRESS/NOT_VERIFIED; VS-020 belum dibuka. Tidak perlu mengulang tes perangkat lunak yang masih sah.
+
+## Riwayat arahan sebelumnya
+
 # Tugas berikutnya - prasyarat pengujian router dengan connector 0.4.1
 
 Pengguna sudah menyetujui implementasi [TASK-NN-CONN-001](tasks/plans/TASK-NN-CONN-001/PLAN.md). Login lama connector 0.4.1, tes Go/go vet, paket Windows/Linux dan resolver unduhan/checksum sudah lulus. Integrasi router 10 kasus/77 pemeriksaan lulus setelah perbaikan pola sidik lama; REPORT perubahan perangkat lunak PASS dan hasil disimpan sebagai commit lokal. Tidak ada otorisasi push. Gunakan bukti yang masih sah; jangan ulang Go/build/PHP tanpa perubahan terkait, kegagalan atau perubahan lingkungan yang relevan.
