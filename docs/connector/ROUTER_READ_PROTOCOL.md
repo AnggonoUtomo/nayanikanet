@@ -27,3 +27,11 @@ Kunci nasihat transaksi PostgreSQL dan indeks sidik unik menserialkan adopsi ide
 Pustaka standar Go menyediakan TCP/TLS terverifikasi, batas waktu dan penguraian panjang kata. Daftar tetap: `/login`, `/system/identity/print`, `/system/resource/print`, `/system/routerboard/print`, `/user/print`, `/user/group/print`, `/ppp/profile/print`, `/ppp/secret/print`, `/ppp/active/print`. Pembacaan pengguna/kelompok dibatasi akun integrasi; secret disaring PPPoE/any dan sesi disaring PPPoE. Semua print menentukan `.proplist` minimum; kata sandi/komentar/alamat/salinan mentah tidak diteruskan. Tidak ada fungsi terminal atau jalur cadangan non-TLS.
 
 [Dokumentasi resmi API MikroTik](https://help.mikrotik.com/docs/spaces/ROS/pages/47579160/API) menjadi acuan framing, `.proplist`, login modern dan respons `!re/!done/!trap/!fatal/!empty`. Acuan protokol tidak menjadi bukti kompatibilitas perangkat. [Matriks](../network/ROUTEROS_COMPATIBILITY.md) tetap mencatat pengujian nyata yang belum dilakukan.
+
+## Login lama dan modern pada connector 0.4.1
+
+Login pertama tetap mengirim nama akun dan kata sandi melalui TLS yang sudah memverifikasi sertifikat server. Balasan berhasil tanpa tantangan menyelesaikan login modern. Hanya `!done` dengan satu `ret` berupa 32 karakter heksadesimal yang boleh memicu satu balasan login lama menurut [dokumentasi resmi MikroTik](https://manual.mikrotik.com/docs/developer-guides/api/#initial-login). Nilai tantangan, kata sandi dan balasan autentikasi tidak menjadi bagian pengamatan, audit, log atau payload cloud.
+
+Penolakan `!trap`/`!fatal`, respons asing, tantangan kosong/cacat/duplikat dan tantangan kedua menghentikan login. Tidak ada pengulangan tanpa batas atau jalur non-TLS. `ret` pada hasil perintah baca tetap ditolak; dukungan tantangan hanya berada pada alur login. Minimum TLS 1.2, verifikasi nama/CA, batas 25 detik dan daftar perintah tetap sama.
+
+Batas versi pembacaan menerima keluarga RouterOS 6/7 setelah autentikasi; RouterOS 5 tetap ditolak. Skenario 6.42.3, 6.43, 6.49.18 dan 7.18.2 diuji sintetis, bukan pengesahan seluruh keluarga versi. Kontrak native-read/1 dan protokol cloud 1 tidak berubah. Rilis 0.4.1 tetap kompatibel dengan endpoint seri 0.4.x.

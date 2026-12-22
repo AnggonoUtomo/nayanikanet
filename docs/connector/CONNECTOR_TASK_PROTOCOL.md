@@ -1,6 +1,6 @@
 # Protokol tugas connector - VS-018
 
-Acuan VS-019: program terkini 0.4.0, pembacaan router terpisah tanpa penulisan. Lihat [protokol baca router](ROUTER_READ_PROTOCOL.md). Bagian VS-016/017/018 di bawah tetap menjelaskan cakupan tahapnya.
+Acuan VS-019: program terkini 0.4.1, pembacaan router terpisah tanpa penulisan. Lihat [protokol baca router](ROUTER_READ_PROTOCOL.md). Bagian VS-016/017/018 di bawah tetap menjelaskan cakupan tahapnya.
 Tugas lokal DOM-006 disimpan pada connector_jobs dan connector_job_attempts. Jenis yang tersedia hanya CONNECTOR_DIAGNOSTIC, tanpa router/account/perintah bebas. Keputusan dan network_jobs DOM-007 tidak dibuat pada tahap ini. Adapter RouterOS serta makna penemuan mengikuti VS-019 dan operasi pelanggan VS-023. Tidak ada panggilan router dalam transaksi database.
 
 ## Ikatan dan tanda tangan

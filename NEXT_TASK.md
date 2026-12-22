@@ -1,3 +1,23 @@
+# Tugas berikutnya - prasyarat pengujian router dengan connector 0.4.1
+
+Pengguna sudah menyetujui implementasi [TASK-NN-CONN-001](tasks/plans/TASK-NN-CONN-001/PLAN.md). Login lama connector 0.4.1, tes Go/go vet, paket Windows/Linux dan resolver unduhan/checksum sudah lulus. Integrasi router 10 kasus/77 pemeriksaan lulus setelah perbaikan pola sidik lama; REPORT perubahan perangkat lunak PASS dan hasil disimpan sebagai commit lokal. Tidak ada otorisasi push. Gunakan bukti yang masih sah; jangan ulang Go/build/PHP tanpa perubahan terkait, kegagalan atau perubahan lingkungan yang relevan.
+
+Lanjutkan pengujian baca perangkat VS-019 hanya bila TLS dan akses privat siap. Nilai Certificate pada Winbox IP > Services > api-ssl belum diberikan; CA tepercaya dan akun baca harus melalui berkas privat lokal. Model/versi RB951Ui-2HnD/6.42.3 dari pengguna belum dibaca API. Tidak perlu memperbarui RouterOS untuk implementasi login lama ini. Jangan mengubah konfigurasi router, memakai instalasi yang dicabut atau skrip lama dengan guard skema 29 pada aplikasi skema 30. Uji baca lab sudah diotorisasi, bukan penulisan/perubahan versi router.
+
+Selesai tetap 19/25; VS-019 IN_PROGRESS/NOT_VERIFIED; VS-020-024 belum dibuka.
+
+## Riwayat arahan sebelumnya
+
+# Tugas berikutnya - melanjutkan pemeriksaan awal lab VS-019
+
+Pengguna telah mengonfirmasi router lab RB951Ui-2HnD untuk uji baca pada 22 Desember 2026. TCP API-SSL 8729 terjangkau, tetapi TLS belum lulus dan belum menerima sertifikat server. Pengguna melaporkan RouterOS 6.42.3 (stable), belum dibaca langsung melalui API. Connector hanya mendukung login mulai 6.43, sehingga perlu keputusan penanganan versi sebelum uji login. Tunggu pula nilai Certificate pada Winbox IP > Services > api-ssl dan akses akun baca/CA tepercaya melalui berkas privat. Sasaran/alamat aktual sudah dikonfirmasi dalam percakapan. Jangan menebak kredensial atau mengulangi permintaan otorisasi baca yang sudah diberikan.
+
+Lanjutkan TLS tervalidasi, pembacaan identitas/kemampuan/PPP melalui connector dan bukti sebelum/sesudah bila prasyarat sudah lengkap. Perubahan konfigurasi/sertifikat/versi router tidak diotorisasi oleh instruksi pengujian ini. Jangan menggunakan instalasi lama yang dicabut atau skrip lama dengan guard skema 29 pada aplikasi skema 30. Hasil awal dan batas ada pada [keputusan](tasks/plans/TASK-NN-019/DECISIONS.md) serta [bukti](tasks/plans/TASK-NN-019/evidence/lab-preflight-20261222.json).
+
+Jumlah selesai tetap 19/25. VS-019 IN_PROGRESS/NOT_VERIFIED; VS-020-024 belum dibuka. Panduan terakhir sudah dipush pada 0930876. Perubahan pemeriksaan awal masih lokal dan belum commit/push.
+
+## Riwayat arahan sebelumnya
+
 # Tugas berikutnya - setelah panduan pengguna lengkap
 
 [TASK-NN-DOC-002](tasks/plans/TASK-NN-DOC-002/REPORT.md) PASS. Pengguna dapat membuka Akun > Panduan pengguna atau bantuan ? menuju bab terkait; PDF lengkap dan keenam peran dapat diunduh. Panduan memuat 31 bab/12 screenshot, semua 248 halaman PDF terperiksa. Hasil dibuat commit lokal, tanpa push baru. Empat perbaikan UI sebelumnya sudah dipush sampai 21105e2. Tunggu arahan pengguna berikutnya; jangan mulai tugas domain baru otomatis.

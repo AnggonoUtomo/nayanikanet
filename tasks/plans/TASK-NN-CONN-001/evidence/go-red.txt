@@ -1,0 +1,11 @@
+Perintah pada direktori connector:
+go test ./... -run 'TestRouterAPI(LegacyLoginReadsVersionAndFiltersSecrets|ReadOnlyStrictMaskingAndVersions)$' -count=1
+
+Keluaran aktual sebelum perubahan implementasi, 22 Desember 2026:
+--- FAIL: TestRouterAPILegacyLoginReadsVersionAndFiltersSecrets (0.01s)
+    routeros_test.go:140: Login lama belum menghasilkan pembacaan aman: UNSUPPORTED_AUTH
+FAIL
+FAIL nayanikanet/local-connector 0.134s
+FAIL
+
+Kode keluar: 1. Pengujian sintetis melalui TLS lokal, bukan router nyata.

@@ -43,8 +43,7 @@ class RouterPayload
                 foreach (['identity', 'version', 'model', 'architecture', 'uptime'] as $k) {
                     $rules[$k] = 'required|string|max:256|regex:/^[^\x00-\x1f]+$/u';
                 }
-                $rules += ['fingerprint' => 'present|nullable|regex:/^[a-f0-9]{64}
-$/D', 'client' => 'required|in:native-read/1', 'permissions' => 'present|nullable|string|max:256|regex:/^[a-z,!-]*$/D', 'capabilities' => 'present|array', 'profiles' => 'present|array|max:250', 'secrets' => 'present|array|max:250', 'active' => 'present|array|max:250'];
+                $rules += ['fingerprint' => 'present|nullable|regex:/^[a-f0-9]{64}$/D', 'client' => 'required|in:native-read/1', 'permissions' => 'present|nullable|string|max:256|regex:/^[a-z,!-]*$/D', 'capabilities' => 'present|array', 'profiles' => 'present|array|max:250', 'secrets' => 'present|array|max:250', 'active' => 'present|array|max:250'];
                 $o = $v->validate($o, $keys, $rules);
                 $o['fingerprint'] ??= '';
                 $o['permissions'] ??= '';

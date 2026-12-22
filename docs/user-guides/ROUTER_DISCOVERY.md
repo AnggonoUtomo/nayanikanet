@@ -4,7 +4,7 @@ Menu **Router** tersedia bagi Owner untuk membaca dan Admin Jaringan untuk menda
 
 ## Menyiapkan jalur
 
-1. Unduh connector 0.4.0 dari Pemasangan Connector. Gunakan identitas baru; jangan memakai identitas uji yang telah dicabut.
+1. Unduh connector 0.4.1 dari Pemasangan Connector. Gunakan identitas baru; jangan memakai identitas uji yang telah dicabut.
 2. Pasangkan pada profil Local Connector yang sudah disetujui pusat. Jalankan `run` atau `jobs` dan minta diagnostik melalui Tugas Jaringan.
 3. Pusat melakukan verifikasi setelah diagnostik selesai dan sinyal mutakhir. Diagnostik harus sesuai versi/revisi instalasi dan profil. Pusat mengaktifkan profil secara terpisah saat bukti masih berlaku. Ini memverifikasi jalur program, bukan kesehatan router.
 4. Siapkan akun integrasi RouterOS dengan izin baca/API yang cukup. API-SSL harus menggunakan sertifikat tepercaya; tidak ada pilihan melewati pemeriksaan TLS. Jangan menambah izin tulis untuk mengatasi kegagalan pembacaan.
@@ -28,7 +28,7 @@ Hasil dibatasi maksimal 250 baris per kelompok, 4.096 bita per kata protokol, 1 
 - **Belum diuji:** belum ada hasil yang sah.
 - **Terbatas:** pembacaan berhasil atau identitas unik belum cukup; bukan sertifikasi semua versi RouterOS.
 - **Tidak terjangkau:** baca rincian kode. Penyebab dapat berupa referensi lokal tidak tersedia, TLS, autentikasi, izin atau jaringan. Ini tidak menyatakan pelanggan OFFLINE.
-- **Belum didukung:** versi/autentikasi belum didukung. Klien saat ini memakai login modern sejak RouterOS 6.43; versi lama tidak diberi jalur cadangan.
+- **Belum didukung:** versi/autentikasi belum didukung. Connector 0.4.1 mendukung login modern serta login lama RouterOS 6 melalui API-SSL tervalidasi. Tantangan login rusak atau versi di luar RouterOS 6/7 tetap ditolak. Ini tidak berarti seluruh perangkat telah lulus pengujian nyata.
 - **Konflik identitas:** sidik sudah digunakan router/operator lain atau berbeda dari sidik sebelumnya. Sistem tidak memindahkan kepemilikan otomatis dan tidak mengadopsi hasil.
 - **Perlu pemeriksaan:** tugas mungkin telah dilaksanakan tetapi hasil belum diketahui. Program tidak mengulang tugas terkonfirmasi secara otomatis.
 
@@ -37,3 +37,9 @@ Permintaan baru menggantikan tugas lama router yang sama. Hasil lama tidak menga
 ## Keadaan penerimaan VS-019
 
 Windows 0.4.0, aplikasi HTTPS, diagnostik, aktivasi jalur, pendaftaran lewat popup dan kegagalan aman tanpa kredensial telah diperiksa. Tes protokol sintetis meniru respons ROS6/7; **bukan perangkat RouterOS nyata**. Linux baru dibangun. Matriks perangkat ROS6/7 tetap **NOT_VERIFIED**, sehingga VS-019 belum selesai penuh. Identitas/profil uji aplikasi telah dicabut/dinonaktifkan dan tidak boleh dipakai kembali. Lihat [matriks](../network/ROUTEROS_COMPATIBILITY.md).
+
+## RouterOS 6.42.3
+
+Gunakan connector minimal 0.4.1 untuk login lama. Router tidak perlu diperbarui hanya untuk menyesuaikan cara login connector ini, tetapi layanan API-SSL tetap harus memiliki sertifikat yang dipercaya komputer connector. Port 8729 yang terjangkau saja belum membuktikan TLS atau login berhasil. Cek nilai Certificate pada Winbox > IP > Services > api-ssl dan sediakan akun integrasi baca/API melalui penyimpanan privat lokal. Jangan mengirim kata sandi lewat chat atau menyimpannya pada dokumen.
+
+Dukungan login lama dan penolakan respons tidak sah telah diuji sintetis. Pembacaan perangkat RB951Ui-2HnD/6.42.3 yang dilaporkan pengguna tetap NOT_VERIFIED sampai TLS dan pembacaan nyata berhasil. Ini tidak menambahkan pencocokan MANAGED atau operasi tulis.

@@ -1,0 +1,22 @@
+{
+    "status": "PASS",
+    "date": "2026-12-22",
+    "application_download_resolver": {
+        "windows-amd64": {
+            "version": "0.4.1",
+            "name": "nusanet-connector-windows-amd64.exe",
+            "sha256": "c664246484c1f77d53bb3785c5f5d5de058ac1e68bac93e5e14eaedb499f36ab",
+            "bytes": 7362048
+        },
+        "linux-amd64": {
+            "version": "0.4.1",
+            "name": "nusanet-connector-linux-amd64",
+            "sha256": "c8a37551fc504ee36840fe58669682b1369523250b692b1d020f996c76aff0e0",
+            "bytes": 7168160
+        }
+    },
+    "old_release_preserved": true,
+    "router_access": false,
+    "database_changes": false,
+    "linux_runtime": "NOT_RUN"
+}

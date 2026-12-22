@@ -1,5 +1,17 @@
 # Keputusan pelaksanaan VS-019
 
+## Dukungan login lama disetujui 22 Desember 2026
+
+Pengguna meminta: "ok, kalo gitu tambahkan dukungan login versi lama pada connector agar router tersebut tetap bisa digunakan." [TASK-NN-CONN-001](../TASK-NN-CONN-001/PLAN.md) mencatat rencana konkret dan persetujuan perubahan terhadap batas login pada PLAN lama yang tetap beku. Connector 0.4.1 menambahkan satu balasan login lama atas tantangan sah setelah API-SSL terverifikasi, dengan login modern tetap didahulukan. Tidak ada perubahan router, pelemahan TLS, dukungan RouterOS 5 atau pembukaan VS-020. Pengujian perangkat nyata tetap terpisah; sertifikat dan akun baca privat masih diperlukan.
+
+## Pengujian perangkat dilanjutkan 22 Desember 2026
+
+Pengguna menyatakan, "bro, mikrotik sudah saya hubungkan. kamu bisa jalankan pengujian", menyebut model RB951Ui-2HnD dan mengonfirmasi sasaran sebagai router lab/uji. Ini melanjutkan pengujian baca pada PLAN yang sudah disetujui; bukan otorisasi penulisan konfigurasi, pengaktifan/penonaktifan PPP, pemasangan layanan OS, perpindahan versi RouterOS atau push.
+
+Alamat awal ternyata IP komputer lokal. Sasaran router diperbaiki dari pemeriksaan tetangga lokal dan dikonfirmasi pengguna sebelum sambungan berikutnya. Alamat/MAC dan kredensial tidak dimasukkan ke bukti publik. TCP pada API-SSL port 8729 terjangkau, tetapi pemeriksaan TLS dengan validasi bawaan sistem gagal dan belum menerima sertifikat server. Ini belum membuktikan penyebab tertentu atau keberhasilan login/pembacaan RouterOS. Pengguna kemudian mengonfirmasi port 8729 dan melaporkan RouterOS 6.42.3 (stable). Versi belum dibaca langsung melalui API. Batas login connector pada dokumen kompatibilitas dan kode adalah 6.43, sehingga versi yang dilaporkan belum didukung. Ini terpisah dari kegagalan TLS yang penyebabnya belum dipastikan. Nilai Certificate pada IP > Services > api-ssl masih ditunggu. Tidak menambah mekanisme login lama atau mengubah versi router tanpa keputusan terpisah. [Dokumentasi API MikroTik](https://help.mikrotik.com/docs/spaces/ROS/pages/47579160/API) menjelaskan perubahan login mulai 6.43. Hasil awal ada pada [bukti sambungan](evidence/lab-preflight-20261222.json).
+
+Belum ada login, perintah baca RouterOS, perubahan konfigurasi atau data cloud. Sertifikat tepercaya dan akun integrasi baca masih perlu disiapkan melalui penyimpanan privat lokal. Jangan melewati TLS, menebak kata sandi, mengaktifkan identitas connector lama yang sudah dicabut, atau menganggap satu model sudah membuktikan ROS6 dan ROS7. VS-019 tetap IN_PROGRESS/NOT_VERIFIED dan VS-020 belum dibuka.
+
 ## Penundaan lab atas keputusan pengguna
 
 Pada 19 Desember 2026 pengguna menyatakan: "ok, baik bro. kalo gitu kita tunda dulu pengujian. buatkan Rest API untuk pelanggan internet. rencananya API tersebut untuk dikonsumsi Android App". Penerimaan perangkat ditunda; REPORT tetap IN_PROGRESS dan bukti nyata tetap NOT_VERIFIED. Fokus berpindah ke penyiapan TASK-NN-API-001 melalui permintaan perubahan terpisah. Ini bukan penerimaan VS-019 atau pembukaan VS-020. Tidak mengulang permintaan perangkat lab sampai pengguna ingin melanjutkannya.

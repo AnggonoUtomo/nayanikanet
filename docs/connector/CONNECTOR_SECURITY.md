@@ -1,6 +1,6 @@
 # Keamanan Connector
 
-Acuan VS-019: program terkini 0.4.0, pembacaan router terpisah tanpa penulisan. Lihat [protokol baca router](ROUTER_READ_PROTOCOL.md). Bagian VS-016/017/018 di bawah tetap menjelaskan cakupan tahapnya.
+Acuan VS-019: program terkini 0.4.1, pembacaan router terpisah tanpa penulisan. Lihat [protokol baca router](ROUTER_READ_PROTOCOL.md). Bagian VS-016/017/018 di bawah tetap menjelaskan cakupan tahapnya.
 - Token pemasangan disimpan sebagai hash, memiliki masa berlaku, dan hanya dapat dipakai sekali.
 - Kredensial instalasi/kunci privat dapat dicabut dan tidak ditampilkan kembali.
 - TLS wajib; validasi sertifikat diaktifkan.

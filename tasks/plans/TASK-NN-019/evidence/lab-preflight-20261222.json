@@ -1,0 +1,50 @@
+{
+  "status": "NOT_VERIFIED",
+  "date": "2026-12-22",
+  "source_revision": "0930876d8f01b1a3fe302d867cd150153aa019b1",
+  "scope": "Pemeriksaan awal sambungan perangkat lab yang dikonfirmasi pengguna, tanpa login atau perubahan konfigurasi",
+  "lab_authorized_by_user": true,
+  "model_declared_by_user": "RB951Ui-2HnD",
+  "model_read_from_router": false,
+  "routeros_version": "6.42.3 (stable)",
+  "initial_address_was_local_computer": true,
+  "router_address_corrected_and_confirmed_by_user": true,
+  "addresses_and_mac_omitted": true,
+  "api_ssl_port": 8729,
+  "tcp_connection": "REACHABLE",
+  "tls_validation": "FAILED",
+  "server_certificate_observed": false,
+  "tls_failure_does_not_prove_certificate_is_absent": true,
+  "tls_verification_bypassed": false,
+  "router_login_attempted": false,
+  "router_read_commands_sent": 0,
+  "router_configuration_changed": false,
+  "cloud_data_changed": false,
+  "next_required": [
+    "Tentukan penanganan versi 6.42.3 yang belum didukung connector; perubahan versi memerlukan instruksi terpisah",
+    "Nilai Certificate pada Winbox IP > Services > api-ssl",
+    "Akun integrasi baca dan berkas CA tepercaya melalui penyimpanan privat lokal"
+  ],
+  "routeros_version_source": "Keterangan pengguna, belum dibaca langsung melalui API",
+  "routeros_version_read_from_router": false,
+  "connector_authentication_minimum": "6.43",
+  "declared_version_compatible_with_current_connector": false,
+  "version_compatibility_basis": [
+    "docs/network/ROUTEROS_COMPATIBILITY.md",
+    "connector/routeros.go",
+    "https://help.mikrotik.com/docs/spaces/ROS/pages/47579160/API"
+  ],
+  "connector_version_at_preflight": "0.4.0",
+  "compatibility_fields_describe_preflight_not_latest_release": true,
+  "follow_up": {
+    "task": "TASK-NN-CONN-001",
+    "user_approved_legacy_login": true,
+    "new_connector_version": "0.4.1",
+    "software_tests": "PASS_SYNTHETIC",
+    "device_login": "NOT_VERIFIED",
+    "remaining_requirements": [
+      "Nilai Certificate layanan api-ssl",
+      "Sertifikat CA tepercaya dan akun baca pada berkas privat lokal"
+    ]
+  }
+}

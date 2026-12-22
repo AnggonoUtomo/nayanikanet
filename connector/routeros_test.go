@@ -36,6 +36,8 @@ func routerFixture(t *testing.T, ros, failure string) routerSecret {
 			go func(c net.Conn) {
 				defer c.Close()
 				api := rosAPI{conn: c}
+				logins := 0
+				authenticated := false
 				for {
 					words, e := api.sentence()
 					if e != nil {
@@ -45,17 +47,83 @@ func routerFixture(t *testing.T, ros, failure string) routerSecret {
 						return
 					}
 					cmd := words[0]
+					if cmd != "/login" && !authenticated {
+						t.Error("Pembacaan dimulai sebelum autentikasi selesai")
+						return
+					}
 					if cmd != "/login" && (!strings.HasSuffix(cmd, "/print") || strings.Contains(cmd, "/set")) {
 						t.Error("Perintah di luar daftar baca", cmd)
 						return
 					}
 					if failure == "auth" {
+						if logins != 0 {
+							t.Error("Penolakan akun memicu percobaan login tambahan")
+							return
+						}
+						logins++
 						api.write([]string{"!trap", "=message=rahasia-router"})
 						api.write([]string{"!done"})
 						continue
 					}
 					switch cmd {
 					case "/login":
+						logins++
+						if strings.HasPrefix(failure, "legacy") && logins == 1 {
+							if len(words) != 3 || words[1] != "=name=integration" || !strings.HasPrefix(words[2], "=password=") {
+								t.Error("Login modern tidak didahulukan")
+								return
+							}
+							reply := []string{"!done", "=ret=00112233445566778899aabbccddeeff"}
+							switch failure {
+							case "legacy-empty":
+								reply[1] = "=ret="
+							case "legacy-short":
+								reply[1] = "=ret=001122"
+							case "legacy-long":
+								reply[1] += "00"
+							case "legacy-hex":
+								reply[1] = "=ret=" + strings.Repeat("z", 32)
+							case "legacy-duplicate":
+								reply = append(reply, reply[1])
+							case "legacy-extra":
+								reply = append(reply, "=password=JANGAN-KIRIM")
+							case "legacy-record":
+								reply[0] = "!re"
+							case "legacy-fatal":
+								reply[0] = "!fatal"
+							case "legacy-trap":
+								api.write([]string{"!trap", "=message=rahasia-router"})
+							}
+							api.write(reply)
+							continue
+						}
+						if logins > 2 || (strings.HasPrefix(failure, "legacy-") && failure != "legacy-repeat" && failure != "legacy-auth") {
+							t.Error("Respons tak sah memicu percobaan login tambahan")
+							return
+						}
+						want := []string{"/login", "=name=integration", "=password=rahasia-uji"}
+						if strings.HasPrefix(failure, "legacy") {
+							want[2] = "=response=00740dae05cc0bd02df0a4bc5233d6b0cc"
+						}
+						if strings.Join(words, "\n") != strings.Join(want, "\n") {
+							api.write([]string{"!trap", "=message=rahasia-router"})
+							api.write([]string{"!done"})
+							continue
+						}
+						if failure == "legacy-repeat" {
+							api.write([]string{"!done", "=ret=00112233445566778899aabbccddeeff"})
+							continue
+						}
+						if failure == "legacy-auth" {
+							api.write([]string{"!trap", "=message=rahasia-router"})
+							api.write([]string{"!done"})
+							continue
+						}
+						if logins != 1 && !strings.HasPrefix(failure, "legacy") {
+							t.Error("Login modern berhasil diulang")
+							return
+						}
+						authenticated = true
 						api.write([]string{"!done"})
 					case "/system/identity/print":
 						api.write([]string{"!re", "=name=Lab sintetis"})
@@ -98,7 +166,7 @@ func routerFixture(t *testing.T, ros, failure string) routerSecret {
 }
 
 func TestRouterAPIReadOnlyStrictMaskingAndVersions(t *testing.T) {
-	for _, ros := range []string{"6.49.18 (long-term)", "7.18.2 (stable)"} {
+	for _, ros := range []string{"6.43 (stable)", "6.49.18 (long-term)", "7.18.2 (stable)"} {
 		t.Run(ros, func(t *testing.T) {
 			secret := routerFixture(t, ros, "")
 			code, obs := inspectRouter(context.Background(), secret, true)
@@ -110,6 +178,63 @@ func TestRouterAPIReadOnlyStrictMaskingAndVersions(t *testing.T) {
 				t.Fatal("Rahasia bocor")
 			}
 		})
+	}
+}
+
+func TestRouterAPILegacyLoginReadsVersionAndFiltersSecrets(t *testing.T) {
+	s := routerFixture(t, "6.42.3 (stable)", "legacy")
+	code, obs := inspectRouter(context.Background(), s, true)
+	if code != "COMPLETED" || obs == nil || obs.Version != "6.42.3 (stable)" || len(obs.Secrets) != 1 {
+		t.Fatalf("Login lama belum menghasilkan pembacaan aman: %s", code)
+	}
+	for _, secret := range []string{s.Password, "JANGAN-KIRIM", "00112233445566778899aabbccddeeff", "00740dae05cc0bd02df0a4bc5233d6b0cc"} {
+		if bytes.Contains(routerJSON(obs), []byte(secret)) {
+			t.Fatal("Rahasia autentikasi masuk pengamatan")
+		}
+	}
+}
+
+func TestRouterAPILegacyRejectsInvalidOrRepeatedChallengesAndDeniedCredentials(t *testing.T) {
+	for _, tc := range []struct{ mode, want string }{
+		{"legacy-empty", "UNSUPPORTED_AUTH"}, {"legacy-short", "UNSUPPORTED_AUTH"},
+		{"legacy-long", "UNSUPPORTED_AUTH"}, {"legacy-hex", "UNSUPPORTED_AUTH"},
+		{"legacy-duplicate", "UNSUPPORTED_AUTH"}, {"legacy-extra", "UNSUPPORTED_AUTH"},
+		{"legacy-record", "AUTH_FAILED"}, {"legacy-fatal", "AUTH_FAILED"},
+		{"legacy-trap", "AUTH_FAILED"}, {"legacy-repeat", "UNSUPPORTED_AUTH"},
+		{"legacy-auth", "AUTH_FAILED"},
+	} {
+		t.Run(tc.mode, func(t *testing.T) {
+			s := routerFixture(t, "6.42.3", tc.mode)
+			code, obs := inspectRouter(context.Background(), s, true)
+			if code != tc.want || obs != nil {
+				t.Fatalf("Autentikasi harus berhenti tanpa pengamatan: %s", code)
+			}
+		})
+	}
+	s := routerFixture(t, "6.42.3", "legacy")
+	s.Password = "kata-sandi-salah"
+	if code, obs := inspectRouter(context.Background(), s, true); code != "AUTH_FAILED" || obs != nil {
+		t.Fatal("Kata sandi salah pada login lama diterima")
+	}
+}
+
+func TestRouterAPILegacyRequiresTrustedTLSAndRejectsRouterOS5(t *testing.T) {
+	for _, mode := range []string{"ca", "name"} {
+		t.Run(mode, func(t *testing.T) {
+			s := routerFixture(t, "6.42.3", "legacy")
+			if mode == "ca" {
+				s.CA = ""
+			} else {
+				s.ServerName = "nama-sertifikat-salah.invalid"
+			}
+			if code, obs := inspectRouter(context.Background(), s, true); code != "TLS_FAILED" || obs != nil {
+				t.Fatal("Login lama melewati verifikasi TLS")
+			}
+		})
+	}
+	s := routerFixture(t, "5.26", "legacy")
+	if code, obs := inspectRouter(context.Background(), s, false); code != "UNSUPPORTED_VERSION" || obs == nil {
+		t.Fatal("Login lama memperluas cakupan ke RouterOS 5")
 	}
 }
 func TestRouterAPITLSAuthenticationAndUnsupportedNeverBecomeOffline(t *testing.T) {

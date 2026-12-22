@@ -1,0 +1,72 @@
+PHPUnit Started (PHPUnit 12.5.48 using PHP 8.4.16 (cli) on WINNT)
+Test Runner Configured
+Bootstrap Finished (C:\laragon\www\nayanikabillingnet\vendor/autoload.php)
+Event Facade Sealed
+Test Suite Loaded (26 tests)
+Test Runner Started
+Test Suite Sorted
+Test Suite Filtered (4 tests)
+Test Runner Execution Started (4 tests)
+Test Suite Started (CLI Arguments, 4 tests)
+Test Suite Started (Tests\Feature\RouterReadOperationsTest, 2 tests)
+Test Preparation Started (Tests\Feature\RouterReadOperationsTest::test_signed_lease_ack_result_are_idempotent_masked_and_not_device_support_claim)
+Before Test Method Called (Tests\Feature\RouterReadOperationsTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\RouterReadOperationsTest::setUp
+Test Prepared (Tests\Feature\RouterReadOperationsTest::test_signed_lease_ack_result_are_idempotent_masked_and_not_device_support_claim)
+Test Errored (Tests\Feature\RouterReadOperationsTest::test_signed_lease_ack_result_are_idempotent_masked_and_not_device_support_claim)
+Periksa isian, versi dan alasan 5–500 karakter.
+After Test Method Called (Tests\Feature\RouterReadOperationsTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\RouterReadOperationsTest::tearDown
+Test Finished (Tests\Feature\RouterReadOperationsTest::test_signed_lease_ack_result_are_idempotent_masked_and_not_device_support_claim)
+Test Preparation Started (Tests\Feature\RouterReadOperationsTest::test_patch_connector_accepts_legacy_version_observation_without_claiming_hardware_support)
+Before Test Method Called (Tests\Feature\RouterReadOperationsTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\RouterReadOperationsTest::setUp
+Test Prepared (Tests\Feature\RouterReadOperationsTest::test_patch_connector_accepts_legacy_version_observation_without_claiming_hardware_support)
+Test Errored (Tests\Feature\RouterReadOperationsTest::test_patch_connector_accepts_legacy_version_observation_without_claiming_hardware_support)
+Periksa isian, versi dan alasan 5–500 karakter.
+After Test Method Called (Tests\Feature\RouterReadOperationsTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\RouterReadOperationsTest::tearDown
+Test Finished (Tests\Feature\RouterReadOperationsTest::test_patch_connector_accepts_legacy_version_observation_without_claiming_hardware_support)
+After Last Test Method Called (Tests\Feature\RouterReadOperationsTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Feature\RouterReadOperationsTest::tearDownAfterClass
+Test Suite Finished (Tests\Feature\RouterReadOperationsTest, 2 tests)
+Test Suite Started (Tests\Feature\ConnectorPairingTest, 1 test)
+Test Preparation Started (Tests\Feature\ConnectorPairingTest::test_pair_once_identity_nonce_and_revocation_are_bound_without_heartbeat)
+Before Test Method Called (Tests\Feature\ConnectorPairingTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\ConnectorPairingTest::setUp
+Test Prepared (Tests\Feature\ConnectorPairingTest::test_pair_once_identity_nonce_and_revocation_are_bound_without_heartbeat)
+After Test Method Called (Tests\Feature\ConnectorPairingTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\ConnectorPairingTest::tearDown
+Test Passed (Tests\Feature\ConnectorPairingTest::test_pair_once_identity_nonce_and_revocation_are_bound_without_heartbeat)
+Test Finished (Tests\Feature\ConnectorPairingTest::test_pair_once_identity_nonce_and_revocation_are_bound_without_heartbeat)
+After Last Test Method Called (Tests\Feature\ConnectorPairingTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Feature\ConnectorPairingTest::tearDownAfterClass
+Test Suite Finished (Tests\Feature\ConnectorPairingTest, 1 test)
+Test Suite Started (Tests\Feature\ConnectorHeartbeatTest, 1 test)
+Test Preparation Started (Tests\Feature\ConnectorHeartbeatTest::test_compatible_upgrade_and_recovery_preserve_identity_and_write_guard_checks_profile)
+Before Test Method Called (Tests\Feature\ConnectorHeartbeatTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\ConnectorHeartbeatTest::setUp
+Test Prepared (Tests\Feature\ConnectorHeartbeatTest::test_compatible_upgrade_and_recovery_preserve_identity_and_write_guard_checks_profile)
+After Test Method Called (Tests\Feature\ConnectorHeartbeatTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\ConnectorHeartbeatTest::tearDown
+Test Passed (Tests\Feature\ConnectorHeartbeatTest::test_compatible_upgrade_and_recovery_preserve_identity_and_write_guard_checks_profile)
+Test Finished (Tests\Feature\ConnectorHeartbeatTest::test_compatible_upgrade_and_recovery_preserve_identity_and_write_guard_checks_profile)
+After Last Test Method Called (Tests\Feature\ConnectorHeartbeatTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Feature\ConnectorHeartbeatTest::tearDownAfterClass
+Test Suite Finished (Tests\Feature\ConnectorHeartbeatTest, 1 test)
+Test Suite Finished (CLI Arguments, 4 tests)
+Test Runner Execution Finished
+Test Runner Finished
+PHPUnit Finished (Shell Exit Code: 2)
+{"tool":"phpunit","result":"failed","tests":4,"passed":2,"assertions":21,"duration_ms":2729,"errors":2,"error_details":[{"test":"Tests\\Feature\\RouterReadOperationsTest::test_signed_lease_ack_result_are_idempotent_masked_and_not_device_support_claim","file":"C:\\laragon\\www\\nayanikabillingnet\\tests\\Feature\\RouterReadOperationsTest.php","line":132,"message":"Periksa isian, versi dan alasan 5\u2013500 karakter.","trace":["C:\\laragon\\www\\nayanikabillingnet\\vendor\\laravel\\framework\\src\\Illuminate\\Validation\\Validator.php:616","C:\\laragon\\www\\nayanikabillingnet\\app\\Modules\\NusaNet\\LocalConnector\\Application\\Actions\\ManageInstallations.php:30","C:\\laragon\\www\\nayanikabillingnet\\app\\Modules\\NusaNet\\RouterOperations\\Application\\Actions\\RouterPayload.php:48","C:\\laragon\\www\\nayanikabillingnet\\app\\Modules\\NusaNet\\RouterOperations\\Application\\Actions\\RouterJobProtocol.php:157","C:\\laragon\\www\\nayanikabillingnet\\app\\Modules\\NusaNet\\LocalConnector\\Application\\Actions\\ConnectorRequests.php:73"]},{"test":"Tests\\Feature\\RouterReadOperationsTest::test_patch_connector_accepts_legacy_version_observation_without_claiming_hardware_support","file":"C:\\laragon\\www\\nayanikabillingnet\\tests\\Feature\\RouterReadOperationsTest.php","line":155,"message":"Periksa isian, versi dan alasan 5\u2013500 karakter.","trace":["C:\\laragon\\www\\nayanikabillingnet\\vendor\\laravel\\framework\\src\\Illuminate\\Validation\\Validator.php:616","C:\\laragon\\www\\nayanikabillingnet\\app\\Modules\\NusaNet\\LocalConnector\\Application\\Actions\\ManageInstallations.php:30","C:\\laragon\\www\\nayanikabillingnet\\app\\Modules\\NusaNet\\RouterOperations\\Application\\Actions\\RouterPayload.php:48","C:\\laragon\\www\\nayanikabillingnet\\app\\Modules\\NusaNet\\RouterOperations\\Application\\Actions\\RouterJobProtocol.php:157","C:\\laragon\\www\\nayanikabillingnet\\app\\Modules\\NusaNet\\LocalConnector\\Application\\Actions\\ConnectorRequests.php:73"]}]}

@@ -1,0 +1,117 @@
+PHPUnit Started (PHPUnit 12.5.48 using PHP 8.4.16 (cli) on WINNT)
+Test Runner Configured
+Bootstrap Finished (C:\laragon\www\nayanikabillingnet\vendor/autoload.php)
+Event Facade Sealed
+Test Suite Loaded (10 tests)
+Test Runner Started
+Test Suite Sorted
+Test Runner Execution Started (10 tests)
+Test Suite Started (Tests\Feature\RouterReadOperationsTest, 10 tests)
+Test Preparation Started (Tests\Feature\RouterReadOperationsTest::test_profile_requires_signed_fresh_diagnostic_and_router_registration_requires_active_profile)
+Before Test Method Called (Tests\Feature\RouterReadOperationsTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\RouterReadOperationsTest::setUp
+Test Prepared (Tests\Feature\RouterReadOperationsTest::test_profile_requires_signed_fresh_diagnostic_and_router_registration_requires_active_profile)
+After Test Method Called (Tests\Feature\RouterReadOperationsTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\RouterReadOperationsTest::tearDown
+Test Passed (Tests\Feature\RouterReadOperationsTest::test_profile_requires_signed_fresh_diagnostic_and_router_registration_requires_active_profile)
+Test Finished (Tests\Feature\RouterReadOperationsTest::test_profile_requires_signed_fresh_diagnostic_and_router_registration_requires_active_profile)
+Test Preparation Started (Tests\Feature\RouterReadOperationsTest::test_multiple_routers_registration_replay_and_tenant_permissions)
+Before Test Method Called (Tests\Feature\RouterReadOperationsTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\RouterReadOperationsTest::setUp
+Test Prepared (Tests\Feature\RouterReadOperationsTest::test_multiple_routers_registration_replay_and_tenant_permissions)
+After Test Method Called (Tests\Feature\RouterReadOperationsTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\RouterReadOperationsTest::tearDown
+Test Passed (Tests\Feature\RouterReadOperationsTest::test_multiple_routers_registration_replay_and_tenant_permissions)
+Test Finished (Tests\Feature\RouterReadOperationsTest::test_multiple_routers_registration_replay_and_tenant_permissions)
+Test Preparation Started (Tests\Feature\RouterReadOperationsTest::test_signed_lease_ack_result_are_idempotent_masked_and_not_device_support_claim)
+Before Test Method Called (Tests\Feature\RouterReadOperationsTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\RouterReadOperationsTest::setUp
+Test Prepared (Tests\Feature\RouterReadOperationsTest::test_signed_lease_ack_result_are_idempotent_masked_and_not_device_support_claim)
+After Test Method Called (Tests\Feature\RouterReadOperationsTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\RouterReadOperationsTest::tearDown
+Test Passed (Tests\Feature\RouterReadOperationsTest::test_signed_lease_ack_result_are_idempotent_masked_and_not_device_support_claim)
+Test Finished (Tests\Feature\RouterReadOperationsTest::test_signed_lease_ack_result_are_idempotent_masked_and_not_device_support_claim)
+Test Preparation Started (Tests\Feature\RouterReadOperationsTest::test_patch_connector_accepts_legacy_version_observation_without_claiming_hardware_support)
+Before Test Method Called (Tests\Feature\RouterReadOperationsTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\RouterReadOperationsTest::setUp
+Test Prepared (Tests\Feature\RouterReadOperationsTest::test_patch_connector_accepts_legacy_version_observation_without_claiming_hardware_support)
+After Test Method Called (Tests\Feature\RouterReadOperationsTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\RouterReadOperationsTest::tearDown
+Test Passed (Tests\Feature\RouterReadOperationsTest::test_patch_connector_accepts_legacy_version_observation_without_claiming_hardware_support)
+Test Finished (Tests\Feature\RouterReadOperationsTest::test_patch_connector_accepts_legacy_version_observation_without_claiming_hardware_support)
+Test Preparation Started (Tests\Feature\RouterReadOperationsTest::test_observation_fingerprint_accepts_exact_hex_and_rejects_newlines_or_invalid_characters)
+Before Test Method Called (Tests\Feature\RouterReadOperationsTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\RouterReadOperationsTest::setUp
+Test Prepared (Tests\Feature\RouterReadOperationsTest::test_observation_fingerprint_accepts_exact_hex_and_rejects_newlines_or_invalid_characters)
+After Test Method Called (Tests\Feature\RouterReadOperationsTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\RouterReadOperationsTest::tearDown
+Test Passed (Tests\Feature\RouterReadOperationsTest::test_observation_fingerprint_accepts_exact_hex_and_rejects_newlines_or_invalid_characters)
+Test Finished (Tests\Feature\RouterReadOperationsTest::test_observation_fingerprint_accepts_exact_hex_and_rejects_newlines_or_invalid_characters)
+Test Preparation Started (Tests\Feature\RouterReadOperationsTest::test_acknowledged_expiry_and_new_decisions_never_reuse_old_results)
+Before Test Method Called (Tests\Feature\RouterReadOperationsTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\RouterReadOperationsTest::setUp
+Test Prepared (Tests\Feature\RouterReadOperationsTest::test_acknowledged_expiry_and_new_decisions_never_reuse_old_results)
+After Test Method Called (Tests\Feature\RouterReadOperationsTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\RouterReadOperationsTest::tearDown
+Test Passed (Tests\Feature\RouterReadOperationsTest::test_acknowledged_expiry_and_new_decisions_never_reuse_old_results)
+Test Finished (Tests\Feature\RouterReadOperationsTest::test_acknowledged_expiry_and_new_decisions_never_reuse_old_results)
+Test Preparation Started (Tests\Feature\RouterReadOperationsTest::test_fingerprint_conflict_between_operators_is_not_adopted)
+Before Test Method Called (Tests\Feature\RouterReadOperationsTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\RouterReadOperationsTest::setUp
+Test Prepared (Tests\Feature\RouterReadOperationsTest::test_fingerprint_conflict_between_operators_is_not_adopted)
+After Test Method Called (Tests\Feature\RouterReadOperationsTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\RouterReadOperationsTest::tearDown
+Test Passed (Tests\Feature\RouterReadOperationsTest::test_fingerprint_conflict_between_operators_is_not_adopted)
+Test Finished (Tests\Feature\RouterReadOperationsTest::test_fingerprint_conflict_between_operators_is_not_adopted)
+Test Preparation Started (Tests\Feature\RouterReadOperationsTest::test_audit_failure_rolls_back_registration_and_revoked_actor_cannot_lease)
+Before Test Method Called (Tests\Feature\RouterReadOperationsTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\RouterReadOperationsTest::setUp
+Test Prepared (Tests\Feature\RouterReadOperationsTest::test_audit_failure_rolls_back_registration_and_revoked_actor_cannot_lease)
+After Test Method Called (Tests\Feature\RouterReadOperationsTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\RouterReadOperationsTest::tearDown
+Test Passed (Tests\Feature\RouterReadOperationsTest::test_audit_failure_rolls_back_registration_and_revoked_actor_cannot_lease)
+Test Finished (Tests\Feature\RouterReadOperationsTest::test_audit_failure_rolls_back_registration_and_revoked_actor_cannot_lease)
+Test Preparation Started (Tests\Feature\RouterReadOperationsTest::test_http_replay_envelope_changed_result_and_no_secret_in_owner_props)
+Before Test Method Called (Tests\Feature\RouterReadOperationsTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\RouterReadOperationsTest::setUp
+Test Prepared (Tests\Feature\RouterReadOperationsTest::test_http_replay_envelope_changed_result_and_no_secret_in_owner_props)
+After Test Method Called (Tests\Feature\RouterReadOperationsTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\RouterReadOperationsTest::tearDown
+Test Passed (Tests\Feature\RouterReadOperationsTest::test_http_replay_envelope_changed_result_and_no_secret_in_owner_props)
+Test Finished (Tests\Feature\RouterReadOperationsTest::test_http_replay_envelope_changed_result_and_no_secret_in_owner_props)
+Test Preparation Started (Tests\Feature\RouterReadOperationsTest::test_secret_fields_wrong_signature_and_cross_tenant_targets_are_rejected)
+Before Test Method Called (Tests\Feature\RouterReadOperationsTest::setUp)
+Before Test Method Finished:
+- Tests\Feature\RouterReadOperationsTest::setUp
+Test Prepared (Tests\Feature\RouterReadOperationsTest::test_secret_fields_wrong_signature_and_cross_tenant_targets_are_rejected)
+After Test Method Called (Tests\Feature\RouterReadOperationsTest::tearDown)
+After Test Method Finished:
+- Tests\Feature\RouterReadOperationsTest::tearDown
+Test Passed (Tests\Feature\RouterReadOperationsTest::test_secret_fields_wrong_signature_and_cross_tenant_targets_are_rejected)
+Test Finished (Tests\Feature\RouterReadOperationsTest::test_secret_fields_wrong_signature_and_cross_tenant_targets_are_rejected)
+After Last Test Method Called (Tests\Feature\RouterReadOperationsTest::tearDownAfterClass)
+After Last Test Method Finished:
+- Tests\Feature\RouterReadOperationsTest::tearDownAfterClass
+Test Suite Finished (Tests\Feature\RouterReadOperationsTest, 10 tests)
+Test Runner Execution Finished
+Test Runner Finished
+PHPUnit Finished (Shell Exit Code: 0)
+{"tool":"phpunit","result":"passed","tests":10,"passed":10,"assertions":77,"duration_ms":44732}

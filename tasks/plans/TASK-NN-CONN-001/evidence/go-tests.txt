@@ -1,0 +1,11 @@
+FAIL	nayanikanet/local-connector [setup failed]
+go : # nayanikanet/local-connector
+At line:2 char:1
++ go test ./... -count=1 -v 2>&1 | Tee-Object -FilePath ../tasks/plans/ ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (# nayanikanet/local-connector:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+open C:\Users\Saka\AppData\Local\go-build\b7\b7daace944dc91bbd2043d8f1726a5e41a9de1888c2cc7c6afe87142edb9fa93-d:
+Access is denied.
+FAIL

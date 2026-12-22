@@ -3,6 +3,7 @@ package main
 import (
 	"bufio"
 	"context"
+	"crypto/md5"
 	"crypto/sha256"
 	"crypto/tls"
 	"crypto/x509"
@@ -194,6 +195,66 @@ func (a *rosAPI) command(words []string, fields []string) ([]map[string]string, 
 func (a *rosAPI) print(path string, fields []string, query ...string) ([]map[string]string, error) {
 	return a.command(append([]string{path + "/print", "=.proplist=" + strings.Join(fields, ",")}, query...), fields)
 }
+
+func (a *rosAPI) loginReply() ([]byte, error) {
+	trapped := false
+	for replies := 0; replies < 4; replies++ {
+		parts, e := a.sentence()
+		if e != nil {
+			return nil, e
+		}
+		if len(parts) == 0 {
+			return nil, rosError("AUTH_FAILED")
+		}
+		switch parts[0] {
+		case "!trap":
+			trapped = true
+		case "!done":
+			if trapped {
+				return nil, rosError("AUTH_FAILED")
+			}
+			if len(parts) == 1 {
+				return nil, nil
+			}
+			if len(parts) != 2 || !strings.HasPrefix(parts[1], "=ret=") || len(parts[1]) != 37 {
+				return nil, rosError("UNSUPPORTED_AUTH")
+			}
+			challenge, e := hex.DecodeString(parts[1][5:])
+			if e != nil {
+				return nil, rosError("UNSUPPORTED_AUTH")
+			}
+			return challenge, nil
+		default:
+			return nil, rosError("AUTH_FAILED")
+		}
+	}
+	return nil, rosError("AUTH_FAILED")
+}
+
+// Hanya dipanggil setelah API-SSL memverifikasi sertifikat server.
+func (a *rosAPI) login(s routerSecret) error {
+	if e := a.write([]string{"/login", "=name=" + s.Username, "=password=" + s.Password}); e != nil {
+		return e
+	}
+	challenge, e := a.loginReply()
+	if e != nil || len(challenge) == 0 {
+		return e
+	}
+	// MD5 ini hanya untuk interoperabilitas protokol login RouterOS lama.
+	digest := md5.New()
+	digest.Write([]byte{0})
+	digest.Write([]byte(s.Password))
+	digest.Write(challenge)
+	if e := a.write([]string{"/login", "=name=" + s.Username, "=response=00" + hex.EncodeToString(digest.Sum(nil))}); e != nil {
+		return e
+	}
+	challenge, e = a.loginReply()
+	if e == nil && len(challenge) != 0 {
+		return rosError("UNSUPPORTED_AUTH")
+	}
+	return e
+}
+
 func inspectRouter(ctx context.Context, s routerSecret, discovery bool) (string, *routerObservation) {
 	roots, e := x509.SystemCertPool()
 	if e != nil {
@@ -227,7 +288,7 @@ func inspectRouter(ctx context.Context, s routerSecret, discovery bool) (string,
 	stop := context.AfterFunc(bounded, func() { c.Close() })
 	defer stop()
 	a := rosAPI{conn: c, reader: bufio.NewReader(c)}
-	if _, e = a.command([]string{"/login", "=name=" + s.Username, "=password=" + s.Password}, nil); e != nil {
+	if e = a.login(s); e != nil {
 		if e == rosError("UNSUPPORTED_AUTH") {
 			return "UNSUPPORTED_AUTH", nil
 		}
@@ -258,11 +319,7 @@ func inspectRouter(ctx context.Context, s routerSecret, discovery bool) (string,
 	}
 	v := strings.Split(strings.Fields(o.Version)[0], ".")
 	major, _ := strconv.Atoi(v[0])
-	minor := 0
-	if len(v) > 1 {
-		minor, _ = strconv.Atoi(v[1])
-	}
-	if (major != 6 && major != 7) || (major == 6 && minor < 43) {
+	if major != 6 && major != 7 {
 		return "UNSUPPORTED_VERSION", o
 	}
 	boards, e := a.print("/system/routerboard", []string{"serial-number"})

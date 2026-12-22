@@ -49,14 +49,14 @@ class RouterReadOperationsTest extends TestCase
 
     private function signal(array $f): void
     {
-        $d = [...array_intersect_key($f['enrollment'], array_flip(PairInstallation::FIELDS)), 'connector_id' => $f['r']['connector_id'], 'version' => '0.4.0', 'request_id' => (string) Str::uuid(), 'timestamp' => now()->format('Y-m-d\TH:i:sP'), 'health' => 'READY'];
+        $d = [...array_intersect_key($f['enrollment'], array_flip(PairInstallation::FIELDS)), 'connector_id' => $f['r']['connector_id'], 'version' => $f['version'] ?? '0.4.0', 'request_id' => (string) Str::uuid(), 'timestamp' => now()->format('Y-m-d\TH:i:sP'), 'health' => 'READY'];
         $d['signature'] = base64_encode(sodium_crypto_sign_detached(ReceiveHeartbeat::message($d, $f['r']['credential']), $f['key']));
         app(ReceiveHeartbeat::class)->execute($d, $f['r']['credential']);
     }
 
     private function wire(array $f, string $op, array $payload = [], bool $router = true): array
     {
-        $d = [...array_intersect_key($f['enrollment'], array_flip(PairInstallation::FIELDS)), 'connector_id' => $f['r']['connector_id'], 'version' => '0.4.0', 'request_id' => (string) Str::uuid(), 'timestamp' => now()->format('Y-m-d\TH:i:sP'), 'payload' => $router ? RouterPayload::canonical($payload) : $payload];
+        $d = [...array_intersect_key($f['enrollment'], array_flip(PairInstallation::FIELDS)), 'connector_id' => $f['r']['connector_id'], 'version' => $f['version'] ?? '0.4.0', 'request_id' => (string) Str::uuid(), 'timestamp' => now()->format('Y-m-d\TH:i:sP'), 'payload' => $router ? RouterPayload::canonical($payload) : $payload];
         $d['signature'] = base64_encode(sodium_crypto_sign_detached(ConnectorRequests::message(($router ? 'router-' : '').$op, $d, $f['r']['credential']), $f['key']));
 
         return $d;
@@ -150,6 +150,41 @@ class RouterReadOperationsTest extends TestCase
         $this->assertSame('LIMITED', $r->fresh()->status);
         $this->assertSame('SUCCEEDED', $j->fresh()->status);
         $this->actingAs($f['network'])->withSession(['current_operator_id' => $f['op']->id])->get('/tenant/routers')->assertOk()->assertInertia(fn ($page) => $page->component('NusaNet/Routers/Index'));
+    }
+
+    public function test_patch_connector_accepts_legacy_version_observation_without_claiming_hardware_support(): void
+    {
+        $f = [...$this->fixture(), 'version' => '0.4.1'];
+        $this->travel(1)->seconds();
+        $this->signal($f);
+        $r = $this->register($f);
+        $j = $this->request($f, $r);
+        $lease = $this->send($f, 'lease')['job'];
+        $this->send($f, 'ack', ['job_id' => $j->id, 'lease_id' => $lease['lease_id']]);
+        $result = $this->completed($lease);
+        $result['observation']['version'] = '6.42.3 (stable)';
+        $this->assertTrue($this->send($f, 'result', $result)['accepted']);
+        $this->assertSame('SUCCEEDED', $j->fresh()->status);
+        $this->assertSame('LIMITED', $r->fresh()->status);
+        $this->assertDatabaseHas('connectors', ['id' => $f['r']['connector_id'], 'version' => '0.4.1']);
+        $this->assertSame(1, DB::table('router_observations')->where('router_id', $r->id)->count());
+    }
+
+    public function test_observation_fingerprint_accepts_exact_hex_and_rejects_newlines_or_invalid_characters(): void
+    {
+        $result = $this->completed(['id' => (string) Str::ulid(), 'lease_id' => (string) Str::uuid()]);
+        $parser = app(RouterPayload::class);
+        $this->assertSame(str_repeat('a', 64), $parser->normalize('result', $result)['observation']['fingerprint']);
+        foreach ([str_repeat('a', 63), str_repeat('a', 65), str_repeat('A', 64), str_repeat('g', 64), str_repeat('a', 64)."\n", " ".str_repeat('a', 64)] as $invalid) {
+            $bad = $result;
+            $bad['observation']['fingerprint'] = $invalid;
+            try {
+                $parser->normalize('result', $bad);
+                $this->fail('Sidik tidak sah diterima.');
+            } catch (ValidationException $exception) {
+                $this->assertArrayHasKey('fingerprint', $exception->errors());
+            }
+        }
     }
 
     public function test_acknowledged_expiry_and_new_decisions_never_reuse_old_results(): void

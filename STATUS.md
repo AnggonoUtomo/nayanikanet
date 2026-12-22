@@ -1,5 +1,13 @@
 # Status - NusaNet Cloud
 
+## Keadaan terbaru - dukungan login RouterOS lama, 22 Desember 2026
+
+[TASK-NN-CONN-001](tasks/plans/TASK-NN-CONN-001/REPORT.md) menambahkan login API lama pada connector 0.4.1 sesuai persetujuan langsung pengguna. Tes Go 17 kasus utama/19 subkasus dan go vet lulus; paket Windows/Linux serta resolver unduhan/checksum aplikasi lulus. Integrasi router 10 kasus/77 pemeriksaan lulus, termasuk pemulihan pola sidik lama. Tugas perubahan perangkat lunak PASS; hasil disimpan sebagai commit lokal tanpa push. Login modern, TLS 1.2/sertifikat terverifikasi, kontrak native-read/1 dan larangan operasi tulis tetap. Tidak mengubah RouterOS atau data aplikasi nyata. VS-019 tetap IN_PROGRESS/NOT_VERIFIED, selesai 19/25 dan VS-020-024 belum dibuka. Prasyarat berikutnya adalah nilai Certificate layanan api-ssl serta CA/akun baca pada berkas privat.
+
+## Keadaan terbaru - pengujian lab dimulai kembali, 22 Desember 2026
+
+Pengguna sudah menghubungkan dan mengonfirmasi router uji RB951Ui-2HnD untuk melanjutkan VS-019. TCP API-SSL port 8729 terjangkau; pemeriksaan TLS belum berhasil dan belum menerima sertifikat server. Pengguna melaporkan RouterOS 6.42.3 (stable), belum dibaca langsung melalui API. Versi ini belum kompatibel dengan connector yang mendukung login mulai 6.43. Penanganan versi masih memerlukan keputusan; nilai Certificate serta akun baca/CA privat belum tersedia. Belum ada login/perintah baca RouterOS, perubahan konfigurasi atau data cloud. [Bukti awal](tasks/plans/TASK-NN-019/evidence/lab-preflight-20261222.json). Status tetap 19/25; VS-019 IN_PROGRESS/NOT_VERIFIED dan VS-020-024 belum dibuka. Lab tidak lagi ditunda atas kehendak pengguna, tetapi belum memenuhi syarat teknis. Panduan 0930876 sudah dipush sebelum sesi ini; kemajuan pemeriksaan awal belum dibuat commit/push.
+
 ## Keadaan terbaru - panduan lengkap bergambar, 21 Desember 2026
 
 [TASK-NN-DOC-002](tasks/plans/TASK-NN-DOC-002/REPORT.md) PASS sebagai penyempurnaan bantuan VS-003: 31 bab siklus kerja, enam jalur peran, 12 screenshot nyata data contoh, halaman Akun > Panduan pengguna dengan daftar isi/pencarian/pilihan peran, tautan bab dari sheet dan tujuh PDF. Panduan lengkap 50 halaman; keenam PDF peran 45/22/44/38/24/25 halaman. Seluruh 248 halaman dapat dibuka, dirender dan tidak kosong; lembar kontak final ditinjau. Isi aplikasi/Markdown/PDF memakai satu sumber. Izin staf, penolakan token pelanggan/nama unduhan liar, konteks navigasi yang diperiksa ulang, build/tipe dan browser 320 px lulus. Dua belas tabel bisnis/jaringan tetap identik; tidak ada transaksi atau operasi router.

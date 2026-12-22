@@ -1,0 +1,10 @@
+{
+  "status": "INTERRUPTED_FOR_DIAGNOSIS",
+  "command": "php artisan test tests/Feature/RouterReadOperationsTest.php tests/Feature/ConnectorPairingTest.php tests/Feature/ConnectorHeartbeatTest.php --no-ansi",
+  "exit_code": -1,
+  "acceptance_claim": false,
+  "reason": "Proses tanpa keluaran hasil berjalan jauh lebih lama dari bukti sebelumnya; hanya proses PHPUnit tugas ini yang dihentikan setelah identitas dan basis data testing diperiksa.",
+  "old_process_terminated": true,
+  "source_of_delay": "Belum dipastikan; bukan dianggap kegagalan router atau kelulusan tes.",
+  "follow_up": "PHPUnit langsung menghasilkan rincian penolakan waktu sinyal pada tes baru dan pola sidik lama; bukti pemulihan terpisah."
+}

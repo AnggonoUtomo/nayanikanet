@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "stage": "PRE_COMMIT",
+  "indexed_files": 2885,
+  "algorithm": "SHA256",
+  "plan_unchanged": true,
+  "original_vs019_plan_unchanged": true,
+  "software_change_acceptance": "PASS",
+  "router_lab_vs019": "NOT_VERIFIED",
+  "go_tests": {
+    "main_cases": 17,
+    "subcases": 19,
+    "status": "PASS"
+  },
+  "php_router_tests": {
+    "cases": 10,
+    "assertions": 77,
+    "status": "PASS"
+  },
+  "reused_php_pairing_and_heartbeat_cases": 2,
+  "native_client": "native-read/1",
+  "connector_version": "0.4.1",
+  "pushed": false
+}

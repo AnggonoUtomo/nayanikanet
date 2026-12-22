@@ -1,0 +1,75 @@
+=== RUN   TestHeartbeatLoopRecoversAndStopsOnRevocation
+--- PASS: TestHeartbeatLoopRecoversAndStopsOnRevocation (0.00s)
+=== RUN   TestLocalVaultNeverStoresPlaintextAndCannotRunTwice
+--- PASS: TestLocalVaultNeverStoresPlaintextAndCannotRunTwice (0.38s)
+=== RUN   TestResultOutboxRetriesWithoutReexecution
+--- PASS: TestResultOutboxRetriesWithoutReexecution (0.53s)
+=== RUN   TestAcknowledgedOfferWithoutJournalAndInvalidJobsCannotExecute
+=== RUN   TestAcknowledgedOfferWithoutJournalAndInvalidJobsCannotExecute/acknowledged
+=== RUN   TestAcknowledgedOfferWithoutJournalAndInvalidJobsCannotExecute/expired
+=== RUN   TestAcknowledgedOfferWithoutJournalAndInvalidJobsCannotExecute/unknown
+--- PASS: TestAcknowledgedOfferWithoutJournalAndInvalidJobsCannotExecute (0.24s)
+    --- PASS: TestAcknowledgedOfferWithoutJournalAndInvalidJobsCannotExecute/acknowledged (0.23s)
+    --- PASS: TestAcknowledgedOfferWithoutJournalAndInvalidJobsCannotExecute/expired (0.00s)
+    --- PASS: TestAcknowledgedOfferWithoutJournalAndInvalidJobsCannotExecute/unknown (0.00s)
+=== RUN   TestJournalCrashChild
+--- PASS: TestJournalCrashChild (0.00s)
+=== RUN   TestActualProcessCrashAfterExecutionNeverRepeats
+--- PASS: TestActualProcessCrashAfterExecutionNeverRepeats (0.43s)
+=== RUN   TestCorruptJournalStopsBeforeAnyRequestOrExecution
+--- PASS: TestCorruptJournalStopsBeforeAnyRequestOrExecution (0.00s)
+=== RUN   TestEnrollmentIdentityAndPrivateStorage
+--- PASS: TestEnrollmentIdentityAndPrivateStorage (0.31s)
+=== RUN   TestTLSAndErrorBoundaries
+2026/12/22 11:30:16 http: TLS handshake error from 127.0.0.1:29555: remote error: tls: bad certificate
+--- PASS: TestTLSAndErrorBoundaries (0.04s)
+=== RUN   TestRouterJournalPendingResultAndUnknownOperationNeverReexecute
+--- PASS: TestRouterJournalPendingResultAndUnknownOperationNeverReexecute (0.17s)
+=== RUN   TestDiagnosticJournalKeepsWireOrderAfterRestart
+--- PASS: TestDiagnosticJournalKeepsWireOrderAfterRestart (3.10s)
+=== RUN   TestRouterAPIReadOnlyStrictMaskingAndVersions
+=== RUN   TestRouterAPIReadOnlyStrictMaskingAndVersions/6.43_(stable)
+=== RUN   TestRouterAPIReadOnlyStrictMaskingAndVersions/6.49.18_(long-term)
+=== RUN   TestRouterAPIReadOnlyStrictMaskingAndVersions/7.18.2_(stable)
+--- PASS: TestRouterAPIReadOnlyStrictMaskingAndVersions (0.02s)
+    --- PASS: TestRouterAPIReadOnlyStrictMaskingAndVersions/6.43_(stable) (0.01s)
+    --- PASS: TestRouterAPIReadOnlyStrictMaskingAndVersions/6.49.18_(long-term) (0.01s)
+    --- PASS: TestRouterAPIReadOnlyStrictMaskingAndVersions/7.18.2_(stable) (0.01s)
+=== RUN   TestRouterAPILegacyLoginReadsVersionAndFiltersSecrets
+--- PASS: TestRouterAPILegacyLoginReadsVersionAndFiltersSecrets (0.01s)
+=== RUN   TestRouterAPILegacyRejectsInvalidOrRepeatedChallengesAndDeniedCredentials
+=== RUN   TestRouterAPILegacyRejectsInvalidOrRepeatedChallengesAndDeniedCredentials/legacy-empty
+=== RUN   TestRouterAPILegacyRejectsInvalidOrRepeatedChallengesAndDeniedCredentials/legacy-short
+=== RUN   TestRouterAPILegacyRejectsInvalidOrRepeatedChallengesAndDeniedCredentials/legacy-long
+=== RUN   TestRouterAPILegacyRejectsInvalidOrRepeatedChallengesAndDeniedCredentials/legacy-hex
+=== RUN   TestRouterAPILegacyRejectsInvalidOrRepeatedChallengesAndDeniedCredentials/legacy-duplicate
+=== RUN   TestRouterAPILegacyRejectsInvalidOrRepeatedChallengesAndDeniedCredentials/legacy-extra
+=== RUN   TestRouterAPILegacyRejectsInvalidOrRepeatedChallengesAndDeniedCredentials/legacy-record
+=== RUN   TestRouterAPILegacyRejectsInvalidOrRepeatedChallengesAndDeniedCredentials/legacy-fatal
+=== RUN   TestRouterAPILegacyRejectsInvalidOrRepeatedChallengesAndDeniedCredentials/legacy-trap
+=== RUN   TestRouterAPILegacyRejectsInvalidOrRepeatedChallengesAndDeniedCredentials/legacy-repeat
+=== RUN   TestRouterAPILegacyRejectsInvalidOrRepeatedChallengesAndDeniedCredentials/legacy-auth
+--- PASS: TestRouterAPILegacyRejectsInvalidOrRepeatedChallengesAndDeniedCredentials (0.13s)
+    --- PASS: TestRouterAPILegacyRejectsInvalidOrRepeatedChallengesAndDeniedCredentials/legacy-empty (0.01s)
+    --- PASS: TestRouterAPILegacyRejectsInvalidOrRepeatedChallengesAndDeniedCredentials/legacy-short (0.01s)
+    --- PASS: TestRouterAPILegacyRejectsInvalidOrRepeatedChallengesAndDeniedCredentials/legacy-long (0.01s)
+    --- PASS: TestRouterAPILegacyRejectsInvalidOrRepeatedChallengesAndDeniedCredentials/legacy-hex (0.01s)
+    --- PASS: TestRouterAPILegacyRejectsInvalidOrRepeatedChallengesAndDeniedCredentials/legacy-duplicate (0.01s)
+    --- PASS: TestRouterAPILegacyRejectsInvalidOrRepeatedChallengesAndDeniedCredentials/legacy-extra (0.01s)
+    --- PASS: TestRouterAPILegacyRejectsInvalidOrRepeatedChallengesAndDeniedCredentials/legacy-record (0.02s)
+    --- PASS: TestRouterAPILegacyRejectsInvalidOrRepeatedChallengesAndDeniedCredentials/legacy-fatal (0.01s)
+    --- PASS: TestRouterAPILegacyRejectsInvalidOrRepeatedChallengesAndDeniedCredentials/legacy-trap (0.01s)
+    --- PASS: TestRouterAPILegacyRejectsInvalidOrRepeatedChallengesAndDeniedCredentials/legacy-repeat (0.01s)
+    --- PASS: TestRouterAPILegacyRejectsInvalidOrRepeatedChallengesAndDeniedCredentials/legacy-auth (0.01s)
+=== RUN   TestRouterAPILegacyRequiresTrustedTLSAndRejectsRouterOS5
+=== RUN   TestRouterAPILegacyRequiresTrustedTLSAndRejectsRouterOS5/ca
+=== RUN   TestRouterAPILegacyRequiresTrustedTLSAndRejectsRouterOS5/name
+--- PASS: TestRouterAPILegacyRequiresTrustedTLSAndRejectsRouterOS5 (0.03s)
+    --- PASS: TestRouterAPILegacyRequiresTrustedTLSAndRejectsRouterOS5/ca (0.01s)
+    --- PASS: TestRouterAPILegacyRequiresTrustedTLSAndRejectsRouterOS5/name (0.01s)
+=== RUN   TestRouterAPITLSAuthenticationAndUnsupportedNeverBecomeOffline
+--- PASS: TestRouterAPITLSAuthenticationAndUnsupportedNeverBecomeOffline (0.03s)
+=== RUN   TestRouterWordBoundsAndMalformedReply
+--- PASS: TestRouterWordBoundsAndMalformedReply (0.00s)
+PASS
+ok  	nayanikanet/local-connector	5.480s

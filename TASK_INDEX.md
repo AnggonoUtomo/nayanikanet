@@ -1,5 +1,13 @@
 # Indeks Tugas
 
+## Perubahan terbaru - login API RouterOS lama
+
+[TASK-NN-CONN-001](tasks/plans/TASK-NN-CONN-001/REPORT.md), penyempurnaan VS-019 yang disetujui 22 Desember 2026: connector 0.4.1 mendukung login lama RouterOS 6; tes sintetis 6.42.3 dan login modern 6.43/6.49.18/7.18.2 lulus. Paket Windows/Linux dan unduhan/checksum aplikasi lulus. Integrasi router 10 kasus/77 pemeriksaan lulus; pola sidik lama yang menolak hasil sah dipulihkan. Tugas perubahan perangkat lunak PASS, commit lokal tanpa push. Perangkat nyata belum login/dibaca; TLS dan akses privat belum tersedia. Selesai tetap 19/25; VS-019 IN_PROGRESS/NOT_VERIFIED, tanpa membuka VS-020.
+
+## Kemajuan terbaru - penerimaan perangkat VS-019
+
+22 Desember 2026: pengguna melanjutkan pengujian baca pada router lab RB951Ui-2HnD. [Hasil awal](tasks/plans/TASK-NN-019/evidence/lab-preflight-20261222.json): TCP API-SSL terjangkau, TLS belum lulus, tanpa login atau perubahan perangkat/cloud. RouterOS 6.42.3 (stable) dilaporkan pengguna dan belum didukung login connector yang mulai 6.43. Menunggu keputusan penanganan versi, nilai Certificate dan akses baca/CA lokal; versi belum dibaca melalui API. VS-019 tetap IN_PROGRESS/NOT_VERIFIED; tidak membuka VS-020. Bagian fitur selesai tetap 19/25.
+
 ## Perubahan terbaru - panduan siklus kerja dan PDF
 
 [TASK-NN-DOC-002](tasks/plans/TASK-NN-DOC-002/REPORT.md) selesai/PASS, penyempurnaan VS-003 sesuai permintaan langsung pengguna beserta screenshot. 31 bab, 12 gambar contoh, enam jalur peran, halaman penuh dan bantuan sheet, naskah tunggal, tujuh PDF/248 halaman terperiksa. Lima kasus PHP/77 pemeriksaan dan 11 JavaScript lulus; bukti lama shell 10/148 tetap sah, tipe/build/format/browser terarah lulus. Status VS tetap 19/25, lab VS-019 dan Android ditunda. Commit lokal saja; origin/main sudah 21105e2 sebelum tugas ini. Riwayat di bawah mempertahankan keadaan saat masing-masing tugas ditutup.
