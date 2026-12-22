@@ -1,5 +1,13 @@
 # Indeks Tugas
 
+## Perkembangan terbaru - VS-020 selesai
+
+23 Desember 2026: [TASK-NN-020](tasks/plans/TASK-NN-020/REPORT.md) PASS dan VS-020 COMPLETE. Persetujuan pengguna sudah tercatat; halaman **Akun PPPoE** menyediakan pencocokan, persetujuan Owner, penetapan Dikelola dan pelepasan melalui popup. Identitas router/nama pengguna persis, revisi, pengamatan segar, kendala unik, audit serta penyembunyian menu/tindakan diterapkan. Semua perubahan hanya pada aplikasi, tanpa penulisan router.
+
+Skema 31 dipasang setelah cadangan privat; 13 tabel bisnis lama sama. Satu contoh berlabel Dilepas ditambahkan secara idempoten, bukan hasil router nyata. Alur browser Chrome DevTools pada database testing lulus sampai revisi 4/pelepasan, desktop dan 320 piksel; Admin/Kasir tanpa tautan dan URL langsung 403. Tes terarah, tipe/build klien/SSR serta panduan 32 bab/13 gambar/tujuh PDF lulus. Waktu pengamatan baru menyertakan zona waktu; nama akun tidak dipangkas spasinya.
+
+Selesai **21/25**. VS-019 tetap COMPLETE/ACCEPTED_WITH_EXCEPTION, sesi DEFERRED_BY_USER dan akun/sesi fisik berisi data NOT_VERIFIED. Router nyata tetap LIMITED. VS-021 belum dibuka dan memerlukan rencana/persetujuan sendiri. Perubahan disimpan dalam commit lokal; belum ada otorisasi push baru. Bagian berikut adalah riwayat sebelum penyelesaian ini.
+
 ## Perkembangan terbaru - VS-019 diterima dengan pengecualian
 
 22 Desember 2026: pengguna menunda pengujian sesi PPPoE dan meminta kelanjutan pekerjaan. [CHANGE_REQUEST](tasks/plans/TASK-NN-019/CHANGE_REQUEST.md) APPROVED; VS-019 COMPLETE dengan ACCEPTED_WITH_EXCEPTION, REPORT/check-report PASS. Bukti baca nyata 6.49.24/7.25.3 tetap; sesi DEFERRED_BY_USER dan baris akun/sesi nyata berisi data NOT_VERIFIED. Tidak ada tes baru, perubahan router/data bisnis atau promosi LIMITED menjadi SUPPORTED. Selesai 20/25 dengan pengecualian pengujian terbuka.

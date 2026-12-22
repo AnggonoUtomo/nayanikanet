@@ -1,8 +1,8 @@
 {
   "title": "Panduan pengguna NusaNet Cloud",
-  "edition": "21 Desember 2026",
-  "version": "1.0",
-  "sourceRevision": "21105e2",
+  "edition": "23 Desember 2026",
+  "version": "1.1",
+  "sourceRevision": "TASK-NN-020",
   "description": "Siklus kerja dari awal sampai akhir, langkah per peran, screenshot dan pemeriksaan hasil.",
   "roles": [
     {
@@ -865,7 +865,7 @@
         "owner",
         "admin-jaringan"
       ],
-      "intro": "Tahap VS-019 masih dalam pengerjaan dan pengujian perangkat nyata ditunda pengguna. Tampilan dan hasil contoh bukan penerimaan perangkat produksi. Seluruh penemuan hanya membaca.",
+      "intro": "Pembacaan nyata RouterOS 6.49.24 dan 7.25.3 sudah diperiksa pada router lab. VS-019 diterima dengan pengecualian: pengujian akun/sesi nyata berisi data ditunda pengguna. Seluruh penemuan tetap hanya membaca; contoh panduan bukan bukti perangkat produksi.",
       "actor": "Admin Jaringan mendaftarkan/memeriksa/menemukan PPP; Owner hanya membaca ringkasan. Super System mempunyai izin yang tersedia.",
       "prerequisite": "Untuk penggunaan yang kelak diuji: connector 0.4.x, profil aktif, diagnostik/sinyal sah, akun RouterOS baca saja dan API-SSL tepercaya. Kondisi demo saat ini belum memenuhi kesiapan produksi.",
       "menu": "Router; rincian router; tugas pembacaan.",
@@ -887,17 +887,64 @@
           "body": "Hasil dapat Belum diuji, Terbatas, Tidak terjangkau, Tidak didukung, Konflik identitas atau Perlu pemeriksaan. Data lama/tidak terjangkau tidak boleh disimpulkan pelanggan sedang terputus."
         },
         {
-          "title": "Tunggu penerimaan perangkat",
-          "body": "RouterOS 6/7 membutuhkan pengujian versi/model/jalur nyata. RouterOS 5, Hotspot dan RADIUS tidak termasuk. Penemuan belum mengadopsi pemetaan MANAGED atau menulis router."
+          "title": "Pahami batas penerimaan",
+          "body": "Router lab tetap Terbatas. Pengujian perangkat dengan akun/sesi PPPoE nyata berisi data belum diverifikasi. Penemuan tidak otomatis memberi kepemilikan; buka Akun PPPoE untuk mencocokkan, menyetujui dan menetapkan pemetaan pada aplikasi."
         }
       ],
       "result": "Metadata dan pembacaan terbatas dapat ditinjau, dengan status pengujian yang terbuka.",
       "check": "Periksa waktu pengamatan, versi tepat, identitas dan catatan keterbatasan. Owner tidak memperoleh daftar akun/sesi PPP yang hanya diizinkan bagi petugas jaringan.",
       "problem": "Batas pembacaan, koneksi atau validasi gagal: hasil tidak dianggap daftar lengkap. Jangan menonaktifkan TLS, menjalankan perintah bebas atau menguji tulis pada router produksi.",
       "notes": [
-        "Penghentian/pemulihan PPP manual per pelanggan belum tersedia (VS-024 belum dibuka). Jangan mencari tombolnya atau memakai perubahan status langganan sebagai pengganti operasi router."
+        "Penghentian/pemulihan router manual per pelanggan belum tersedia (VS-023 dan VS-024 belum dibuka). Mengubah status langganan atau menerima pembayaran tidak menggantikan operasi router."
       ],
       "image": "router"
+    },
+    {
+      "id": "pemetaan",
+      "title": "Mencocokkan akun PPPoE dengan langganan",
+      "audiences": [
+        "super-system",
+        "owner",
+        "admin-jaringan"
+      ],
+      "intro": "Pemetaan menghubungkan satu akun pada satu router dengan satu langganan. Semua keputusan pada tahap ini tersimpan di aplikasi, tanpa mengubah akun atau sesi router.",
+      "actor": "Admin Jaringan mencocokkan dan menetapkan pengelolaan; Owner menyetujui. Keduanya dapat melepas. Super System memiliki seluruh izin dengan operator yang benar.",
+      "prerequisite": "Operator dan pelanggan aktif, langganan belum diakhiri, profil koneksi aktif, connector sah dengan sinyal terbaru, serta hasil penemuan PPPoE terbaru kurang dari lima menit.",
+      "menu": "Operator > Akun PPPoE. Gunakan Router untuk meminta pembacaan baru.",
+      "steps": [
+        {
+          "title": "Periksa akun yang ditemukan",
+          "body": "Admin Jaringan membaca nama pengguna persis, router, profil dan waktu pengamatan. Nama sama pada router berbeda merupakan target berbeda. Data penemuan kosong tetap kosong. Pengamatan usang, target hilang atau nama ganda tidak boleh diadopsi."
+        },
+        {
+          "title": "Cocokkan melalui popup",
+          "body": "Pilih Cocokkan langganan. Periksa nomor pelanggan, nama, lokasi, paket dan nomor LAY, lalu isi alasan 5 sampai 500 karakter. Simpan. Kondisi menjadi Dicocokkan; belum memberi hak menulis router."
+        },
+        {
+          "title": "Minta persetujuan Owner",
+          "body": "Owner membuka Akun PPPoE, memeriksa target yang sudah dicocokkan, memilih Setujui pemetaan dan mengisi alasan. Owner tidak memperoleh seluruh daftar penemuan akun/sesi mentah. Hanya kolom disabled, yaitu kondisi aktif/nonaktif akun, yang disetujui; profil dan kata sandi tidak diadopsi."
+        },
+        {
+          "title": "Tetapkan Dikelola",
+          "body": "Admin Jaringan memuat ulang, memilih Tetapkan dikelola lalu mengisi alasan. Aplikasi memeriksa ulang target, bukti, langganan dan revisi. Perubahan ID sementara RouterOS (.id) saja tidak mengganti identitas; perubahan profil/kondisi/nama atau langganan memerlukan pencocokan dan persetujuan baru."
+        },
+        {
+          "title": "Tangani konflik dan lepas bila perlu",
+          "body": "Jangan memilih akun pengganti ketika target hilang. Perbarui pembacaan melalui Router, periksa penyebab, lalu lepas pemetaan lama dan cocokkan kembali jika identitas berubah. Lepas pemetaan tetap tersedia ketika hasil usang atau router tidak terjangkau. Pelepasan tidak menghapus atau mengubah akun router."
+        },
+        {
+          "title": "Periksa riwayat",
+          "body": "Buka Rincian. Periksa kondisi, kolom diadopsi, waktu persetujuan, alasan dan urutan revisi. Pemetaan yang dilepas tetap tersimpan. Jangan mengulang simpan ketika koneksi terputus sebelum memuat ulang hasil."
+        }
+      ],
+      "result": "Satu langganan mempunyai paling banyak satu pemetaan aktif dan satu target router/nama pengguna mempunyai paling banyak satu pemilik aktif.",
+      "check": "Owner memperoleh tindakan persetujuan/pelepasan; Admin Jaringan memperoleh pencocokan/pengelolaan/pelepasan sesuai kondisi. Admin dan Kasir tidak memperoleh halaman atau menu. Selama impersonasi, tindakan perubahan disembunyikan dan ditolak server.",
+      "problem": "Tombol tidak ada: periksa peran dan kondisi target. Konflik, bukti lama atau revisi berubah: muat ulang, periksa Router dan cocokkan ulang bila diperlukan. Jangan membuat akun PPPoE palsu pada router nyata untuk melewati keadaan kosong.",
+      "notes": [
+        "MANAGED berarti kepemilikan aplikasi sudah disetujui; belum menjalankan penghentian/pemulihan layanan. RELEASED berarti kepemilikan aplikasi dilepas, bukan akun router dihapus.",
+        "Data contoh berstatus Dilepas diberi penanda contoh dan tidak dapat diaktifkan. Screenshot memakai fixture, yaitu data sintetis khusus pengujian perangkat lunak."
+      ],
+      "image": "pemetaan"
     },
     {
       "id": "android",
@@ -1114,6 +1161,10 @@
         {
           "title": "Kelola jaringan dan akhir layanan",
           "body": "Ajukan profil dan pasang connector bersama petugas jaringan. Owner membaca tugas/router sesuai hak, tidak meminta penemuan PPP. Akhiri layanan/arsipkan bila sah dan pertahankan riwayat."
+        },
+        {
+          "title": "Setujui pemetaan jaringan",
+          "body": "Buka Akun PPPoE untuk memeriksa akun yang sudah dicocokkan Admin Jaringan. Setujui target/kolom disabled melalui popup. Pelepasan tetap menyimpan riwayat dan tidak mengubah router."
         }
       ],
       "result": "Pekerjaan peran selesai dengan hasil yang dapat diperiksa dan diserahkan ke peran berikutnya.",
@@ -1217,11 +1268,11 @@
         },
         {
           "title": "Hormati batas pengujian",
-          "body": "Router baca masih VS-019 dan uji perangkat nyata ditunda. Pahami daftar prasyarat pendaftaran/pemeriksaan/penemuan PPP; jangan menjalankan tindakan pada router produksi untuk mengikuti panduan."
+          "body": "Baca hasil router sesuai waktu pengamatan. Penerimaan lab memiliki pengecualian pengujian akun/sesi nyata berisi data. Cocokkan akun PPPoE dengan langganan melalui popup, minta persetujuan Owner, lalu tetapkan Dikelola."
         },
         {
           "title": "Laporkan hasil yang pasti",
-          "body": "Sertakan versi/model/waktu/kode hasil yang aman. Tidak terjangkau berarti belum diketahui. Belum ada pemetaan MANAGED atau penghentian/pemulihan router per pelanggan pada tahap ini."
+          "body": "Sertakan versi/model/waktu/kode hasil yang aman. Tidak terjangkau berarti belum diketahui. Lepas pemetaan bila perlu; riwayat tetap. Penghentian/pemulihan router belum tersedia."
         }
       ],
       "result": "Pekerjaan peran selesai dengan hasil yang dapat diperiksa dan diserahkan ke peran berikutnya.",
@@ -1414,6 +1465,14 @@
       "caption": "Daftar router contoh dengan batas hasil yang belum diuji.",
       "actor": "Admin Jaringan",
       "alt": "Daftar router contoh dengan batas hasil yang belum diuji."
+    },
+    "pemetaan": {
+      "number": 13,
+      "file": "/guides/manual/pemetaan-pppoe.png",
+      "caption": "Akun PPPoE sintetis berstatus Dikelola setelah pencocokan dan persetujuan, dilihat Owner.",
+      "actor": "Owner",
+      "alt": "Pemetaan pelanggan dan akun PPPoE dengan kondisi Dikelola pada database testing."
     }
-  }
+  },
+  "availabilityNote": "VS-019 diterima dengan pengecualian pengujian sesi PPPoE nyata yang ditunda pengguna. VS-020 menyediakan pemetaan pada aplikasi; VS-021 sampai VS-024 belum dibuka. Aplikasi Android belum dibuat. Screenshot memakai data sintetis dan tidak membuktikan kesiapan perangkat produksi."
 }

@@ -397,3 +397,21 @@ test('penanda waktu dasbor mengikuti zona operator dengan nama bulan lengkap', (
     const html = renderToStaticMarkup(createElement(TenantDashboard, { operator: { ...props.operator, timezone: 'Asia/Makassar' }, role: 'Owner', overview }));
     assert.match(html, /22 Desember 2026, 01\.30\.00 WITA/);
 });
+
+test('aksi pemetaan PPPoE dirender hanya dengan izin dan kelayakan baris yang cocok', async () => {
+    const mappingTypes = await load('resources/js/Pages/NusaNet/NetworkAccounts/Types.ts');
+    const connectorTypes = await load('resources/js/Pages/NusaNet/Connectors/Types.ts');
+    const dialog = await load('resources/js/Pages/NusaNet/NetworkAccounts/MappingDialog.tsx', { ...catalogCommon, './Types': mappingTypes });
+    const { MappingActions } = await import(await load('resources/js/Pages/NusaNet/NetworkAccounts/Index.tsx', { ...catalogCommon, '../../../Components/NusaDataTable': dataTable, './MappingDialog': dialog, './Types': mappingTypes, '../Connectors/Types': connectorTypes }));
+    const account = { can: { match: true, approve: true, manage: true, release: true } };
+    const buttons = () => renderToStaticMarkup(createElement(MappingActions, { account, select() {} }));
+    actor(['tenant.network-accounts.view']);
+    assert.equal(buttons(), '');
+    actor(['tenant.network-accounts.approve', 'tenant.network-accounts.release']);
+    assert.match(buttons(), /Setujui pemetaan/);
+    assert.doesNotMatch(buttons(), /Cocokkan langganan|Tetapkan dikelola|disabled=/);
+    account.can.approve = false;
+    assert.doesNotMatch(buttons(), /Setujui pemetaan/);
+    assert.equal(workspaceGuide('NusaNet/NetworkAccounts/Index', []), null);
+    assert.equal(workspaceGuide('NusaNet/NetworkAccounts/Index', ['tenant.network-accounts.view', 'tenant.network-accounts.approve', 'tenant.network-accounts.release']).steps.length, 3);
+});

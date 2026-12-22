@@ -1,0 +1,7 @@
+PASS: lengkap, 52 halaman terbuka, dirender dan tidak kosong.
+PASS: super-system, 47 halaman terbuka, dirender dan tidak kosong.
+PASS: super-admin, 22 halaman terbuka, dirender dan tidak kosong.
+PASS: owner, 46 halaman terbuka, dirender dan tidak kosong.
+PASS: admin, 38 halaman terbuka, dirender dan tidak kosong.
+PASS: kasir, 24 halaman terbuka, dirender dan tidak kosong.
+PASS: admin-jaringan, 27 halaman terbuka, dirender dan tidak kosong.

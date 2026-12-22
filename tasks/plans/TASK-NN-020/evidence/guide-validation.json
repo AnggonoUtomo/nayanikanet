@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "edition": "23 Desember 2026",
+  "publications": [
+    {
+      "edition": "lengkap",
+      "pageCount": 52,
+      "nonblankPages": 52,
+      "sha256": "2a53113060d1a6d6347bb59090fd4399daf514c0be5ee59d90d9c2906e6e0f48"
+    },
+    {
+      "edition": "super-system",
+      "pageCount": 47,
+      "nonblankPages": 47,
+      "sha256": "60fc15afb236bf40a5284c893860442e714a1df2874efe646d4ee427d6de70e4"
+    },
+    {
+      "edition": "super-admin",
+      "pageCount": 22,
+      "nonblankPages": 22,
+      "sha256": "017c93d512375b915de6111c4b97f2afa08a67a33ed0701fa64bf9799cba08c5"
+    },
+    {
+      "edition": "owner",
+      "pageCount": 46,
+      "nonblankPages": 46,
+      "sha256": "4c6cd053837ca58e8e7d28f088daf2389cf513cb1958f7ece10d26bf9fd563f5"
+    },
+    {
+      "edition": "admin",
+      "pageCount": 38,
+      "nonblankPages": 38,
+      "sha256": "b3420c8d8915776922283c5cf10c02e065d5113d54bea21b8f8c13af6dba64c7"
+    },
+    {
+      "edition": "kasir",
+      "pageCount": 24,
+      "nonblankPages": 24,
+      "sha256": "4667b883c680d19e9bff7758b7cc55a2bdc04882a457b05f3f4d6d62fae9dc25"
+    },
+    {
+      "edition": "admin-jaringan",
+      "pageCount": 27,
+      "nonblankPages": 27,
+      "sha256": "5cd24a4b0ec6082fcc3074bbdaa0defef58eb19884a0c5cce484061ab2538fd8"
+    }
+  ],
+  "visual_review": [
+    "Popup desktop, tabel Owner dan popup 320 piksel diperiksa.",
+    "Lembar kontak Owner 25-36 dan Admin Jaringan 13-24 diperiksa.",
+    "Halaman baru pemetaan Owner 38 dan Admin Jaringan 22 diperiksa rinci. Template halaman lama tidak diubah."
+  ],
+  "node_tests": "3 lulus",
+  "php_tests": "5 tes, 77 pemeriksaan lulus"
+}

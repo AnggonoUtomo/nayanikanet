@@ -13,12 +13,41 @@ use Illuminate\Support\Str;
 
 class SubscriptionData
 {
+    public function networkOptions(User $actor, OperatorContext $ctx): array
+    {
+        Gate::forUser($actor)->authorize('viewAny', [Subscription::class, $ctx]);
+
+        return $this->query($ctx)->where('c.status', 'ACTIVE')->whereNull('c.deleted_at')->whereNull('l.deleted_at')->where('subscriptions.status', '<>', 'TERMINATED')
+            ->orderBy('c.name')->get()->map(fn ($s) => ['id' => $s->id, 'customer_id' => $s->customer_id, 'customer_name' => $s->customer_name, 'customer_number' => $s->customer_number, 'location_address' => $s->location_address, 'package_name' => $s->package_name, 'revision' => $s->revision])->all();
+    }
+
+    public function networkTarget(User $actor, OperatorContext $ctx, string $id, bool $lock = false): array
+    {
+        Gate::forUser($actor)->authorize('viewAny', [Subscription::class, $ctx]);
+        $q = $this->query($ctx)->where('subscriptions.id', $id);
+        $s = ($lock ? $q->lockForUpdate() : $q)->firstOrFail();
+
+        return $this->networkSummary($s);
+    }
+
+    public function networkTargets(User $actor, OperatorContext $ctx, array $ids): array
+    {
+        Gate::forUser($actor)->authorize('viewAny', [Subscription::class, $ctx]);
+
+        return $this->query($ctx)->whereIn('subscriptions.id', $ids)->get()->mapWithKeys(fn ($s) => [$s->id => $this->networkSummary($s)])->all();
+    }
+
+    private function networkSummary(Subscription $s): array
+    {
+        return ['id' => $s->id, 'revision' => $s->revision, 'eligible' => $s->status !== 'TERMINATED' && $s->customer_status === 'ACTIVE' && ! $s->customer_deleted_at && ! $s->location_deleted_at, 'customer_id' => $s->customer_id, 'customer_name' => $s->customer_name, 'customer_number' => $s->customer_number, 'location_address' => $s->location_address];
+    }
+
     public function query(OperatorContext $ctx)
     {
         return Subscription::where('subscriptions.operator_id', $ctx->operatorId)
             ->join('customers as c', fn ($join) => $join->on('c.id', '=', 'subscriptions.customer_id')->on('c.operator_id', '=', 'subscriptions.operator_id'))
             ->join('service_locations as l', fn ($join) => $join->on('l.id', '=', 'subscriptions.location_id')->on('l.operator_id', '=', 'subscriptions.operator_id')->on('l.customer_id', '=', 'subscriptions.customer_id'))
-            ->select('subscriptions.*', 'c.name as customer_name', 'c.customer_number', 'l.address as location_address');
+            ->select('subscriptions.*', 'c.name as customer_name', 'c.customer_number', 'c.status as customer_status', 'c.deleted_at as customer_deleted_at', 'l.deleted_at as location_deleted_at', 'l.address as location_address');
     }
 
     public function present(User $actor, OperatorContext $ctx, Subscription $service): array

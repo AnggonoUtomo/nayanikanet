@@ -1,8 +1,8 @@
 {
     "title":  "Panduan pengguna NusaNet Cloud",
-    "edition":  "21 Desember 2026",
-    "sourceRevision":  "21105e2",
-    "sourceSha256":  "0e8d21793272f65df601d81a31c8e6c660f480041476504807a0f25d2d77443c",
+    "edition":  "23 Desember 2026",
+    "sourceRevision":  "TASK-NN-020",
+    "sourceSha256":  "8cd7768c88413421aea42123b0a69793ee0b392b097f010590379f48a74747dc",
     "images":  [
                    {
                        "id":  "panduan",
@@ -75,6 +75,12 @@
                        "file":  "/guides/manual/12-router.png",
                        "sha256":  "a79ca449392763495a1b52ee3a5bc682b44dfdec46d85d20b7ebb08588c1298b",
                        "bytes":  72794
+                   },
+                   {
+                       "id":  "pemetaan",
+                       "file":  "/guides/manual/pemetaan-pppoe.png",
+                       "sha256":  "e5a95bdec1ee44697f28b27e1d30400ce3b57277c42a320c72fd3d4478788cfd",
+                       "bytes":  97880
                    }
                ],
     "publications":  [
@@ -103,6 +109,7 @@
                                               "connector",
                                               "diagnostik",
                                               "router",
+                                              "pemetaan",
                                               "android",
                                               "penutupan",
                                               "pemeliharaan",
@@ -126,12 +133,13 @@
                                             "laporan",
                                             "koneksi",
                                             "diagnostik",
-                                            "router"
+                                            "router",
+                                            "pemetaan"
                                         ],
-                             "bytes":  951250,
-                             "sha256":  "f8b39e683594a6462387fe6287dce1ae1e102ed40e1e94b2dc5c63d5d5023d9e",
-                             "pageCount":  50,
-                             "nonblankPages":  50
+                             "bytes":  1025287,
+                             "sha256":  "2a53113060d1a6d6347bb59090fd4399daf514c0be5ee59d90d9c2906e6e0f48",
+                             "pageCount":  52,
+                             "nonblankPages":  52
                          },
                          {
                              "edition":  "super-system",
@@ -158,6 +166,7 @@
                                               "connector",
                                               "diagnostik",
                                               "router",
+                                              "pemetaan",
                                               "android",
                                               "penutupan",
                                               "pemeliharaan",
@@ -176,12 +185,13 @@
                                             "laporan",
                                             "koneksi",
                                             "diagnostik",
-                                            "router"
+                                            "router",
+                                            "pemetaan"
                                         ],
-                             "bytes":  895568,
-                             "sha256":  "39506707339a690ffbe73a251fa2528b8e479eca90a145c810a95dcba87d54a2",
-                             "pageCount":  45,
-                             "nonblankPages":  45
+                             "bytes":  968708,
+                             "sha256":  "60fc15afb236bf40a5284c893860442e714a1df2874efe646d4ee427d6de70e4",
+                             "pageCount":  47,
+                             "nonblankPages":  47
                          },
                          {
                              "edition":  "super-admin",
@@ -205,8 +215,8 @@
                                             "koneksi",
                                             "diagnostik"
                                         ],
-                             "bytes":  406156,
-                             "sha256":  "5fddfb76be54c7a757c38cb6b18acfe61dca9f66fa9ae85ab063cec60f3d6ebb",
+                             "bytes":  406089,
+                             "sha256":  "017c93d512375b915de6111c4b97f2afa08a67a33ed0701fa64bf9799cba08c5",
                              "pageCount":  22,
                              "nonblankPages":  22
                          },
@@ -234,6 +244,7 @@
                                               "connector",
                                               "diagnostik",
                                               "router",
+                                              "pemetaan",
                                               "android",
                                               "penutupan",
                                               "pemeliharaan",
@@ -252,12 +263,13 @@
                                             "laporan",
                                             "koneksi",
                                             "diagnostik",
-                                            "router"
+                                            "router",
+                                            "pemetaan"
                                         ],
-                             "bytes":  884411,
-                             "sha256":  "ec50603c69be6fd85d20fb3860d062736423b3ed7b85d2963e59d3f494e8f0ab",
-                             "pageCount":  44,
-                             "nonblankPages":  44
+                             "bytes":  958434,
+                             "sha256":  "4c6cd053837ca58e8e7d28f088daf2389cf513cb1958f7ece10d26bf9fd563f5",
+                             "pageCount":  46,
+                             "nonblankPages":  46
                          },
                          {
                              "edition":  "admin",
@@ -298,8 +310,8 @@
                                             "laporan",
                                             "koneksi"
                                         ],
-                             "bytes":  751478,
-                             "sha256":  "fe4e867bee4084d4f6880f713733f0217afd05dfc6dded92b815f223d3edda27",
+                             "bytes":  751511,
+                             "sha256":  "b3420c8d8915776922283c5cf10c02e065d5113d54bea21b8f8c13af6dba64c7",
                              "pageCount":  38,
                              "nonblankPages":  38
                          },
@@ -328,8 +340,8 @@
                                             "kuitansi",
                                             "laporan"
                                         ],
-                             "bytes":  490145,
-                             "sha256":  "1fb33dcdbab3afc23cda4edc740a462baca95b8f1ceff43239ced659b0b9c00d",
+                             "bytes":  490099,
+                             "sha256":  "4667b883c680d19e9bff7758b7cc55a2bdc04882a457b05f3f4d6d62fae9dc25",
                              "pageCount":  24,
                              "nonblankPages":  24
                          },
@@ -346,6 +358,7 @@
                                               "connector",
                                               "diagnostik",
                                               "router",
+                                              "pemetaan",
                                               "pemeliharaan",
                                               "peran-admin-jaringan",
                                               "kendala"
@@ -356,12 +369,13 @@
                                             "langganan",
                                             "koneksi",
                                             "diagnostik",
-                                            "router"
+                                            "router",
+                                            "pemetaan"
                                         ],
-                             "bytes":  510522,
-                             "sha256":  "3fd0b3f71dbd34621b4cbfc8dd08c1d34ac9e6c880a2535b93b1e6751c9d99da",
-                             "pageCount":  25,
-                             "nonblankPages":  25
+                             "bytes":  584017,
+                             "sha256":  "5cd24a4b0ec6082fcc3074bbdaa0defef58eb19884a0c5cce484061ab2538fd8",
+                             "pageCount":  27,
+                             "nonblankPages":  27
                          }
                      ]
 }

@@ -1,0 +1,8 @@
+PDF Panduan lengkap: 32 bab, 1025287 byte.
+PDF Super System: 27 bab, 968708 byte.
+PDF Super Admin: 11 bab, 406089 byte.
+PDF Owner: 26 bab, 958434 byte.
+PDF Admin: 22 bab, 751511 byte.
+PDF Kasir: 12 bab, 490099 byte.
+PDF Admin Jaringan: 13 bab, 584017 byte.
+Naskah Markdown dan manifest publikasi tersimpan.

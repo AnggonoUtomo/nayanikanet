@@ -1,0 +1,67 @@
+{
+  "status": "PASS",
+  "tanggal": "23 Desember 2026",
+  "alat": "Chrome DevTools MCP",
+  "url": "http://127.0.0.1:8019",
+  "database": "nayanikanet_testing",
+  "data": "Fixture sintetis, bukan router nyata",
+  "alur": [
+    {
+      "tindakan": "match",
+      "pelaku": "Admin Jaringan",
+      "waktu_wib": "00:16:45",
+      "hasil": "MATCHED"
+    },
+    {
+      "tindakan": "approve",
+      "pelaku": "Owner",
+      "waktu_wib": "00:17:30",
+      "hasil": "APPROVED"
+    },
+    {
+      "tindakan": "manage",
+      "pelaku": "Admin Jaringan",
+      "waktu_wib": "00:18:07",
+      "hasil": "MANAGED"
+    },
+    {
+      "tindakan": "release",
+      "pelaku": "Admin Jaringan",
+      "waktu_wib": "00:19:08",
+      "hasil": "RELEASED",
+      "catatan": "Berhasil setelah pengamatan lebih dari lima menit; tidak mengubah router"
+    }
+  ],
+  "peran": {
+    "Owner": "Persetujuan dan pelepasan tampil; pencocokan/pengelolaan tersembunyi",
+    "Admin Jaringan": "Pencocokan/pengelolaan/pelepasan sesuai keadaan; persetujuan tersembunyi",
+    "Admin": "Tautan nol pada dasbor; URL langsung 403",
+    "Kasir": "Tautan nol pada dasbor; URL langsung 403",
+    "Super System": "Policy dan navigasi diuji pada aplikasi nyata serta tes HTTP, bukan sesi browser baru"
+  },
+  "tampilan": {
+    "desktop": "1440x1000",
+    "seluler": "320x900",
+    "lebar_dokumen_seluler": 320,
+    "lebar_popup_seluler": 302,
+    "batas_popup": [
+      8,
+      312
+    ],
+    "fokus_awal_popup": "mapping-reason",
+    "riwayat_revisi": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "konsol": {
+    "Owner_dan_Admin_Jaringan": "Tidak ada pesan error atau warn pada pemeriksaan",
+    "Admin_dan_Kasir": "403 terencana saat sengaja membuka URL terlarang"
+  },
+  "temuan_diperbaiki": [
+    "Registri izin UI belum memuat NetworkAccountPolicy; ditambahkan dan tombol/menu muncul sesuai peran"
+  ],
+  "batas": "Koneksi browser plugin awal tidak tersedia; percobaan Chrome lokal terpisah hanya membuktikan login. Penerimaan alur penuh memakai Chrome DevTools setelah diaktifkan pengguna."
+}

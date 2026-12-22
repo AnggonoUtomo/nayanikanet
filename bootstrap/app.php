@@ -38,7 +38,8 @@ return Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__.'/../routes/console.php',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->trimStrings(except: ['smtp_password']);
+        // NUSACORE-DELTA: nama akun RouterOS adalah identitas persis, termasuk spasi.
+        $middleware->trimStrings(except: ['smtp_password', 'ppp_username']);
         $middleware->append(SecurityHeaders::class);
         $middleware->append(CoordinateDataRestore::class);
         $middleware->web(append: [EnsureModuleActive::class, AuthenticateSession::class, ResolveImpersonation::class, EnsureActiveWebAccount::class, EnsureEmailVerified::class, HandleInertiaRequests::class, RedirectTenantDashboard::class]);

@@ -1,0 +1,35 @@
+✔ daftar dan rincian baca saja tidak merender tombol perubahan atau impor (40.3276ms)
+✔ formulir impor dan panduan tidak ditawarkan tanpa izin; batas berkas dijelaskan (5.7176ms)
+✔ paket dan lokasi hanya merender tindakan yang diizinkan dan teks tetap aman (4.9644ms)
+✔ panduan paket mengikuti izin efektif (0.2221ms)
+✔ langganan baca jaringan menyembunyikan nominal, alasan dan tindakan meskipun props berisi nilai (49.1398ms)
+✔ popup langganan dapat dibuka pada HTTP lokal tanpa crypto.randomUUID (1.4514ms)
+✔ tagihan hanya merender tindakan yang diizinkan dan panduan mengikuti peran (18.6055ms)
+✔ generator tetap dapat diisi sebelum simulasi sementara tombol simpan ditahan (0.9762ms)
+✔ pembayaran menyembunyikan kontrol tanpa izin dan pembatalan menutup kuitansi baru (14.3626ms)
+✔ popup pembayaran memakai UUID server dan dapat diisi pada HTTP (1.5627ms)
+✔ laporan menyembunyikan ekspor dan panduan mengikuti izin (12.0619ms)
+✔ dasbor jaringan tidak merender nominal atau penyaring keuangan meski props salah berisi angka (4.2014ms)
+✔ profil koneksi baca saja menyembunyikan perubahan dan aktivasi palsu (5.6168ms)
+✔ popup koneksi menggunakan kunci server serta menjelaskan batas rahasia dan mode (7.7423ms)
+✔ pemasangan connector menyembunyikan token dan unduhan tanpa izin serta membedakan sinyal (3.6567ms)
+✔ tugas connector menyembunyikan permintaan tanpa izin dan panduan mengikuti peran (2.1625ms)
+✔ router menyembunyikan pendaftaran tanpa izin dan panduan mengikuti peran (30.2276ms)
+✔ akses Android menampilkan informasi baca tetapi kontrol hanya bagi pengelola (3.3761ms)
+✔ tautan connector tidak dirender tanpa izin halaman tujuan (2.0459ms)
+✔ tautan tambah langganan perlu izin tindakan dan halaman pelanggan (2.529ms)
+✔ tautan catat pembayaran perlu izin tindakan dan halaman tagihan (2.1989ms)
+✔ nomor tagihan tetap teks biasa saat tautannya tidak diizinkan (8.0698ms)
+✔ komponen tautan menolak tamu, izin kosong, dan tombol tanpa izin (0.5638ms)
+✔ sel tabel menyembunyikan href tanpa menghilangkan nomor transaksi (2.8783ms)
+✔ rincian tagihan dan kuitansi memakai rupiah serta tanggal Indonesia (5.6024ms)
+✔ penanda waktu dasbor mengikuti zona operator dengan nama bulan lengkap (10.8101ms)
+✔ aksi pemetaan PPPoE dirender hanya dengan izin dan kelayakan baris yang cocok (25.0908ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3654.0096

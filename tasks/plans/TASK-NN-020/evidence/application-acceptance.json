@@ -1,0 +1,70 @@
+{
+  "database": "nayanikanet",
+  "schema_migrations": 31,
+  "business_13_tables_unchanged": true,
+  "example_count": 1,
+  "example_seed_idempotent": true,
+  "roles": {
+    "owner": {
+      "actions": {
+        "viewAny": true,
+        "match": false,
+        "approve": true,
+        "manage": false,
+        "release": true
+      },
+      "navigation_visible": true,
+      "rows": 1,
+      "example_released_only": true
+    },
+    "network-admin": {
+      "actions": {
+        "viewAny": true,
+        "match": true,
+        "approve": false,
+        "manage": true,
+        "release": true
+      },
+      "navigation_visible": true,
+      "rows": 1,
+      "example_released_only": true
+    },
+    "admin": {
+      "actions": {
+        "viewAny": false,
+        "match": false,
+        "approve": false,
+        "manage": false,
+        "release": false
+      },
+      "navigation_visible": false
+    },
+    "cashier": {
+      "actions": {
+        "viewAny": false,
+        "match": false,
+        "approve": false,
+        "manage": false,
+        "release": false
+      },
+      "navigation_visible": false
+    },
+    "super-system": {
+      "actions": {
+        "viewAny": true,
+        "match": true,
+        "approve": true,
+        "manage": true,
+        "release": true
+      },
+      "navigation_visible": true,
+      "rows": 1,
+      "example_released_only": true
+    }
+  },
+  "router_statuses": [
+    "LIMITED",
+    "UNTESTED",
+    "UNREACHABLE"
+  ]
+}

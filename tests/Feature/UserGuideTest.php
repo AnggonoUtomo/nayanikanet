@@ -28,7 +28,7 @@ class UserGuideTest extends TestCase
             ->component('System/Guide/Index')
             ->where('guide.title', 'Panduan pengguna NusaNet Cloud')
             ->has('guide.roles', 7)
-            ->has('guide.chapters', 31)
+            ->has('guide.chapters', 32)
             ->where('auth.permissions', fn ($permissions) => ! collect($permissions)->contains('tenant.payments.create'))
             ->where('ui.navigation', fn ($items) => collect($items)->contains('route', 'guide.index')));
         $this->actingAs($user)->get('/tenant/payments')->assertForbidden();

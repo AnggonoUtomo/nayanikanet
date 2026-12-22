@@ -141,7 +141,7 @@ class RouterJobProtocol
                     'COMPLETED','IDENTITY_UNAVAILABLE' => 'LIMITED','IDENTITY_CONFLICT' => 'CONFLICT','UNSUPPORTED_VERSION','UNSUPPORTED_AUTH' => 'UNSUPPORTED',default => 'UNREACHABLE'
                 };
                 $oid = (string) Str::ulid();
-                DB::table('router_observations')->insert(['id' => $oid, 'operator_id' => $r->operator_id, 'router_id' => $r->id, 'job_id' => $j->id, 'code' => $code, 'data' => $obs ? json_encode($obs) : null, 'observed_at' => now()]);
+                DB::table('router_observations')->insert(['id' => $oid, 'operator_id' => $r->operator_id, 'router_id' => $r->id, 'job_id' => $j->id, 'code' => $code, 'data' => $obs ? json_encode($obs) : null, 'observed_at' => now()->toIso8601String()]);
                 $r->observation_id = $oid;
                 $r->observed_at = now();
                 $r->save();

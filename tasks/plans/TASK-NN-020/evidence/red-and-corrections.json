@@ -1,0 +1,7 @@
+{
+  "tahap_awal": "Tiga tes gagal karena ManageNetworkAccounts belum tersedia.",
+  "temuan_waktu": "Tiga tes kemudian ditolak karena observed_at bergeser tujuh jam pada koneksi PostgreSQL Asia/Jakarta; pengamatan baru diperbaiki memakai offset waktu. Data historis tidak ditimpa.",
+  "temuan_fixture": "Sidik router sintetis pada dua fixture awal sama; dibuat unik per router.",
+  "temuan_logika": "Nama pengguna ganda sempat diberi status UNMATCHED; diperbaiki menjadi CONFLICT.",
+  "hasil_lanjutan": "Lihat php-tests.txt, permission-time-tests.txt, exact-username.txt dan two-routers.txt."
+}

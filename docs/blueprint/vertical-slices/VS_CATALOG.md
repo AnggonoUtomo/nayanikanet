@@ -1,6 +1,6 @@
 # Katalog Bagian Fitur
 
-Pembaruan 22 Desember 2026: VS-019 diterima COMPLETE/ACCEPTED_WITH_EXCEPTION melalui [perubahan yang disetujui](../../../tasks/plans/TASK-NN-019/CHANGE_REQUEST.md). Pengujian sesi nyata ditunda pengguna dan bukti baris akun/sesi berisi data tetap belum tersedia. VS-020 memiliki rencana DRAFT, menunggu persetujuan implementasi. Selesai 20/25; pengecualian tidak mengubah aturan produk/keselamatan router.
+Pembaruan 23 Desember 2026: VS-020 COMPLETE, [laporan](../../../tasks/plans/TASK-NN-020/REPORT.md) PASS. Selesai 21/25. VS-019 tetap COMPLETE/ACCEPTED_WITH_EXCEPTION melalui [perubahan yang disetujui](../../../tasks/plans/TASK-NN-019/CHANGE_REQUEST.md); pengujian sesi nyata ditunda dan baris akun/sesi fisik berisi data belum diverifikasi. VS-021 belum dibuka. Pemetaan VS-020 hanya mengubah aplikasi, tanpa penulisan router.
 
 Sepuluh fase produk pada cetak biru utama dipecah menjadi 24 bagian fitur atomik untuk Codex. Tambahan VS-025 untuk API Android pelanggan disetujui melalui TASK-NN-API-001; katalog kini berisi 25 bagian. VS-025 mandiri dari lab VS-019 yang ditunda pengguna dan tidak mengubah dependensi VS-020–024.
 

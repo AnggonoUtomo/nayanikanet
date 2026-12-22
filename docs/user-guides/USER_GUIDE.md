@@ -1,6 +1,6 @@
 # Panduan pengguna NusaNet Cloud
 
-Edisi: 21 Desember 2026. Versi: 1.0.
+Edisi: 23 Desember 2026. Versi: 1.1.
 
 > Naskah ini dibuat dari resources/content/user-guide.json. Ubah sumber tersebut lalu jalankan node scripts/docs/build-user-guide.mjs agar halaman, naskah dan PDF tetap sama.
 
@@ -29,16 +29,17 @@ Siklus kerja dari awal sampai akhir, langkah per peran, screenshot dan pemeriksa
 19. [Memasang, memantau dan mencabut connector](#connector)
 20. [Meminta dan membaca diagnostik connector](#diagnostik)
 21. [Mendaftarkan dan membaca router: batas uji](#router)
-22. [Memberi akses API kepada pelanggan](#android)
-23. [Menangguhkan, mengakhiri dan mengarsipkan](#penutupan)
-24. [Keamanan, bantuan dan pemeliharaan](#pemeliharaan)
-25. [Jalur kerja Super System](#peran-super-system)
-26. [Jalur kerja Super Admin](#peran-super-admin)
-27. [Jalur kerja Owner](#peran-owner)
-28. [Jalur kerja Admin](#peran-admin)
-29. [Jalur kerja Kasir](#peran-kasir)
-30. [Jalur kerja Admin Jaringan](#peran-admin-jaringan)
-31. [Kendala umum dan istilah penting](#kendala)
+22. [Mencocokkan akun PPPoE dengan langganan](#pemetaan)
+23. [Memberi akses API kepada pelanggan](#android)
+24. [Menangguhkan, mengakhiri dan mengarsipkan](#penutupan)
+25. [Keamanan, bantuan dan pemeliharaan](#pemeliharaan)
+26. [Jalur kerja Super System](#peran-super-system)
+27. [Jalur kerja Super Admin](#peran-super-admin)
+28. [Jalur kerja Owner](#peran-owner)
+29. [Jalur kerja Admin](#peran-admin)
+30. [Jalur kerja Kasir](#peran-kasir)
+31. [Jalur kerja Admin Jaringan](#peran-admin-jaringan)
+32. [Kendala umum dan istilah penting](#kendala)
 
 <a id="mulai"></a>
 
@@ -653,7 +654,7 @@ Gambar 11. Daftar tugas connector contoh dan waktu/status pengamatan. Akun: Admi
 
 ## 21. Mendaftarkan dan membaca router: batas uji
 
-Tahap VS-019 masih dalam pengerjaan dan pengujian perangkat nyata ditunda pengguna. Tampilan dan hasil contoh bukan penerimaan perangkat produksi. Seluruh penemuan hanya membaca.
+Pembacaan nyata RouterOS 6.49.24 dan 7.25.3 sudah diperiksa pada router lab. VS-019 diterima dengan pengecualian: pengujian akun/sesi nyata berisi data ditunda pengguna. Seluruh penemuan tetap hanya membaca; contoh panduan bukan bukti perangkat produksi.
 
 **Pelaksana:** Admin Jaringan mendaftarkan/memeriksa/menemukan PPP; Owner hanya membaca ringkasan. Super System mempunyai izin yang tersedia.
 
@@ -669,7 +670,7 @@ Tahap VS-019 masih dalam pengerjaan dan pengujian perangkat nyata ditunda penggu
 
 4. **Baca hasil secara terbatas.** Hasil dapat Belum diuji, Terbatas, Tidak terjangkau, Tidak didukung, Konflik identitas atau Perlu pemeriksaan. Data lama/tidak terjangkau tidak boleh disimpulkan pelanggan sedang terputus.
 
-5. **Tunggu penerimaan perangkat.** RouterOS 6/7 membutuhkan pengujian versi/model/jalur nyata. RouterOS 5, Hotspot dan RADIUS tidak termasuk. Penemuan belum mengadopsi pemetaan MANAGED atau menulis router.
+5. **Pahami batas penerimaan.** Router lab tetap Terbatas. Pengujian perangkat dengan akun/sesi PPPoE nyata berisi data belum diverifikasi. Penemuan tidak otomatis memberi kepemilikan; buka Akun PPPoE untuk mencocokkan, menyetujui dan menetapkan pemetaan pada aplikasi.
 
 **Hasil yang diharapkan:** Metadata dan pembacaan terbatas dapat ditinjau, dengan status pengujian yang terbuka.
 
@@ -677,15 +678,53 @@ Tahap VS-019 masih dalam pengerjaan dan pengujian perangkat nyata ditunda penggu
 
 **Jika ada kendala:** Batas pembacaan, koneksi atau validasi gagal: hasil tidak dianggap daftar lengkap. Jangan menonaktifkan TLS, menjalankan perintah bebas atau menguji tulis pada router produksi.
 
-> Penghentian/pemulihan PPP manual per pelanggan belum tersedia (VS-024 belum dibuka). Jangan mencari tombolnya atau memakai perubahan status langganan sebagai pengganti operasi router.
+> Penghentian/pemulihan router manual per pelanggan belum tersedia (VS-023 dan VS-024 belum dibuka). Mengubah status langganan atau menerima pembayaran tidak menggantikan operasi router.
 
 ![Daftar router contoh dengan batas hasil yang belum diuji.](../../public/guides/manual/12-router.png)
 
 Gambar 12. Daftar router contoh dengan batas hasil yang belum diuji. Akun: Admin Jaringan. Data contoh; bukan bukti perangkat nyata.
 
+<a id="pemetaan"></a>
+
+## 22. Mencocokkan akun PPPoE dengan langganan
+
+Pemetaan menghubungkan satu akun pada satu router dengan satu langganan. Semua keputusan pada tahap ini tersimpan di aplikasi, tanpa mengubah akun atau sesi router.
+
+**Pelaksana:** Admin Jaringan mencocokkan dan menetapkan pengelolaan; Owner menyetujui. Keduanya dapat melepas. Super System memiliki seluruh izin dengan operator yang benar.
+
+**Sebelum mulai:** Operator dan pelanggan aktif, langganan belum diakhiri, profil koneksi aktif, connector sah dengan sinyal terbaru, serta hasil penemuan PPPoE terbaru kurang dari lima menit.
+
+**Letak menu:** Operator > Akun PPPoE. Gunakan Router untuk meminta pembacaan baru.
+
+1. **Periksa akun yang ditemukan.** Admin Jaringan membaca nama pengguna persis, router, profil dan waktu pengamatan. Nama sama pada router berbeda merupakan target berbeda. Data penemuan kosong tetap kosong. Pengamatan usang, target hilang atau nama ganda tidak boleh diadopsi.
+
+2. **Cocokkan melalui popup.** Pilih Cocokkan langganan. Periksa nomor pelanggan, nama, lokasi, paket dan nomor LAY, lalu isi alasan 5 sampai 500 karakter. Simpan. Kondisi menjadi Dicocokkan; belum memberi hak menulis router.
+
+3. **Minta persetujuan Owner.** Owner membuka Akun PPPoE, memeriksa target yang sudah dicocokkan, memilih Setujui pemetaan dan mengisi alasan. Owner tidak memperoleh seluruh daftar penemuan akun/sesi mentah. Hanya kolom disabled, yaitu kondisi aktif/nonaktif akun, yang disetujui; profil dan kata sandi tidak diadopsi.
+
+4. **Tetapkan Dikelola.** Admin Jaringan memuat ulang, memilih Tetapkan dikelola lalu mengisi alasan. Aplikasi memeriksa ulang target, bukti, langganan dan revisi. Perubahan ID sementara RouterOS (.id) saja tidak mengganti identitas; perubahan profil/kondisi/nama atau langganan memerlukan pencocokan dan persetujuan baru.
+
+5. **Tangani konflik dan lepas bila perlu.** Jangan memilih akun pengganti ketika target hilang. Perbarui pembacaan melalui Router, periksa penyebab, lalu lepas pemetaan lama dan cocokkan kembali jika identitas berubah. Lepas pemetaan tetap tersedia ketika hasil usang atau router tidak terjangkau. Pelepasan tidak menghapus atau mengubah akun router.
+
+6. **Periksa riwayat.** Buka Rincian. Periksa kondisi, kolom diadopsi, waktu persetujuan, alasan dan urutan revisi. Pemetaan yang dilepas tetap tersimpan. Jangan mengulang simpan ketika koneksi terputus sebelum memuat ulang hasil.
+
+**Hasil yang diharapkan:** Satu langganan mempunyai paling banyak satu pemetaan aktif dan satu target router/nama pengguna mempunyai paling banyak satu pemilik aktif.
+
+**Periksa hasil:** Owner memperoleh tindakan persetujuan/pelepasan; Admin Jaringan memperoleh pencocokan/pengelolaan/pelepasan sesuai kondisi. Admin dan Kasir tidak memperoleh halaman atau menu. Selama impersonasi, tindakan perubahan disembunyikan dan ditolak server.
+
+**Jika ada kendala:** Tombol tidak ada: periksa peran dan kondisi target. Konflik, bukti lama atau revisi berubah: muat ulang, periksa Router dan cocokkan ulang bila diperlukan. Jangan membuat akun PPPoE palsu pada router nyata untuk melewati keadaan kosong.
+
+> MANAGED berarti kepemilikan aplikasi sudah disetujui; belum menjalankan penghentian/pemulihan layanan. RELEASED berarti kepemilikan aplikasi dilepas, bukan akun router dihapus.
+
+> Data contoh berstatus Dilepas diberi penanda contoh dan tidak dapat diaktifkan. Screenshot memakai fixture, yaitu data sintetis khusus pengujian perangkat lunak.
+
+![Pemetaan pelanggan dan akun PPPoE dengan kondisi Dikelola pada database testing.](../../public/guides/manual/pemetaan-pppoe.png)
+
+Gambar 13. Akun PPPoE sintetis berstatus Dikelola setelah pencocokan dan persetujuan, dilihat Owner. Akun: Owner. Data contoh; bukan bukti perangkat nyata.
+
 <a id="android"></a>
 
-## 22. Memberi akses API kepada pelanggan
+## 23. Memberi akses API kepada pelanggan
 
 REST API adalah jalur pertukaran data untuk aplikasi Android pelanggan. Kode Android dan portal web pelanggan belum dibuat. API yang tersedia hanya autentikasi dan pembacaan data pelanggan sendiri.
 
@@ -711,7 +750,7 @@ REST API adalah jalur pertukaran data untuk aplikasi Android pelanggan. Kode And
 
 <a id="penutupan"></a>
 
-## 23. Menangguhkan, mengakhiri dan mengarsipkan
+## 24. Menangguhkan, mengakhiri dan mengarsipkan
 
 Penutupan administrasi harus mempertahankan kewajiban dan riwayat. Status pelanggan/layanan tidak boleh digunakan untuk menyembunyikan piutang.
 
@@ -739,7 +778,7 @@ Penutupan administrasi harus mempertahankan kewajiban dan riwayat. Status pelang
 
 <a id="pemeliharaan"></a>
 
-## 24. Keamanan, bantuan dan pemeliharaan
+## 25. Keamanan, bantuan dan pemeliharaan
 
 Pemeliharaan menjaga akses serta riwayat. Operasi sistem seperti pemulihan cadangan memerlukan pengelola yang berwenang dan keputusan terpisah.
 
@@ -767,7 +806,7 @@ Pemeliharaan menjaga akses serta riwayat. Operasi sistem seperti pemulihan cadan
 
 <a id="peran-super-system"></a>
 
-## 25. Jalur kerja Super System
+## 26. Jalur kerja Super System
 
 Pengelola teknis tertinggi memakai satu peran Super System dengan seluruh izin sistem.
 
@@ -795,7 +834,7 @@ Pengelola teknis tertinggi memakai satu peran Super System dengan seluruh izin s
 
 <a id="peran-super-admin"></a>
 
-## 26. Jalur kerja Super Admin
+## 27. Jalur kerja Super Admin
 
 Pengelola pusat mendampingi kesiapan operator dan koneksi, mengikuti izin yang diberikan.
 
@@ -823,7 +862,7 @@ Pengelola pusat mendampingi kesiapan operator dan koneksi, mengikuti izin yang d
 
 <a id="peran-owner"></a>
 
-## 27. Jalur kerja Owner
+## 28. Jalur kerja Owner
 
 Pemilik usaha memegang keputusan operasional, keuangan dan pembagian tugas staf.
 
@@ -843,6 +882,8 @@ Pemilik usaha memegang keputusan operasional, keuangan dan pembagian tugas staf.
 
 5. **Kelola jaringan dan akhir layanan.** Ajukan profil dan pasang connector bersama petugas jaringan. Owner membaca tugas/router sesuai hak, tidak meminta penemuan PPP. Akhiri layanan/arsipkan bila sah dan pertahankan riwayat.
 
+6. **Setujui pemetaan jaringan.** Buka Akun PPPoE untuk memeriksa akun yang sudah dicocokkan Admin Jaringan. Setujui target/kolom disabled melalui popup. Pelepasan tetap menyimpan riwayat dan tidak mengubah router.
+
 **Hasil yang diharapkan:** Pekerjaan peran selesai dengan hasil yang dapat diperiksa dan diserahkan ke peran berikutnya.
 
 **Periksa hasil:** Gunakan bab teknis terkait pada daftar isi untuk rincian syarat, validasi dan penanganan kendala.
@@ -851,7 +892,7 @@ Pemilik usaha memegang keputusan operasional, keuangan dan pembagian tugas staf.
 
 <a id="peran-admin"></a>
 
-## 28. Jalur kerja Admin
+## 29. Jalur kerja Admin
 
 Admin menjaga kelengkapan pelanggan, layanan dan tagihan; penerimaan uang menjadi tugas Owner/Kasir.
 
@@ -879,7 +920,7 @@ Admin menjaga kelengkapan pelanggan, layanan dan tagihan; penerimaan uang menjad
 
 <a id="peran-kasir"></a>
 
-## 29. Jalur kerja Kasir
+## 30. Jalur kerja Kasir
 
 Kasir menerima uang, mencatat penerimaan yang benar dan memberikan kuitansi.
 
@@ -907,7 +948,7 @@ Kasir menerima uang, mencatat penerimaan yang benar dan memberikan kuitansi.
 
 <a id="peran-admin-jaringan"></a>
 
-## 30. Jalur kerja Admin Jaringan
+## 31. Jalur kerja Admin Jaringan
 
 Petugas jaringan menyiapkan jalur koneksi dan membaca perangkat sesuai tahap yang tersedia, tanpa mengakses nominal penagihan.
 
@@ -923,9 +964,9 @@ Petugas jaringan menyiapkan jalur koneksi dan membaca perangkat sesuai tahap yan
 
 3. **Jaga program lokal.** Periksa versi, identitas, proses tunggal, jam/TLS dan sinyal. Minta diagnostik dengan alasan, lalu baca hasil terbaru. Cabut instalasi lama bila mengganti perangkat.
 
-4. **Hormati batas pengujian.** Router baca masih VS-019 dan uji perangkat nyata ditunda. Pahami daftar prasyarat pendaftaran/pemeriksaan/penemuan PPP; jangan menjalankan tindakan pada router produksi untuk mengikuti panduan.
+4. **Hormati batas pengujian.** Baca hasil router sesuai waktu pengamatan. Penerimaan lab memiliki pengecualian pengujian akun/sesi nyata berisi data. Cocokkan akun PPPoE dengan langganan melalui popup, minta persetujuan Owner, lalu tetapkan Dikelola.
 
-5. **Laporkan hasil yang pasti.** Sertakan versi/model/waktu/kode hasil yang aman. Tidak terjangkau berarti belum diketahui. Belum ada pemetaan MANAGED atau penghentian/pemulihan router per pelanggan pada tahap ini.
+5. **Laporkan hasil yang pasti.** Sertakan versi/model/waktu/kode hasil yang aman. Tidak terjangkau berarti belum diketahui. Lepas pemetaan bila perlu; riwayat tetap. Penghentian/pemulihan router belum tersedia.
 
 **Hasil yang diharapkan:** Pekerjaan peran selesai dengan hasil yang dapat diperiksa dan diserahkan ke peran berikutnya.
 
@@ -935,7 +976,7 @@ Petugas jaringan menyiapkan jalur koneksi dan membaca perangkat sesuai tahap yan
 
 <a id="kendala"></a>
 
-## 31. Kendala umum dan istilah penting
+## 32. Kendala umum dan istilah penting
 
 Gunakan pemeriksaan sederhana ini sebelum meminta bantuan. Jangan menyelesaikan masalah dengan menghapus data, membagi akun atau mematikan pengaman.
 

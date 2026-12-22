@@ -1,6 +1,6 @@
 # Rencana - Pencocokan PPPoE dan kepemilikan yang dikelola
 
-Status: DRAFT
+Status: APPROVED
 Task-ID: TASK-NN-020
 VS: VS-020
 Base-Commit: 80acf84
@@ -57,7 +57,7 @@ Kesalahan identitas atau konflik dapat memberi kepemilikan pada akun yang salah.
 
 Pengamatan dapat berubah antara popup dibuka dan disimpan; Action memeriksa ulang pada transaksi. Kegagalan audit harus membatalkan perubahan pemetaan. Pelepasan mempertahankan riwayat dan menaikkan revisi agar keputusan lama tidak berlaku kembali. Migrasi hanya aditif; tidak melakukan rollback penghapus data aplikasi atau pemulihan DB tanpa otorisasi.
 
-Rencana ini belum disetujui. Tidak ada migrasi, perubahan aplikasi/router, penambahan akun/sesi atau klaim pengujian implementasi hanya karena dokumen rencana tersedia.
+Rencana disetujui pengguna pada 22 Desember 2026 melalui pesan: "ok, disetujui bro. lanjutkna". Implementasi mengikuti cakupan di atas, tanpa perubahan router atau otorisasi push baru.
 
 ## Acuan
 
