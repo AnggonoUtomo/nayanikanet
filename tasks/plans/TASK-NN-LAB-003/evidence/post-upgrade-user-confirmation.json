@@ -1,0 +1,88 @@
+{
+  "status": "USER_REPORTED_UPGRADE_SUCCEEDED_CLOCK_INCORRECT",
+  "received_date": "2026-12-22",
+  "source": "Pembacaan Terminal Winbox yang dikirim pengguna",
+  "resource": {
+    "uptime": "2m16s",
+    "version": "7.25.3",
+    "build_time": "2026-12-07 12:09:26",
+    "minimum_version": "6.34.4",
+    "free_memory_mib": 78.4,
+    "total_memory_mib": 128,
+    "cpu_frequency_mhz": 600,
+    "cpu_load_percent": 0,
+    "free_hdd_space_mib": 108.3,
+    "total_hdd_space_mib": 128,
+    "bad_blocks_percent": 0,
+    "architecture": "mipsbe",
+    "board_name": "RB951Ui-2HnD"
+  },
+  "packages": [
+    {
+      "name": "routeros",
+      "version": "7.25.3",
+      "build_time": "2026-12-07 12:09:26",
+      "reported_size": "10.9MiB"
+    },
+    {
+      "name": "wireless",
+      "version": "7.25.3",
+      "build_time": "2026-12-07 12:09:26",
+      "reported_size": "1352.1KiB"
+    }
+  ],
+  "clock": {
+    "reported_date": "2026-12-06",
+    "reported_time": "19:11:44",
+    "time_zone_name": "Asia/Jakarta",
+    "time_zone_autodetect": true,
+    "gmt_offset": "+07:00",
+    "matches_session_date": false,
+    "correction_confirmed": false
+  },
+  "api_ssl": {
+    "enabled": true,
+    "port": 8729,
+    "protocol": "tcp",
+    "source_matches_previous_verified_connector_only": true,
+    "certificate": "nusanet-lab-api-20261222",
+    "tls_version_setting": "any",
+    "vrf": "main",
+    "max_sessions": 20
+  },
+  "certificates": {
+    "ca_present": true,
+    "server_present": true,
+    "ca_flags": [
+      "K",
+      "A",
+      "T"
+    ],
+    "server_flags": [
+      "K",
+      "I"
+    ],
+    "server_san_matches_target": true
+  },
+  "installation_log": {
+    "reported_date": "2026-12-06",
+    "reported_time": "19:09:37",
+    "entries": [
+      "installed system-7.25.3",
+      "installed wireless-7.25.3"
+    ],
+    "timestamps_unreliable_until_clock_corrected": true
+  },
+  "error_log": {
+    "event": "login failure for user admin via winbox",
+    "reported_time": "19:11:08",
+    "source_mac_redacted": true,
+    "source_matches_local_ethernet_adapter": true,
+    "source_match_checked_live": true,
+    "password_or_reason_verified": false,
+    "installation_failure_reported": false
+  },
+  "agent_uploaded_or_rebooted": false,
+  "routeros7_api_login_attempted": false,
+  "next_step": "Pengguna menyamakan tanggal/jam router dengan waktu WIB sekarang melalui System > Clock, kemudian mengirim /system clock print. Tidak mengulang upgrade atau reset."
+}

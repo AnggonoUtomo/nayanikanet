@@ -1,0 +1,35 @@
+{
+  "status": "LOCAL_FILES_READY",
+  "checked_at": "2026-12-22T15:34:14.5290505+00:00",
+  "backups": [
+    {
+      "file": "nusanet-before-v7-20261222.backup",
+      "bytes": 49170,
+      "sha256": "d0101562165b6395d06a16d41ae79dbb620b5250e0a943f6b67a420d12d9e777"
+    },
+    {
+      "file": "nusanet-before-v7-20261222.rsc",
+      "bytes": 11128,
+      "sha256": "ddd2f23d4c01c5be343101cf00e364a4ede323ef2ae338e9678d985bf70296ba"
+    }
+  ],
+  "missing_or_empty": [],
+  "packages": [
+    {
+      "file": "routeros-7.25.3-mipsbe.npk",
+      "bytes": 11405905,
+      "sha256": "c3164dccfeea30d531befce28c87d5e88f17bebb814f67fdfe62c89719924953",
+      "size_matches": true,
+      "checksum_matches": true
+    },
+    {
+      "file": "wireless-7.25.3-mipsbe.npk",
+      "bytes": 1384593,
+      "sha256": "bbaaaa34caab0edfd1dc2e1612e189c7502b718e4ca3183cfac68c015a347ee6",
+      "size_matches": true,
+      "checksum_matches": true
+    }
+  ],
+  "backup_password_or_restore_tested": false,
+  "router_commands_sent": 0
+}

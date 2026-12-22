@@ -8,17 +8,19 @@ Status: UNTESTED, SUPPORTED, LIMITED, UNREACHABLE, UNSUPPORTED.
 
 ## Keadaan terbaru - 22 Desember 2026
 
-**Pembacaan nyata RouterOS 6.49.24 lulus dengan keterbatasan data kosong; penerimaan penuh VS-019 tetap NOT_VERIFIED.** Rilis Windows connector 0.4.1/native-read/1 memakai Local Connector dan API-SSL 8729 terverifikasi. Akun efektif hanya read,api; tidak ada perintah perubahan router.
+**Pembacaan nyata RouterOS 6.49.24 dan 7.25.3 lulus pada satu perangkat yang sama, dengan akun/sesi kosong; penerimaan penuh VS-019 tetap NOT_VERIFIED.** Rilis Windows connector 0.4.1/native-read/1 memakai Local Connector dan API-SSL 8729 terverifikasi. Akun efektif hanya read,api; tidak ada perintah perubahan router.
 
 | Sasaran | Sumber versi/model | Hasil |
 |---|---|---|
 | RB951Ui-2HnD/mipsbe, RouterOS 6.49.24 long-term | Dibaca langsung melalui API, sesuai hasil Winbox pengguna | LIMITED: TLS 1.2, CA/nama/masa berlaku/sidik benar; login, pemeriksaan perangkat dan penemuan PPP COMPLETED; dua profil, nol akun/sesi |
 | Router yang sama sebelum pembaruan, 6.42.3 stable | Winbox pengguna; tidak berhasil dibaca API | TLS handshake gagal; tidak login/perintah API pada versi ini |
-| Perangkat RouterOS 7 | Belum tersedia | NOT_RUN |
+| RB951Ui-2HnD/mipsbe yang sama, RouterOS 7.25.3 | Winbox dan pembacaan API sesudah upgrade | LIMITED: TLS terverifikasi/login read,api/inspect/discover COMPLETED satu percobaan; dua profil, nol akun/sesi |
 
 Alur aplikasi nyata mencakup identitas connector baru, diagnostik bertanda tangan, verifikasi/aktivasi profil, lease/ack/hasil dan audit. Proyeksi profil/akun serta sidik sebelum/sesudah sama; 13 tabel bisnis identik. Owner menerima hasil perangkat tanpa daftar PPP/tombol permintaan, Admin Jaringan menerima dua profil. Pemeriksaan Query ini bukan sesi browser baru. Lihat [laporan lab](../../tasks/plans/TASK-NN-LAB-001/REPORT.md) dan [bukti aplikasi](../../tasks/plans/TASK-NN-LAB-001/evidence/cloud-read-20261222.json).
 
-Akun/sesi kosong tidak membuktikan pembacaan baris PPPoE berisi data nyata. RouterOS 7 belum diuji; satu perangkat tidak membuktikan seluruh keluarga versi. Pengaktifan/penonaktifan akun dan pengakhiran sesi tidak diuji pada VS-019. Status aplikasi tetap LIMITED, tanpa promosi otomatis menjadi SUPPORTED. Dua waktu selesai awal salah zona dan dipertahankan sebagai riwayat; tipe tanggal diperbaiki dan satu penemuan PPP berikutnya selesai dengan waktu yang benar.
+Akun/sesi kosong tidak membuktikan pembacaan baris PPPoE berisi data nyata. RouterOS 7.25.3 kini diuji setelah upgrade pada perangkat yang sama sesuai instruksi pengguna; hasil tidak membuktikan seluruh keluarga versi atau model lain. Pengaktifan/penonaktifan akun dan pengakhiran sesi tidak diuji pada VS-019. Status aplikasi tetap LIMITED, tanpa promosi otomatis menjadi SUPPORTED. Dua waktu selesai awal salah zona dan dipertahankan sebagai riwayat; tipe tanggal diperbaiki dan satu penemuan PPP berikutnya selesai dengan waktu yang benar.
+
+[Laporan v7](../../tasks/plans/TASK-NN-LAB-003/REPORT.md) dan [bukti aplikasi v7](../../tasks/plans/TASK-NN-LAB-003/evidence/cloud-read-v7.json) membuktikan proyeksi sebelum/sesudah baca v7 serta 13 tabel bisnis tetap. Sidik perangkat dan proyeksi profil/akun v6-v7 sama pada data tersedia, bukan seluruh konfigurasi konversi. Jam router yang sempat salah sesudah upgrade diperbaiki pengguna; log sebelumnya tetap berwaktu keliru. Tidak ada penulisan PPP atau sesi browser baru.
 
 Tes sintetis login lama 6.42.3 dan modern 6.43/6.49.18/7.18.2 pada [laporan perangkat lunak](../../tasks/plans/TASK-NN-CONN-001/REPORT.md) tetap terpisah; tidak ada klaim login lama berhasil pada perangkat nyata.
 

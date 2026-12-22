@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-12-22T15:30:06.2724135+00:00",
+  "source": "https://mikrotik.com/product/RB951Ui-2HnD",
+  "packages": [
+    {
+      "file": "routeros-7.25.3-mipsbe.npk",
+      "url": "https://download.mikrotik.com/routeros/7.25.3/routeros-7.25.3-mipsbe.npk",
+      "bytes": 11405905,
+      "official_sha256": "c3164dccfeea30d531befce28c87d5e88f17bebb814f67fdfe62c89719924953",
+      "local_sha256": "c3164dccfeea30d531befce28c87d5e88f17bebb814f67fdfe62c89719924953",
+      "checksum_matches": true,
+      "size_matches": true,
+      "https_default_verification": true
+    },
+    {
+      "file": "wireless-7.25.3-mipsbe.npk",
+      "url": "https://download.mikrotik.com/routeros/7.25.3/wireless-7.25.3-mipsbe.npk",
+      "bytes": 1384593,
+      "official_sha256": "bbaaaa34caab0edfd1dc2e1612e189c7502b718e4ca3183cfac68c015a347ee6",
+      "local_sha256": "bbaaaa34caab0edfd1dc2e1612e189c7502b718e4ca3183cfac68c015a347ee6",
+      "checksum_matches": true,
+      "size_matches": true,
+      "https_default_verification": true
+    }
+  ],
+  "backup_newly_verified": false,
+  "router_upload_performed": false,
+  "router_reboot_performed": false
+}

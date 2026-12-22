@@ -1,3 +1,13 @@
+# Tugas berikutnya - lengkapi data uji PPPoE untuk penerimaan VS-019
+
+[TASK-NN-LAB-003](tasks/plans/TASK-NN-LAB-003/REPORT.md) PASS untuk upgrade dan baca nyata RouterOS 7.25.3 pada RB951Ui-2HnD yang sama. Bukti v6 6.49.24 tetap. TLS/login read,api, inspect/discover, hasil/audit dan props peran lulus. Proyeksi PPP sebelum/sesudah serta 13 tabel bisnis sama. Dua profil, nol akun/sesi; router LIMITED, profil ACTIVE. Jangan mengulang upgrade, backup, koreksi jam atau tes yang masih sah.
+
+Penerimaan VS-019 tetap IN_PROGRESS/NOT_VERIFIED karena belum ada bukti membaca baris akun dan sesi PPPoE nyata. Berikutnya siapkan rencana terbatas untuk data PPPoE lab dan klien uji apabila pengguna menghendakinya; persetujuan upgrade v7 bukan izin menambah akun/sesi, memutus sesi atau menulis konfigurasi PPP. Jangan membuatnya otomatis atau membuka VS-020 sebelum penerimaan lengkap/check-report lulus. Selesai tetap 19/25.
+
+[Laporan](tasks/plans/TASK-NN-LAB-003/REPORT.md), [hasil aplikasi v7](tasks/plans/TASK-NN-LAB-003/evidence/cloud-read-v7.json), [matriks](docs/network/ROUTEROS_COMPATIBILITY.md). State privat dan identitas tercatat pada SESSION_HANDOFF. Tidak ada daemon heartbeat, sehingga sinyal bisa usang setelah pengujian; itu bukan bukti router mati. Vault DPAPI tetap milik akun Windows interaktif. Tidak ada perubahan sumber aplikasi/connector; hasil ditutup dengan commit lokal tanpa push baru.
+
+## Riwayat sebelum panduan v7
+
 # Tugas berikutnya - melengkapi penerimaan perangkat VS-019
 
 TASK-NN-LAB-001 PASS: akun baca, TLS/login, diagnostik/aktivasi dan pembacaan perangkat/PPP melalui aplikasi nyata lulus pada RB951Ui-2HnD/6.49.24. Dua profil tersedia, akun/sesi PPPoE nol. Tiga tugas selesai satu percobaan; router LIMITED. Perbaikan waktu selesai tugas lulus tiga tes/26 pemeriksaan serta satu pembacaan perangkat tambahan. Tiga belas tabel bisnis tetap; sumber/paket connector tidak berubah. [Laporan lab](tasks/plans/TASK-NN-LAB-001/REPORT.md).
@@ -9,6 +19,7 @@ TASK-NN-LAB-002 juga PASS. Pengguna mengirim log pemasangan pukul 18.35.03 yang 
 3. Setelah seluruh penerimaan VS-019 lulus, jalankan check-report sebelum membuka VS-020. Saat ini VS-019 tetap IN_PROGRESS/NOT_VERIFIED dan selesai 19/25.
 
 Profil/connector/router lab baru dipertahankan untuk pengguna pada operator DEMO-NUSANET. Tidak ada layanan heartbeat otomatis, sehingga sinyal akan usang setelah program berhenti. Kredensial tetap lokal di vault DPAPI akun Windows interaktif; gunakan state privat yang dicatat dalam SESSION_HANDOFF. Jangan mengulang impor akun/reset/sertifikat, memakai identitas REVOKED atau skrip lama skema 29. Aplikasi skema 30. Perubahan lokal tanpa push; izin push baru belum ada.
+
 
 ## Riwayat arahan sebelumnya
 

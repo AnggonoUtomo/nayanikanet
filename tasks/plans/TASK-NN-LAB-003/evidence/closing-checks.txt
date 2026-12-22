@@ -1,0 +1,4 @@
+PASS structural; human must verify approval, scope, dependencies, contracts, and risk. PASS structural; human must inspect evidence and actual source diff.
+PASS: blueprint structure, counts, links, traceability, and scripts validated.
+EXPECTED INCOMPLETE VS-019: PASS structural; human must verify approval, scope, dependencies, contracts, and risk.
+VS-019: exit code 1, BLOCKED: REPORT status not PASS; hasil yang diharapkan karena penerimaan akun/sesi PPP berisi data belum lengkap.

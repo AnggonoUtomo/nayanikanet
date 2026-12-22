@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "source_copies": [
+    {
+      "file": "routeros.go",
+      "sha256": "e85389e25a1a8c3e53c8a44438bc21b61bc66a33991928bdf5829db2294a1ce7",
+      "copy_matches": true
+    },
+    {
+      "file": "vault.go",
+      "sha256": "c9e1efd4f52612f97a8e0548f4e41349485d349fe2fafdc8f76e827d8f92fcc5",
+      "copy_matches": true
+    },
+    {
+      "file": "storage_windows.go",
+      "sha256": "2b23414e0490132b2a5717e4271fb76baf31af95a1e444ce53bb9486a148215d",
+      "copy_matches": true
+    },
+    {
+      "file": "vault_windows.go",
+      "sha256": "14cf3783e6f41ac0b5e2d1178ba8f8ec0d4baa850fe9f0b136029ca102bd3b8c",
+      "copy_matches": true
+    }
+  ],
+  "binary_version": "0.4.1",
+  "binary_sha256": "c664246484c1f77d53bb3785c5f5d5de058ac1e68bac93e5e14eaedb499f36ab",
+  "public_files_checked": 19,
+  "credential_literal_found": false,
+  "secret_printed": false
+}

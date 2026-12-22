@@ -1,0 +1,17 @@
+{
+  "status": "USER_REPORTED_UPLOAD_COMPLETE",
+  "received_date": "2026-12-22",
+  "confirmation": "sudah terunggah",
+  "context": "Pengguna sebelumnya diminta mengunggah kedua NPK ke direktori utama Files Winbox dan menunggu transfer keduanya selesai.",
+  "expected_files": [
+    "routeros-7.25.3-mipsbe.npk",
+    "wireless-7.25.3-mipsbe.npk"
+  ],
+  "agent_independently_verified_remote_files": false,
+  "agent_uploaded_files": false,
+  "installation_reboot_confirmed": false,
+  "routeros7_version_verified": false,
+  "next_step": "Pengguna menjalankan satu reboot pemasangan melalui System > Reboot Winbox, lalu mengirim hasil pembacaan sesudah perangkat kembali.",
+  "router_commands_sent_by_agent_this_turn": 0,
+  "secret_printed": false
+}

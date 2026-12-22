@@ -5,6 +5,12 @@ Task-ID: TASK-NN-019
 VS: VS-019
 Label: NUSANET-DOMAIN; NUSACORE-DELTA
 
+## Pembaruan penerimaan v7 - 22 Desember 2026
+
+[TASK-NN-LAB-003](../TASK-NN-LAB-003/REPORT.md) PASS. Pengguna menaikkan RB951Ui-2HnD/mipsbe yang sama dari 6.49.24 ke 7.25.3 beserta wireless dan memperbaiki jam pascapemasangan. Bukti v6 dipertahankan, v7 diuji bergantian sesuai permintaan pengguna. TLS/login read,api serta dua tugas aplikasi aktual ROUTER_INSPECT/PPP_DISCOVER SUCCEEDED/COMPLETED masing-masing satu percobaan. Dua profil/nol akun/sesi, proyeksi sebelum/sesudah serta 13 tabel bisnis tetap. Query props Admin Jaringan/Owner lulus, bukan sesi browser baru. Sumber aplikasi/connector tidak berubah; tidak mengulang tes lama yang masih sah.
+
+[Bukti v7](../TASK-NN-LAB-003/evidence/cloud-read-v7.json) mencatat hasil/audit, perbandingan dan batasnya. Profil ACTIVE/router LIMITED tanpa daemon heartbeat; tidak ada perintah perubahan router oleh connector/agen. Pemasangan/koreksi jam oleh pengguna adalah penyiapan terpisah. VS-019 tetap IN_PROGRESS/NOT_VERIFIED sampai baris akun dan sesi PPPoE nyata berisi data diterima. Penambahan akun/sesi lab belum diotorisasi, VS-020 belum dibuka dan selesai 19/25.
+
 ## Pembaruan penerimaan - 22 Desember 2026
 
 [TASK-NN-LAB-001](../TASK-NN-LAB-001/REPORT.md) PASS untuk penyiapan dan baca nyata RB951Ui-2HnD/mipsbe/6.49.24 long-term. TLS/login read,api, identitas/kemampuan, ROUTER_INSPECT dan PPP_DISCOVER melalui rilis Windows 0.4.1 serta aplikasi aktual lulus. Dua profil, nol akun/sesi PPPoE; tiga hasil COMPLETED satu percobaan, audit dan props peran sah. Proyeksi PPP awal/akhir serta 13 tabel bisnis tetap. Profil lab baru ACTIVE, router LIMITED, lima instalasi lama tetap REVOKED. Tidak ada perintah perubahan router atau daemon heartbeat.
@@ -55,7 +61,8 @@ Cadangan privat **sebelum migrasi** pada skema 28: **182634 bita**, SHA256 **7bb
 - [x] Tidak ada penulisan router atau pemetaan otomatis; rahasia tetap lokal.
 - [x] Pengujian terarah membuktikan isolasi, multi-router, pengulangan, hasil usang dan konflik.
 - [x] Pembacaan RouterOS 6.49.24 nyata, versi/model/izin/TLS dan proyeksi sebelum/sesudah; akun/sesi kosong, baris berisi data tetap belum diterima.
-- [ ] Pembacaan perangkat lab RouterOS 7 nyata, versi/model/izin/TLS tepat dan keadaan sebelum/sesudah.
+- [x] Pembacaan RouterOS 7.25.3 nyata pada perangkat yang sama sesudah upgrade, versi/model/izin/TLS dan proyeksi sebelum/sesudah; akun/sesi kosong.
+- [ ] Pembacaan baris akun dan sesi PPPoE nyata berisi data pada penerimaan perangkat.
 - [ ] Penerimaan VS-019 penuh, REPORT PASS, check-report lulus dan commit modul selesai.
 
 ## Bukti <!-- Evidence -->
