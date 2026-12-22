@@ -16,6 +16,7 @@ use App\Modules\NusaNet\RouterOperations\Application\Actions\RouterPayload;
 use App\Modules\NusaNet\RouterOperations\Infrastructure\Persistence\Models\Router;
 use App\Modules\System\AuditLog\Application\Actions\RecordAudit;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\DB;
@@ -170,12 +171,40 @@ class RouterReadOperationsTest extends TestCase
         $this->assertSame(1, DB::table('router_observations')->where('router_id', $r->id)->count());
     }
 
+    public function test_router_job_completion_keeps_the_instant_when_database_timezone_differs(): void
+    {
+        $this->assertSame('nayanikanet_testing', DB::selectOne('select current_database() as name')->name);
+        $timezone = DB::selectOne('show timezone')->TimeZone;
+        try {
+            DB::statement("SET LOCAL TIME ZONE 'Asia/Jakarta'");
+            $this->travelTo(CarbonImmutable::parse('2026-12-22T12:00:00Z'));
+            $f = $this->fixture();
+            $r = $this->register($f);
+            $j = $this->request($f, $r);
+            $lease = $this->send($f, 'lease')['job'];
+            $this->send($f, 'ack', ['job_id' => $j->id, 'lease_id' => $lease['lease_id']]);
+            $this->travel(2)->seconds();
+            $this->send($f, 'result', $this->completed($lease));
+
+            $stored = DB::table('router_read_jobs')->where('id', $j->id)->first();
+            $finished = CarbonImmutable::parse($stored->finished_at);
+            $acknowledged = CarbonImmutable::parse($stored->acknowledged_at);
+            $this->assertSame(now()->getTimestamp(), $finished->getTimestamp());
+            $this->assertTrue($finished->greaterThanOrEqualTo($acknowledged));
+            $this->assertInstanceOf(CarbonImmutable::class, $j->fresh()->finished_at);
+            $this->assertSame('SUCCEEDED', $j->fresh()->status);
+        } finally {
+            DB::select("select set_config('TimeZone', ?, true)", [$timezone]);
+            $this->travelBack();
+        }
+    }
+
     public function test_observation_fingerprint_accepts_exact_hex_and_rejects_newlines_or_invalid_characters(): void
     {
         $result = $this->completed(['id' => (string) Str::ulid(), 'lease_id' => (string) Str::uuid()]);
         $parser = app(RouterPayload::class);
         $this->assertSame(str_repeat('a', 64), $parser->normalize('result', $result)['observation']['fingerprint']);
-        foreach ([str_repeat('a', 63), str_repeat('a', 65), str_repeat('A', 64), str_repeat('g', 64), str_repeat('a', 64)."\n", " ".str_repeat('a', 64)] as $invalid) {
+        foreach ([str_repeat('a', 63), str_repeat('a', 65), str_repeat('A', 64), str_repeat('g', 64), str_repeat('a', 64)."\n", ' '.str_repeat('a', 64)] as $invalid) {
             $bad = $result;
             $bad['observation']['fingerprint'] = $invalid;
             try {

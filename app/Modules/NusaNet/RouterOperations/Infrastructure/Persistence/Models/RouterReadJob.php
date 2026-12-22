@@ -19,6 +19,6 @@ class RouterReadJob extends Model
 
     protected function casts(): array
     {
-        return ['router_revision' => 'integer', 'profile_revision' => 'integer', 'connector_revision' => 'integer', 'attempts' => 'integer', 'expires_at' => 'immutable_datetime', 'leased_until' => 'immutable_datetime', 'acknowledged_at' => 'immutable_datetime'];
+        return ['router_revision' => 'integer', 'profile_revision' => 'integer', 'connector_revision' => 'integer', 'attempts' => 'integer', 'expires_at' => 'immutable_datetime', 'leased_until' => 'immutable_datetime', 'acknowledged_at' => 'immutable_datetime', 'finished_at' => 'immutable_datetime'];
     }
 }
