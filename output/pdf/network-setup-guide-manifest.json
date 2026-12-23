@@ -1,0 +1,188 @@
+{
+    "title":  "Panduan konfigurasi MikroTik, OLT dan modem pelanggan",
+    "edition":  "2026-12-23",
+    "source":  "docs/network/MIKROTIK_CUSTOMER_SETUP_GUIDE.html",
+    "sourceSha256":  "db7d103b10864885f7d638aca6305e9d5d35d4488d59243024da12eb6217f66a",
+    "file":  "output/pdf/panduan-konfigurasi-mikrotik-olt-pelanggan.pdf",
+    "sha256":  "9463e9784d41b51e0547e60566a1ac863e88737bec7b69fbbc8b377ba18aa4ff",
+    "bytes":  395399,
+    "expectedPages":  24,
+    "pageIds":  [
+                    "sampul",
+                    "isi",
+                    "kondisi",
+                    "topologi",
+                    "alamat",
+                    "persiapan",
+                    "administrasi",
+                    "wan",
+                    "vlan",
+                    "olt",
+                    "handoff",
+                    "profil",
+                    "server",
+                    "nat",
+                    "firewall",
+                    "bandwidth",
+                    "ont",
+                    "wifi",
+                    "bridge",
+                    "nusanet",
+                    "uji",
+                    "kendala",
+                    "lembar",
+                    "sumber"
+                ],
+    "layout":  {
+                   "pageCount":  24,
+                   "maxHeightMm":  264,
+                   "pages":  [
+                                 {
+                                     "page":  1,
+                                     "id":  "sampul",
+                                     "heightMm":  260,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  2,
+                                     "id":  "isi",
+                                     "heightMm":  250,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  3,
+                                     "id":  "kondisi",
+                                     "heightMm":  250,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  4,
+                                     "id":  "topologi",
+                                     "heightMm":  250,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  5,
+                                     "id":  "alamat",
+                                     "heightMm":  250,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  6,
+                                     "id":  "persiapan",
+                                     "heightMm":  250,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  7,
+                                     "id":  "administrasi",
+                                     "heightMm":  250,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  8,
+                                     "id":  "wan",
+                                     "heightMm":  250,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  9,
+                                     "id":  "vlan",
+                                     "heightMm":  250,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  10,
+                                     "id":  "olt",
+                                     "heightMm":  250,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  11,
+                                     "id":  "handoff",
+                                     "heightMm":  250,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  12,
+                                     "id":  "profil",
+                                     "heightMm":  250,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  13,
+                                     "id":  "server",
+                                     "heightMm":  250,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  14,
+                                     "id":  "nat",
+                                     "heightMm":  250,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  15,
+                                     "id":  "firewall",
+                                     "heightMm":  260.85,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  16,
+                                     "id":  "bandwidth",
+                                     "heightMm":  250,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  17,
+                                     "id":  "ont",
+                                     "heightMm":  250,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  18,
+                                     "id":  "wifi",
+                                     "heightMm":  250,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  19,
+                                     "id":  "bridge",
+                                     "heightMm":  250,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  20,
+                                     "id":  "nusanet",
+                                     "heightMm":  250,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  21,
+                                     "id":  "uji",
+                                     "heightMm":  250,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  22,
+                                     "id":  "kendala",
+                                     "heightMm":  250,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  23,
+                                     "id":  "lembar",
+                                     "heightMm":  250,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  24,
+                                     "id":  "sumber",
+                                     "heightMm":  250,
+                                     "overflowX":  false
+                                 }
+                             ]
+               },
+    "pageCount":  24,
+    "nonblankPages":  24
+}

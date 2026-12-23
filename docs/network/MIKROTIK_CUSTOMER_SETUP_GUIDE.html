@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="NusaNet Cloud">
+<meta name="description" content="Panduan lapangan: DHCP ISP, MikroTik, OLT dan PPPoE pada ONT pelanggan berbagai merek.">
+<title>Panduan konfigurasi MikroTik, OLT dan modem pelanggan</title>
+<style>
+@page{size:A4;margin:16mm 17mm 17mm;@top-left{content:'NUSANET CLOUD / PANDUAN JARINGAN';font:8pt Arial;color:#526779}@bottom-left{content:'Edisi 23 Desember 2026 • Contoh wajib disesuaikan';font:8pt Arial;color:#526779}@bottom-right{content:counter(page);font:bold 9pt Arial;color:#164e63}}
+*{box-sizing:border-box}html{font:10.2pt/1.47 Arial,'Segoe UI',sans-serif;color:#203447}body{margin:0}section.page{break-before:page;min-height:250mm}section.page:first-child{break-before:auto}h1{font-size:25pt;line-height:1.13;letter-spacing:-.6pt;margin:0 0 11pt;color:#12354a}h2{font-size:13pt;line-height:1.25;color:#116b73;margin:15pt 0 7pt}h3{font-size:10.8pt;margin:10pt 0 4pt}p{margin:0 0 9pt}ol,ul{padding-left:19pt;margin:7pt 0 12pt}li{padding-left:3pt;margin-bottom:7pt}li p{margin:4pt 0}strong{color:#173c50}a{color:#126f84;text-decoration:none}h1,h2,h3{break-after:avoid}table{width:100%;border-collapse:collapse;margin:11pt 0 13pt;table-layout:fixed;font-size:9.5pt;line-height:1.4}th,td{padding:7pt 8pt;text-align:left;vertical-align:top;border-bottom:1px solid #cedce4;overflow-wrap:anywhere}th{background:#e8f1f5;color:#16455c}tr,figure,aside{break-inside:avoid}thead{display:table-header-group}.kicker{font-size:8.5pt;font-weight:bold;letter-spacing:1.6pt;color:#0c7980;margin-bottom:10pt}.lead{font-size:11.3pt;color:#536b7d;line-height:1.45;margin-bottom:14pt}.box{background:#ecf6f5;border-left:3pt solid #219497;padding:11pt 13pt;margin:13pt 0}.warn{background:#fff4df;border-left-color:#bd842a}.box p:last-child{margin:0}.small,figcaption{font-size:8.7pt;color:#526779;line-height:1.45}.refs{margin-top:13pt;font-size:8pt;color:#627988}.two{display:grid;grid-template-columns:1fr 1fr;gap:15pt}.card{border:1px solid #ccdde4;padding:12pt}.card h2{margin-top:0}code{font-family:Consolas,monospace;font-size:.94em;overflow-wrap:anywhere}pre{background:#edf3f7;border-left:3px solid #80a2b2;padding:11pt 12pt;font:9pt/1.65 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:10pt 0}.toc a{display:flex;justify-content:space-between;gap:14pt;border-bottom:1px solid #dbe5eb;padding:5pt 0}.toc span:last-child{font-weight:bold;color:#567386}.cover{background:#102f43;padding:18mm 12mm;color:white;display:flex;flex-direction:column;justify-content:space-between;height:260mm;min-height:0!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}.cover h1{font-size:38pt;color:white;margin:18pt 0;max-width:140mm;line-height:1.08}.cover .lead{color:#cee3eb;font-size:14pt}.cover strong{color:#8be0d7}.cover .kicker{color:#8be0d7}.cover .small{color:#c1d9e5}.cover .brand{font-size:14pt;letter-spacing:2pt;font-weight:bold}.badge{display:inline-block;border:1px solid #497486;padding:6pt 9pt;margin:3pt 4pt 3pt 0;font-size:9pt;color:#d9eef4}figure{margin:14pt 0}svg{display:block;width:100%;height:auto}svg text{font-family:Arial,sans-serif}figcaption{margin:6pt 0 0}.rule{height:3pt;background:#55c1ba;width:28mm;margin:20pt 0}.check{border:1px solid #b5d5d5;padding:10pt 12pt;margin-top:14pt}.check strong{color:#0b716f}.blank td{height:31pt}.tight{font-size:9pt}.tight td,.tight th{padding:6pt 7pt}.sources p{font-size:9pt;margin-bottom:10pt}.sources a{overflow-wrap:anywhere}.steps li::marker{color:#177b81;font-weight:bold}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}@media screen{body{max-width:210mm;margin:auto;background:#e5ebef}section.page{background:white;padding:16mm 17mm;margin:15px 0;min-height:297mm}section.cover{background:#102f43} }
+</style>
+</head>
+<body>
+<section class="page cover" id="sampul">
+ <div class="brand">NUSANET CLOUD</div>
+ <div><p class="kicker">PANDUAN LAPANGAN / 01</p><div class="rule"></div><h1>Dari MikroTik<br>sampai rumah<br>pelanggan.</h1><p class="lead">Langkah konfigurasi internet melalui OLT dan ONT, dengan bahasa sederhana.</p><span class="badge">ISP memakai DHCP</span><span class="badge">Pelanggan memakai PPPoE</span><span class="badge">Berbagai merek modem</span></div>
+ <div><p><strong>Modem ISP → MikroTik → OLT → ONT → Wi-Fi/LAN</strong></p><p class="small">Untuk pemilik jaringan dan Admin Jaringan.<br>Acuan perangkat: RB951Ui-2HnD. Menu utama memakai Winbox.<br>Edisi 23 Desember 2026 • 24 halaman</p><p class="small">VLAN dan alamat dalam buku ini adalah contoh rancangan.<br>Cocokkan dengan jaringan sebenarnya sebelum menerapkan.</p></div>
+</section>
+
+<section class="page" id="isi">
+<p class="kicker">MULAI DARI SINI</p><h1>Urutan membaca</h1><p class="lead">Kerjakan satu pelanggan dahulu. Pastikan hasil tiap tahap benar sebelum melanjutkan.</p>
+<div class="two toc"><div>
+<a href="#kondisi"><span>Kenali kondisi dan istilah</span><span>3</span></a>
+<a href="#topologi"><span>Gambar sambungan jaringan</span><span>4</span></a>
+<a href="#alamat"><span>Peta port dan alamat contoh</span><span>5</span></a>
+<a href="#persiapan"><span>Persiapan dan cadangan</span><span>6</span></a>
+<a href="#administrasi"><span>Jalur administrasi dan waktu</span><span>7</span></a>
+<a href="#wan"><span>Internet masuk melalui DHCP</span><span>8</span></a>
+<a href="#vlan"><span>Port OLT dan VLAN MikroTik</span><span>9</span></a>
+<a href="#olt"><span>Pengaturan pada OLT</span><span>10</span></a>
+<a href="#handoff"><span>Siapa yang memasang tag VLAN?</span><span>11</span></a>
+<a href="#profil"><span>Pool alamat dan profil paket</span><span>12</span></a>
+<a href="#server"><span>Server dan akun PPPoE</span><span>13</span></a>
+</div><div>
+<a href="#nat"><span>NAT dan DNS</span><span>14</span></a>
+<a href="#firewall"><span>Firewall dan pemisahan akses</span><span>15</span></a>
+<a href="#bandwidth"><span>Pembatasan kecepatan</span><span>16</span></a>
+<a href="#ont"><span>PPPoE langsung di ONT</span><span>17</span></a>
+<a href="#wifi"><span>LAN dan Wi-Fi pelanggan</span><span>18</span></a>
+<a href="#bridge"><span>ONT bridge dan router terpisah</span><span>19</span></a>
+<a href="#nusanet"><span>Hubungkan dengan NusaNet</span><span>20</span></a>
+<a href="#uji"><span>Periksa dari ujung ke ujung</span><span>21</span></a>
+<a href="#kendala"><span>Pemecahan masalah</span><span>22</span></a>
+<a href="#lembar"><span>Lembar kerja dan perintah baca</span><span>23</span></a>
+<a href="#sumber"><span>Sumber resmi dan pemeliharaan</span><span>24</span></a>
+</div></div>
+<h2>Cara memakai langkah Winbox</h2><p>Tanda <strong>→</strong> menunjukkan urutan menu. <strong>+</strong> berarti tambah isian. Pilih <strong>Apply</strong> untuk menerapkan dan <strong>OK</strong> untuk menutup. Periksa dahulu apakah isian yang diperlukan sudah ada agar tidak membuat aturan ganda.</p>
+<aside class="box"><p><strong>Cabang yang paling sesuai dengan kondisi Anda:</strong> baca halaman 3-18, lalu halaman 20-24. Halaman 19 hanya diperlukan jika modem optik dijadikan bridge dan PPPoE dijalankan oleh router tambahan.</p></aside>
+<p class="small">Seluruh diagram dan tabel isian adalah ilustrasi rancangan, bukan screenshot konfigurasi perangkat atau bukti pengujian pelanggan nyata. Dokumen ini terpisah dari panduan penggunaan aplikasi.</p>
+</section>
+
+<section class="page" id="kondisi">
+<p class="kicker">01 / PAHAMI KONDISINYA</p><h1>DHCP di hulu,<br>PPPoE di pelanggan</h1>
+<p class="lead">MikroTik menerima internet secara otomatis dari modem ISP. MikroTik kemudian melayani akun PPPoE pelanggan melalui jaringan optik.</p>
+<table><tr><th style="width:32%">Sudah diketahui</th><th>Keterangan</th></tr><tr><td>Sumber internet</td><td>Modem ISP memberikan alamat melalui DHCP, sesuai keterangan pengguna.</td></tr><tr><td>Router acuan</td><td>MikroTik RB951Ui-2HnD. Riwayat proyek mencatat RouterOS 6.49.24 dan 7.25.3; ini bukan pemeriksaan versi terbaru perangkat.</td></tr><tr><td>Jaringan pelanggan</td><td>Melewati OLT menuju modem optik pelanggan berbagai merek.</td></tr><tr><td>Belum diketahui</td><td>Merek/tipe OLT, GPON atau EPON, jenis ONT, VLAN sebenarnya, profil optik dan pembagian port.</td></tr></table>
+<h2>Istilah yang akan sering muncul</h2>
+<p><strong>WAN</strong>: sisi masuk internet. <strong>LAN</strong>: jaringan lokal. <strong>DHCP</strong>: pembagian alamat IP otomatis. <strong>PPPoE</strong>: sambungan internet memakai nama pengguna dan kata sandi.</p>
+<p><strong>OLT</strong>: perangkat pusat jaringan optik. <strong>ONT/ONU</strong>: perangkat optik di pelanggan; buku ini menyebutnya ONT. <strong>VLAN</strong>: pemisahan lalu lintas dengan nomor penanda. <strong>Bridge</strong>: meneruskan lalu lintas pada lapisan jaringan lokal. <strong>Route</strong>: meneruskan paket antarjaringan IP.</p>
+<aside class="box warn"><p><strong>Jangan menyalin VLAN 100 begitu saja.</strong> Nomor 100 dan seluruh alamat contoh harus diganti jika berbeda atau berbenturan dengan jaringan Anda. Pastikan OLT dan ONT cocok: ONT GPON tidak otomatis bekerja pada OLT EPON.</p></aside>
+<p>Pengaturan optik dilakukan secara manual di perangkat. Buku ini tidak menambah fitur pengelolaan OLT/ONT ke aplikasi NusaNet.</p>
+<p class="refs">Acuan teknis: [1], [4], [10], [11] pada halaman 24.</p>
+</section>
+
+<section class="page" id="topologi">
+<p class="kicker">02 / GAMBAR BESARNYA</p><h1>Satu jalur pelanggan,<br>jalur admin terpisah</h1>
+<figure><svg viewBox="0 0 650 515" role="img" aria-label="Topologi modem ISP, MikroTik, OLT, serat optik, ONT dan pelanggan dengan komputer admin terpisah">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6" fill="none" stroke="#33888d" stroke-width="1.5"/></marker></defs>
+<rect x="205" y="5" width="245" height="62" rx="10" fill="#e6eff5"/><text x="327" y="30" text-anchor="middle" font-size="17" fill="#163d51" font-weight="bold">Modem ISP</text><text x="327" y="51" text-anchor="middle" font-size="13" fill="#47657a">Memberikan DHCP ke MikroTik</text>
+<path d="M327 68 V103" stroke="#33888d" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="205" y="112" width="245" height="75" rx="10" fill="#153e54"/><text x="327" y="139" text-anchor="middle" font-size="18" fill="white" font-weight="bold">MikroTik</text><text x="327" y="161" text-anchor="middle" font-size="13" fill="#aee3df">ether1: WAN / DHCP</text><text x="327" y="178" text-anchor="middle" font-size="13" fill="#aee3df">ether3: VLAN 100 / PPPoE server</text>
+<rect x="0" y="120" width="173" height="64" rx="9" fill="#eaf5f2"/><text x="86" y="146" text-anchor="middle" font-size="14" fill="#165e62" font-weight="bold">PC admin / connector</text><text x="86" y="168" text-anchor="middle" font-size="12" fill="#47657a">192.168.88.254</text><path d="M173 151 H203" stroke="#33888d" stroke-width="3"/><text x="86" y="205" text-anchor="middle" font-size="12" fill="#47657a">ether2 • jalur administrasi</text>
+<path d="M327 188 V233" stroke="#33888d" stroke-width="3" marker-end="url(#arrow)"/><text x="347" y="215" font-size="12" fill="#47657a">Ethernet bertag VLAN 100</text>
+<rect x="205" y="243" width="245" height="58" rx="10" fill="#e6eff5"/><text x="327" y="267" text-anchor="middle" font-size="17" fill="#163d51" font-weight="bold">OLT</text><text x="327" y="287" text-anchor="middle" font-size="12" fill="#47657a">Uplink VLAN ↔ layanan PON / ONT</text>
+<path d="M327 302 V361" stroke="#c0953f" stroke-width="4" marker-end="url(#arrow)"/><text x="347" y="329" font-size="12" fill="#806027">Serat optik + splitter sesuai desain</text><text x="347" y="346" font-size="12" fill="#806027">GPON atau EPON yang cocok</text>
+<rect x="205" y="371" width="245" height="63" rx="10" fill="#eaf5f2"/><text x="327" y="398" text-anchor="middle" font-size="17" fill="#165e62" font-weight="bold">ONT / modem pelanggan</text><text x="327" y="420" text-anchor="middle" font-size="12" fill="#47657a">WAN PPPoE • NAT • DHCP LAN • Wi-Fi</text>
+<path d="M327 435 V468" stroke="#33888d" stroke-width="3" marker-end="url(#arrow)"/><text x="327" y="496" text-anchor="middle" font-size="16" fill="#163d51">Ponsel / laptop pelanggan</text>
+</svg><figcaption>Gambar 1. Contoh utama: PPPoE dijalankan langsung oleh ONT. VLAN 100 hanya contoh. IP di sisi rumah berasal dari DHCP ONT, bukan dari DHCP modem ISP.</figcaption></figure>
+<aside class="box"><p><strong>Peran berbeda:</strong> OLT membawa layanan optik; MikroTik memeriksa akun dan memberikan alamat PPPoE; ONT membagikan koneksi ke perangkat rumah.</p></aside>
+</section>
+
+<section class="page" id="alamat">
+<p class="kicker">03 / ISI RANCANGAN DULU</p><h1>Peta port dan alamat</h1><p class="lead">Semua nilai di halaman ini adalah contoh. Tulis nilai sebenarnya pada lembar kerja halaman 23.</p>
+<figure><svg viewBox="0 0 650 125" role="img" aria-label="Peta lima port Ethernet MikroTik RB951Ui-2HnD"><rect x="0" y="0" width="650" height="122" rx="12" fill="#12394e"/>
+<g fill="#e8f2f6"><rect x="23" y="22" width="103" height="42" rx="4"/><rect x="147" y="22" width="103" height="42" rx="4"/><rect x="271" y="22" width="103" height="42" rx="4"/><rect x="395" y="22" width="103" height="42" rx="4"/><rect x="519" y="22" width="103" height="42" rx="4"/></g>
+<g fill="#12394e" font-size="16" text-anchor="middle" font-weight="bold"><text x="75" y="49">ether1</text><text x="199" y="49">ether2</text><text x="323" y="49">ether3</text><text x="447" y="49">ether4</text><text x="571" y="49">ether5</text></g>
+<g fill="#d0ebed" font-size="13" text-anchor="middle"><text x="75" y="91">Modem ISP</text><text x="199" y="91">Admin</text><text x="323" y="91">OLT</text><text x="447" y="91">Cadangan</text><text x="571" y="91">PoE-out</text></g></svg><figcaption>Gambar 2. Pembagian port yang disarankan untuk contoh ini, bukan pembacaan konfigurasi aktual.</figcaption></figure>
+<table><tr><th style="width:33%">Bagian</th><th>Nilai contoh / ketentuan</th></tr><tr><td>WAN ether1</td><td>DHCP dari ISP; misalnya 192.168.1.x/24. Gunakan hasil sewa aktual, jangan diisi IP statis contoh.</td></tr><tr><td>Administrasi ether2</td><td>Bridge administrasi yang sudah ada; router 192.168.88.1/24. PC/connector 192.168.88.254/24, dikeluarkan dari pool DHCP.</td></tr><tr><td>OLT ether3</td><td>Port tersendiri, di luar bridge administrasi. VLAN contoh 100; nama interface <code>vlan100-pppoe</code>.</td></tr><tr><td>PPPoE</td><td>Alamat sisi router 10.20.0.1; pool pelanggan 10.20.0.10-10.20.0.250.</td></tr><tr><td>LAN di setiap rumah</td><td>ONT 192.168.10.1/24; DHCP 192.168.10.10-192.168.10.200. Antar-rumah terpisah oleh router masing-masing.</td></tr></table>
+<aside class="box warn"><p><strong>Periksa benturan alamat.</strong> WAN, administrasi, pool PPPoE, manajemen OLT dan LAN rumah tidak boleh tumpang tindih. Jika modem ISP juga 192.168.88.1, rancang ulang salah satu jaringan sebelum disambungkan.</p></aside>
+<p class="small">RB951Ui-2HnD memiliki port 10/100 Mbps, bukan Gigabit, dan tidak mempunyai port SFP. Sambungkan ke uplink Ethernet OLT yang kompatibel. Ether5 memiliki PoE-out pasif: periksa daya/tegangan perangkat dan matikan PoE-out bila tidak dipakai. Jangan memakai forced-on pada perangkat biasa.</p>
+<p class="refs">Acuan perangkat: [1].</p>
+</section>
+
+<section class="page" id="persiapan">
+<p class="kicker">04 / SEBELUM MENGUBAH</p><h1>Amankan akses<br>dan simpan cadangan</h1>
+<ol class="steps"><li><strong>Catat perangkat dan jalur kabel.</strong> Foto label port dan tulis kabel ISP, komputer admin serta uplink OLT. Siapkan akun administrasi resmi untuk setiap perangkat. Jangan mencari kata sandi bawaan acak atau menghapus pengaturan milik ISP.</li>
+<li><strong>Masuk Winbox lewat ether2.</strong> Periksa alamat router dan versi pada <strong>System → Resources</strong>. Pastikan akses tetap bekerja tanpa mengandalkan ether3 yang akan menjadi port OLT.</li>
+<li><strong>Buat cadangan.</strong> Buka <strong>Files → Backup</strong>, isi nama yang memuat tanggal serta kata sandi cadangan yang kuat. Unduh ke penyimpanan privat yang aksesnya dibatasi. Cadangan dapat memuat rahasia; jangan masukkan ke Git atau kirim ke chat.</li>
+<li><strong>Catat pengaturan awal.</strong> Simpan daftar interface, anggota bridge, DHCP client, alamat IP, route, NAT dan firewall. Gunakan catatan yang menyamarkan kata sandi, token dan identitas pelanggan.</li>
+<li><strong>Gunakan Safe Mode.</strong> Aktifkan tombol Safe Mode sebelum mengubah port atau firewall yang dapat memutus akses. Lakukan sedikit perubahan, periksa akses, lalu keluar dari Safe Mode untuk menerima hasil yang benar.</li>
+<li><strong>Mulai dengan satu pelanggan uji.</strong> Jangan pindahkan semua pelanggan sekaligus. Gunakan jadwal pemeliharaan jika konfigurasi sudah melayani pelanggan.</li></ol>
+<h2>Jika akses terputus</h2><p>Periksa daya, kabel dan ether2 dahulu. Safe Mode dapat mengembalikan perubahan yang belum diterima saat sesi terputus. Gunakan akses lokal yang telah disiapkan; jangan langsung melakukan hard reset.</p>
+<aside class="box warn"><p><strong>Tidak perlu reset atau upgrade ulang untuk mengikuti buku ini.</strong> Mulai dari konfigurasi yang ada. Memulihkan cadangan mengganti pengaturan dan bisa memutus layanan; lakukan hanya setelah menilai dampaknya pada perangkat yang tepat.</p></aside>
+<p class="refs">Acuan cadangan dan konfigurasi awal: [2], [9].</p>
+</section>
+
+<section class="page" id="administrasi">
+<p class="kicker">05 / JALUR ADMINISTRASI</p><h1>Jaga jalur admin<br>tetap terpisah</h1>
+<ol class="steps"><li><strong>Periksa Bridge → Ports.</strong> Pastikan ether2 berada pada bridge administrasi yang mempunyai alamat router. Nama bridge dapat berbeda; gunakan nama yang benar-benar ada.</li>
+<li><strong>Periksa IP → Addresses.</strong> Contoh alamat router administrasi adalah <code>192.168.88.1/24</code> pada bridge tersebut. Tidak perlu menambah alamat yang sama lagi.</li>
+<li><strong>Atur komputer/connector.</strong> Contoh IP tetap <code>192.168.88.254</code>, subnet mask <code>255.255.255.0</code>, gateway <code>192.168.88.1</code>. Gunakan DNS yang sah. Keluarkan .254 dari rentang DHCP administrasi atau gunakan reservasi yang tidak bentrok.</li>
+<li><strong>Batasi siapa yang boleh mengelola.</strong> Gunakan akun admin pribadi dengan kata sandi berbeda dari PPPoE/Wi-Fi. Batasi IP Services dan firewall pada jalur administrasi. MAC Winbox, MAC server dan neighbor discovery juga dibatasi ke jalur administrasi, karena aturan IP saja tidak membatasi akses berbasis MAC.</li>
+<li><strong>Benarkan waktu.</strong> Buka <strong>System → Clock</strong>, zona <code>Asia/Jakarta</code>; pastikan tanggal dan jam aktual benar. Siapkan NTP melalui menu yang sesuai versi RouterOS dan server waktu yang sah, lalu periksa sinkronisasinya.</li></ol>
+<h2>Alamat OLT jangan terbuka untuk pelanggan</h2><p>Gunakan port atau VLAN manajemen tersendiri sesuai kemampuan OLT. Tetapkan akses dari komputer admin saja. Jika jalurnya belum dirancang, kelola OLT secara lokal terlebih dahulu; jangan menggabungkan manajemen ke VLAN pelanggan sebagai jalan pintas.</p>
+<aside class="box"><p><strong>Pemeriksaan:</strong> komputer admin dapat mengakses router dan layanan pengelolaan yang diperlukan. Pelanggan tidak diberi akses Winbox, API, halaman admin OLT atau akun perangkat.</p></aside>
+<p class="small">Menu NTP berbeda antara RouterOS 6 dan 7. Pakai nilai waktu sekarang, bukan menyalin tanggal dari tangkapan layar atau riwayat pengujian proyek.</p>
+<p class="refs">Acuan pembatasan layanan: [8].</p>
+</section>
+
+<section class="page" id="wan">
+<p class="kicker">06 / INTERNET MASUK</p><h1>DHCP dari modem ISP</h1><p class="lead">Untuk kondisi Anda, ether1 menerima internet otomatis. Tidak perlu membuat PPPoE client ISP pada MikroTik.</p>
+<ol class="steps"><li>Sambungkan port LAN modem ISP ke <strong>ether1</strong>. Pastikan ether1 bukan anggota bridge pelanggan atau administrasi. Periksa status link pada <strong>Interfaces</strong>.</li><li>Buka <strong>IP → DHCP Client</strong>. Jika sudah ada client pada ether1, periksa isian itu. Jika belum ada, klik <strong>+</strong>.</li></ol>
+<table><tr><th style="width:38%">Isian</th><th>Pengaturan contoh</th></tr><tr><td>Interface</td><td><code>ether1</code></td></tr><tr><td>Add Default Route</td><td><code>yes</code>, bila ini satu-satunya jalur internet</td></tr><tr><td>Use Peer DNS</td><td><code>yes</code> jika memakai resolver dari ISP; lihat halaman 14 bila memilih resolver lain.</td></tr><tr><td>Disabled</td><td>Tidak dicentang</td></tr><tr><td>Status sesudah disimpan</td><td><code>bound</code>; alamat, gateway dan masa sewa terisi</td></tr></table>
+<ol start="3" class="steps"><li>Buka <strong>IP → Routes</strong>. Harus ada default route aktif <code>0.0.0.0/0</code> dari gateway DHCP. Jangan menambah default route statis ganda tanpa kebutuhan.</li><li>Di Terminal, coba <code>/ping 1.1.1.1 count=4</code>, lalu <code>/ping example.com count=4</code>. Gunakan tujuan lain yang diizinkan bila ICMP diblokir jaringan. Jika IP berhasil tetapi nama gagal, periksa DNS.</li></ol>
+<aside class="check"><strong>Lulus tahap ini:</strong> router mempunyai sewa DHCP, route aktif dan dapat mencapai internet. Ini belum membuktikan pelanggan dapat mengakses internet; NAT, firewall dan PPPoE masih perlu disiapkan.</aside>
+<p class="refs">Acuan DHCP client: [3].</p>
+</section>
+
+<section class="page" id="vlan">
+<p class="kicker">07 / JALUR MIKROTIK KE OLT</p><h1>Pilih satu pola VLAN</h1><p class="lead">Pola utama buku ini: ether3 khusus OLT, membawa VLAN bertag 100 sebagai contoh.</p>
+<ol class="steps"><li><strong>Pastikan Winbox lewat ether2.</strong> Aktifkan Safe Mode. Pada <strong>Bridge → Ports</strong>, lepaskan ether3 dari bridge administrasi bila masih menjadi anggota. Pastikan ether3 tidak mempunyai layanan IP/DHCP lama yang akan ikut terbuka.</li>
+<li><strong>Tambahkan interface VLAN.</strong> Buka <strong>Interfaces → VLAN → +</strong>. Isi tabel di bawah, lalu simpan. Jika sudah ada interface layanan yang benar, gunakan yang ada.</li></ol>
+<table><tr><th style="width:38%">Isian VLAN</th><th>Nilai contoh</th></tr><tr><td>Name</td><td><code>vlan100-pppoe</code></td></tr><tr><td>VLAN ID</td><td><code>100</code> - ganti sesuai rancangan nyata</td></tr><tr><td>Interface</td><td><code>ether3</code> yang berdiri sendiri</td></tr></table>
+<ol start="3" class="steps"><li>Hubungkan ether3 ke uplink Ethernet OLT. Di OLT, port uplink harus membawa layanan VLAN 100 secara <strong>tagged</strong> atau bertag.</li><li>Nanti pasang PPPoE server pada <code>vlan100-pppoe</code>. Jangan memasangnya pada ether1 atau bridge administrasi.</li></ol>
+<aside class="box"><p><strong>Tanpa DHCP pelanggan pada jalur ini.</strong> Jangan menaruh DHCP server rumah atau alamat <code>10.20.0.1/24</code> pada ether3/VLAN layanan. Alamat PPP diberikan melalui sesi PPPoE, memakai Local Address pada profil.</p></aside>
+<h2>Jika uplink OLT justru tanpa tag</h2><p>Untuk jalur khusus yang memang dirancang <strong>untagged</strong>, PPPoE server dipasang pada ether3 langsung; jangan membuat VLAN 100 di MikroTik untuk jalur itu. OLT memetakan trafik tanpa tag ke layanan internalnya. Pilih satu pola yang konsisten di kedua ujung.</p>
+<p class="small">Buku ini tidak mengubah bridge VLAN filtering, switch-chip atau QinQ pada jaringan yang sudah kompleks. Konfigurasi semacam itu perlu disesuaikan dengan rancangan aktual, bukan menambahkan VLAN di atas port bridge secara acak.</p>
+<p class="refs">Acuan penempatan PPPoE pada interface lapisan 2: [4].</p>
+</section>
+
+<section class="page" id="olt">
+<p class="kicker">08 / PENGATURAN OLT</p><h1>Bawa layanan sampai ONT</h1><p class="lead">Nama menu dan perintah bergantung merek, tipe serta GPON/EPON. Gunakan manual model OLT yang terpasang; tabel ini adalah urutan pemeriksaan.</p>
+<table><tr><th style="width:8%">No.</th><th style="width:30%">Bagian</th><th>Yang dikerjakan dan hasilnya</th></tr><tr><td>1</td><td>Media dan ONT</td><td>Cocokkan teknologi PON, modul optik, konektor dan kelas perangkat. Jangan melihat ujung serat atau port optik yang aktif.</td></tr><tr><td>2</td><td>Pendaftaran ONT</td><td>Temukan ONT pada port PON yang benar; daftarkan melalui SN/LOID atau cara resmi model tersebut. Simpan identitas pendaftaran secara privat.</td></tr><tr><td>3</td><td>Profil optik</td><td>Terapkan profil lini/layanan yang cocok. GPON bisa memakai T-CONT, GEM dan DBA; EPON memakai mekanisme lain. Jangan menyalin profil lintas teknologi.</td></tr><tr><td>4</td><td>Layanan internet</td><td>Petakan layanan pelanggan menuju VLAN internet contoh 100 dan uplink OLT. Tentukan mode tag pada uplink serta sisi ONT sesuai halaman 11.</td></tr><tr><td>5</td><td>Port rumah</td><td>Ikat layanan ke WAN internet ONT atau port UNI/LAN yang benar. Periksa batas laju profil OLT agar sesuai paket dan kapasitas bersama.</td></tr><tr><td>6</td><td>Pemisahan akses</td><td>Aktifkan isolasi antar-ONT/UNI sesuai kemampuan vendor. Pisahkan manajemen OLT dari layanan pelanggan.</td></tr><tr><td>7</td><td>Simpan konfigurasi</td><td>Simpan ke konfigurasi yang bertahan setelah reboot, sesuai prosedur vendor. Jangan reboot perangkat yang sedang melayani pelanggan hanya untuk mencoba.</td></tr></table>
+<aside class="check"><strong>Periksa:</strong> ONT terdaftar dan online; indikator kehilangan sinyal tidak aktif; daya terima/kirim sesuai batas model, kelas optik dan rancangan splitter. Tidak ada satu angka dBm yang cocok untuk semua perangkat.</aside>
+<p><strong>ONT online belum berarti PPPoE tersambung.</strong> Jika ONT online tetapi sesi belum ada, periksa pemetaan VLAN dan lokasi client PPPoE sebelum mengganti akun.</p>
+<p class="refs">Contoh rujukan model OLT/ONT: [10], [11]. Nilai vendor pada contoh manual bukan nilai jaringan Anda.</p>
+</section>
+
+<section class="page" id="handoff">
+<p class="kicker">09 / AGAR VLAN TIDAK TERTUKAR</p><h1>Tag dipasang di mana?</h1><p class="lead">Tagged berarti bingkai membawa nomor VLAN. Untagged berarti tidak membawa tag di sambungan tersebut.</p>
+<figure><svg viewBox="0 0 650 210" role="img" aria-label="Dua contoh penyerahan VLAN: ONT route dan ONT bridge">
+<g fill="#153e54"><rect x="0" y="20" width="140" height="64" rx="8"/><rect x="0" y="130" width="140" height="64" rx="8"/></g><g fill="white" font-size="15" text-anchor="middle"><text x="70" y="47">MikroTik</text><text x="70" y="67">VLAN 100</text><text x="70" y="157">MikroTik</text><text x="70" y="177">VLAN 100</text></g>
+<g stroke="#288b8e" stroke-width="3"><path d="M140 52 H258"/><path d="M140 162 H258"/><path d="M398 162 H503"/></g><g fill="#526779" font-size="12" text-anchor="middle"><text x="199" y="40">OLT + PON</text><text x="199" y="150">OLT + PON</text><text x="451" y="148">Tanpa tag</text></g>
+<g fill="#e7f4f0"><rect x="258" y="20" width="245" height="64" rx="8"/><rect x="258" y="130" width="140" height="64" rx="8"/><rect x="503" y="130" width="147" height="64" rx="8"/></g><g fill="#165e62" text-anchor="middle"><text x="380" y="47" font-size="15">ONT Route / PPPoE</text><text x="380" y="67" font-size="12">WAN bertag 100</text><text x="328" y="156" font-size="15">ONT Bridge</text><text x="328" y="178" font-size="12">Lepas tag ke LAN1</text><text x="576" y="155" font-size="15">Router PPPoE</text><text x="576" y="177" font-size="12">VLAN WAN mati</text></g></svg><figcaption>Gambar 3. Dua contoh jalur. Gambar menyederhanakan pemetaan internal OLT. VLAN 100 hanya contoh.</figcaption></figure>
+<table><tr><th style="width:28%">Pola</th><th style="width:36%">ONT / OLT</th><th>Perangkat yang login PPPoE</th></tr><tr><td>A. ONT sebagai router</td><td>Layanan dipetakan ke WAN internet ONT bertag 100.</td><td>ONT sendiri: PPPoE + VLAN ID 100.</td></tr><tr><td>B. ONT bridge, keluar tanpa tag</td><td>ONT melepas tag layanan pada port LAN/UNI yang dipilih.</td><td>Router tambahan: PPPoE; VLAN WAN tidak diaktifkan.</td></tr><tr><td>C. ONT bridge, tag diteruskan</td><td>ONT meneruskan tag 100 sampai port LAN/UNI.</td><td>Router tambahan: PPPoE pada WAN VLAN 100.</td></tr></table>
+<aside class="box warn"><p><strong>Pilih B atau C sesuai hasil pemetaan ONT.</strong> Jika router menambah tag lagi padahal jalurnya tidak sesuai, PPPoE dapat gagal menemukan server. Jika OLT menerjemahkan VLAN, nomor sisi pelanggan dapat berbeda; tulis kedua nomor pada lembar kerja.</p></aside>
+<p class="refs">Contoh WAN bertag dan pemetaan layanan: [10], [11], [12].</p>
+</section>
+
+<section class="page" id="profil">
+<p class="kicker">10 / PROFIL LAYANAN</p><h1>Pool IP dan profil paket</h1><p>Pool adalah kumpulan alamat yang dapat diberikan ke sesi pelanggan. Profil memuat pengaturan bersama untuk satu paket.</p>
+<ol class="steps"><li>Buka <strong>IP → Pool → +</strong>. Isi Name <code>NN-POOL</code>, Addresses <code>10.20.0.10-10.20.0.250</code>. Periksa tidak ada pool tumpang tindih.</li><li>Buka <strong>PPP → Profiles → +</strong>, lalu isi pengaturan berikut.</li></ol>
+<table><tr><th style="width:36%">Isian profil</th><th>Nilai contoh / fungsi</th></tr><tr><td>Name</td><td><code>NN-20M</code></td></tr><tr><td>Local Address</td><td><code>10.20.0.1</code> - ujung PPP di router</td></tr><tr><td>Remote Address</td><td><code>NN-POOL</code> - kumpulan IP pelanggan</td></tr><tr><td>DNS Server</td><td>Resolver yang diizinkan operator; contoh publik <code>1.1.1.1</code> dan <code>1.0.0.1</code>, bila dapat dijangkau.</td></tr><tr><td>Rate Limit (rx/tx)</td><td><code>5M/20M</code>: pelanggan unggah 5 Mbps, unduh 20 Mbps. Arah rx/tx dilihat dari MikroTik.</td></tr><tr><td>Only One</td><td><code>yes</code> - satu sesi untuk satu akun lokal</td></tr><tr><td>Change TCP MSS</td><td><code>yes</code> untuk penyesuaian ukuran segmen TCP</td></tr><tr><td>Bridge / skrip On Up/Down</td><td>Biarkan kosong untuk rancangan ini; tidak ada skrip otomatis.</td></tr></table>
+<ol start="3" class="steps"><li>Untuk paket lain, buat profil terpisah dengan nama dan batas yang jelas. Jangan mengubah profil aktif banyak pelanggan tanpa menilai dampaknya.</li><li>Periksa kembali isian akun pelanggan: nilai Local/Remote Address khusus pada akun dapat mengganti nilai profil. Biarkan kosong jika hendak mengikuti profil.</li></ol>
+<aside class="check"><strong>Hasil:</strong> satu profil dan pool siap dipakai. Belum ada akun atau sesi pelanggan hanya karena profil sudah dibuat.</aside>
+<p class="refs">Rincian profil dan arah rate-limit: [5]. Nilai nama, IP dan paket di sini merupakan rancangan contoh.</p>
+</section>
+
+<section class="page" id="server">
+<p class="kicker">11 / SERVER DAN AKUN</p><h1>Buat satu pelanggan uji</h1>
+<h2>A. PPPoE server</h2><p>Buka <strong>PPP → PPPoE Servers → +</strong>. Pada beberapa tampilan menu ini berada di bagian PPPoE Server pada Interfaces.</p>
+<table class="tight"><tr><th style="width:36%">Isian</th><th>Nilai contoh</th></tr><tr><td>Service Name</td><td><code>NUSANET</code></td></tr><tr><td>Interface</td><td><code>vlan100-pppoe</code> untuk pola tagged halaman 9</td></tr><tr><td>Default Profile</td><td><code>NN-20M</code></td></tr><tr><td>Max MTU / Max MRU</td><td><code>1480</code> sebagai nilai awal contoh; sesuaikan kemampuan jalur dan hasil negosiasi. Jangan memaksa 1500.</td></tr><tr><td>One Session Per Host</td><td><code>yes</code> bila satu sesi per MAC perangkat dikehendaki; berbeda dari Only One per akun.</td></tr><tr><td>Authentication</td><td>Pakai metode autentikasi yang ditetapkan administrator dan didukung ONT. Jangan mengubah kebijakan hanya untuk menutupi kesalahan VLAN atau kata sandi.</td></tr></table>
+<h2>B. Akun pelanggan lokal</h2><p>Buka <strong>PPP → Secrets → +</strong>. Ini penyiapan manual pada router, bukan pembuatan akun melalui NusaNet.</p>
+<table class="tight"><tr><th style="width:36%">Isian</th><th>Nilai contoh</th></tr><tr><td>Name</td><td><code>PLG-0001</code> - unik dan cocok dengan catatan pelanggan</td></tr><tr><td>Password</td><td>Buat rahasia unik, simpan privat dan isi langsung di perangkat. Tidak disediakan dalam buku ini.</td></tr><tr><td>Service</td><td><strong><code>pppoe</code></strong>, bukan <code>any</code>; diperlukan juga untuk pemetaan NusaNet.</td></tr><tr><td>Profile</td><td><code>NN-20M</code></td></tr><tr><td>Local / Remote Address</td><td>Kosong agar mengikuti profil</td></tr><tr><td>Caller ID / Disabled</td><td>Caller ID kosong untuk uji awal yang diawasi; Disabled tidak dicentang. Jika mengikat MAC, gunakan MAC WAN CPE yang benar.</td></tr></table>
+<p class="small">Terapkan perlindungan halaman 15-16 sebelum pelanggan dihubungkan. Jangan membuat akun ganda pada router berbeda tanpa mencatat targetnya.</p><p class="refs">Acuan server: [6]; profil: [5].</p>
+</section>
+
+<section class="page" id="nat">
+<p class="kicker">12 / IZINKAN AKSES INTERNET</p><h1>NAT dan DNS</h1><p class="lead">NAT menyamarkan alamat privat ketika keluar ke ISP. DNS menerjemahkan nama situs menjadi alamat IP.</p>
+<h2>NAT keluar melalui WAN</h2>
+<ol class="steps"><li>Buka <strong>Interfaces → Interface List</strong>. Jika memakai daftar <code>WAN</code>, pastikan ether1 termasuk di dalamnya.</li><li>Buka <strong>IP → Firewall → NAT</strong>. Periksa aturan masquerade bawaan. Jika sudah cocok untuk sumber pelanggan dan keluar lewat WAN, gunakan aturan itu; jangan menambah duplikat.</li><li>Jika belum ada, buat aturan dengan <strong>Chain = srcnat</strong>, <strong>Src. Address = 10.20.0.0/24</strong>, <strong>Out. Interface List = WAN</strong>, lalu tab Action <strong>Action = masquerade</strong>. Untuk rancangan tanpa daftar WAN, gunakan Out. Interface ether1 sebagai gantinya, bukan keduanya secara sembarang.</li><li>Jangan arahkan masquerade ke ether3 atau VLAN pelanggan. Setelah pelanggan terhubung, penghitung paket aturan harus bertambah saat pelanggan membuka internet.</li></ol>
+<h2>Pilih cara DNS yang jelas</h2>
+<p>Untuk contoh sederhana ini, profil PPP memberikan alamat resolver yang sah langsung ke ONT. DNS pada MikroTik sendiri tetap harus benar agar router dapat mengakses nama domain. Jika Use Peer DNS dimatikan pada DHCP client, isi resolver di <strong>IP → DNS</strong>.</p>
+<p>Jika pelanggan diarahkan memakai DNS router, <strong>Allow Remote Requests</strong> perlu diaktifkan dan firewall harus mengizinkan TCP/UDP 53 hanya dari jaringan yang sah. Jangan membuka DNS dari WAN. Jika tidak melayani DNS untuk perangkat lain, fitur itu tidak perlu diaktifkan.</p>
+<aside class="box"><p><strong>Alamat WAN privat itu mungkin normal.</strong> Modem ISP dan ONT mode router dapat menambah lapisan NAT. Akses keluar bisa berjalan, tetapi akses masuk seperti kamera jarak jauh tidak otomatis tersedia dan tidak dibahas dalam rancangan ini.</p></aside>
+<p class="refs">Acuan NAT awal: [2]; DNS dan pembatasan akses: [8].</p>
+</section>
+
+<section class="page" id="firewall">
+<p class="kicker">13 / PISAHKAN HAK AKSES JARINGAN</p><h1>Firewall sebelum pelanggan</h1><p class="small">Ini rancangan hasil akhir IPv4 untuk contoh, bukan skrip siap tempel. Di IP → Firewall → Filter Rules, aturan dibaca dari atas ke bawah. Padankan dengan aturan lama dalam Safe Mode; jangan menghapus firewall bawaan. Letakkan pembatasan sebelum aturan lama yang terlalu luas.</p>
+<h2>Input - menuju MikroTik sendiri</h2>
+<table class="tight"><tr><th style="width:9%">Urut</th><th style="width:68%">Kondisi</th><th>Tindakan</th></tr><tr><td>1</td><td>Connection State established, related</td><td>accept</td></tr><tr><td>2</td><td>Connection State invalid</td><td>drop</td></tr><tr><td>3</td><td>DHCP dari ether1: UDP sumber 67, tujuan 68</td><td>accept</td></tr><tr><td>4</td><td>Sumber 192.168.88.254/32 pada bridge admin: TCP 8291, 8729 dan port pengelolaan lain yang benar-benar digunakan</td><td>accept</td></tr><tr><td>5</td><td>ICMP dari jalur admin; DHCP admin UDP 68→67 bila dipakai; DNS admin TCP/UDP 53 hanya bila router menjadi resolver</td><td>accept, aturan terpisah</td></tr><tr><td>6</td><td>Lalu lintas input lainnya</td><td>drop</td></tr></table>
+<h2>Forward - melewati MikroTik</h2>
+<table class="tight"><tr><th style="width:9%">Urut</th><th style="width:68%">Kondisi</th><th>Tindakan</th></tr><tr><td>1</td><td>Connection State established, related</td><td>accept</td></tr><tr><td>2</td><td>Connection State invalid</td><td>drop</td></tr><tr><td>3</td><td>Sumber pool PPP 10.20.0.0/24 ke daftar alamat terlindungi: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16 serta jaringan manajemen lain</td><td>drop</td></tr><tr><td>4</td><td>Sumber pool PPP 10.20.0.0/24, keluar ether1/daftar WAN</td><td>accept</td></tr><tr><td>5</td><td>PC/jaringan admin yang diizinkan, keluar WAN; akses admin ke OLT hanya jika jalur manajemennya telah ditetapkan</td><td>accept</td></tr><tr><td>6</td><td>Forward lainnya, termasuk koneksi baru dari WAN</td><td>drop</td></tr></table>
+<p class="small">Buat daftar alamat terlindungi di Address Lists; gunakan nama yang sama pada Dst. Address List aturan drop. Pencocokan trafik PPP dilakukan setelah sesi dibuka, bukan memakai ether3 sebagai satu-satunya penanda. Rancangan sumber IP di atas mengasumsikan seluruh sesi memakai pool tersebut; masukkan pool tambahan bila ada.</p>
+<aside class="box warn tight"><p>Pastikan aturan admin bekerja sebelum drop terakhir. Izinkan kebutuhan sah lain secara khusus. Isolasi antar-ONT pada OLT tetap diperlukan untuk lalu lintas lapisan 2. IPv6 memerlukan rancangan firewall tersendiri sebelum diberikan ke pelanggan. Firewall ini tidak mengatur IPv6.</p></aside><p class="refs">Acuan pengolahan firewall dan pengamanan: [7], [8].</p>
+</section>
+
+<section class="page" id="bandwidth">
+<p class="kicker">14 / KECEPATAN SESUAI PAKET</p><h1>Periksa antrean<br>dan FastTrack</h1>
+<p class="lead">Profil PPPoE dapat menghasilkan antrean dinamis. Pastikan lalu lintas pelanggan benar-benar melewati pembatasan tersebut.</p>
+<ol class="steps"><li>Buka <strong>IP → Firewall → Filter Rules</strong> dan cari tindakan <code>fasttrack-connection</code>. FastTrack dapat melewati simple queue sehingga batas paket tidak bekerja.</li><li>Untuk uji awal sederhana pada router ini, administrator dapat <strong>menonaktifkan hanya aturan FastTrack</strong> melalui Winbox. Jangan menonaktifkan seluruh firewall. Pilihan lanjutan adalah mengecualikan trafik PPPoE dari FastTrack dengan aturan yang telah ditinjau.</li><li>Sesudah pelanggan tersambung, buka <strong>Queues → Simple Queues</strong>. Cari antrean dinamis sesuai akun dan periksa batas unggah/unduhnya.</li><li>Ukur menggunakan satu komputer berkabel di sisi pelanggan. Pada contoh profil <code>5M/20M</code>, sasaran batas adalah unggah 5 Mbps dan unduh 20 Mbps. Hasil nyata dapat lebih kecil karena protokol, kapasitas ISP dan pemakaian bersama.</li><li>Periksa <strong>System → Resources</strong>, status link Ethernet dan profil pembatas di OLT. Koneksi yang sudah lebih dahulu masuk FastTrack bisa memerlukan sesi uji baru agar penilaian benar; jangan memutus semua pelanggan atau menghapus seluruh connection tracking.</li></ol>
+<aside class="box warn"><p><strong>Batas perangkat:</strong> port RB951Ui-2HnD adalah 100 Mbps dan kapasitas CPU terbagi untuk routing, firewall serta antrean. Port OLT Gigabit tidak mengubah port MikroTik menjadi Gigabit. Jangan menjanjikan jumlah pelanggan atau kecepatan agregat tanpa pengukuran beban nyata.</p></aside>
+<h2>Jika kecepatan tidak sesuai</h2><p>Periksa urutan antrean, profil pada akun, FastTrack, batas laju OLT, negosiasi port, kabel dan beban ISP. Uji kabel dahulu sebelum menyimpulkan gangguan berasal dari Wi-Fi.</p>
+<aside class="check"><strong>Lulus:</strong> antrean akun muncul, trafik bertambah dan pengukuran sesuai batas yang direncanakan dalam kondisi uji yang dicatat.</aside>
+<p class="refs">FastTrack dan jalur antrean: [7]. Batas perangkat: [1].</p>
+</section>
+
+<section class="page" id="ont">
+<p class="kicker">15 / PILIHAN UTAMA DI RUMAH</p><h1>PPPoE langsung di ONT</h1><p class="lead">Gunakan ini jika modem optik sekaligus menyediakan router dan Wi-Fi. ONT yang menjalankan login PPPoE.</p>
+<ol class="steps"><li>Hubungkan komputer ke LAN ONT, masuk ke alamat administrasi sesuai label/manual dan gunakan akun resmi. Pastikan ONT sudah online di OLT.</li><li>Buka menu yang setara dengan <strong>WAN / Internet / Broadband / Network → WAN Connection</strong>. Pilih atau tambah layanan internet. Jangan menghapus koneksi telepon, IPTV atau TR-069 yang masih diperlukan.</li><li>Isi layanan berdasarkan tabel, simpan, lalu periksa status WAN dan daftar PPP Active di MikroTik.</li></ol>
+<table><tr><th style="width:37%">Nama isian yang umum</th><th>Nilai untuk contoh utama</th></tr><tr><td>Service / Connection Name</td><td>Internet; nama catatan misalnya NusaNet</td></tr><tr><td>Mode / WAN Mode</td><td><strong>Route / Routing</strong></td></tr><tr><td>Connection Type / Encapsulation</td><td><strong>PPPoE</strong>, bukan DHCP atau Static IP</td></tr><tr><td>VLAN Enable / VLAN ID</td><td>Aktif; <strong>100 hanya contoh</strong>. Sesuaikan pemetaan WAN ONT dari OLT.</td></tr><tr><td>802.1p / Priority</td><td>Ikuti rancangan operator; contoh 0 bila tidak ada kebijakan khusus.</td></tr><tr><td>Username / Password</td><td><code>PLG-0001</code> dan rahasia akun yang diisi privat. Huruf besar/kecil serta spasi harus tepat.</td></tr><tr><td>Service Name PPPoE</td><td>Kosong bila client mendukung pencarian umum, atau <code>NUSANET</code> agar sesuai server.</td></tr><tr><td>Connection Mode</td><td>Always On / Auto Connect</td></tr><tr><td>NAT / Default Route / DNS</td><td>NAT aktif; default route aktif/otomatis; DNS otomatis dari PPP atau resolver operator.</td></tr><tr><td>Port / SSID Binding</td><td>Ikat ke port LAN dan SSID yang dipakai pelanggan.</td></tr></table>
+<p class="small">Contoh manual TP-Link memakai Advanced → Network → GPON WAN. Merek lain bisa berbeda. Akun pendaftaran optik SN/LOID bukan akun PPPoE; jangan tertukar.</p><p class="refs">Contoh menu produsen: [11].</p>
+</section>
+
+<section class="page" id="wifi">
+<p class="kicker">16 / PERANGKAT DI DALAM RUMAH</p><h1>LAN dan Wi-Fi pelanggan</h1>
+<ol class="steps"><li><strong>Atur alamat LAN ONT.</strong> Contoh <code>192.168.10.1</code> dengan subnet mask <code>255.255.255.0</code>. Pastikan berbeda dari alamat WAN, administrasi jaringan dan pool PPPoE. Setelah mengganti alamat, masuk kembali memakai alamat baru.</li>
+<li><strong>Aktifkan DHCP LAN.</strong> Contoh rentang <code>192.168.10.10-192.168.10.200</code>, gateway <code>192.168.10.1</code>. DNS mengikuti pengaturan ONT. DHCP ini hanya untuk perangkat rumah; bukan untuk membagikan alamat PPPoE jaringan operator.</li>
+<li><strong>Buat SSID.</strong> SSID adalah nama Wi-Fi yang terlihat di ponsel. Gunakan nama yang mudah dikenali dan tidak memuat data pribadi lengkap.</li>
+<li><strong>Lindungi Wi-Fi dan akun admin.</strong> Pilih WPA2-AES atau WPA3 jika didukung perangkat, gunakan kata sandi unik, matikan WPS jika tidak diperlukan. Kata sandi Wi-Fi, PPPoE dan admin perangkat sebaiknya berbeda.</li>
+<li><strong>Periksa pengikatan layanan.</strong> SSID dan port LAN pelanggan harus terikat ke WAN internet yang benar. Matikan pengelolaan dari WAN dan UPnP jika tidak diperlukan.</li>
+<li><strong>Uji perangkat rumah.</strong> Sambungkan satu ponsel. Periksa ponsel mendapatkan alamat LAN, gateway ONT dan dapat membuka situs. Ulangi dengan komputer berkabel untuk membedakan masalah internet dan Wi-Fi.</li></ol>
+<div class="two"><aside class="card"><h2>Normal</h2><p>WAN ONT memperoleh IP PPPoE, misalnya <code>10.20.0.10</code>. Ponsel memperoleh IP LAN, misalnya <code>192.168.10.10</code>.</p></aside><aside class="card"><h2>Perlu diperiksa</h2><p>Ponsel mendapatkan IP modem ISP atau jaringan admin. Kemungkinan ada bridge/binding yang keliru dan jalur pelanggan tercampur.</p></aside></div>
+<p class="small" style="margin-top:13pt">Satu akun PPPoE dapat melayani beberapa perangkat rumah melalui NAT ONT. Itu berbeda dari memakai akun yang sama pada beberapa modem pelanggan. Ikuti petunjuk Wi-Fi/manual model ONT untuk pilihan pita dan kanal yang tersedia.</p>
+</section>
+
+<section class="page" id="bridge">
+<p class="kicker">17 / PILIHAN TAMBAHAN</p><h1>ONT bridge,<br>router rumah terpisah</h1><p class="lead">Pakai cabang ini jika ONT hanya mengubah jaringan optik menjadi Ethernet. Router tambahan yang melakukan PPPoE dan membagikan Wi-Fi.</p>
+<ol class="steps"><li><strong>Pada ONT:</strong> buat layanan internet mode <strong>Bridge</strong>, ikat ke port LAN/UNI tertentu, misalnya LAN1. ONT tidak melakukan login PPPoE, NAT atau DHCP untuk layanan internet bridge tersebut. Jalur pengelolaan ONT tetap mengikuti rancangan vendor.</li>
+<li><strong>Tentukan penyerahan VLAN.</strong> Jika ONT melepas tag pada LAN1, router tambahan menerima Ethernet tanpa tag. Jika ONT meneruskan tag, router harus menerima VLAN yang sama. Gunakan matriks halaman 11.</li>
+<li><strong>Sambungkan kabel:</strong> ONT LAN1 menuju <strong>port WAN</strong> router tambahan, bukan port LAN sembarang.</li>
+<li><strong>Pada router tambahan:</strong> buka Internet/WAN, pilih <strong>PPPoE</strong>, isi akun pelanggan, aktifkan sambung otomatis. Aktifkan VLAN internet hanya jika tag memang diteruskan oleh ONT.</li>
+<li><strong>Atur LAN, DHCP, NAT dan Wi-Fi di router tambahan.</strong> Gunakan langkah halaman 18. Jangan menyalakan dua PPPoE client dengan akun sama pada ONT dan router.</li>
+<li><strong>Periksa:</strong> IP WAN PPPoE berada di router tambahan, sesi akun tampil sekali pada MikroTik, perangkat rumah mendapat IP LAN router tersebut.</li></ol>
+<h2>Jika hanya ingin menambah jangkauan Wi-Fi</h2><p>Apabila ONT sudah menjalankan PPPoE dan berfungsi sebagai router, perangkat Wi-Fi tambahan dapat memakai <strong>mode Access Point</strong> sesuai manual. Bila mode itu tidak tersedia, rancangan LAN-ke-LAN dengan DHCP tambahan dimatikan harus disesuaikan dengan model dan alamat administrasinya.</p>
+<aside class="box warn"><p><strong>Access Point rumah dipasang setelah router pelanggan.</strong> Jangan menyambungkannya langsung ke jaringan OLT dan menganggapnya sudah memperoleh layanan PPPoE. Jangan mematikan DHCP pada router utama rumah jika tidak ada penggantinya.</p></aside>
+<p class="refs">Contoh pengaturan VLAN internet pada router: [12].</p>
+</section>
+
+<section class="page" id="nusanet">
+<p class="kicker">18 / PENCATATAN DALAM APLIKASI</p><h1>Hubungkan dengan NusaNet</h1>
+<p class="lead">Konfigurasi perangkat dan pencatatan aplikasi adalah dua tahap. Akun PPPoE yang dibuat manual harus dibaca dan dicocokkan ke langganan yang tepat.</p>
+<ol class="steps"><li><strong>Siapkan jalur Local Connector.</strong> Gunakan komputer yang dapat menjangkau IP administrasi MikroTik. Simpan kredensial router di komputer connector; jangan menulis rahasia ke panduan, screenshot atau repositori.</li>
+<li><strong>Gunakan API-SSL yang sudah disiapkan.</strong> Contoh lab: <code>192.168.88.1:8729</code>, sumber akses <code>192.168.88.254/32</code>. Pastikan alamat komputer memang .254; ubah rancangan sumber hanya sesuai alamat admin yang sah. Firewall juga harus mengizinkan sumber tersebut.</li>
+<li><strong>Verifikasi sertifikat.</strong> Jam perangkat benar, CA dipercaya oleh connector dan alamat target cocok dengan sertifikat. Jangan mematikan verifikasi TLS untuk mengatasi kegagalan tanggal atau nama/IP sertifikat.</li>
+<li><strong>Pakai akun baca khusus.</strong> Gunakan grup kebijakan minimum yang disetujui, bukan grup bawaan read secara sembarang. Pada tahap pembacaan, jangan menambahkan hak tulis atau menjalankan perintah bebas.</li>
+<li><strong>Buka operator dan router yang tepat.</strong> Di NusaNet, periksa Koneksi/Connector, diagnostik serta pembacaan Router. Gunakan pengamatan baru pada router yang benar.</li>
+<li><strong>Buka Akun PPPoE.</strong> Admin Jaringan mencocokkan langganan dengan router dan nama pengguna persis. Owner meninjau dan menyetujui; akun kemudian dapat ditetapkan Dikelola sesuai hak/status yang tersedia. Nilai Service pada router harus <code>pppoe</code>.</li></ol>
+<aside class="box warn"><p><strong>Batas kondisi proyek:</strong> pembacaan RouterOS 6 dan 7 pernah lulus, tetapi pengujian akun/sesi fisik berisi data ditunda pengguna. Status router nyata tetap LIMITED. Pemetaan Dikelola tidak membuktikan sesi nyata sudah diuji dan tidak dengan sendirinya menjalankan penghentian/pemulihan.</p></aside>
+<p class="small">Pembuatan PDF ini tidak menghubungi atau mengubah perangkat. Pembayaran terkonfirmasi tidak otomatis memulihkan layanan. Jangan membuka API 8728/8729 atau Winbox ke internet untuk memudahkan koneksi.</p>
+<p class="refs">Acuan aplikasi: laporan TASK-NN-019/020 dan panduan pengguna proyek. Keamanan layanan: [8].</p>
+</section>
+
+<section class="page" id="uji">
+<p class="kicker">19 / PENERIMAAN LAPANGAN</p><h1>Periksa dari ujung ke ujung</h1><p class="lead">Isi hasil aktual; jangan memberi tanda lulus hanya karena halaman pengaturan sudah tersimpan.</p>
+<table><tr><th style="width:9%">Urut</th><th style="width:33%">Periksa di</th><th>Kriteria lulus</th></tr><tr><td>1</td><td>MikroTik → DHCP Client</td><td>WAN bound, gateway dan default route aktif. Akses internet router berhasil.</td></tr><tr><td>2</td><td>OLT / indikator ONT</td><td>ONT benar terdaftar dan online. Status optik sesuai manual perangkat, tidak ada kehilangan sinyal.</td></tr><tr><td>3</td><td>MikroTik → PPP → Active</td><td>Akun pelanggan yang tepat aktif satu sesi; alamat dari pool yang benar dan profil sesuai paket.</td></tr><tr><td>4</td><td>Status WAN ONT/router rumah</td><td>PPPoE connected; alamat WAN dari pool PPP, bukan dari DHCP modem ISP atau jaringan admin.</td></tr><tr><td>5</td><td>Perangkat rumah</td><td>IP LAN, gateway dan DNS terisi. Situs dapat dibuka; bedakan uji ke alamat IP dan nama domain.</td></tr><tr><td>6</td><td>Pemisahan akses</td><td>Pelanggan tidak dapat membuka admin MikroTik/OLT atau jaringan pelanggan lain. Admin tetap dapat mengelola lewat jalurnya.</td></tr><tr><td>7</td><td>Queues / pengukuran kabel</td><td>Antrean akun bekerja, batas unggah/unduh sesuai profil dalam kondisi uji. Catat beban CPU dan pemakaian bersama.</td></tr><tr><td>8</td><td>NusaNet</td><td>Pembacaan mengarah ke router/operator yang benar; nama akun tepat; pencocokan/persetujuan sesuai peran.</td></tr><tr><td>9</td><td>Dokumentasi dan simpan</td><td>Konfigurasi disimpan sesuai perangkat; cadangan privat dan lembar kerja diperbarui. Pelanggan menerima SSID/kontak bantuan secara privat.</td></tr></table>
+<aside class="box"><p><strong>Jika suatu tahap gagal:</strong> berhenti di lapisan tersebut. Contoh: ONT belum online → periksa optik/registrasi dahulu. PPPoE connected tetapi nama situs gagal → periksa DNS, bukan mengganti serat.</p></aside>
+<p class="small">Tabel ini adalah daftar pemeriksaan yang harus dijalankan administrator saat penerapan. Penulisan buku ini tidak berarti pengujian perangkat di atas sudah dilakukan; pengecualian pengujian proyek tetap berlaku.</p>
+</section>
+
+<section class="page" id="kendala">
+<p class="kicker">20 / BILA HASIL BELUM SESUAI</p><h1>Temukan lapisan masalah</h1>
+<table class="tight"><tr><th style="width:29%">Gejala</th><th>Periksa dahulu</th></tr><tr><td>WAN tidak bound</td><td>Link ether1, kabel, DHCP modem ISP, client ganda atau ether1 masih masuk bridge. Jangan mengisi IP statis tebakan.</td></tr><tr><td>ONT offline / LOS</td><td>Daya, konektor, jalur fiber, port PON, kompatibilitas GPON/EPON dan pendaftaran ONT. Ikuti batas optik model.</td></tr><tr><td>PPPoE terus mencari / tidak ada PADO</td><td>Server aktif pada interface yang benar; VLAN uplink OLT, pemetaan layanan ONT, mode tagged/untagged dan service name. PADO adalah jawaban penawaran dari server.</td></tr><tr><td>Authentication failed</td><td>Akun/kata sandi persis, Service pppoe, akun tidak dinonaktifkan, profil ada, metode autentikasi sesuai kebijakan. Jangan mengirim kata sandi ke chat/log.</td></tr><tr><td>Login putus bergantian</td><td>Akun dipakai oleh dua perangkat, Only One, One Session Per Host dan ONT/router sama-sama melakukan dial. Temukan perangkat yang benar sebelum memutus sesi.</td></tr><tr><td>Connected tetapi internet mati</td><td>IP dari pool, default route, NAT keluar WAN, filter forward, kapasitas ISP. Periksa penghitung aturan.</td></tr><tr><td>Alamat IP bisa, nama situs gagal</td><td>DNS di profil, ONT dan MikroTik; resolver terjangkau; izin DNS bila memakai router sebagai resolver.</td></tr><tr><td>Beberapa situs macet</td><td>MTU/MRU dan MSS yang dinegosiasikan, DNS serta kesehatan jalur. Ubah hanya setelah lokasi masalah jelas.</td></tr><tr><td>Batas paket terlewati</td><td>FastTrack, antrean dinamis, profil akun dan alamat khusus yang mengganti profil. Uji dengan koneksi baru yang diawasi.</td></tr><tr><td>Kecepatan rendah</td><td>Kabel/negosiasi 100 Mbps, CPU, antrean OLT, kapasitas ISP, pemakaian bersama, sinyal Wi-Fi. Uji kabel dahulu.</td></tr><tr><td>Wi-Fi tersambung, ponsel tanpa IP</td><td>DHCP LAN ONT/router rumah, SSID/port binding dan alamat LAN yang bentrok. PPPoE bukan DHCP LAN.</td></tr><tr><td>Connector gagal TLS</td><td>Tanggal/jam, CA, masa berlaku dan kecocokan IP/nama sertifikat, port 8729 serta daftar sumber akses. Jangan menonaktifkan verifikasi.</td></tr><tr><td>Akun tidak muncul di NusaNet</td><td>Router/operator, connector, pembacaan terakhir, nama akun persis dan Service pppoe. Jangan membuat data pengamatan palsu.</td></tr></table>
+<p class="small">Catat waktu, perangkat, gejala dan hasil baca yang sudah disamarkan. Jangan menyebarkan ekspor konfigurasi lengkap, identitas pelanggan, kata sandi atau private key saat meminta bantuan.</p>
+</section>
+
+<section class="page" id="lembar">
+<p class="kicker">21 / LEMBAR KERJA</p><h1>Catat nilai sebenarnya</h1><p class="small">Cetak dan isi saat pemasangan. Kolom ini memang kosong; simpan kredensial di tempat privat yang berbeda.</p>
+<table class="blank tight"><tr><th style="width:42%">Bagian</th><th>Nilai aktual</th></tr><tr><td>Tanggal / pelaksana / operator</td><td></td></tr><tr><td>Model + versi MikroTik / OLT / ONT</td><td></td></tr><tr><td>Teknologi PON / port PON / port UNI</td><td></td></tr><tr><td>WAN DHCP: alamat / gateway</td><td></td></tr><tr><td>Jaringan admin / IP connector</td><td></td></tr><tr><td>Port OLT / VLAN uplink / VLAN ONT</td><td></td></tr><tr><td>Mode ONT / tag pada keluaran UNI</td><td></td></tr><tr><td>Pool PPP / profil / batas unggah-unduh</td><td></td></tr><tr><td>ID pelanggan / akun PPPoE tanpa sandi</td><td></td></tr><tr><td>LAN rumah / SSID / hasil uji</td><td></td></tr><tr><td>Lokasi cadangan privat / catatan tindak lanjut</td><td></td></tr></table>
+<h2>Perintah baca untuk membantu pemeriksaan</h2>
+<pre>/system resource print
+/system clock print
+/ip dhcp-client print detail
+/ip route print where dst-address="0.0.0.0/0"
+/interface vlan print
+/interface pppoe-server server print
+/ppp active print
+/queue simple print stats</pre>
+<p class="small">Perintah di atas hanya membaca. Nama akun/IP pada keluaran tetap bisa bersifat privat; samarkan sebelum dibagikan. Jangan memakai <code>/ppp secret print detail</code> untuk bukti karena dapat menampilkan rahasia.</p>
+</section>
+
+<section class="page sources" id="sumber">
+<p class="kicker">RUJUKAN DAN BATAS PENGGUNAAN</p><h1>Sumber resmi</h1><p>Diakses 23 Desember 2026. Dokumentasi daring dapat berubah; nama menu mengikuti versi dan model perangkat. Contoh alamat, nama profil dan urutan kerja disusun untuk kebutuhan jaringan ini.</p>
+<p><strong>[1] MikroTik - RB951Ui-2HnD.</strong> Spesifikasi Ethernet, CPU, RAM dan PoE.<br><a href="https://mikrotik.com/product/RB951Ui-2HnD">mikrotik.com/product/RB951Ui-2HnD</a></p>
+<p><strong>[2] MikroTik - konfigurasi awal.</strong> WAN, DHCP dan NAT dasar.<br><a href="https://manual.mikrotik.com/docs/getting-started/first-time-configuration/">manual.mikrotik.com/docs/getting-started/first-time-configuration/</a></p>
+<p><strong>[3] MikroTik - DHCP client.</strong><br><a href="https://manual.mikrotik.com/docs/network-management/dhcp/client/">manual.mikrotik.com/docs/network-management/dhcp/client/</a></p>
+<p><strong>[4] MikroTik - PPPoE.</strong> Perbedaan client/server dan media lapisan 2.<br><a href="https://manual.mikrotik.com/docs/virtual-private-networks/pppoe/">manual.mikrotik.com/docs/virtual-private-networks/pppoe/</a></p>
+<p><strong>[5] MikroTik - profil PPP.</strong><br><a href="https://manual.mikrotik.com/docs/cli-reference/ppp/profile/">manual.mikrotik.com/docs/cli-reference/ppp/profile/</a></p>
+<p><strong>[6] MikroTik - isian server PPPoE.</strong><br><a href="https://manual.mikrotik.com/docs/cli-reference/interface/pppoe-server/server/">manual.mikrotik.com/docs/cli-reference/interface/pppoe-server/server/</a></p>
+<p><strong>[7] MikroTik - alur paket dan FastTrack.</strong><br><a href="https://manual.mikrotik.com/docs/firewall-and-quality-of-service/packet-flow-in-routeros/">manual.mikrotik.com/docs/firewall-and-quality-of-service/packet-flow-in-routeros/</a></p>
+<p><strong>[8] MikroTik - pengamanan router.</strong><br><a href="https://manual.mikrotik.com/docs/getting-started/securing-your-router/">manual.mikrotik.com/docs/getting-started/securing-your-router/</a></p>
+<p><strong>[9] MikroTik - cadangan konfigurasi.</strong><br><a href="https://manual.mikrotik.com/docs/getting-started/configuration-management/backup/">manual.mikrotik.com/docs/getting-started/configuration-management/backup/</a></p>
+<p><strong>[10] TP-Link - P1200-08, panduan konfigurasi OLT.</strong> Contoh khusus model, bukan CLI universal.<br><a href="https://static.tp-link.com/2018/201807/20180710/P1200-08_V1.0_Configuration%C2%A0Guide.pdf">Panduan resmi P1200-08 (PDF)</a></p>
+<p><strong>[11] TP-Link - panduan GPON, pengaturan WAN.</strong><br><a href="https://static.tp-link.com/upload/manual/2024/202402/20240206/1910020947_BBA%20GPON_UG_REV1.0.0.pdf">Panduan resmi GPON (PDF), bagian WAN</a></p>
+<p><strong>[12] TP-Link - VLAN internet pada router.</strong><br><a href="https://www.tp-link.com/au/support/faq/3453/">www.tp-link.com/au/support/faq/3453/</a></p>
+<aside class="box tight"><p><strong>Pemeliharaan:</strong> sumber yang dapat diedit berada di <code>docs/network/MIKROTIK_CUSTOMER_SETUP_GUIDE.html</code>. Perbarui ketika topologi, model OLT atau VLAN aktual diketahui, lalu buat dan periksa ulang PDF. Panduan ini tidak menjamin kapasitas jaringan atau menyatakan pengujian PPPoE fisik sudah lulus.</p></aside>
+</section>
+</body></html>

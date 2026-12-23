@@ -1,5 +1,13 @@
 # Catatan Serah Terima Sesi
 
+## Serah terima terbaru - Panduan konfigurasi jaringan
+
+23 Desember 2026: permintaan push sebelum panduan telah dipenuhi; origin/main mencapai **3a100b4**. [TASK-NN-DOC-003](tasks/plans/TASK-NN-DOC-003/REPORT.md) selesai sebagai dokumentasi pendamping VS-020, dengan [PDF 24 halaman](output/pdf/panduan-konfigurasi-mikrotik-olt-pelanggan.pdf) dan [sumber/petunjuk pembuatan ulang](docs/network/README.md). Topologi dikonfirmasi: modem ISP DHCP → MikroTik → OLT → ONT pelanggan beragam merek. VLAN 100/IP/paket adalah contoh; tipe OLT/PON dan VLAN nyata belum diketahui.
+
+Seluruh 24 halaman final dirender, tidak kosong dan ditinjau. Pemeriksaan tata letak serta hash lulus; tidak ada perubahan aplikasi, database, perangkat, panduan utama atau tujuh PDF sebelumnya. Bukti terpilih ada pada direktori tugas; PNG rinci/profil Chrome ada pada `storage/framework/testing/network-setup-guide`. Dokumen baru disimpan lokal; tidak ada otorisasi push baru. Jangan mengulang push lama atau pengujian perangkat yang ditunda.
+
+Kemajuan tetap 21/25. VS-021 NOT_STARTED memerlukan rencana/persetujuan sendiri. Status VS-019 COMPLETE/ACCEPTED_WITH_EXCEPTION, sesi DEFERRED_BY_USER, data akun/sesi nyata berisi data NOT_VERIFIED dan router LIMITED tetap berlaku. Catatan di bawah adalah riwayat sebelum penyerahan PDF ini.
+
 ## Perkembangan terbaru - VS-020 selesai
 
 23 Desember 2026: [TASK-NN-020](tasks/plans/TASK-NN-020/REPORT.md) PASS dan VS-020 COMPLETE. Persetujuan pengguna sudah tercatat; halaman **Akun PPPoE** menyediakan pencocokan, persetujuan Owner, penetapan Dikelola dan pelepasan melalui popup. Identitas router/nama pengguna persis, revisi, pengamatan segar, kendala unik, audit serta penyembunyian menu/tindakan diterapkan. Semua perubahan hanya pada aplikasi, tanpa penulisan router.

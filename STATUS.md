@@ -1,5 +1,11 @@
 # Status - NusaNet Cloud
 
+## Perkembangan terbaru - Panduan konfigurasi jaringan selesai
+
+23 Desember 2026: push sebelumnya berhasil sampai **3a100b4** pada origin/main repositori privat. [TASK-NN-DOC-003](tasks/plans/TASK-NN-DOC-003/REPORT.md) selesai: [PDF khusus 24 halaman](output/pdf/panduan-konfigurasi-mikrotik-olt-pelanggan.pdf) untuk modem ISP DHCP → MikroTik → OLT → ONT/modem pelanggan berbagai merek. Mencakup PPPoE, VLAN, NAT/firewall, Wi-Fi, pemecahan masalah dan lembar kerja; seluruh halaman final dibuka, dirender dan ditinjau. [Sumber/pemeliharaan](docs/network/README.md) tersedia. VLAN 100 dan alamat adalah contoh; model OLT/VLAN aktual belum dikonfirmasi.
+
+Tugas hanya dokumentasi dan skrip publikasi, tanpa operasi perangkat atau perubahan aplikasi/data. Panduan utama/tujuh PDF lama tidak diubah. Hasil panduan disimpan sebagai commit lokal, belum dipush. Kemajuan tetap **21/25**; VS-021 memerlukan rencana/persetujuan sendiri. VS-019 tetap COMPLETE/ACCEPTED_WITH_EXCEPTION, pengujian sesi nyata ditunda dan router nyata LIMITED. Bagian berikut adalah riwayat sebelum panduan ini.
+
 ## Perkembangan terbaru - VS-020 selesai
 
 23 Desember 2026: [TASK-NN-020](tasks/plans/TASK-NN-020/REPORT.md) PASS dan VS-020 COMPLETE. Persetujuan pengguna sudah tercatat; halaman **Akun PPPoE** menyediakan pencocokan, persetujuan Owner, penetapan Dikelola dan pelepasan melalui popup. Identitas router/nama pengguna persis, revisi, pengamatan segar, kendala unik, audit serta penyembunyian menu/tindakan diterapkan. Semua perubahan hanya pada aplikasi, tanpa penulisan router.

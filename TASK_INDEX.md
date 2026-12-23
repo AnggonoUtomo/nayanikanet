@@ -1,5 +1,11 @@
 # Indeks Tugas
 
+## Perkembangan terbaru - TASK-NN-DOC-003 selesai
+
+23 Desember 2026: [rencana](tasks/plans/TASK-NN-DOC-003/PLAN.md) dan [persetujuan langsung pengguna](tasks/plans/TASK-NN-DOC-003/APPROVAL.md) menghasilkan [laporan PASS](tasks/plans/TASK-NN-DOC-003/REPORT.md). [PDF konfigurasi jaringan 24 halaman](output/pdf/panduan-konfigurasi-mikrotik-olt-pelanggan.pdf) mencakup DHCP ISP, MikroTik, OLT, PPPoE/ONT berbagai merek, Wi-Fi dan pemeriksaan. Tipe OLT/VLAN nyata belum dikonfirmasi; contoh ditandai. Seluruh halaman dibuka, dirender dan ditinjau. Tugas dokumentasi ini tidak menambah VS atau fitur OLT/ONT aplikasi.
+
+Push sebelum panduan sudah berhasil sampai 3a100b4; panduan baru disimpan pada commit lokal tanpa push baru. Kemajuan tetap 21/25 dan VS-021 belum dibuka. Bagian berikut adalah riwayat sebelum pekerjaan dokumentasi ini.
+
 ## Perkembangan terbaru - VS-020 selesai
 
 23 Desember 2026: [TASK-NN-020](tasks/plans/TASK-NN-020/REPORT.md) PASS dan VS-020 COMPLETE. Persetujuan pengguna sudah tercatat; halaman **Akun PPPoE** menyediakan pencocokan, persetujuan Owner, penetapan Dikelola dan pelepasan melalui popup. Identitas router/nama pengguna persis, revisi, pengamatan segar, kendala unik, audit serta penyembunyian menu/tindakan diterapkan. Semua perubahan hanya pada aplikasi, tanpa penulisan router.

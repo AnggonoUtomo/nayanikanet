@@ -1,0 +1,104 @@
+[
+    {
+        "edition":  "2026-12-23",
+        "pages":  [
+                      {
+                          "page":  1,
+                          "inkSamples":  4164
+                      },
+                      {
+                          "page":  2,
+                          "inkSamples":  233
+                      },
+                      {
+                          "page":  3,
+                          "inkSamples":  292
+                      },
+                      {
+                          "page":  4,
+                          "inkSamples":  259
+                      },
+                      {
+                          "page":  5,
+                          "inkSamples":  627
+                      },
+                      {
+                          "page":  6,
+                          "inkSamples":  291
+                      },
+                      {
+                          "page":  7,
+                          "inkSamples":  304
+                      },
+                      {
+                          "page":  8,
+                          "inkSamples":  311
+                      },
+                      {
+                          "page":  9,
+                          "inkSamples":  337
+                      },
+                      {
+                          "page":  10,
+                          "inkSamples":  295
+                      },
+                      {
+                          "page":  11,
+                          "inkSamples":  249
+                      },
+                      {
+                          "page":  12,
+                          "inkSamples":  214
+                      },
+                      {
+                          "page":  13,
+                          "inkSamples":  287
+                      },
+                      {
+                          "page":  14,
+                          "inkSamples":  276
+                      },
+                      {
+                          "page":  15,
+                          "inkSamples":  405
+                      },
+                      {
+                          "page":  16,
+                          "inkSamples":  328
+                      },
+                      {
+                          "page":  17,
+                          "inkSamples":  306
+                      },
+                      {
+                          "page":  18,
+                          "inkSamples":  261
+                      },
+                      {
+                          "page":  19,
+                          "inkSamples":  268
+                      },
+                      {
+                          "page":  20,
+                          "inkSamples":  360
+                      },
+                      {
+                          "page":  21,
+                          "inkSamples":  269
+                      },
+                      {
+                          "page":  22,
+                          "inkSamples":  291
+                      },
+                      {
+                          "page":  23,
+                          "inkSamples":  241
+                      },
+                      {
+                          "page":  24,
+                          "inkSamples":  280
+                      }
+                  ],
+        "pageCount":  24
+    }
+]

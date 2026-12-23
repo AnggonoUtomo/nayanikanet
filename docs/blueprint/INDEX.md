@@ -24,3 +24,7 @@
 | API Android pelanggan | tambahan cetak biru TASK-NN-API-001, DOM-003/004/009, ADR-004/005, VS-025, [panduan API](../api/CUSTOMER_API.md), [OpenAPI](../api/customer-openapi.json) |
 
 Jangan membaca semua file pada satu tugas bila kumpulan referensi tugas sudah cukup.
+
+## Panduan penyiapan perangkat
+
+[Panduan konfigurasi MikroTik, OLT dan modem pelanggan](../network/README.md) menyediakan PDF khusus dan sumber yang dapat diedit. Panduan menjelaskan topologi ISP DHCP dengan pelanggan PPPoE melalui jaringan optik. Ini dokumentasi penyiapan manual, bukan perluasan fitur pengelolaan OLT/ONT dalam aplikasi. VLAN serta alamat contoh wajib disesuaikan; pengujian sesi PPPoE nyata yang ditunda tetap belum diverifikasi.
