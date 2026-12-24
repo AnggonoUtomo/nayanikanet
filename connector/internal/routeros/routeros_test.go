@@ -1,4 +1,4 @@
-package main
+package routeros
 
 import (
 	"bytes"
@@ -14,7 +14,7 @@ import (
 )
 
 // Server ini hanya meniru protokol. Bukan bukti perangkat RouterOS nyata.
-func routerFixture(t *testing.T, ros, failure string) routerSecret {
+func routerFixture(t *testing.T, ros, failure string) Credentials {
 	t.Helper()
 	certServer := httptest.NewTLSServer(nil)
 	cfg := certServer.TLS.Clone()
@@ -162,14 +162,14 @@ func routerFixture(t *testing.T, ros, failure string) routerSecret {
 	for _, v := range p {
 		port = port*10 + int(v-'0')
 	}
-	return routerSecret{Host: h, Port: port, Username: "integration", Password: "rahasia-uji", CA: caFile}
+	return Credentials{Host: h, Port: port, Username: "integration", Password: "rahasia-uji", CA: caFile}
 }
 
 func TestRouterAPIReadOnlyStrictMaskingAndVersions(t *testing.T) {
 	for _, ros := range []string{"6.43 (stable)", "6.49.18 (long-term)", "7.18.2 (stable)"} {
 		t.Run(ros, func(t *testing.T) {
 			secret := routerFixture(t, ros, "")
-			code, obs := inspectRouter(context.Background(), secret, true)
+			code, obs := Inspect(context.Background(), secret, true)
 			if code != "COMPLETED" || obs == nil || obs.Version != ros || len(obs.Secrets) != 1 || obs.Secrets[0]["disabled"] != "false" {
 				t.Fatalf("Pengamatan salah: %s", code)
 			}
@@ -183,7 +183,7 @@ func TestRouterAPIReadOnlyStrictMaskingAndVersions(t *testing.T) {
 
 func TestRouterAPILegacyLoginReadsVersionAndFiltersSecrets(t *testing.T) {
 	s := routerFixture(t, "6.42.3 (stable)", "legacy")
-	code, obs := inspectRouter(context.Background(), s, true)
+	code, obs := Inspect(context.Background(), s, true)
 	if code != "COMPLETED" || obs == nil || obs.Version != "6.42.3 (stable)" || len(obs.Secrets) != 1 {
 		t.Fatalf("Login lama belum menghasilkan pembacaan aman: %s", code)
 	}
@@ -205,7 +205,7 @@ func TestRouterAPILegacyRejectsInvalidOrRepeatedChallengesAndDeniedCredentials(t
 	} {
 		t.Run(tc.mode, func(t *testing.T) {
 			s := routerFixture(t, "6.42.3", tc.mode)
-			code, obs := inspectRouter(context.Background(), s, true)
+			code, obs := Inspect(context.Background(), s, true)
 			if code != tc.want || obs != nil {
 				t.Fatalf("Autentikasi harus berhenti tanpa pengamatan: %s", code)
 			}
@@ -213,7 +213,7 @@ func TestRouterAPILegacyRejectsInvalidOrRepeatedChallengesAndDeniedCredentials(t
 	}
 	s := routerFixture(t, "6.42.3", "legacy")
 	s.Password = "kata-sandi-salah"
-	if code, obs := inspectRouter(context.Background(), s, true); code != "AUTH_FAILED" || obs != nil {
+	if code, obs := Inspect(context.Background(), s, true); code != "AUTH_FAILED" || obs != nil {
 		t.Fatal("Kata sandi salah pada login lama diterima")
 	}
 }
@@ -227,30 +227,30 @@ func TestRouterAPILegacyRequiresTrustedTLSAndRejectsRouterOS5(t *testing.T) {
 			} else {
 				s.ServerName = "nama-sertifikat-salah.invalid"
 			}
-			if code, obs := inspectRouter(context.Background(), s, true); code != "TLS_FAILED" || obs != nil {
+			if code, obs := Inspect(context.Background(), s, true); code != "TLS_FAILED" || obs != nil {
 				t.Fatal("Login lama melewati verifikasi TLS")
 			}
 		})
 	}
 	s := routerFixture(t, "5.26", "legacy")
-	if code, obs := inspectRouter(context.Background(), s, false); code != "UNSUPPORTED_VERSION" || obs == nil {
+	if code, obs := Inspect(context.Background(), s, false); code != "UNSUPPORTED_VERSION" || obs == nil {
 		t.Fatal("Login lama memperluas cakupan ke RouterOS 5")
 	}
 }
 func TestRouterAPITLSAuthenticationAndUnsupportedNeverBecomeOffline(t *testing.T) {
 	s := routerFixture(t, "7.18.2", "")
 	s.CA = ""
-	code, obs := inspectRouter(context.Background(), s, false)
+	code, obs := Inspect(context.Background(), s, false)
 	if code != "TLS_FAILED" || obs != nil {
 		t.Fatal("TLS tidak terpercaya diterima")
 	}
 	s = routerFixture(t, "7.18.2", "auth")
-	code, obs = inspectRouter(context.Background(), s, false)
+	code, obs = Inspect(context.Background(), s, false)
 	if code != "AUTH_FAILED" || obs != nil {
 		t.Fatal("Autentikasi salah diterima")
 	}
 	s = routerFixture(t, "5.26", "")
-	code, obs = inspectRouter(context.Background(), s, false)
+	code, obs = Inspect(context.Background(), s, false)
 	if code != "UNSUPPORTED_VERSION" || obs == nil {
 		t.Fatal("Versi asing diterima")
 	}
@@ -261,5 +261,26 @@ func TestRouterWordBoundsAndMalformedReply(t *testing.T) {
 		if _, e := api.word(); e == nil {
 			t.Fatal("Panjang rusak diterima")
 		}
+	}
+}
+
+func TestInlineCAUsesSameVerifiedReadAdapter(t *testing.T) {
+	s := routerFixture(t, "7.25.3", "")
+	var err error
+	s.CAPEM, err = os.ReadFile(s.CA)
+	if err != nil {
+		t.Fatal(err)
+	}
+	s.CA = ""
+	if code, observation := Inspect(context.Background(), s, true); code != "COMPLETED" || observation == nil {
+		t.Fatal("CA dari memori belum dapat dipakai untuk pembacaan terverifikasi")
+	}
+	s.ServerName = "target-lain.example.invalid"
+	if code, observation := Inspect(context.Background(), s, false); code != "TLS_FAILED" || observation != nil {
+		t.Fatal("CA dari memori melewati pemeriksaan nama server")
+	}
+	s.CAPEM = []byte("bukan sertifikat")
+	if code, observation := Inspect(context.Background(), s, false); code != "TLS_FAILED" || observation != nil {
+		t.Fatal("CA tidak sah diterima")
 	}
 }
