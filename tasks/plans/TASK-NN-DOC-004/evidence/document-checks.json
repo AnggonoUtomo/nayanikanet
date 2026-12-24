@@ -1,0 +1,33 @@
+{
+  "task": "TASK-NN-DOC-004",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "check-plan",
+      "exitCode": 0,
+      "output": "PASS structural; human must verify approval, scope, dependencies, contracts, and risk.\r\n"
+    },
+    {
+      "name": "check-report",
+      "exitCode": 0,
+      "output": "PASS structural; human must verify approval, scope, dependencies, contracts, and risk.\r\nPASS structural; human must inspect evidence and actual source diff.\r\n"
+    },
+    {
+      "name": "validate-blueprint-initial",
+      "exitCode": 1,
+      "output": "FAIL\r\n- broken link tasks\\plans\\TASK-NN-DOC-004\\REPORT.md -> evidence/document-checks.json\r\n- broken link tasks\\plans\\TASK-NN-DOC-004\\REPORT.md -> evidence/document-checks.json\r\n"
+    },
+    {
+      "name": "publication-syntax-and-diff",
+      "exitCode": 0,
+      "output": "PASS: sintaks sumber dan skrip publikasi.\r\n NEXT_TASK.md                  | 6 ++++++\n README.md                     | 4 ++++\n SESSION_HANDOFF.md            | 6 ++++++\n STATUS.md                     | 6 ++++++\n TASK_INDEX.md                 | 6 ++++++\n docs/blueprint/INDEX.md       | 2 ++\n docs/operations/DEPLOYMENT.md | 2 ++\n docs/user-guides/README.md    | 4 +++-\n 8 files changed, 35 insertions(+), 1 deletion(-)\n M NEXT_TASK.md\n M README.md\n M SESSION_HANDOFF.md\n M STATUS.md\n M TASK_INDEX.md\n M docs/blueprint/INDEX.md\n M docs/operations/DEPLOYMENT.md\n M docs/user-guides/README.md\n?? docs/installation/\n?? output/pdf/installation-guide-manifest.json\n?? output/pdf/panduan-instalasi-lengkap-nusanet.pdf\n?? resources/content/installation-guide.mjs\n?? scripts/docs/build-installation-guide.mjs\n?? scripts/docs/render-installation-guide.ps1\n?? tasks/plans/TASK-NN-DOC-004/\n"
+    },
+    {
+      "name": "validate-blueprint-final",
+      "exitCode": 0,
+      "output": "PASS: blueprint structure, counts, links, traceability, and scripts validated."
+    }
+  ],
+  "note": "Pemeriksaan tautan terakhir lulus setelah berkas hasil ini tersedia. Kegagalan awal tetap dicatat sebagai riwayat, bukan hasil akhir.",
+  "artifactChecks": "artifact-checks.json"
+}

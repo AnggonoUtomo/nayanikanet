@@ -1,0 +1,62 @@
+[
+  {
+    "id": "lokal-program",
+    "errors": []
+  },
+  {
+    "id": "lokal-database",
+    "errors": []
+  },
+  {
+    "id": "lokal-kode",
+    "errors": []
+  },
+  {
+    "id": "lokal-env",
+    "errors": []
+  },
+  {
+    "id": "lokal-setup",
+    "errors": []
+  },
+  {
+    "id": "lokal-runtime",
+    "errors": []
+  },
+  {
+    "id": "lokal-runtime",
+    "errors": []
+  },
+  {
+    "id": "lokal-runtime",
+    "errors": []
+  },
+  {
+    "id": "vps-ssh",
+    "errors": []
+  },
+  {
+    "id": "paket-connector",
+    "errors": []
+  },
+  {
+    "id": "connector-windows-awal",
+    "errors": []
+  },
+  {
+    "id": "connector-windows-pair",
+    "errors": []
+  },
+  {
+    "id": "connector-windows-rahasia",
+    "errors": []
+  },
+  {
+    "id": "connector-windows-layanan",
+    "errors": []
+  },
+  {
+    "id": "connector-windows-layanan",
+    "errors": []
+  }
+]

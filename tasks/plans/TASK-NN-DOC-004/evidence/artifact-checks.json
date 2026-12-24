@@ -1,0 +1,13 @@
+{
+  "artifactHashes": "PASS",
+  "assetHashes": "PASS",
+  "layout": "PASS",
+  "maximumHeightMm": 261.55,
+  "htmlLocalLinks": "PASS",
+  "pythonSnippetSyntax": "PASS",
+  "phpSnippetSyntax": "No syntax errors detected in C:\\laragon\\www\\nayanikabillingnet\\storage\\framework\\testing\\installation-guide\\admin-snippet.php",
+  "powershellCommandBlocks": 15,
+  "pdfTextFonts": "PASS: font and ToUnicode present",
+  "publicSecretPatterns": "PASS",
+  "frozenVs021Plan": "UNCHANGED"
+}

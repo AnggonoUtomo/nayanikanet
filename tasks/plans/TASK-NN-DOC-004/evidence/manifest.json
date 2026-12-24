@@ -1,0 +1,115 @@
+{
+  "task": "TASK-NN-DOC-004",
+  "files": [
+    {
+      "file": "artifact-checks.json",
+      "sha256": "39ccd2c792f6d53903263d5bc87748b5658bac1a84e84a452cc05a8c29cc50c6",
+      "bytes": 480
+    },
+    {
+      "file": "browser-desktop.json",
+      "sha256": "3f23e6b74e7434d854f830c34b95c7f8fc348887f3631798f46a159023d1c7bd",
+      "bytes": 162
+    },
+    {
+      "file": "browser-mobile.json",
+      "sha256": "4ed439733d75cd1363214dd550cac552700312e4a102df253894e589249503ed",
+      "bytes": 163
+    },
+    {
+      "file": "contact-001.png",
+      "sha256": "322d9dc5fab75486225fcfc9cc7a8068da4f414a5dcccda69ff15a3483a56f7f",
+      "bytes": 311664
+    },
+    {
+      "file": "contact-013.png",
+      "sha256": "e9fac872a689e1a815972874b44022ba2a8aa4ef7ba051c7f211ada1601ecfcf",
+      "bytes": 383601
+    },
+    {
+      "file": "contact-025.png",
+      "sha256": "4d39047d7e45b054a307bcb9aef2bf11f15f50c1903ccd8f0545a69daadf2dd5",
+      "bytes": 405487
+    },
+    {
+      "file": "contact-037.png",
+      "sha256": "f3dee01bb7cb4d37f191cec1f66f75a77e950e0a5402d8134c7cf3e756bd1211",
+      "bytes": 420688
+    },
+    {
+      "file": "contact-049.png",
+      "sha256": "764ad4d294e1826cb471209b78598722df78a5b133c4d799891d00ec5cf460d4",
+      "bytes": 408756
+    },
+    {
+      "file": "contact-061.png",
+      "sha256": "cad3e70dc943d020b8d907a6a469ca707d36fadfab358136c8ce77ce01278448",
+      "bytes": 408393
+    },
+    {
+      "file": "contact-073.png",
+      "sha256": "53893369d45980d5f5a62a159ec700451f5ec29a5c3f7e6f0b9aebf00350df4c",
+      "bytes": 66375
+    },
+    {
+      "file": "document-checks.json",
+      "sha256": "165301696f1c22c96afd3aa653842ffb29d2fe13f6083c5c3bcc3c262ed5392c",
+      "bytes": 2137
+    },
+    {
+      "file": "layout.json",
+      "sha256": "82a0ffd043e197555ffd8917d56d5a8a627e580b925c7b8c77a4ee15bb41914d",
+      "bytes": 8722
+    },
+    {
+      "file": "page-006.png",
+      "sha256": "c1d6d478aa40fbf2d20fc5eee9b5692c5e65bb4746b7fe99d10fbb59c1cb57ba",
+      "bytes": 82657
+    },
+    {
+      "file": "page-023.png",
+      "sha256": "55ac04688bb5c17e5d5eb7fe4de20a46699cb67813dd51dfca6e2ecffe54a167",
+      "bytes": 87756
+    },
+    {
+      "file": "page-025.png",
+      "sha256": "417efbcfe88112503b5823e21d4461d72694a34180b0e88bb5277a4203fd7801",
+      "bytes": 89344
+    },
+    {
+      "file": "page-037.png",
+      "sha256": "cf102c5c376ec69bd4eef2f1bbab5fbd301ce5fe65bd9a876593a824c9158ab2",
+      "bytes": 92823
+    },
+    {
+      "file": "page-038.png",
+      "sha256": "33793d3ee24d44a5f8b23fb1a63f54c105fc29c189883600a0741f618e14e9bd",
+      "bytes": 96278
+    },
+    {
+      "file": "page-051.png",
+      "sha256": "4ebb47b16dec68888829bd0a6751c89a03bf425e71cbddf0a361b3ed1803d7ef",
+      "bytes": 101190
+    },
+    {
+      "file": "page-055.png",
+      "sha256": "0f7e878fdded3fc566a5210eeded172e1c6dab53094ec38e937edc23e95db4f7",
+      "bytes": 91708
+    },
+    {
+      "file": "pages-report.json",
+      "sha256": "7cc95c3da95fbba4bb4eeef03b1a43f352f6ead2a5ec7e63c70c27cf2ea23371",
+      "bytes": 4741
+    },
+    {
+      "file": "powershell-syntax.json",
+      "sha256": "946b2b5c0d09ff457b24a3b0517308f74a93e9a44354420ffb63e2dbb71887c6",
+      "bytes": 840
+    },
+    {
+      "file": "review.md",
+      "sha256": "20b9fdb53e257589096cc626436ef969bfe8b31de6dc00aa487854c0cfc31a5c",
+      "bytes": 1968
+    }
+  ]
+}

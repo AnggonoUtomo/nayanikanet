@@ -20,6 +20,10 @@ Cetak biru v1.0 berisi **540 file** karena:
 
 Cetak biru ringkas v1.1 hanya sedikit file karena dibuat sebagai **dokumen keputusan tunggal**, bukan paket kerja repositori. v1.2 menggabungkan kelebihan keduanya: keputusan v1.1 tetap menjadi sumber kebenaran, sedangkan struktur kerja Codex lama dipertahankan secara lebih terukur.
 
+## Panduan instalasi bergambar
+
+[Panduan instalasi lengkap](docs/installation/README.md) mencakup server lokal/VPS, Laravel, connector, MikroTik, OLT dan modem pelanggan, dengan bahasa sederhana, gambar serta tanda berhasil setiap tahap. Tersedia sebagai [HTML](docs/installation/INSTALLATION_GUIDE.html) dan [PDF 74 halaman](output/pdf/panduan-instalasi-lengkap-nusanet.pdf). Contoh alamat/VLAN wajib disesuaikan; bagian yang masih dalam pengerjaan dijelaskan terpisah.
+
 ## Urutan baca
 
 1. `AGENTS.md`

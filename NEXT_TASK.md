@@ -1,5 +1,11 @@
 # Tugas berikutnya - lanjutkan VS-021 pada lab VirtualBox
 
+## Dokumentasi terbaru - panduan instalasi lengkap
+
+24 Desember 2026: [TASK-NN-DOC-004](tasks/plans/TASK-NN-DOC-004/REPORT.md) menyediakan panduan instalasi 74 halaman/67 bab dalam Bahasa Indonesia sederhana, berupa HTML dan PDF, dengan 7 tangkapan layar data contoh, 7 diagram serta 12 ilustrasi isian. Cakupan server lokal/VPS, Laravel, connector, MikroTik, OLT dan modem pelanggan; tanda selesai, masalah dan serah terima disertakan. Penyusunan tidak menerapkan perintah pada server/VM/router atau mengubah aplikasi/database. VS-021 tetap IN_PROGRESS, kemajuan 21/25, router LIMITED; uji tunnel ROS6/dua router tetap DEFERRED_BY_USER.
+
+Panduan disimpan melalui commit lokal setelah pemeriksaan; belum ada otorisasi push baru. Bagian berikut mencatat kemajuan pengembangan sebelum pekerjaan dokumentasi ini.
+
 ## Langkah aktif - lanjutkan penyiapan dan verifier pusat
 
 24 Desember 2026: perbaikan gateway Ubuntu lulus. Accel-PPP 1.15.0 menggantikan SoftEther pada VM yang sama; rute publik `1.0.0.1/32` hilang dan pengelola PPP kini `10.203.21.1`. TLS 1.2/1.3 serta penolakan CA/nama salah, pembacaan RouterOS 7, 13 perbandingan router, satu boot Ubuntu dan isolasi tujuan lulus. Tidak ada image baru, perintah tulis/reboot MikroTik atau perubahan data aplikasi. [Laporan gateway](tasks/plans/TASK-NN-021/GATEWAY_REVIEW_REPORT.md).

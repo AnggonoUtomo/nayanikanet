@@ -1,5 +1,7 @@
 # Penerapan
 
+[Panduan instalasi lengkap bergambar](../installation/README.md) menyediakan langkah server Windows/Laragon atau Linux/VPS, PostgreSQL, Laravel/HTTPS, layanan latar, connector dan jaringan sampai modem pelanggan. Gunakan panduan itu untuk urutan pemasangan; ringkasan berikut tetap menjadi batas operasional.
+
 Proses aplikasi cloud: server web/PHP-FPM, PostgreSQL, layanan Node SSR, pekerja antrean, penjadwal, HTTPS, rotasi catatan, pemantauan, penyimpanan privat, dan cadangan di luar server utama.
 
 Infrastruktur opsional atau sesuai kondisi:
