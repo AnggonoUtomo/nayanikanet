@@ -94,3 +94,7 @@ Tes sintetis meliputi binding operator/profil/peer, operasi tulis/kolom host/JSO
 Pengujian perangkat nyata mencakup RouterOS 7.25.3 melalui SSTP/API-SSL, satu putus/sambung manual dan satu memakai profil khusus dengan pemicu otomatis, UNREACHABLE saat putus, penolakan CA/nama sertifikat salah, serta pembatasan tujuan gateway. Kredensial uji dari vault lokal diteruskan hanya di memori/stdin melalui SSH dengan kunci host dipercaya dan tidak disimpan pada gateway; metadata ULID pengikat hanyalah fixture lab. Satu pengujian tanpa pemicu manual sudah lulus; target ROS6, dua peer hidup dan UI/alur Laravel baru belum tersedia. [Laporan sementara](../../tasks/plans/TASK-NN-021/REPORT.md) tidak menutup VS-021.
 
 Rujukan pustaka resmi: [JSON Go](https://pkg.go.dev/encoding/json), [alamat IP Go](https://pkg.go.dev/net/netip), [TLS Go](https://pkg.go.dev/crypto/tls). Tidak menambah implementasi kriptografi sendiri.
+
+## Perbaikan gateway lab 24 Desember 2026
+
+Gateway Ubuntu kini memakai Accel-PPP 1.15.0 dengan pasangan alamat PPP privat; SoftEther sudah berhenti dan rute publik lawan semu tidak ada lagi. Pembaca Linux dengan hash yang sama lulus sebelum/sesudah satu boot VM; sumber/protokol pembaca dan Local Connector tidak berubah. [Laporan komponen](../../tasks/plans/TASK-NN-021/GATEWAY_REVIEW_REPORT.md) tetap membedakan lab satu RouterOS 7 dari ROS6/dua peer yang belum tersedia dan integrasi Laravel yang belum selesai.

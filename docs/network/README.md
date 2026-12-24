@@ -18,3 +18,7 @@ Jika Chrome dipasang di lokasi lain, isi variabel lingkungan `GUIDE_CHROME` deng
 Gambar dibuat sebagai ilustrasi vektor di naskah; bukan screenshot perangkat. Naskah sengaja tidak memuat skrip konfigurasi massal, kredensial, alamat pelanggan nyata atau CLI OLT yang ditebak. Buku ini mendokumentasikan penyiapan manual perangkat, tanpa menambah fitur OLT/ONT pada NusaNet atau mengubah perangkat saat pembuatan PDF.
 
 Panduan utama aplikasi beserta tujuh PDF peran tetap memakai sumber terpisah `resources/content/user-guide.json`. Tugas ini tidak mengubahnya. Pengujian sesi PPPoE nyata tetap ditunda pengguna dan router nyata tetap LIMITED; daftar pemeriksaan pada buku ini bukan bukti pengujian perangkat sudah dilakukan.
+
+## Gateway SSTP lab
+
+[Catatan pemeliharaan gateway Ubuntu](SSTP_LAB_GATEWAY.md) menjelaskan keadaan Accel-PPP yang sudah diuji, alamat privat, startup dan batas pemulihannya. Ini dokumentasi lab TASK-NN-021; bukan perluasan fitur OLT/ONT atau klaim penerimaan seluruh Secure Tunnel.

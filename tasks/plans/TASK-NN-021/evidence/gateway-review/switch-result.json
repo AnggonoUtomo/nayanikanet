@@ -1,0 +1,29 @@
+{
+  "status": "GATEWAY_SWITCHED_PENDING_IDENTITY_READBACK",
+  "api_tcp_reachable": true,
+  "ipv4_forwarding": "0",
+  "image_changed": false,
+  "gateway_ppp_address": "10.203.21.1",
+  "routes": "default via 10.0.2.2 dev eth0  metric 100 \n10.0.2.0/24 dev eth0  proto kernel  scope link  src 10.0.2.15 \n10.203.21.3 dev nnstp0  proto kernel  scope link  src 10.203.21.1 \n169.254.0.0/16 dev eth0  scope link  metric 1000 \n",
+  "peer_address": "10.203.21.3",
+  "checked_utc": "2026-12-24T14:06:12.643559Z",
+  "backup_files": {
+    "configure-gateway.py": {
+      "sha256": "2ecae62836513fac6aacb684f6fc20adcac17075a81e34dd585a35b955dd53f8",
+      "bytes": 12278
+    },
+    "iptables-save": {
+      "sha256": "b5dfe66102d2b36f9e8c9e4cce468b0ac23601e94bfb8d3de7d2ddd46be969b6",
+      "bytes": 1295
+    },
+    "nn-vs021-gateway.conf": {
+      "sha256": "f453682a1894c4e300e74b18e79ed9edcd021633672cae748728494312c818ff",
+      "bytes": 198
+    },
+    "vpn_server.config": {
+      "sha256": "a46072feaa20f351b5af8951d471cf4b1bb569625c821f32d07fc2772df31104",
+      "bytes": 21463
+    }
+  },
+  "router_write_commands_sent": 0
+}

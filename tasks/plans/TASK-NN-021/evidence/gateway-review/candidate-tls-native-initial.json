@@ -1,0 +1,46 @@
+{
+  "status": "FAIL",
+  "active_gateway_changed": false,
+  "ssh_forwarding_changed": false,
+  "peer_authenticated": false,
+  "execution_location": "VM Ubuntu, loopback",
+  "checked_utc": "2026-12-24T14:02:18.391061Z",
+  "checks": [
+    {
+      "name": "TLSv1.2",
+      "version": "TLSv1.2",
+      "exit": 0,
+      "passed": true,
+      "verify_result": 0,
+      "connected": true,
+      "http_response": true
+    },
+    {
+      "name": "TLSv1.3",
+      "version": "TLSv1.3",
+      "exit": 0,
+      "passed": true,
+      "verify_result": 0,
+      "connected": true,
+      "http_response": true
+    },
+    {
+      "name": "nama_sertifikat_salah",
+      "version": "",
+      "exit": 1,
+      "passed": true,
+      "verify_result": 62,
+      "connected": false,
+      "http_response": false
+    },
+    {
+      "name": "ca_tidak_dipercaya",
+      "version": "",
+      "exit": 1,
+      "passed": false,
+      "verify_result": 0,
+      "connected": false,
+      "http_response": false
+    }
+  ]
+}

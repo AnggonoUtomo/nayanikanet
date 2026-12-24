@@ -1,5 +1,13 @@
 # Indeks Tugas
 
+## Perkembangan terbaru - perbaikan gateway TASK-NN-021 lulus
+
+24 Desember 2026: perbaikan gateway Ubuntu lulus. Accel-PPP 1.15.0 menggantikan SoftEther pada VM yang sama; rute publik `1.0.0.1/32` hilang dan pengelola PPP kini `10.203.21.1`. TLS 1.2/1.3 serta penolakan CA/nama salah, pembacaan RouterOS 7, 13 perbandingan router, satu boot Ubuntu dan isolasi tujuan lulus. Tidak ada image baru, perintah tulis/reboot MikroTik atau perubahan data aplikasi. [Laporan gateway](tasks/plans/TASK-NN-021/GATEWAY_REVIEW_REPORT.md).
+
+VS-021 tetap **IN_PROGRESS**, kemajuan **21/25**, router LIMITED. Pengguna mengonfirmasi belum ada perangkat kedua; RouterOS 6 dan dua peer hidup belum diuji. Penyiapan/verifier pusat serta integrasi Laravel/UI masih terbuka. Hasil lab tidak menetapkan protokol final atau menutup VS. Dasar yang sudah dipush 90c6af1; perbaikan ini merupakan kemajuan lokal tanpa otorisasi push baru.
+
+Bagian berikut adalah riwayat sebelum perbaikan gateway ini.
+
 Catatan Git 24 Desember 2026: commit dan push kemajuan TASK-NN-021 diminta pengguna. VS-021 tetap IN_PROGRESS, 21/25; laporan profil PASS hanya untuk bagian lab yang diperiksa. Catatan belum dipush di bawah adalah riwayat sebelum permintaan ini.
 
 ## Perkembangan terbaru - profil SSTP TASK-NN-021 selesai diuji

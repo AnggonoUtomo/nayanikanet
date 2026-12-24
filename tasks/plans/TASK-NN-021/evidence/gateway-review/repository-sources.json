@@ -1,0 +1,9 @@
+{
+  "files": {
+    "agent/scripts/lab/secure-tunnel-start.py": "c9a0bb15f23a999bc220a63f5e8dfaeb3a58dacb28a198adb46eb2ddab653da8",
+    "agent/scripts/lab/secure-tunnel-tls-probe.c": "8f4d55bc582423a4255346618ba1d41e3c0c0df419be59542eed8b3625da35a7"
+  },
+  "startup_matches_boot_verified_source": true,
+  "probe_matches_executed_source": true,
+  "source_changed_after_runtime_test": false
+}

@@ -25,3 +25,7 @@ Rilis 0.4.1 menambahkan login lama RouterOS 6, termasuk skenario sintetis 6.42.3
 Paket 0.4.0 tetap tersedia sebagai riwayat; paket baru berada pada direktori 0.4.1 dan dapat diunduh melalui aplikasi dengan hak akses yang sama. Tidak ada pembaruan otomatis. Sebelum mengganti program yang sedang berjalan, hentikan connector terkait dengan benar lalu gunakan paket baru pada komputer operator; direktori identitas/rahasia tetap privat. Jangan mengaktifkan kembali identitas yang telah dicabut.
 
 Dukungan protokol ini diuji memakai server TLS sintetis, belum membuktikan pembacaan pada RB951Ui-2HnD nyata. Pada pemeriksaan awal lab, port API-SSL terjangkau tetapi TLS belum berhasil; sertifikat tepercaya dan akun baca tetap diperlukan. Lihat [laporan perubahan](../tasks/plans/TASK-NN-CONN-001/REPORT.md) dan [matriks kompatibilitas](../docs/network/ROUTEROS_COMPATIBILITY.md).
+
+## Perbaikan gateway lab 24 Desember 2026
+
+Gateway Ubuntu kini memakai Accel-PPP 1.15.0 dengan pasangan alamat PPP privat; SoftEther sudah berhenti dan rute publik lawan semu tidak ada lagi. Pembaca Linux dengan hash yang sama lulus sebelum/sesudah satu boot VM; sumber/protokol pembaca dan Local Connector tidak berubah. [Laporan komponen](../tasks/plans/TASK-NN-021/GATEWAY_REVIEW_REPORT.md) tetap membedakan lab satu RouterOS 7 dari ROS6/dua peer yang belum tersedia dan integrasi Laravel yang belum selesai.

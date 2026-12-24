@@ -1,0 +1,101 @@
+{
+  "status": "PASS_BUILD_AND_RUNTIME",
+  "kernel": "3.2.0-23-generic",
+  "softether_daemon_stopped": true,
+  "current_daemon_identity_matches": true,
+  "peer_account_rows": 1,
+  "artifacts": {
+    "bin/accel-cmd": {
+      "sha256": "8cd51e395a332de55a95fd4696f7fffa046d888221814734c062fdd9e0843e86",
+      "bytes": 48536
+    },
+    "lib64/accel-ppp/libconnlimit.so": {
+      "sha256": "8c01923206cd535d7cdaffe0e7bbb9f7a8e775c2153e5e6ef6e3ee48f2a2cfd1",
+      "bytes": 15712
+    },
+    "lib64/accel-ppp/liblog_file.so": {
+      "sha256": "3da79bd16f081aa433c6b8d9ae8fa2d7e0d9a7f5ecbc430c55080d6be5368def",
+      "bytes": 50560
+    },
+    "lib64/accel-ppp/libauth_mschap_v2.so": {
+      "sha256": "782f8b613e379f73e0bc3b721be44aa69c1f98d63ad12665e4427f75a173983b",
+      "bytes": 4315680
+    },
+    "lib64/accel-ppp/libtriton.so": {
+      "sha256": "dbf6da9804077c3aaceca5c4732547f0a2bb5a8090ee503f5f1b59b5bd5ca3d7",
+      "bytes": 136088
+    },
+    "lib64/accel-ppp/libsstp.so": {
+      "sha256": "ecc7d0282d38aeb1e4f2ae430dad5e116863b5c9eba420524eee086c986534a7",
+      "bytes": 5141904
+    },
+    "lib64/accel-ppp/libchap-secrets.so": {
+      "sha256": "935223f562c86ee58e84679226cc49b18f5268519507c9ac380ef36bccb0e75b",
+      "bytes": 4315776
+    },
+    "sbin/accel-pppd": {
+      "sha256": "473eb57b330845621c7d532a50519d52c3ffb64dfd2c205c9bf9e6759ffeada1",
+      "bytes": 1295856
+    }
+  },
+  "startup": {
+    "status": "STARTUP_INSTALLED_PENDING_BOOT",
+    "startup_script_sha256": "c9a0bb15f23a999bc220a63f5e8dfaeb3a58dacb28a198adb46eb2ddab653da8",
+    "job_sha256": "0b2a210d1d91e6a3316410810838b007f2cf0f8c57810b13b08fc51ca52acfc1",
+    "boot_id_before": "161bdf29-ccb9-4703-947f-1414022a28aa",
+    "image_changed": false,
+    "job": "/etc/init/nn-vs021-gateway.conf",
+    "checked_utc": "2026-12-24T14:09:20.488749Z",
+    "router_write_commands_sent": 0
+  },
+  "source_links_equal_official_archive": 27,
+  "system_compiler": "4.6",
+  "private_file_permissions_restricted": true,
+  "upstream_source_modified": false,
+  "application_dependencies_changed": false,
+  "build_mode": "Release",
+  "image_changed": false,
+  "build_compiler": "Clang 16.0.6 melalui Zig 0.11.0 privat, target glibc 2.15",
+  "checked_utc": "2026-12-24T14:12:31.213121Z",
+  "source_files_equal_official_archive": 392,
+  "version_output": "accel-ppp 1.15.0",
+  "downloads": [
+    {
+      "name": "accel-ppp-1.15.0.tar.gz",
+      "url": "https://github.com/accel-ppp/accel-ppp/archive/refs/tags/1.15.0.tar.gz",
+      "bytes": 1987264,
+      "sha256": "408a7c02d25633ee2370887b67338c722858548d5431a7490c2af7774856e279"
+    },
+    {
+      "name": "cmake-3.10.3-Linux-x86_64.tar.gz",
+      "url": "https://github.com/Kitware/CMake/releases/download/v3.10.3/cmake-3.10.3-Linux-x86_64.tar.gz",
+      "bytes": 34223478,
+      "sha256": "9e7c48b797484f74c5ee3ae55132b40b16ed8e81ee762402da8971205b0a896b"
+    },
+    {
+      "name": "cmake-3.10.3-SHA-256.txt",
+      "url": "https://github.com/Kitware/CMake/releases/download/v3.10.3/cmake-3.10.3-SHA-256.txt",
+      "bytes": 1017,
+      "sha256": "64309a43c43913d878000815775ddfbd86519abe4a3bc8e5a9baf7b3e6a3a278"
+    },
+    {
+      "name": "pcre2-10.47.tar.bz2",
+      "url": "https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.47/pcre2-10.47.tar.bz2",
+      "bytes": 2145789,
+      "sha256": "47fe8c99461250d42f89e6e8fdaeba9da057855d06eb7fc08d9ca03fd08d7bc7"
+    },
+    {
+      "name": "openssl-3.0.9.tar.gz",
+      "url": "https://github.com/openssl/openssl/releases/download/openssl-3.0.9/openssl-3.0.9.tar.gz",
+      "bytes": 15181285,
+      "sha256": "eb1ab04781474360f77c318ab89d8c5a03abc38e63d65a603cabbf1b00a1dc90"
+    }
+  ],
+  "compiler_download": {
+    "source_url": "https://ziglang.org/download/0.11.0/zig-linux-x86_64-0.11.0.tar.xz",
+    "source_sha256": "2d00e789fec4f71790a6e7bf83ff91d564943c5ee843c5fd966efc474b423047",
+    "repacked_sha256": "f0f8fab0453a04acf37293f1fa0a0bc273b5afebe18bfce1886ff99800e4bfdd",
+    "purpose": "Compiler privat dengan target glibc 2.15; tanpa perubahan compiler sistem."
+  },
+  "link_options_note": "Opsi -Bsymbolic dipakai saat menautkan pustaka statis yang sama dengan SoftEther; tidak mengubah algoritme atau verifikasi TLS."
+}

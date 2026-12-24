@@ -1,0 +1,9 @@
+{
+  "checked_utc": "2026-12-24T13:59:52.820191Z",
+  "checks": [],
+  "active_gateway_changed": false,
+  "peer_authenticated": false,
+  "status": "FAIL",
+  "error_type": "ConnectionAbortedError",
+  "ssh_forward_stderr": "channel 1: open failed: administratively prohibited: open failed\r\n"
+}

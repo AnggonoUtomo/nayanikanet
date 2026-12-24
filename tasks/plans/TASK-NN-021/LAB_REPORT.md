@@ -1,5 +1,11 @@
 # Laporan lab Ubuntu untuk gerbang tunnel
 
+## Keadaan terbaru setelah perbaikan gateway
+
+24 Desember 2026: perbaikan gateway Ubuntu lulus. Accel-PPP 1.15.0 menggantikan SoftEther pada VM yang sama; rute publik `1.0.0.1/32` hilang dan pengelola PPP kini `10.203.21.1`. TLS 1.2/1.3 serta penolakan CA/nama salah, pembacaan RouterOS 7, 13 perbandingan router, satu boot Ubuntu dan isolasi tujuan lulus. Tidak ada image baru, perintah tulis/reboot MikroTik atau perubahan data aplikasi. Lihat [laporan perbaikan](GATEWAY_REVIEW_REPORT.md). Isi sebelumnya pada dokumen ini merekam tahap SoftEther sebelum pergantian; jangan menjalankan startup lamanya pada keadaan sekarang.
+
+Bagian berikut adalah riwayat sebelum perbaikan gateway ini.
+
 Status: PASS
 Task-ID: TASK-NN-021
 Tanggal: 24 Desember 2026

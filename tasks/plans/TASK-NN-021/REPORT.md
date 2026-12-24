@@ -7,11 +7,15 @@ Tanggal: 24 Desember 2026
 Base-Commit: 3506ab4
 Label: NUSANET-DOMAIN
 
+## Pembaruan terbaru - perbaikan gateway lab
+
+24 Desember 2026: perbaikan gateway Ubuntu lulus. Accel-PPP 1.15.0 menggantikan SoftEther pada VM yang sama; rute publik `1.0.0.1/32` hilang dan pengelola PPP kini `10.203.21.1`. TLS 1.2/1.3 serta penolakan CA/nama salah, pembacaan RouterOS 7, 13 perbandingan router, satu boot Ubuntu dan isolasi tujuan lulus. Tidak ada image baru, perintah tulis/reboot MikroTik atau perubahan data aplikasi. [Laporan komponen](GATEWAY_REVIEW_REPORT.md) PASS_COMPONENT_ONLY; bukti baru terpisah di evidence/gateway-review. Rute lawan semu SoftEther yang disebut terbuka pada riwayat berikut sudah diselesaikan. Target ROS6/dua peer dan butir 4-7 tetap terbuka. Sumber Go dan PLAN tidak berubah.
+
 ## Hasil saat ini <!-- Result -->
 
 Pengguna menyetujui PLAN konkret; APPROVAL cocok dengan hash dokumen yang dibekukan dan check-plan lulus. Setelah semula belum ada VPS, pengguna mengizinkan VM lab yang sudah ada tanpa image baru, lalu meminta **fokus ke Ubuntu saja**. Gateway SoftEther pada Ubuntu berhasil dikonfigurasi. Sesudah persetujuan perangkat khusus dan akses Winbox pengguna tersedia, SSTP diterapkan pada RB951Ui-2HnD RouterOS 7.25.3. Pembaca Linux berhasil memeriksa identitas serta data PPP melalui tunnel/API-SSL; sidik cocok. **VS-021 belum selesai** dan belum ada perubahan data/alur UI Laravel.
 
-Pembaruan penerapan 24 Desember: [laporan perangkat](ROUTER_LAB_REPORT.md) mencatat penerapan SSTP dan uji manual. Pengguna kemudian menyetujui [profil khusus](ROUTER_LAB_PROFILE_PREVIEW.md), yang kini [selesai diuji](ROUTER_LAB_PROFILE_REPORT.md): satu profil tambahan, satu paket on-up otomatis teramati dan pembacaan API berhasil setelah satu putus/sambung tambahan tanpa ping manual. Cadangan terbaru diunduh/hash dicatat. Dua profil PPP lama, akun/sesi pelanggan serta batas akses tetap sama. Penolakan izin sebelumnya diselesaikan melalui persetujuan eksplisit. Efek alamat lawan semu `1.0.0.1/32` dan penerimaan keseluruhan masih terbuka.
+Pembaruan penerapan 24 Desember: [laporan perangkat](ROUTER_LAB_REPORT.md) mencatat penerapan SSTP dan uji manual. Pengguna kemudian menyetujui [profil khusus](ROUTER_LAB_PROFILE_PREVIEW.md), yang kini [selesai diuji](ROUTER_LAB_PROFILE_REPORT.md): satu profil tambahan, satu paket on-up otomatis teramati dan pembacaan API berhasil setelah satu putus/sambung tambahan tanpa ping manual. Cadangan terbaru diunduh/hash dicatat. Dua profil PPP lama, akun/sesi pelanggan serta batas akses tetap sama. Penolakan izin sebelumnya diselesaikan melalui persetujuan eksplisit. Efek alamat lawan semu `1.0.0.1/32` pada tahap tersebut kini diselesaikan melalui perbaikan gateway; penerimaan keseluruhan masih terbuka.
 
 Bagian adapter/pembaca server tersedia:
 
@@ -44,7 +48,7 @@ Tambahan terbaru: [profil otomatis](evidence/router-lab/profile-auto-reconnect.j
 
 Komponen pembaca independen memenuhi batas proses dan regresi lokal yang diperlukan untuk melanjutkan pekerjaan. Komponen ini belum dihubungkan ke pemanggil Laravel, penyimpanan kredensial pusat, verifier gateway, pendaftaran/pekerjaan router tunnel, UI/izin/audit/panduan aplikasi baru. Tidak ada klaim profil tunnel sudah dapat dipakai.
 
-**Diterima pada tingkat lab terbatas:** pembacaan RouterOS 7 melalui tunnel, satu sambung ulang manual dan satu memakai profil khusus tanpa pemicu manual, API-SSL terverifikasi serta penolakan tujuan gateway yang tidak diizinkan. **Belum diterima:** efek alamat lawan semu, target ROS6, dua peer hidup, integrasi dan alur aplikasi lengkap. Pengujian pelanggan berisi data tetap belum dibuktikan. SSTP masih kandidat, bukan protokol final; tambahan profil yang diminta sudah selesai dan tidak menunggu persetujuan lagi.
+**Diterima pada tingkat lab terbatas:** pembacaan RouterOS 7 melalui tunnel, satu sambung ulang manual dan satu memakai profil khusus tanpa pemicu manual, API-SSL terverifikasi serta penolakan tujuan gateway yang tidak diizinkan. **Belum diterima:** target ROS6, dua peer hidup, integrasi dan alur aplikasi lengkap. Efek alamat lawan semu sudah diselesaikan melalui perbaikan gateway terbaru. Pengujian pelanggan berisi data tetap belum dibuktikan. SSTP masih kandidat, bukan protokol final; tambahan profil yang diminta sudah selesai dan tidak menunggu persetujuan lagi.
 
 ## Bukti dan tinjauan <!-- Evidence -->
 
@@ -54,8 +58,8 @@ Tidak ada migrasi, reset/seed ulang, perubahan rekening/tagihan/pelanggan, publi
 
 ## Serah terima <!-- Handoff -->
 
-VS-021 **IN_PROGRESS**, kemajuan tetap **21/25**. Bagian 1 persetujuan dan bagian 3 adapter/pembaca pada [daftar kerja](TODO.md) selesai; bagian 2 kini mempunyai gateway Ubuntu serta bukti RouterOS 7 melalui tunnel serta sambung ulang memakai profil dengan pemicu otomatis. Target ROS6, batas gateway yang ditemukan dan bagian 4-7 masih terbuka. Jangan menaikkan laporan menjadi PASS atau membuka VS-022 hanya karena tes komponen/perangkat terbatas hijau. Pengecualian VS-019 tetap terpisah dan router nyata LIMITED.
+VS-021 **IN_PROGRESS**, kemajuan tetap **21/25**. Bagian 1 persetujuan dan bagian 3 adapter/pembaca pada [daftar kerja](TODO.md) selesai; bagian 2 kini mempunyai gateway Ubuntu serta bukti RouterOS 7 melalui tunnel serta sambung ulang memakai profil dengan pemicu otomatis. Target ROS6, dua peer hidup dan bagian 4-7 masih terbuka. Jangan menaikkan laporan menjadi PASS atau membuka VS-022 hanya karena tes komponen/perangkat terbatas hijau. Pengecualian VS-019 tetap terpisah dan router nyata LIMITED.
 
-Langkah berikut: lanjutkan sisa penjajakan gateway/rute lawan semu dan target ROS6 terpisah sesuai izin yang berlaku, kemudian dependensi verifier/integrasi pada PLAN. Profil khusus dan uji otomatis sudah selesai; tidak perlu meminta persetujuan yang sama atau mengulang pengujian lulus. Jangan memasang image/downgrade, membuka VS-022 atau push tanpa otorisasi. VM Windows tidak dilanjutkan.
+Langkah berikut: lanjutkan penyiapan/verifier pusat serta integrasi sesuai PLAN. Perbaikan rute gateway dan boot sudah lulus; target ROS6 terpisah serta dua peer tetap menunggu perangkat tambahan. Profil khusus dan uji otomatis sudah selesai; tidak perlu meminta persetujuan yang sama atau mengulang pengujian lulus. Jangan memasang image/downgrade, membuka VS-022 atau push tanpa otorisasi. VM Windows tidak dilanjutkan.
 
 Commit panduan 3506ab4 adalah dasar pekerjaan ini. Pada 24 Desember 2026 pengguna meminta "commit/push dulu bro", sehingga kemajuan adapter, pembaca server, dokumentasi dan bukti lab disimpan sebagai commit bertahap lalu dipush. Ini bukan penerimaan atau commit penutupan VS-021. Pemeriksaan hasil push dilakukan setelah pengiriman; status keseluruhan tetap IN_PROGRESS dan check-report tetap menolak penutupan yang belum memenuhi penerimaan.

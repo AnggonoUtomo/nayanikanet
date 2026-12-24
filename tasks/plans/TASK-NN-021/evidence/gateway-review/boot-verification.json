@@ -1,0 +1,24 @@
+{
+  "status": "PASS_BOOT_COMPONENT",
+  "checked_utc": "2026-12-24T14:10:32.526245Z",
+  "note": "Ringkasan keluaran pembacaan langsung setelah boot Ubuntu; bukan hasil simulasi.",
+  "boot_id_before": "161bdf29-ccb9-4703-947f-1414022a28aa",
+  "boot_id_after": "e0275290-6b82-49a4-b112-3d737ebd1204",
+  "checks": {
+    "boot_id_changed": true,
+    "correct_daemon_running": true,
+    "startup_job_hash_matches": true,
+    "ipv4_forwarding_disabled": true,
+    "api_tcp_reachable": true
+  },
+  "startup_job": "/etc/init/nn-vs021-gateway.conf",
+  "startup_job_sha256": "0b2a210d1d91e6a3316410810838b007f2cf0f8c57810b13b08fc51ca52acfc1",
+  "startup_script_sha256": "c9a0bb15f23a999bc220a63f5e8dfaeb3a58dacb28a198adb46eb2ddab653da8",
+  "interface": "nnstp0",
+  "gateway_address": "10.203.21.1",
+  "peer_address": "10.203.21.3/32",
+  "router_write_commands_sent": 0,
+  "router_reboot_requested": false,
+  "image_changed": false,
+  "whole_vs_complete": false
+}

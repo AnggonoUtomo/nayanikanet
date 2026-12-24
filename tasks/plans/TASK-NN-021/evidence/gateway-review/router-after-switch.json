@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "checked_utc": "2026-12-24T14:08:00.572560Z",
+  "checks": {
+    "same_device_fingerprint": true,
+    "same_version_model": true,
+    "no_public_dummy_route": true,
+    "private_gateway_connected_route": true,
+    "static_route_parameters_same": true,
+    "default_routes_same": true,
+    "api_ssl_same": true,
+    "users_and_permissions_same": true,
+    "router_firewall_same": true,
+    "sstp_configuration_same": true,
+    "ppp_profiles_same": true,
+    "ppp_secrets_same": true,
+    "ppp_active_same": true
+  },
+  "router_write_commands_sent": 0,
+  "dynamic_peer_address_before": "1.0.0.1",
+  "dynamic_peer_address_after": "10.203.21.1",
+  "image_changed": false,
+  "application_records_changed": false,
+  "whole_vs_complete": false
+}

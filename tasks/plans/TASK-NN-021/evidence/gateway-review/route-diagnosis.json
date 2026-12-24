@@ -1,0 +1,38 @@
+{
+  "status": "PASS_DIAGNOSIS",
+  "checked_utc": "2026-12-24T13:41:17.161673Z",
+  "checks": {
+    "router_identity_matches": true,
+    "lab_interface_running": true,
+    "no_default_route_requested": true,
+    "public_peer_route_confirmed": true,
+    "default_routes_equal_previous_profile_readback": true,
+    "static_routes_equal_previous_profile_readback": true,
+    "source_sets_dummy_ppp_address": true
+  },
+  "lab_tunnel_routes": [
+    {
+      "active": "true",
+      "dst-address": "1.0.0.1/32",
+      "dynamic": "true",
+      "gateway": "nn-vs021-lab",
+      "routing-table": "main"
+    },
+    {
+      "active": "true",
+      "comment": "NN-VS021 reader host",
+      "dst-address": "10.203.21.1/32",
+      "dynamic": "false",
+      "gateway": "nn-vs021-lab",
+      "routing-table": "main"
+    }
+  ],
+  "source_snapshot_sha256": "b94523f5bc50cdd33ae89fcad13fe8e4f93e6056aaf71caf17dd03c4428ab2d9",
+  "source_assignment_line": 384,
+  "source_upstream_issue": "https://github.com/SoftEtherVPN/SoftEtherVPN/issues/114",
+  "router_write_commands_sent": 0,
+  "gateway_active_configuration_changed": false,
+  "routeros6_target_available": false,
+  "second_router_available": false,
+  "whole_vs_complete": false
+}

@@ -1,5 +1,15 @@
 # Tugas berikutnya - lanjutkan VS-021 pada lab VirtualBox
 
+## Langkah aktif - lanjutkan penyiapan dan verifier pusat
+
+24 Desember 2026: perbaikan gateway Ubuntu lulus. Accel-PPP 1.15.0 menggantikan SoftEther pada VM yang sama; rute publik `1.0.0.1/32` hilang dan pengelola PPP kini `10.203.21.1`. TLS 1.2/1.3 serta penolakan CA/nama salah, pembacaan RouterOS 7, 13 perbandingan router, satu boot Ubuntu dan isolasi tujuan lulus. Tidak ada image baru, perintah tulis/reboot MikroTik atau perubahan data aplikasi. [Laporan gateway](tasks/plans/TASK-NN-021/GATEWAY_REVIEW_REPORT.md).
+
+Lanjutkan butir 4 pada PLAN/TODO untuk penyiapan dan verifier pusat, kemudian jalur baca serta UI sesuai dependensi. Bagian aplikasi yang mandiri tetap boleh dikerjakan sesuai PLAN; jangan mengarang bukti protokol final, ROS6 atau dua peer. Pengujian itu menunggu perangkat tambahan dan tidak otomatis dikecualikan. Tidak perlu meminta ulang izin profil atau mengulang bukti lab yang masih berlaku.
+
+VS-021 tetap **IN_PROGRESS**, kemajuan **21/25**, router LIMITED. Pengguna mengonfirmasi belum ada perangkat kedua; RouterOS 6 dan dua peer hidup belum diuji. Penyiapan/verifier pusat serta integrasi Laravel/UI masih terbuka. Hasil lab tidak menetapkan protokol final atau menutup VS. Dasar yang sudah dipush 90c6af1; perbaikan ini merupakan kemajuan lokal tanpa otorisasi push baru.
+
+Bagian berikut adalah riwayat sebelum perbaikan gateway ini.
+
 Catatan Git 24 Desember 2026: pengguna mengizinkan commit dan push kemajuan saat ini sebelum pekerjaan berikutnya. Permintaan ini hanya menyimpan komponen dan bukti lab; VS-021 tetap IN_PROGRESS. Keterangan belum dipush di bawah adalah riwayat sebelumnya. Selesaikan verifikasi push sebelum melanjutkan pekerjaan lain.
 
 ## Langkah aktif - lanjutkan sisa penjajakan VS-021

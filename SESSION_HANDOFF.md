@@ -1,5 +1,19 @@
 # Catatan Serah Terima Sesi
 
+## Serah terima terbaru - gateway Accel-PPP aktif dan lulus boot
+
+24 Desember 2026: perbaikan gateway Ubuntu lulus. Accel-PPP 1.15.0 menggantikan SoftEther pada VM yang sama; rute publik `1.0.0.1/32` hilang dan pengelola PPP kini `10.203.21.1`. TLS 1.2/1.3 serta penolakan CA/nama salah, pembacaan RouterOS 7, 13 perbandingan router, satu boot Ubuntu dan isolasi tujuan lulus. Tidak ada image baru, perintah tulis/reboot MikroTik atau perubahan data aplikasi. [Laporan gateway](tasks/plans/TASK-NN-021/GATEWAY_REVIEW_REPORT.md) dan [pemeliharaan](docs/network/SSTP_LAB_GATEWAY.md).
+
+Keadaan aktif VM: `/opt/nusanet-lab/vs021/candidate/runtime/sbin/accel-pppd`, konfigurasi privat `candidate/private/active.conf`, satu akun pada `candidate/private/chap-secrets`, skrip `candidate/active-start.py`, pekerjaan `/etc/init/nn-vs021-gateway.conf`. SoftEther sudah berhenti. Cadangan ada pada `candidate/private/before-switch`; jangan mencetak isinya. SSH tetap berkunci/pinned loopback 22221 dan forwarding SSH tetap dilarang.
+
+**Jangan menjalankan `configure-gateway.py start` atau helper SoftEther lama** kecuali pemulihan terkontrol: skrip itu dapat mengembalikan aturan lama. Gunakan startup baru yang sudah lulus boot; jangan membangun ulang atau menyambung ulang hanya untuk membuka sesi. Klien MikroTik/profil, sumber API, hak read,api serta firewall router sama. Penerusan host/VirtualBox dan sertifikat tidak diubah.
+
+Bukti terbaru ada pada evidence/gateway-review; bukti lama tetap historis. Pembaca Linux tetap SHA-256 8cfbd7d059fe03da3e75c650a05f68b9e02c5ebb4e45abd70d38345a19565242. Hasil sebelum/sesudah/boot router tersimpan privat pada router-preflight/gateway-before-router.json, gateway-after-router.json dan gateway-reboot-router.json. Helper baru gateway-tunnel-read.exe hanya menerima gateway-after/gateway-reboot. Log build rinci dan compiler privat tetap di direktori kandidat; sumber resmi tidak ditambal.
+
+VS-021 tetap **IN_PROGRESS**, kemajuan **21/25**, router LIMITED. Pengguna mengonfirmasi belum ada perangkat kedua; RouterOS 6 dan dua peer hidup belum diuji. Penyiapan/verifier pusat serta integrasi Laravel/UI masih terbuka. Hasil lab tidak menetapkan protokol final atau menutup VS. Dasar yang sudah dipush 90c6af1; perbaikan ini merupakan kemajuan lokal tanpa otorisasi push baru.
+
+Bagian berikut adalah riwayat sebelum perbaikan gateway ini.
+
 Catatan Git 24 Desember 2026: pengguna meminta "commit/push dulu bro". Simpan kemajuan adapter bersama, pembaca server, dokumentasi dan bukti SSTP sebagai commit bertahap, lalu push biasa ke origin/main repositori privat nayanikanet. Ini bukan penutupan VS-021; laporan keseluruhan tetap IN_PROGRESS. Keterangan belum dipush pada riwayat di bawah berlaku sebelum permintaan ini. Hash hasil dan kesamaan remote diperiksa setelah push; kredensial, cadangan serta binary privat tidak disertakan.
 
 ## Serah terima terbaru - profil SSTP khusus berjalan
