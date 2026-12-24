@@ -1,5 +1,9 @@
 # Program Local Connector
 
+## Persiapan pembaca server Secure Tunnel
+
+VS-021 memisahkan adapter baca ke `internal/routeros` untuk dipakai bersama Local Connector dan program pusat `cmd/router-read`. Kredensial connector tetap lokal; protokol/rilis yang dipublikasikan tidak diubah. [Kontrak pembaca server](../docs/connector/SERVER_ROUTER_READ_PROTOCOL.md) menjelaskan masukan privat proses serta kebijakan tujuan. Program Linux sudah membaca RouterOS 7.25.3 melalui gateway Ubuntu/SSTP/API-SSL, termasuk sambung ulang dengan pemicu otomatis dari profil khusus; lihat [laporan lab](../tasks/plans/TASK-NN-021/ROUTER_LAB_REPORT.md). Program belum terhubung ke alur Laravel atau mengaktifkan profil aplikasi. Target ROS6 dan penerimaan lengkap belum selesai.
+
 Versi terkini **0.4.1/protokol 1**, Windows/Linux amd64, memakai pustaka standar Go tanpa dependensi eksternal. Pemasangan/identitas, sinyal berkala dan tugas diagnostik lokal tersedia. Tugas baca RouterOS melalui API-SSL tersedia; tidak ada penulisan perangkat. Matriks ROS6/7 nyata belum terverifikasi.
 
 Perintah: init, pair, identity, heartbeat, jobs, secret-put, run, service, version. Pair membaca token sekali pakai melalui stdin; secret-put membaca JSON kredensial melalui stdin. Tidak ada kata sandi pada argumen atau keluaran. Run mengirim sinyal dan memproses tugas; service dipanggil Windows SCM. Linux memakai run melalui unit systemd.
