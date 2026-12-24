@@ -11,6 +11,10 @@ Pengguna menyetujui PLAN konkret yang ditautkan pada tanggapan sebelumnya: 'ok, 
 
 Pada persetujuan awal, server/gateway dan target lab RouterOS 6/7 belum dikonfirmasi. Bagian yang tidak bergantung lab boleh dikerjakan; penerimaan tunnel nyata tidak boleh direkayasa. Perubahan perangkat/gateway memerlukan target, daftar perubahan dan otorisasi penerapan khusus sesuai PLAN. Tidak ada izin membeli infrastruktur atau dependensi aplikasi baru, reset/upgrade/downgrade perangkat, penulisan PPP, pembukaan VS berikutnya atau push baru.
 
+## Persetujuan penundaan pengujian - 24 Desember 2026
+
+Pengguna menginstruksikan **"commit/push dulu bro, sementara tinggalkan pengujian RouterOS 6 dan 2 Router. fokuskan yang ada saja."** [CHANGE_REQUEST](CHANGE_REQUEST.md) mencatat pengujian Secure Tunnel RouterOS 6 dan isolasi dua router hidup sebagai `DEFERRED_BY_USER`; hasil perangkat tetap `NOT_VERIFIED`. Fokus pekerjaan memakai satu RouterOS 7.25.3 dan gateway Ubuntu yang tersedia. PLAN serta hash-nya tetap sama. VS-021 belum diterima selesai, router tetap LIMITED dan keselamatan target/isolasi tetap wajib. Push kemajuan saat ini diotorisasi; push implementasi berikutnya memerlukan instruksi tersendiri.
+
 ## Otorisasi tambahan lab
 
 23 Desember 2026: pengguna mengizinkan penggunaan VM Windows/Linux VirtualBox miliknya untuk lab, dengan batas **tidak memasang image baru**, lalu memberikan akses masuk akun lab. Penyiapan perangkat lunak pada VM yang sudah ada termasuk penggunaan lab yang diotorisasi. [Catatan lab](LAB_AUTHORIZATION.md) mencatat target dan snapshot. PLAN tidak diubah; penerapan pada MikroTik fisik, pembelian dan push tetap memerlukan otorisasi yang sesuai.

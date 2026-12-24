@@ -4,9 +4,9 @@
 
 24 Desember 2026: perbaikan gateway Ubuntu lulus. Accel-PPP 1.15.0 menggantikan SoftEther pada VM yang sama; rute publik `1.0.0.1/32` hilang dan pengelola PPP kini `10.203.21.1`. TLS 1.2/1.3 serta penolakan CA/nama salah, pembacaan RouterOS 7, 13 perbandingan router, satu boot Ubuntu dan isolasi tujuan lulus. Tidak ada image baru, perintah tulis/reboot MikroTik atau perubahan data aplikasi. [Laporan gateway](tasks/plans/TASK-NN-021/GATEWAY_REVIEW_REPORT.md).
 
-Lanjutkan butir 4 pada PLAN/TODO untuk penyiapan dan verifier pusat, kemudian jalur baca serta UI sesuai dependensi. Bagian aplikasi yang mandiri tetap boleh dikerjakan sesuai PLAN; jangan mengarang bukti protokol final, ROS6 atau dua peer. Pengujian itu menunggu perangkat tambahan dan tidak otomatis dikecualikan. Tidak perlu meminta ulang izin profil atau mengulang bukti lab yang masih berlaku.
+Lanjutkan butir 4 pada PLAN/TODO untuk penyiapan dan verifier pusat, kemudian jalur baca serta UI sesuai dependensi. Pengguna secara eksplisit menunda uji Secure Tunnel RouterOS 6 dan isolasi dua router hidup melalui [CHANGE_REQUEST](tasks/plans/TASK-NN-021/CHANGE_REQUEST.md). Keduanya DEFERRED_BY_USER, hasil perangkat NOT_VERIFIED; jangan menunggu perangkat tambahan atau mengulang permintaan perangkat kedua. Fokus pada satu RouterOS 7.25.3 dan gateway Ubuntu. Tidak perlu meminta ulang izin profil atau mengulang bukti lab yang masih berlaku.
 
-VS-021 tetap **IN_PROGRESS**, kemajuan **21/25**, router LIMITED. Pengguna mengonfirmasi belum ada perangkat kedua; RouterOS 6 dan dua peer hidup belum diuji. Penyiapan/verifier pusat serta integrasi Laravel/UI masih terbuka. Hasil lab tidak menetapkan protokol final atau menutup VS. Dasar yang sudah dipush 90c6af1; perbaikan ini merupakan kemajuan lokal tanpa otorisasi push baru.
+VS-021 tetap **IN_PROGRESS**, kemajuan **21/25**, router LIMITED. Penyiapan/verifier pusat serta integrasi Laravel/UI masih terbuka. Hasil lab tidak menetapkan protokol final atau menutup VS. Commit perbaikan gateway **34ae0d5 sudah dipush** ke origin/main dan HEAD remote telah diperiksa. Catatan keputusan penundaan ikut disimpan sesuai instruksi commit/push; push implementasi berikutnya memerlukan instruksi baru.
 
 Bagian berikut adalah riwayat sebelum perbaikan gateway ini.
 

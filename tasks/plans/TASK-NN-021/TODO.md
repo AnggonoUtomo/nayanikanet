@@ -4,12 +4,12 @@ Status: IN_PROGRESS
 Task-ID: TASK-NN-021
 VS: VS-021
 
-PLAN telah disetujui; [APPROVAL](APPROVAL.md) dan check-plan cocok dengan hash yang dibekukan. Pengguna kemudian menyediakan VM dan meminta fokus Ubuntu. Gateway VM serta endpoint TLS/SSTP tersedia; penerimaan peer ROS6/7 dan alur aplikasi masih terbuka. Tugas dapat dipisah menjadi beberapa commit terarah tanpa membuka VS berikutnya.
+PLAN telah disetujui; [APPROVAL](APPROVAL.md) dan check-plan cocok dengan hash yang dibekukan. Pengguna kemudian menyediakan VM dan meminta fokus Ubuntu. Melalui [CHANGE_REQUEST 24 Desember](CHANGE_REQUEST.md), uji Secure Tunnel RouterOS 6 dan isolasi dua router hidup ditunda (`DEFERRED_BY_USER`, hasil `NOT_VERIFIED`). Fokus pada satu RouterOS 7.25.3 dan gateway Ubuntu yang tersedia. Lanjutkan butir 4-7 tanpa menunggu perangkat kedua; tugas dapat dipisah menjadi beberapa commit terarah tanpa membuka VS berikutnya.
 
 | Urut | Pekerjaan | Syarat selesai dan pemeriksaan | Bergantung pada |
 |---|---|---|---|
 | 1 | Bekukan rencana dan catat persetujuan | APPROVAL eksplisit cocok hash PLAN; check-plan lulus. | Tinjauan pengguna |
-| 2 | Penjajakan protokol/gateway | Lingkungan nyata tercatat; hasil ROS6/7, sertifikat, koneksi ulang dan isolasi tersimpan. Bila belum tersedia, catat kebutuhan tanpa klaim dukungan. | 1, lingkungan lab serta izin penerapan khusus |
+| 2 | Penjajakan protokol/gateway | Bukti gateway/ROS7, sertifikat, koneksi ulang dan penolakan tujuan tersedia. Uji ROS6/dua router DEFERRED_BY_USER sesuai CHANGE_REQUEST, tanpa klaim dukungan yang belum dibuktikan. | 1, lingkungan lab serta izin penerapan khusus |
 | 3 | Pisahkan adapter baca dan buat pembaca server | Paket internal dipakai dua caller, hasil tetap, stdin aman, operasi hanya baca; tes Go terarah lulus. | 1; parameter hasil penjajakan sebelum pengaktifan |
 | 4 | Tambah data penyiapan dan verifier | Kredensial terenkripsi; target/peer/revisi/sertifikat dan bukti gateway diperiksa; tes Laravel penyiapan/aktivasi lulus. | 1, keputusan 2 |
 | 5 | Tambah gerbang dan jalur baca router tunnel | Migrasi aditif setelah cadangan, tanpa connector palsu; pembacaan/idempotensi/hasil usang/isolasi lulus. | 3, 4 |
@@ -20,8 +20,9 @@ PLAN telah disetujui; [APPROVAL](APPROVAL.md) dan check-plan cocok dengan hash y
 - [x] Adapter bersama, pembaca stdin, kontrak dan build Windows/Linux; regresi terdampak lulus. Kredensial stdin tidak masuk hasil dan kredensial connector tetap lokal.
 - [x] Gateway pada VM Ubuntu yang sudah ada, SSH berkunci, sertifikat dan endpoint SSTP; uji negatif nama/CA serta proses pembaca Linux nyata. Ini bukan penerimaan tunnel ROS6/7.
 - [ ] Profil aktif hanya sesudah verifikasi nyata, pembacaan router tunnel sampai aplikasi bekerja.
-- [ ] Bukti gateway/ROS6/ROS7, isolasi dan koneksi ulang tersedia.
-- [ ] Laporan diterima tanpa mewarisi pengecualian pengujian lain secara diam-diam.
+- [x] Bukti gateway/RouterOS 7, penolakan tujuan dan koneksi ulang tersedia pada laporan komponen.
+- [ ] DEFERRED_BY_USER: Secure Tunnel RouterOS 6 dan isolasi dua router hidup; hasil perangkat NOT_VERIFIED, tidak menghalangi pekerjaan aplikasi.
+- [ ] Laporan aplikasi diterima dengan mencantumkan pengecualian VS-021 secara eksplisit.
 
 Saat sesi terputus, lanjutkan butir pertama yang belum selesai. Jangan mengulang bukti lulus yang masih berlaku; jangan menggantikan bukti jaringan dengan data contoh.
 
@@ -35,5 +36,5 @@ Butir 1 dan 3 selesai pada tingkat komponen. Butir 2 berjalan: gateway Ubuntu se
 
 - [x] Rute publik lawan semu diganti alamat PPP privat, startup baru dan satu boot Ubuntu lulus.
 - [x] Pembaca Linux sesudah pergantian/boot dan isolasi tujuan lulus, sumber produk tidak berubah.
-- [ ] Target RouterOS 6 terpisah dan dua peer hidup: pengguna mengonfirmasi belum ada perangkat kedua.
+- [ ] DEFERRED_BY_USER: uji RouterOS 6 dan dua peer hidup ditunda pengguna melalui CHANGE_REQUEST; hasil perangkat tetap NOT_VERIFIED.
 - [ ] Butir 4-7: penyiapan/verifier pusat, integrasi jalur baca, UI dan penerimaan akhir. Bagian aplikasi yang mandiri boleh dilanjutkan sesuai PLAN tanpa memalsukan hasil lab.

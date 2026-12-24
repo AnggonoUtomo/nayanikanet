@@ -10,7 +10,7 @@ Keadaan aktif VM: `/opt/nusanet-lab/vs021/candidate/runtime/sbin/accel-pppd`, ko
 
 Bukti terbaru ada pada evidence/gateway-review; bukti lama tetap historis. Pembaca Linux tetap SHA-256 8cfbd7d059fe03da3e75c650a05f68b9e02c5ebb4e45abd70d38345a19565242. Hasil sebelum/sesudah/boot router tersimpan privat pada router-preflight/gateway-before-router.json, gateway-after-router.json dan gateway-reboot-router.json. Helper baru gateway-tunnel-read.exe hanya menerima gateway-after/gateway-reboot. Log build rinci dan compiler privat tetap di direktori kandidat; sumber resmi tidak ditambal.
 
-VS-021 tetap **IN_PROGRESS**, kemajuan **21/25**, router LIMITED. Pengguna mengonfirmasi belum ada perangkat kedua; RouterOS 6 dan dua peer hidup belum diuji. Penyiapan/verifier pusat serta integrasi Laravel/UI masih terbuka. Hasil lab tidak menetapkan protokol final atau menutup VS. Dasar yang sudah dipush 90c6af1; perbaikan ini merupakan kemajuan lokal tanpa otorisasi push baru.
+Keputusan terbaru 24 Desember: pengguna menunda uji Secure Tunnel RouterOS 6 dan isolasi dua router hidup melalui [CHANGE_REQUEST](tasks/plans/TASK-NN-021/CHANGE_REQUEST.md): **DEFERRED_BY_USER**, hasil perangkat **NOT_VERIFIED**. Fokus pada satu RouterOS 7.25.3 dan gateway Ubuntu yang tersedia, tanpa menunggu perangkat kedua. Commit perbaikan gateway **34ae0d5 sudah dipush** ke origin/main dan HEAD remote telah diperiksa. VS-021 tetap **IN_PROGRESS**, kemajuan **21/25**, router LIMITED; penyiapan/verifier pusat serta integrasi Laravel/UI masih perlu diselesaikan. Hasil lab tidak menetapkan protokol final atau menutup VS.
 
 Bagian berikut adalah riwayat sebelum perbaikan gateway ini.
 

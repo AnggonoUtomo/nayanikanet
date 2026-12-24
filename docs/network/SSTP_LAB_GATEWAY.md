@@ -51,4 +51,4 @@ Sumber Accel-PPP 1.15.0 berasal dari [rilis resmi](https://github.com/accel-ppp/
 
 Checksum resmi CMake dan Zig diperiksa. Hash arsip lain membuktikan kesamaan unduhan/pemindahan, bukan klaim verifikasi tanda tangan penerbit. Sumber Accel-PPP tidak ditambal; 392 berkas dan 27 tautan internal cocok dengan arsip. Gunakan build Release dan modul SSTP beserta dependensi yang tercatat; jangan mengaktifkan protokol lain dari artefak percobaan.
 
-Saat ini bukti hanya mencakup RouterOS 7.25.3 pada satu perangkat. Pengguna belum menyediakan perangkat kedua. Dukungan RouterOS 6, isolasi dua peer hidup dan integrasi aplikasi tetap menunggu pekerjaan lanjut; VS-021 masih IN_PROGRESS.
+Saat ini bukti hanya mencakup RouterOS 7.25.3 pada satu perangkat. Pengguna menunda uji Secure Tunnel RouterOS 6 dan isolasi dua peer hidup melalui [CHANGE_REQUEST](../../tasks/plans/TASK-NN-021/CHANGE_REQUEST.md): DEFERRED_BY_USER, hasil perangkat NOT_VERIFIED. Fokus berikutnya penyiapan/verifier pusat, jalur baca dan UI memakai satu router serta Ubuntu yang tersedia, tanpa menunggu perangkat kedua. VS-021 masih IN_PROGRESS dan router LIMITED.

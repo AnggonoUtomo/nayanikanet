@@ -1,6 +1,10 @@
 # Katalog Bagian Fitur
 
-## Pembaruan gateway 24 Desember 2026
+## Keputusan pengujian 24 Desember 2026
+
+Pengguna menunda uji Secure Tunnel RouterOS 6 dan isolasi dua router hidup melalui [CHANGE_REQUEST VS-021](../../../tasks/plans/TASK-NN-021/CHANGE_REQUEST.md): DEFERRED_BY_USER, hasil perangkat NOT_VERIFIED. Fokus pada satu RouterOS 7.25.3 dan gateway Ubuntu; lanjutkan penyiapan/verifier pusat, jalur baca serta UI tanpa menunggu perangkat kedua. VS-021 tetap IN_PROGRESS, kemajuan 21/25 dan router LIMITED. Commit gateway 34ae0d5 sudah dipush; VS-022 belum dibuka.
+
+## Riwayat pembaruan gateway 24 Desember 2026
 
 24 Desember 2026: perbaikan gateway Ubuntu lulus. Accel-PPP 1.15.0 menggantikan SoftEther pada VM yang sama; rute publik `1.0.0.1/32` hilang dan pengelola PPP kini `10.203.21.1`. TLS 1.2/1.3 serta penolakan CA/nama salah, pembacaan RouterOS 7, 13 perbandingan router, satu boot Ubuntu dan isolasi tujuan lulus. Tidak ada image baru, perintah tulis/reboot MikroTik atau perubahan data aplikasi. [Laporan perbaikan](../../../tasks/plans/TASK-NN-021/GATEWAY_REVIEW_REPORT.md). VS-021 tetap IN_PROGRESS/21 dari 25; ROS6, dua peer hidup dan integrasi aplikasi belum selesai.
 

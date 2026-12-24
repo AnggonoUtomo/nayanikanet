@@ -36,6 +36,8 @@ Pengecualian yang disetujui 19 Desember 2026 melalui TASK-NN-API-001/CHANGE_REQU
 
 Pengecualian terbaru 22 Desember 2026 melalui TASK-NN-019/CHANGE_REQUEST: setelah pembacaan nyata RouterOS 6.49.24 dan 7.25.3 lulus, pengguna menunda pengujian sesi PPPoE dan meminta kelanjutan pekerjaan. VS-019 diterima COMPLETE dengan ACCEPTED_WITH_EXCEPTION; pengujian sesi DEFERRED_BY_USER dan baris akun/sesi nyata berisi data tetap NOT_VERIFIED. Jangan mengarang bukti atau menaikkan router LIMITED menjadi SUPPORTED. Setelah check-report VS-019 lulus, rencana VS-020 boleh dibuka; implementasinya tetap memerlukan PLAN dan APPROVAL sendiri. Pengecualian tidak mengizinkan operasi perangkat atau melewati keselamatan target/data.
 
+Pengecualian 24 Desember 2026 melalui TASK-NN-021/CHANGE_REQUEST: pengguna menunda pengujian Secure Tunnel RouterOS 6 dan isolasi dua router hidup (`DEFERRED_BY_USER`, hasil perangkat `NOT_VERIFIED`). Fokuskan pekerjaan pada satu RouterOS 7.25.3 dan gateway Ubuntu yang tersedia; lanjutkan integrasi aplikasi sesuai PLAN yang telah disetujui tanpa menunggu perangkat kedua. Penundaan bukan hasil lulus, penetapan protokol final atau penutupan VS-021. Router tetap LIMITED; validasi target, isolasi dan keselamatan tetap wajib. Jangan mengulang pengujian lulus yang masih berlaku atau membuka VS-022 sebelum penerimaan VS-021 selesai.
+
 ## Fondasi dan arsitektur
 
 - Gunakan kode sumber NusaCore aktual sebagai dasar.

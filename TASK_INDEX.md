@@ -4,7 +4,7 @@
 
 24 Desember 2026: perbaikan gateway Ubuntu lulus. Accel-PPP 1.15.0 menggantikan SoftEther pada VM yang sama; rute publik `1.0.0.1/32` hilang dan pengelola PPP kini `10.203.21.1`. TLS 1.2/1.3 serta penolakan CA/nama salah, pembacaan RouterOS 7, 13 perbandingan router, satu boot Ubuntu dan isolasi tujuan lulus. Tidak ada image baru, perintah tulis/reboot MikroTik atau perubahan data aplikasi. [Laporan gateway](tasks/plans/TASK-NN-021/GATEWAY_REVIEW_REPORT.md).
 
-VS-021 tetap **IN_PROGRESS**, kemajuan **21/25**, router LIMITED. Pengguna mengonfirmasi belum ada perangkat kedua; RouterOS 6 dan dua peer hidup belum diuji. Penyiapan/verifier pusat serta integrasi Laravel/UI masih terbuka. Hasil lab tidak menetapkan protokol final atau menutup VS. Dasar yang sudah dipush 90c6af1; perbaikan ini merupakan kemajuan lokal tanpa otorisasi push baru.
+Keputusan terbaru 24 Desember: pengguna menunda uji Secure Tunnel RouterOS 6 dan isolasi dua router hidup melalui [CHANGE_REQUEST](tasks/plans/TASK-NN-021/CHANGE_REQUEST.md): **DEFERRED_BY_USER**, hasil perangkat **NOT_VERIFIED**. Fokus pada satu RouterOS 7.25.3 dan gateway Ubuntu yang tersedia, tanpa menunggu perangkat kedua. Commit perbaikan gateway **34ae0d5 sudah dipush** ke origin/main dan HEAD remote telah diperiksa. VS-021 tetap **IN_PROGRESS**, kemajuan **21/25**, router LIMITED; penyiapan/verifier pusat serta integrasi Laravel/UI masih perlu diselesaikan. Hasil lab tidak menetapkan protokol final atau menutup VS.
 
 Bagian berikut adalah riwayat sebelum perbaikan gateway ini.
 

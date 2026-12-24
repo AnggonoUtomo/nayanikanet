@@ -6,7 +6,13 @@ Catat pada setiap baris pengujian: model/arsitektur, versi RouterOS yang tepat, 
 
 Status: UNTESTED, SUPPORTED, LIMITED, UNREACHABLE, UNSUPPORTED.
 
-## Keputusan penerimaan terbaru - 22 Desember 2026
+## Secure Tunnel - 24 Desember 2026
+
+Fokus VS-021 memakai satu RB951Ui-2HnD/mipsbe RouterOS 7.25.3 dan gateway Ubuntu. [Laporan gateway](../../tasks/plans/TASK-NN-021/GATEWAY_REVIEW_REPORT.md) mencatat pembacaan SSTP/API-SSL, sambung ulang, verifikasi sertifikat, boot Ubuntu serta penolakan tujuan yang tidak diizinkan. Ini bukti komponen lab; integrasi Laravel/UI belum selesai dan status dukungan tetap LIMITED.
+
+Melalui [CHANGE_REQUEST VS-021](../../tasks/plans/TASK-NN-021/CHANGE_REQUEST.md), pengguna menunda uji Secure Tunnel RouterOS 6 dan isolasi dua router hidup: DEFERRED_BY_USER, hasil perangkat NOT_VERIFIED. Pekerjaan aplikasi dilanjutkan tanpa menunggu perangkat kedua. Bukti Local Connector RouterOS 6 di bawah tidak membuktikan Secure Tunnel RouterOS 6. Penundaan tidak menetapkan kompatibilitas lintas versi atau menutup VS-021.
+
+## Keputusan penerimaan VS-019 - 22 Desember 2026
 
 Pengguna menunda pengujian sesi PPPoE dan menerima kelanjutan proyek melalui [CHANGE_REQUEST VS-019](../../tasks/plans/TASK-NN-019/CHANGE_REQUEST.md). VS-019 COMPLETE/ACCEPTED_WITH_EXCEPTION. Bukti baca 6.49.24/7.25.3 tetap lulus; sesi nyata DEFERRED_BY_USER dan baris akun/sesi berisi data tetap NOT_VERIFIED. Status dukungan kedua versi tetap LIMITED. Bagian berikut mempertahankan keadaan sebelum pengecualian; jangan menafsirkannya sebagai hasil pengujian yang baru dijalankan.
 
