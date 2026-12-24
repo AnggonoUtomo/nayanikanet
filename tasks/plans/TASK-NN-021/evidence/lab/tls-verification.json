@@ -1,0 +1,12 @@
+{
+  "checked_utc": "2026-12-24T10:53:21.716450Z",
+  "routeros6_verified": false,
+  "routeros7_verified": false,
+  "tls_version": "TLSv1.3",
+  "server_sha256": "f2782faf80b91f18cd13f8527349ab571a00379d75dc9a9945da06f55f7f855c",
+  "ca_name_and_certificate_verified": true,
+  "sstp_http_status": "HTTP/1.1 200 OK",
+  "wrong_name_rejected": true,
+  "untrusted_ca_rejected": true,
+  "status": "PASS_ENDPOINT_ONLY"
+}

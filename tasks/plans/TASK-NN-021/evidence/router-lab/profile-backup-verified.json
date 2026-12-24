@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "encrypted_backup": true,
+  "download_verified_utc": "2026-12-24T12:26:27.828275Z",
+  "password_reference": "router-files/backup-secret.json",
+  "files": {
+    "nn-vs021-profile-before-20261224-192433.backup": {
+      "bytes": 55768,
+      "sha256": "c0e1c77ca0d9b623eb53ac93022a16d6e7d178104b77f47d69ff79532f2e2912"
+    },
+    "nn-vs021-profile-before-20261224-192433.rsc": {
+      "bytes": 13220,
+      "sha256": "deb1815615141287f536a00685281708ea6629044c2c8bca8e1fe7072514a930"
+    }
+  }
+}

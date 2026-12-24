@@ -1,0 +1,6 @@
+--- FAIL: TestRejectsUntrustedProcessInputBeforeNetwork (0.01s)
+    --- FAIL: TestRejectsUntrustedProcessInputBeforeNetwork/kolom-beda-huruf (0.00s)
+        reader_test.go:43: Masukan tidak sah mencapai jaringan
+FAIL
+FAIL	nayanikanet/local-connector/internal/routerreader	0.057s
+FAIL

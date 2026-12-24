@@ -1,0 +1,17 @@
+{
+  "application_records_changed": false,
+  "binary_sha256": "8cfbd7d059fe03da3e75c650a05f68b9e02c5ebb4e45abd70d38345a19565242",
+  "checked_utc": "2026-12-24T12:11:51Z",
+  "code": "UNREACHABLE",
+  "credentials_in_arguments": false,
+  "credentials_written_on_gateway": false,
+  "customer_state_inferred": false,
+  "exit_code": 1,
+  "expected_connection_loss": true,
+  "fixture_metadata_only": true,
+  "operation": "PPP_DISCOVER",
+  "stage": "disconnected",
+  "status": "PASS",
+  "stderr_empty": true,
+  "transport": "SSTP + API-SSL"
+}

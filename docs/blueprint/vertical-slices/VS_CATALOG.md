@@ -1,5 +1,7 @@
 # Katalog Bagian Fitur
 
+Pembaruan 24 Desember 2026: [TASK-NN-021](../../../tasks/plans/TASK-NN-021/REPORT.md) IN_PROGRESS, kemajuan tetap 21/25. Pembacaan RouterOS 7 melalui SSTP/API-SSL dan [profil khusus yang disetujui](../../../tasks/plans/TASK-NN-021/ROUTER_LAB_PROFILE_REPORT.md) lulus: satu sambung ulang tambahan tanpa pemicu manual, satu paket otomatis teramati serta 23 pemeriksaan. Cadangan terbaru diunduh/hash dicatat. Target ROS6, dua peer hidup, efek rute lawan semu dan integrasi/verifier/UI Laravel belum selesai. Dua profil PPP lama serta akun/sesi pelanggan tetap sama; tidak ada image baru, perubahan versi perangkat, push atau pembukaan VS-022. Dasar remote 3506ab4. Paragraf berikut adalah riwayat penutupan VS-020.
+
 Pembaruan 23 Desember 2026: VS-020 COMPLETE, [laporan](../../../tasks/plans/TASK-NN-020/REPORT.md) PASS. Selesai 21/25. VS-019 tetap COMPLETE/ACCEPTED_WITH_EXCEPTION melalui [perubahan yang disetujui](../../../tasks/plans/TASK-NN-019/CHANGE_REQUEST.md); pengujian sesi nyata ditunda dan baris akun/sesi fisik berisi data belum diverifikasi. VS-021 belum dibuka. Pemetaan VS-020 hanya mengubah aplikasi, tanpa penulisan router.
 
 Sepuluh fase produk pada cetak biru utama dipecah menjadi 24 bagian fitur atomik untuk Codex. Tambahan VS-025 untuk API Android pelanggan disetujui melalui TASK-NN-API-001; katalog kini berisi 25 bagian. VS-025 mandiri dari lab VS-019 yang ditunda pengguna dan tidak mengubah dependensi VS-020–024.

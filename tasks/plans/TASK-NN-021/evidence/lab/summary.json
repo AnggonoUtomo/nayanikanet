@@ -1,0 +1,16 @@
+{
+  "status": "PASS_GATEWAY_COMPONENT_ONLY",
+  "vm": "DFIR-RTR2-01",
+  "uuid": "52eddbe9-81a1-4f84-9171-b33edc51f25c",
+  "memory_mb": 2048,
+  "cpus": 1,
+  "boot_id": "161bdf29-ccb9-4703-947f-1414022a28aa",
+  "gateway_endpoint": "127.0.0.1:24443",
+  "startup_verified": true,
+  "ssh_host_key_checked_in_console": true,
+  "routeros6_tunnel_verified": false,
+  "routeros7_tunnel_verified": false,
+  "laravel_integration_complete": false,
+  "plan_unchanged": true,
+  "go_tests_reused": true
+}

@@ -1,0 +1,25 @@
+{
+  "status": "APPLIED_VERIFIED",
+  "profile_name": "nn-vs021-lab",
+  "target_identity_matches_initial": true,
+  "profile_name_unused": true,
+  "pppoe_references": 0,
+  "profile_count_before": 2,
+  "backup_name": "nn-vs021-profile-before-20261224-192433",
+  "backup_password_reused_from_private_reference": true,
+  "files": {
+    "nn-vs021-profile-backup.rsc": {
+      "bytes": 556,
+      "sha256": "fbca269735cd7d386811cbb46beca6c41c08c52f77340d89a4b4afa7758adee3"
+    },
+    "nn-vs021-profile-create.rsc": {
+      "bytes": 1162,
+      "sha256": "56919b5e0de5010594d977e25bfbbae089db7829eb70beb6ed5236dfcf034b2f"
+    },
+    "nn-vs021-profile-bind.rsc": {
+      "bytes": 937,
+      "sha256": "154e6a651084b7e2e8c465087ea40f96afa219b6e488c22cca7a46cb1f808124"
+    }
+  },
+  "syntax_validation_passed": true
+}

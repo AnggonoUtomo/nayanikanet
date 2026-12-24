@@ -1,0 +1,23 @@
+{
+  "status": "READBACK_COMPLETE",
+  "routeros6_verified": false,
+  "steps": [
+    {
+      "unsupported_on_platform": false,
+      "command_completed": true,
+      "command": "BridgeList",
+      "client_cleanup_terminated": false,
+      "output": "vpncmd command - SoftEther VPN Command Line Management Utility\r\nSoftEther VPN Command Line Management Utility (vpncmd command)\r\nVersion 4.44 Build 9807   (English)\r\nCompiled 2025/04/16 04:50:46 by buildsan at crosswin with OpenSSL 3.0.9\r\nCopyright (c) 2012-2025 SoftEther VPN Project. All Rights Reserved.\r\n\r\nPassword: [RAHASIA DISEMBUNYIKAN]\r\n************************************************\r\n\r\nConnection has been established with VPN Server \"127.0.0.1\" (port 443).\r\n\r\nYou have administrator privileges for the entire VPN Server.\r\n\r\nVPN Server>BridgeList\r\nBridgeList\r\nBridgeList command - Get List of Local Bridge Connection\r\nNumber|Virtual Hub Name|Network Adapter or Tap Device Name|Status\r\n------+----------------+----------------------------------+---------\r\n1     |NN_LAB001       |nn001                             |Operating\r\nThe command completed successfully.\r\n\r\nVPN Server>"
+    },
+    {
+      "unsupported_on_platform": false,
+      "command_completed": true,
+      "command": "Hub NN_LAB001\nSessionList\nIpTable\nDhcpTable",
+      "client_cleanup_terminated": false,
+      "output": "vpncmd command - SoftEther VPN Command Line Management Utility\r\nSoftEther VPN Command Line Management Utility (vpncmd command)\r\nVersion 4.44 Build 9807   (English)\r\nCompiled 2025/04/16 04:50:46 by buildsan at crosswin with OpenSSL 3.0.9\r\nCopyright (c) 2012-2025 SoftEther VPN Project. All Rights Reserved.\r\n\r\nPassword: [RAHASIA DISEMBUNYIKAN]\r\n************************************************\r\n\r\nConnection has been established with VPN Server \"127.0.0.1\" (port 443).\r\n\r\nYou have administrator privileges for the entire VPN Server.\r\n\r\nVPN Server>Hub NN_LAB001\r\nHub NN_LAB001\r\nHub command - Select Virtual Hub to Manage\r\nThe Virtual Hub \"NN_LAB001\" has been selected.\r\nThe command completed successfully.\r\n\r\nVPN Server/NN_LAB001>SessionList\r\nSessionList\r\nSessionList command - Get List of Connected Sessions\r\nItem            |Value\r\n----------------+------------------------\r\nSession Name    |SID-SECURENAT-1\r\nVLAN ID         |-\r\nLocation        |SecureNAT Session\r\nUser Name       |SecureNAT\r\nSource Host Name|Virtual Host\r\nTCP Connections |None\r\nTransfer Bytes  |237,463\r\nTransfer Packets|4,563\r\n----------------+------------------------\r\nSession Name    |SID-LOCALBRIDGE-2\r\nVLAN ID         |-\r\nLocation        |Local Session\r\nUser Name       |Local Bridge\r\nSource Host Name|Ethernet Bridge\r\nTCP Connections |None\r\nTransfer Bytes  |174,955\r\nTransfer Packets|2,571\r\n----------------+------------------------\r\nSession Name    |SID-LAB-ROUTER7-[SSTP]-4\r\nVLAN ID         |-\r\nLocation        |Local Session\r\nUser Name       |lab-router7\r\nSource Host Name|192.168.88.1\r\nTCP Connections |1 / 1\r\nTransfer Bytes  |59,830\r\nTransfer Packets|874\r\nThe command completed successfully.\r\n\r\nVPN Server/NN_LAB001>IpTable\r\nIpTable\r\nIpTable command - Get the IP Address Table Database\r\nItem        |Value\r\n------------+------------------------\r\nID          |1052530734\r\nSession Name|SID-LOCALBRIDGE-2\r\nIP Address  |10.203.21.1\r\nCreated at  |2026-12-24 19:01:20\r\nUpdated at  |2026-12-24 19:13:58\r\nLocation    |On 'DFIR-RTR2-01'\r\n------------+------------------------\r\nID          |4075107460\r\nSession Name|SID-SECURENAT-1\r\nIP Address  |10.203.21.2\r\nCreated at  |2026-12-24 17:52:49\r\nUpdated at  |2026-12-24 19:29:01\r\nLocation    |On 'DFIR-RTR2-01'\r\n------------+------------------------\r\nID          |2393646174\r\nSession Name|SID-LAB-ROUTER7-[SSTP]-4\r\nIP Address  |10.203.21.3 (DHCP)\r\nCreated at  |2026-12-24 19:12:11\r\nUpdated at  |2026-12-24 19:28:58\r\nLocation    |On 'DFIR-RTR2-01'\r\nThe command completed successfully.\r\n\r\nVPN Server/NN_LAB001>DhcpTable\r\nDhcpTable\r\nDhcpTable command - Get Virtual DHCP Server Function Lease Table of SecureNAT Function\r\nItem            |Value\r\n----------------+-------------------------\r\nID              |2\r\nLeased at       |2026-12-24 (Thu) 19:12:11\r\nExpires at      |2026-12-24 (Thu) 20:12:11\r\nMAC Address     |CA-50-FF-4E-CA-11\r\nAllocated IP    |10.203.21.3\r\nClient Host Name|192.168.88.1\r\nThe command completed successfully.\r\n\r\nVPN Server/NN_LAB001>"
+    }
+  ],
+  "routeros7_verified": false,
+  "started_utc": "2026-12-24T12:29:01.994443Z",
+  "real_router7_sstp_session_present": true
+}

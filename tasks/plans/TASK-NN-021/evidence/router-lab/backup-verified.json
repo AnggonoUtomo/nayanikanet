@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "created_router_local": "2026-12-24T18:54:38+07:00",
+  "download_verified_utc": "2026-12-24T11:58:02.683144Z",
+  "encrypted_backup": true,
+  "files": {
+    "nn-vs021-before-20261224-182033.backup": {
+      "bytes": 54040,
+      "sha256": "fe926edb8b93f7c5d8ba654415eea1733d6674a08ef9bc824d9e831db74858df"
+    },
+    "nn-vs021-before-20261224-182033.rsc": {
+      "bytes": 12373,
+      "sha256": "b30f3b98e82e8417dbdd7b71ea582a4427560e579a5032d6f59b5d87729f3f94"
+    }
+  }
+}

@@ -1,5 +1,15 @@
 # Indeks Tugas
 
+Catatan Git 24 Desember 2026: commit dan push kemajuan TASK-NN-021 diminta pengguna. VS-021 tetap IN_PROGRESS, 21/25; laporan profil PASS hanya untuk bagian lab yang diperiksa. Catatan belum dipush di bawah adalah riwayat sebelum permintaan ini.
+
+## Perkembangan terbaru - profil SSTP TASK-NN-021 selesai diuji
+
+24 Desember 2026: pengguna secara eksplisit mengizinkan satu profil khusus SSTP. Profil `nn-vs021-lab` sudah dibuat dan diikat hanya ke klien SSTP lab. Setelah satu putus/sambung tambahan, pembaca Linux Ubuntu berhasil membaca identitas/data PPP melalui SSTP/API-SSL **tanpa pemicu manual**. Teramati satu paket awal otomatis dari tindakan on-up. [Laporan profil](tasks/plans/TASK-NN-021/ROUTER_LAB_PROFILE_REPORT.md) PASS dengan 23 pemeriksaan; cadangan terenkripsi/ekspor terbaru sudah diunduh dan dicatat hash-nya.
+
+Dua profil PPP lama, akun/sesi PPPoE, izin read,api, sumber/sertifikat API, firewall, DNS, alamat/rute statis serta rute default tetap sama. Total putus/sambung yang sengaja diuji kini dua: satu manual sebelumnya dan satu menggunakan profil khusus. Penolakan izin sebelumnya sudah diselesaikan melalui persetujuan eksplisit terbaru, bukan diakali.
+
+VS-021 **IN_PROGRESS**, kemajuan **21/25**. Target ROS6 terpisah, dua peer hidup, efek rute lawan semu SoftEther `1.0.0.1/32` dan integrasi/verifier/UI Laravel masih terbuka. Router tetap LIMITED; tidak ada klaim siap produksi, perubahan bisnis, image baru atau push. Bagian berikut adalah riwayat sebelumnya.
+
 ## Perkembangan terbaru - TASK-NN-DOC-003 selesai
 
 23 Desember 2026: [rencana](tasks/plans/TASK-NN-DOC-003/PLAN.md) dan [persetujuan langsung pengguna](tasks/plans/TASK-NN-DOC-003/APPROVAL.md) menghasilkan [laporan PASS](tasks/plans/TASK-NN-DOC-003/REPORT.md). [PDF konfigurasi jaringan 24 halaman](output/pdf/panduan-konfigurasi-mikrotik-olt-pelanggan.pdf) mencakup DHCP ISP, MikroTik, OLT, PPPoE/ONT berbagai merek, Wi-Fi dan pemeriksaan. Tipe OLT/VLAN nyata belum dikonfirmasi; contoh ditandai. Seluruh halaman dibuka, dirender dan ditinjau. Tugas dokumentasi ini tidak menambah VS atau fitur OLT/ONT aplikasi.

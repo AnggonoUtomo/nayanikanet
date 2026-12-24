@@ -1,0 +1,13 @@
+{
+  "boot-verification.json": "352bb53403bd2c0686c7c091c7c62ec1fa4f8a0f2ca0a711d7aff4ddd32c4d6f",
+  "build.log": "6fcc72dc1a48a5a0cebc072beff06268e3df3c5df62c99a2977d7319b4ec38f6",
+  "document-checks.json": "b942d7e6c57b858dce10ea37fdeecb1fbc86924ab3c825b28ab5fda3e3938e7f",
+  "gateway-configuration.json": "f8cd6e2f633a434990fca57a5ee7030bb787329d03918ea759e4da67a1345297",
+  "linux-reader-process.json": "e1ddf7bd21b475116a20296d2d51245f7b15946048ae437a86fe80f2753081da",
+  "postboot-readback.json": "2ea06e2affe8ac9697a3d422ed8112f0c3ea99d1a3beb39a5993a02e633de439",
+  "README.md": "52e5d0bc9c2d628af89fba1ddc39007d57e25afe339c808d72ec95e7ce5f413b",
+  "secret-boundary.json": "3503a3763b482a60263cf6a82602941bae706ed6f909f5f002d3e5626edfa74b",
+  "startup-installed.json": "b1ea35b56f6368d02d497c622287cd404b6d0e780ff28277d078661ae3cc4b76",
+  "summary.json": "46c93ffcd68c669e0074cdc58f47ef68b3f7599ab4e3c29dcb5dc6fd1eb56465",
+  "tls-verification.json": "23b2db6f52a02a6932a678e6d2437a6ae7dbc83cbff5f825e6ead5518ccad177"
+}

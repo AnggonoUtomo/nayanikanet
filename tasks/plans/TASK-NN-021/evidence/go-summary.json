@@ -1,0 +1,13 @@
+{
+  "packages": {
+    "nayanikanet/local-connector/cmd/router-read": "skip",
+    "nayanikanet/local-connector/internal/routerreader": "pass",
+    "nayanikanet/local-connector/internal/routeros": "pass",
+    "nayanikanet/local-connector": "pass"
+  },
+  "topLevelTests": 26,
+  "allTestCases": 64,
+  "failures": 0,
+  "evidence": "go-tests.jsonl",
+  "note": "Hanya server/proses sintetis; bukan bukti tunnel atau perangkat nyata."
+}

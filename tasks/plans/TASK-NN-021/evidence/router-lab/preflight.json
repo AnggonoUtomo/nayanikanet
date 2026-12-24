@@ -1,0 +1,12 @@
+{
+  "checked_utc": "2026-12-24T11:19:02Z",
+  "code": "COMPLETED",
+  "fingerprint_matches_previous_lab": true,
+  "model": "RB951Ui-2HnD",
+  "permissions": "read,api,!local,!telnet,!ssh,!ftp,!reboot,!write,!policy,!test,!winbox,!password,!web,!sniff,!sensitive,!romon,!rest-api",
+  "pppoe_active_count": 0,
+  "pppoe_secrets_count": 0,
+  "router_write_commands_sent": 0,
+  "status": "PASS_READ_ONLY_PREFLIGHT",
+  "version": "7.25.3"
+}

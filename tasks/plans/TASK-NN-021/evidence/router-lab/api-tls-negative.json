@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "case": "wrong_server_name",
+      "code": "TLS_FAILED",
+      "exit_code": 1,
+      "observation_absent": true,
+      "passed": true,
+      "stderr_empty": true
+    },
+    {
+      "case": "untrusted_ca",
+      "code": "TLS_FAILED",
+      "exit_code": 1,
+      "observation_absent": true,
+      "passed": true,
+      "stderr_empty": true
+    }
+  ],
+  "real_credentials_supplied": false
+}

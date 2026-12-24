@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "checked_utc": "2026-12-24T12:28:14.693132Z",
+  "checks": {
+    "one_new_profile": true,
+    "old_profiles_unchanged": true,
+    "on_up_fixed_packet_only": true,
+    "on_down_empty": true,
+    "ipv6_off": true,
+    "mpls_off": true,
+    "encryption_required": true,
+    "compression_off": true,
+    "mss_adjustment": true,
+    "no_pppoe_references": true,
+    "sstp_still_original_profile": true,
+    "identity_matches_before": true
+  },
+  "profile": {
+    "change-tcp-mss": "yes",
+    "comment": "NN-VS021 SSTP only",
+    "name": "nn-vs021-lab",
+    "on-down": "",
+    "on-up": ":delay 1s; /ping address=10.203.21.1 interface=nn-vs021-lab count=1 size=32",
+    "use-compression": "no",
+    "use-encryption": "yes",
+    "use-ipv6": "no",
+    "use-mpls": "no"
+  }
+}

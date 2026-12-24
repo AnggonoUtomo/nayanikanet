@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "ip_forward": "0",
+  "firewall": {
+    "NN_VS021_OUT": "Chain NN_VS021_OUT (1 references)\n pkts bytes target     prot opt in     out     source               destination         \n 154K   15M RETURN     all  --  *      lo      0.0.0.0/0            0.0.0.0/0           \n 1545  194K RETURN     all  --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate RELATED,ESTABLISHED\n    0     0 RETURN     tcp  --  *      *       0.0.0.0/0            10.0.2.2             tcp dpt:28022\n    0     0 RETURN     udp  --  *      *       0.0.0.0/0            10.0.2.3             udp dpt:53\n    0     0 RETURN     udp  --  *      eth0    0.0.0.0/0            0.0.0.0/0            udp spt:68 dpt:67\n   19  1140 RETURN     tcp  --  *      tap_nn001  0.0.0.0/0            10.203.21.3          tcp dpt:8729\n   39  4536 DROP       all  --  *      tap_+   0.0.0.0/0            0.0.0.0/0           \n 154K   11M REJECT     all  --  *      eth0    0.0.0.0/0            0.0.0.0/0            owner UID match 0 reject-with icmp-port-unreachable\n",
+    "NN_VS021_IN": "Chain NN_VS021_IN (1 references)\n pkts bytes target     prot opt in     out     source               destination         \n 154K   15M RETURN     all  --  lo     *       0.0.0.0/0            0.0.0.0/0           \n 2344 1361K RETURN     all  --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate RELATED,ESTABLISHED\n   19   836 RETURN     tcp  --  eth0   *       10.0.2.2             0.0.0.0/0            tcp dpt:22\n    0     0 RETURN     udp  --  eth0   *       0.0.0.0/0            0.0.0.0/0            udp spt:67 dpt:68\n    8   352 RETURN     tcp  --  eth0   *       0.0.0.0/0            0.0.0.0/0            tcp dpt:443\n   54  6385 DROP       all  --  eth0   *       0.0.0.0/0            0.0.0.0/0           \n  956 65343 DROP       all  --  tap_+  *       0.0.0.0/0            0.0.0.0/0           \n",
+    "NN_VS021_FWD": "Chain NN_VS021_FWD (1 references)\n pkts bytes target     prot opt in     out     source               destination         \n    0     0 DROP       all  --  tap_+  *       0.0.0.0/0            0.0.0.0/0           \n    0     0 DROP       all  --  *      tap_+   0.0.0.0/0            0.0.0.0/0           \n"
+  },
+  "routes": "default via 10.0.2.2 dev eth0  metric 100 \n10.0.2.0/24 dev eth0  proto kernel  scope link  src 10.0.2.15 \n10.203.21.0/29 dev tap_nn001  proto kernel  scope link  src 10.203.21.1 \n169.254.0.0/16 dev eth0  scope link  metric 1000 \n",
+  "observed_epoch": 1798114387,
+  "checks": [
+    {
+      "expected_connected": true,
+      "connected": true,
+      "name": "api_diizinkan",
+      "passed": true,
+      "target": "10.203.21.3:8729"
+    },
+    {
+      "name": "port_peer_lain_ditolak",
+      "expected_connected": false,
+      "error_type": "timeout",
+      "connected": false,
+      "passed": true,
+      "target": "10.203.21.3:8291"
+    },
+    {
+      "name": "alamat_peer_tidak_ditetapkan_ditolak",
+      "expected_connected": false,
+      "error_type": "timeout",
+      "connected": false,
+      "passed": true,
+      "target": "10.203.21.4:8729"
+    },
+    {
+      "name": "jalur_lan_langsung_ditolak",
+      "expected_connected": false,
+      "error_type": "error",
+      "connected": false,
+      "passed": true,
+      "target": "192.168.88.1:8729"
+    }
+  ]
+}

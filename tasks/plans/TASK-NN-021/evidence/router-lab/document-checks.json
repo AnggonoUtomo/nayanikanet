@@ -1,0 +1,42 @@
+[
+  {
+    "command": [
+      "agent/scripts/check-plan",
+      "C:\\laragon\\www\\nayanikabillingnet\\tasks\\plans\\TASK-NN-021"
+    ],
+    "exit": 0,
+    "expected_exit": 0,
+    "stdout": "PASS structural; human must verify approval, scope, dependencies, contracts, and risk.\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "agent/scripts/validate-blueprint"
+    ],
+    "exit": 0,
+    "expected_exit": 0,
+    "stdout": "PASS: blueprint structure, counts, links, traceability, and scripts validated.\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exit": 0,
+    "expected_exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "agent/scripts/check-report",
+      "C:\\laragon\\www\\nayanikabillingnet\\tasks\\plans\\TASK-NN-021"
+    ],
+    "exit": 1,
+    "expected_exit": 1,
+    "stdout": "PASS structural; human must verify approval, scope, dependencies, contracts, and risk.\n",
+    "stderr": "BLOCKED: REPORT status not PASS\n"
+  }
+]

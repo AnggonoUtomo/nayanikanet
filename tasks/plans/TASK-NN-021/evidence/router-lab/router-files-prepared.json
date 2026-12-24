@@ -1,0 +1,29 @@
+{
+  "prepared_utc": "2026-12-24T11:20:33.288993Z",
+  "status": "PREPARED_NOT_APPLIED",
+  "backup_name": "nn-vs021-before-20261224-182033",
+  "ca_sha256_der": "209fed4202716bcb82ce8455cdae6c9aa0a403e2c6bdf0702a61af7299cbcb53",
+  "serial_guard_present": true,
+  "secrets_in_public_metadata": false,
+  "files": {
+    "nn-vs021-apply.rsc": {
+      "bytes": 3105,
+      "sha256": "fbfaf448ad21fa3d9e278294d3db5857a266f4ab9805ce13d3b9ed62e65bbc9e"
+    },
+    "nn-vs021-backup.rsc": {
+      "bytes": 531,
+      "sha256": "eb636a89716d3b4027f6072ce921df16489f362aadf1190325c1d458b616bdca"
+    },
+    "nn-vs021-gateway-ca.crt": {
+      "bytes": 1138,
+      "sha256": "2340df79ad993742422a8521afce3464226f0198f3a544faf9681781a622892c"
+    }
+  },
+  "router_cli_syntax_validated": true,
+  "syntax_check": {
+    "status": "PASS",
+    "method": "RouterOS 7.25.3 import verbose=yes dry-run, salinan tanpa rahasia",
+    "result": "No syntax errors found in the import file",
+    "observed_utc": "2026-12-24T11:58:46.780648Z"
+  }
+}

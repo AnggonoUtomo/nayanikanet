@@ -1,4 +1,24 @@
-# Tugas berikutnya - persiapan VS-021
+# Tugas berikutnya - lanjutkan VS-021 pada lab VirtualBox
+
+Catatan Git 24 Desember 2026: pengguna mengizinkan commit dan push kemajuan saat ini sebelum pekerjaan berikutnya. Permintaan ini hanya menyimpan komponen dan bukti lab; VS-021 tetap IN_PROGRESS. Keterangan belum dipush di bawah adalah riwayat sebelumnya. Selesaikan verifikasi push sebelum melanjutkan pekerjaan lain.
+
+## Langkah aktif - lanjutkan sisa penjajakan VS-021
+
+24 Desember 2026: pengguna secara eksplisit mengizinkan satu profil khusus SSTP. Profil `nn-vs021-lab` sudah dibuat dan diikat hanya ke klien SSTP lab. Setelah satu putus/sambung tambahan, pembaca Linux Ubuntu berhasil membaca identitas/data PPP melalui SSTP/API-SSL **tanpa pemicu manual**. Teramati satu paket awal otomatis dari tindakan on-up. [Laporan profil](tasks/plans/TASK-NN-021/ROUTER_LAB_PROFILE_REPORT.md) PASS dengan 23 pemeriksaan; cadangan terenkripsi/ekspor terbaru sudah diunduh dan dicatat hash-nya.
+
+Persetujuan profil tambahan sudah dipenuhi; tidak perlu diminta ulang atau mengulangi putus/sambung yang telah lulus. Selesaikan batas gateway/rute lawan semu, sediakan target ROS6 terpisah yang sah, lalu lanjutkan dependensi verifikasi/integrasi sesuai PLAN. Jangan membuka VS-022 atau memasang image/downgrade tanpa otorisasi baru.
+
+Dua profil PPP lama, akun/sesi PPPoE, izin read,api, sumber/sertifikat API, firewall, DNS, alamat/rute statis serta rute default tetap sama. Total putus/sambung yang sengaja diuji kini dua: satu manual sebelumnya dan satu menggunakan profil khusus. Penolakan izin sebelumnya sudah diselesaikan melalui persetujuan eksplisit terbaru, bukan diakali.
+
+VS-021 **IN_PROGRESS**, kemajuan **21/25**. Target ROS6 terpisah, dua peer hidup, efek rute lawan semu SoftEther `1.0.0.1/32` dan integrasi/verifier/UI Laravel masih terbuka. Router tetap LIMITED; tidak ada klaim siap produksi, perubahan bisnis, image baru atau push. Bagian berikut adalah riwayat sebelumnya.
+
+## Riwayat langkah sebelum VM tersedia
+
+VS-021 IN_PROGRESS; [PLAN](tasks/plans/TASK-NN-021/PLAN.md) telah [disetujui](tasks/plans/TASK-NN-021/APPROVAL.md), hash dibekukan dan check-plan lulus. Jangan meminta persetujuan ulang untuk cakupan aplikasi yang sama. Pengguna mengonfirmasi belum mempunyai server/VPS gateway.
+
+Bagian independen adapter bersama/pembaca server selesai pada workspace, dengan [kontrak](docs/connector/SERVER_ROUTER_READ_PROTOCOL.md) serta [bukti tes/build/proses](tasks/plans/TASK-NN-021/REPORT.md). Lanjutkan butir 2 [TODO](tasks/plans/TASK-NN-021/TODO.md): tentukan gateway/server, host pembaca, alamat/sertifikat, target ROS6/7 dan izin penerapan spesifik. Jangan membeli/memasang infrastruktur, reset atau downgrade router. Setelah hasil penjajakan jelas, kerjakan penyiapan/verifier, integrasi pembacaan Laravel dan UI sesuai rencana. Penerimaan akhir memerlukan bukti tunnel nyata.
+
+Kemajuan tetap 21/25; tidak membuka VS-022. Komponen belum dihubungkan ke aktivasi atau dirilis mengganti connector aktif. Remote tetap 3506ab4; perubahan VS-021 belum menjadi commit penutupan atau dipush. Gunakan kembali bukti komponen yang tidak berubah. Catatan berikut adalah riwayat sebelum persetujuan/implementasi ini.
 
 Catatan terbaru 23 Desember 2026: push sampai 3a100b4 sudah berhasil. Permintaan panduan khusus jaringan telah selesai melalui [TASK-NN-DOC-003](tasks/plans/TASK-NN-DOC-003/REPORT.md); [PDF 24 halaman](output/pdf/panduan-konfigurasi-mikrotik-olt-pelanggan.pdf) beserta [sumber](docs/network/README.md) tersedia. Hasil panduan disimpan lokal; belum ada otorisasi push baru. Tidak ada perubahan perangkat/aplikasi atau pembukaan VS berikutnya. Nilai VLAN/IP contoh harus dipadankan dengan model OLT dan jaringan sebenarnya sebelum penerapan.
 

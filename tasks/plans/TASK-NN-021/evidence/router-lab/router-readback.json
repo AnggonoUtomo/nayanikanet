@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "checked_utc": "2026-12-24T12:15:19.412978Z",
+  "checks": {
+    "physical_identity_preserved": true,
+    "fingerprint_preserved": true,
+    "single_sstp_running": true,
+    "verified_tls12": true,
+    "profile_addition_not_executed": true,
+    "negotiated_peer_address_correct": true,
+    "default_routes_unchanged": true,
+    "existing_routes_preserved": true,
+    "existing_addresses_preserved": true,
+    "existing_firewall_preserved": true,
+    "existing_rule_relative_order_preserved": true,
+    "four_task_rules_precede_old_rules": true,
+    "api_accept_precedes_tunnel_input_drop": true,
+    "input_allow_only_management_api": true,
+    "input_drop_has_no_port_or_source_restriction": true,
+    "forward_both_directions_dropped": true,
+    "api_source_preserves_direct_access": true,
+    "other_services_unchanged": true,
+    "reader_source_and_group_correct": true,
+    "other_users_unchanged": true,
+    "reader_permissions_unchanged": true,
+    "pppoe_secrets_and_sessions_unchanged": true,
+    "dns_matches_before_export": true,
+    "temporary_router_files_removed": true,
+    "gateway_ca_matches_expected": true
+  },
+  "manual_reconnect_count": 1,
+  "manual_initial_packet_required": true,
+  "automatic_profile_status": "PENDING_APPROVAL",
+  "old_profile_count": 2,
+  "final_profile_count": 2,
+  "new_routes": [
+    {
+      "dst_address": "1.0.0.1/32",
+      "gateway": "nn-vs021-lab",
+      "dynamic": true
+    },
+    {
+      "dst_address": "10.203.21.1/32",
+      "gateway": "nn-vs021-lab",
+      "dynamic": false
+    }
+  ],
+  "routeros6_verified": false,
+  "application_flow_verified": false
+}

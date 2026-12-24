@@ -1,0 +1,21 @@
+{
+  "application_records_changed": false,
+  "binary_sha256": "8cfbd7d059fe03da3e75c650a05f68b9e02c5ebb4e45abd70d38345a19565242",
+  "checked_utc": "2026-12-24T12:29:23Z",
+  "code": "COMPLETED",
+  "credentials_in_arguments": false,
+  "credentials_written_on_gateway": false,
+  "exit_code": 0,
+  "fingerprint_matches_direct_read": true,
+  "fixture_metadata_only": true,
+  "model": "RB951Ui-2HnD",
+  "operation": "PPP_DISCOVER",
+  "permissions": "read,api,!local,!telnet,!ssh,!ftp,!reboot,!write,!policy,!test,!winbox,!password,!web,!sniff,!sensitive,!romon,!rest-api",
+  "pppoe_active_count": 0,
+  "pppoe_secrets_count": 0,
+  "stage": "final",
+  "status": "PASS",
+  "stderr_empty": true,
+  "transport": "SSTP + API-SSL",
+  "version": "7.25.3"
+}

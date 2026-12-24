@@ -1,0 +1,1 @@
+{"kernel": "3.2.0-23-generic", "stdout": "{\"protocol\":\"server-read/1\",\"code\":\"INVALID_REQUEST\",\"observed_at\":\"2026-12-24T10:45:34.726659986Z\",\"observation\":null}\n", "exit": 2, "binary_sha256": "8cfbd7d059fe03da3e75c650a05f68b9e02c5ebb4e45abd70d38345a19565242", "stderr": "", "tunnel_verified": false}

@@ -1,0 +1,16 @@
+Pemeriksaan VS-021 pada 23 Desember 2026. Penutupan VS belum diterima.
+
+check-plan, exit=0
+PASS structural; human must verify approval, scope, dependencies, contracts, and risk.
+
+check-report, exit=1
+PASS structural; human must verify approval, scope, dependencies, contracts, and risk.
+BLOCKED: REPORT status not PASS
+
+validate-blueprint, exit=0
+PASS: blueprint structure, counts, links, traceability, and scripts validated.
+
+PASS: git diff --check
+PASS: go vet ./... (perintah sebelumnya, exit 0)
+PASS: build regresi connector Linux (perintah sebelumnya, exit 0)
+Go terpasang: go1.27.4 windows/amd64

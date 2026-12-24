@@ -1,0 +1,2 @@
+PASS: parser/perintah/login identik dengan HEAD 3506ab4 sebelum pemisahan, selain routerSecret menjadi Credentials.
+API autentikasi, daftar perintah baca dan normalisasi hasil tidak diubah. Penambahan hanya CA PEM dari memori untuk caller server.

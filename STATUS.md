@@ -1,5 +1,21 @@
 # Status - NusaNet Cloud
 
+Catatan Git 24 Desember 2026: pengguna meminta commit dan push kemajuan pembaca server serta lab SSTP. Penyimpanan kemajuan ini tidak menutup VS-021; status tetap IN_PROGRESS dan 21/25. Keterangan belum dipush di bawah adalah riwayat sebelum permintaan ini. Hasil push diverifikasi terpisah setelah pengiriman ke origin/main.
+
+## Perkembangan terbaru - profil SSTP khusus dan pemicu otomatis lulus
+
+24 Desember 2026: pengguna secara eksplisit mengizinkan satu profil khusus SSTP. Profil `nn-vs021-lab` sudah dibuat dan diikat hanya ke klien SSTP lab. Setelah satu putus/sambung tambahan, pembaca Linux Ubuntu berhasil membaca identitas/data PPP melalui SSTP/API-SSL **tanpa pemicu manual**. Teramati satu paket awal otomatis dari tindakan on-up. [Laporan profil](tasks/plans/TASK-NN-021/ROUTER_LAB_PROFILE_REPORT.md) PASS dengan 23 pemeriksaan; cadangan terenkripsi/ekspor terbaru sudah diunduh dan dicatat hash-nya.
+
+Dua profil PPP lama, akun/sesi PPPoE, izin read,api, sumber/sertifikat API, firewall, DNS, alamat/rute statis serta rute default tetap sama. Total putus/sambung yang sengaja diuji kini dua: satu manual sebelumnya dan satu menggunakan profil khusus. Penolakan izin sebelumnya sudah diselesaikan melalui persetujuan eksplisit terbaru, bukan diakali.
+
+VS-021 **IN_PROGRESS**, kemajuan **21/25**. Target ROS6 terpisah, dua peer hidup, efek rute lawan semu SoftEther `1.0.0.1/32` dan integrasi/verifier/UI Laravel masih terbuka. Router tetap LIMITED; tidak ada klaim siap produksi, perubahan bisnis, image baru atau push. Bagian berikut adalah riwayat sebelumnya.
+
+## Perkembangan terbaru - VS-021 disetujui dan komponen pembaca tersedia
+
+23 Desember 2026: [APPROVAL TASK-NN-021](tasks/plans/TASK-NN-021/APPROVAL.md) APPROVED dan check-plan lulus. Pengguna mengonfirmasi **belum ada server/VPS gateway**. Bagian independen adapter/pembaca server selesai: adapter Go bersama, masukan proses privat, kebijakan tujuan terikat operator/profil/peer dan kontrak hasil aman. [Laporan sementara](tasks/plans/TASK-NN-021/REPORT.md) IN_PROGRESS mencatat 26 tes utama/64 kasus lulus, build Windows/Linux, regresi connector dan pemeriksaan proses Windows. Paket connector yang dipublikasikan tidak diubah.
+
+VS-021 **IN_PROGRESS**, kemajuan tetap **21/25**. Penjajakan tunnel ROS6/7, penyimpanan/verifier pusat, integrasi pembacaan Laravel dan UI belum selesai; mengikuti kesiapan gateway dan keputusan lab. Belum ada migrasi, perubahan aplikasi/data atau perangkat nyata. SSTP tetap kandidat. Komponen/kemajuan disimpan pada workspace, belum menjadi commit penutupan VS dan tidak dipush; dasar remote tetap 3506ab4. Pengecualian VS-019/router LIMITED tetap berlaku. Bagian berikut adalah riwayat sebelumnya.
+
 ## Perkembangan terbaru - Panduan konfigurasi jaringan selesai
 
 23 Desember 2026: push sebelumnya berhasil sampai **3a100b4** pada origin/main repositori privat. [TASK-NN-DOC-003](tasks/plans/TASK-NN-DOC-003/REPORT.md) selesai: [PDF khusus 24 halaman](output/pdf/panduan-konfigurasi-mikrotik-olt-pelanggan.pdf) untuk modem ISP DHCP → MikroTik → OLT → ONT/modem pelanggan berbagai merek. Mencakup PPPoE, VLAN, NAT/firewall, Wi-Fi, pemecahan masalah dan lembar kerja; seluruh halaman final dibuka, dirender dan ditinjau. [Sumber/pemeliharaan](docs/network/README.md) tersedia. VLAN 100 dan alamat adalah contoh; model OLT/VLAN aktual belum dikonfirmasi.

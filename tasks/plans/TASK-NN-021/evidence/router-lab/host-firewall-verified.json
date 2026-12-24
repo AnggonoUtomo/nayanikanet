@@ -1,0 +1,31 @@
+[
+    {
+        "local_address":  "192.168.88.254",
+        "action":  "Allow",
+        "remote_address":  [
+                               "192.168.88.1"
+                           ],
+        "name":  "NN-VS021-SSTP-Allow-Router",
+        "interface":  [
+                          "Ethernet"
+                      ],
+        "port":  "24443",
+        "enabled":  "True",
+        "protocol":  "TCP"
+    },
+    {
+        "local_address":  "192.168.88.254",
+        "action":  "Block",
+        "remote_address":  [
+                               "0.0.0.0-192.168.88.0",
+                               "192.168.88.2-255.255.255.255"
+                           ],
+        "name":  "NN-VS021-SSTP-Block-Others",
+        "interface":  [
+                          "Ethernet"
+                      ],
+        "port":  "24443",
+        "enabled":  "True",
+        "protocol":  "TCP"
+    }
+]

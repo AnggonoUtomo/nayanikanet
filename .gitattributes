@@ -6,3 +6,9 @@ tasks/plans/TASK-NN-006/PLAN.md -text whitespace=cr-at-eol
 
 # Rencana pembaruan lab disetujui sebagai bita CRLF; pertahankan hash aslinya.
 tasks/plans/TASK-NN-LAB-002/PLAN.md -text whitespace=cr-at-eol
+
+# Simpan bita bukti VS-021 persis agar manifest SHA-256 tetap cocok setelah checkout.
+tasks/plans/TASK-NN-021/evidence/** -text whitespace=cr-at-eol
+# Kedua keluaran alat ini mempertahankan spasi asli sebagai bagian bukti ber-hash.
+tasks/plans/TASK-NN-021/evidence/lab/build.log whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
+tasks/plans/TASK-NN-021/evidence/lab/gateway-configuration.json whitespace=-blank-at-eol,cr-at-eol

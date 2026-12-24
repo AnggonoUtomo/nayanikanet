@@ -1,5 +1,29 @@
 # Catatan Serah Terima Sesi
 
+Catatan Git 24 Desember 2026: pengguna meminta "commit/push dulu bro". Simpan kemajuan adapter bersama, pembaca server, dokumentasi dan bukti SSTP sebagai commit bertahap, lalu push biasa ke origin/main repositori privat nayanikanet. Ini bukan penutupan VS-021; laporan keseluruhan tetap IN_PROGRESS. Keterangan belum dipush pada riwayat di bawah berlaku sebelum permintaan ini. Hash hasil dan kesamaan remote diperiksa setelah push; kredensial, cadangan serta binary privat tidak disertakan.
+
+## Serah terima terbaru - profil SSTP khusus berjalan
+
+24 Desember 2026: pengguna secara eksplisit mengizinkan satu profil khusus SSTP. Profil `nn-vs021-lab` sudah dibuat dan diikat hanya ke klien SSTP lab. Setelah satu putus/sambung tambahan, pembaca Linux Ubuntu berhasil membaca identitas/data PPP melalui SSTP/API-SSL **tanpa pemicu manual**. Teramati satu paket awal otomatis dari tindakan on-up. [Laporan profil](tasks/plans/TASK-NN-021/ROUTER_LAB_PROFILE_REPORT.md) PASS dengan 23 pemeriksaan; cadangan terenkripsi/ekspor terbaru sudah diunduh dan dicatat hash-nya.
+
+Keadaan sebelum/pembuatan/sesudah profil disimpan privat pada `storage/app/private/secure-tunnel/TASK-NN-021/router-preflight/profile-before.json`, `profile-created.json`, `profile-after.json`. Dua profil lama dipertahankan; profil ketiga `nn-vs021-lab` hanya untuk SSTP lab. on-up tepat `:delay 1s; /ping address=10.203.21.1 interface=nn-vs021-lab count=1 size=32`. Jangan menambah ping manual, penjadwal atau profil pelanggan.
+
+Cadangan terbaru ada di router-backups dengan awalan `nn-vs021-profile-before-20261224-192433`; referensi kata sandinya `router-files/backup-secret.json`, jangan dicetak. Bukti `profile-auto-reconnect.json`, `profile-auto-icmp.json`, `tunnel-final.json` serta sesi gateway tersedia di evidence/router-lab. Sesi tercatat berubah SID 4 ke 6; yang dikirim agen satu siklus tambahan, bukan klaim jumlah percobaan internal. Pemantau metadata 45 detik sudah selesai dan tidak merekam payload.
+
+SSTP IP 10.203.21.3, gateway TAP 10.203.21.1/29, TLS 1.2 dengan kedua verifikasi aktif. Sumber API/akun tetap 192.168.88.254/32,10.203.21.1/32; profil/hak akun baca tidak diperluas. Empat aturan tugas tetap sebelum aturan lama. Ubuntu satu CPU/2.048 MB dan SSH berkunci/pinned loopback 22221 tidak diubah; VM Windows tidak dilanjutkan. Berkas sementara profil dibersihkan. Helper lama yang menulis keadaan manual/menunggu persetujuan tidak boleh dijalankan ulang.
+
+Dua profil PPP lama, akun/sesi PPPoE, izin read,api, sumber/sertifikat API, firewall, DNS, alamat/rute statis serta rute default tetap sama. Total putus/sambung yang sengaja diuji kini dua: satu manual sebelumnya dan satu menggunakan profil khusus. Penolakan izin sebelumnya sudah diselesaikan melalui persetujuan eksplisit terbaru, bukan diakali.
+
+VS-021 **IN_PROGRESS**, kemajuan **21/25**. Target ROS6 terpisah, dua peer hidup, efek rute lawan semu SoftEther `1.0.0.1/32` dan integrasi/verifier/UI Laravel masih terbuka. Router tetap LIMITED; tidak ada klaim siap produksi, perubahan bisnis, image baru atau push. Bagian berikut adalah riwayat sebelumnya.
+
+## Serah terima terbaru - VS-021 disetujui, adapter/pembaca selesai
+
+23 Desember 2026: pengguna menyetujui [PLAN VS-021](tasks/plans/TASK-NN-021/PLAN.md), [APPROVAL](tasks/plans/TASK-NN-021/APPROVAL.md) APPROVED dan check-plan lulus; hash PLAN tetap cba2255276b71b8459585a843ac61433a472c6c42bf75f6f31b132326d940e71. Pengguna kemudian menjawab **belum ada server/VPS gateway**. Cakupan aplikasi yang sama tidak memerlukan persetujuan ulang; operasi nyata tetap memerlukan target/izin penerapan spesifik.
+
+Butir independen 3 [TODO](tasks/plans/TASK-NN-021/TODO.md) selesai: adapter di connector/internal/routeros, pembungkus connector tetap lokal, pembaca cmd/router-read/internal/routerreader dengan stdin privat, daftar tujuan host terikat operator/profil/peer, TLS terverifikasi, operasi hanya baca, JSON aman dan batas sumber daya. [Kontrak](docs/connector/SERVER_ROUTER_READ_PROTOCOL.md) serta build-router-read.ps1 tersedia. Bukti 26 tes utama/64 kasus lulus, go vet, build pembaca Windows/Linux, regresi build connector Linux dan proses Windows ada pada [REPORT sementara](tasks/plans/TASK-NN-021/REPORT.md). Tes lama dipindahkan, bukan dihapus; parser/login/perintah identik dengan dasar selain nama tipe. Go module dan paket rilis lama tidak diubah.
+
+VS-021 IN_PROGRESS, kemajuan 21/25. Belum ada migrasi, penyimpanan/verifier pusat, integrasi Laravel atau UI baru. Lanjutkan dari butir 2 setelah gateway/host pembaca, endpoint/sertifikat, target lab ROS6/7 serta izin penerapan diketahui. SSTP tetap kandidat. Jangan menjalankan tes perangkat, membeli/memasang infrastruktur, downgrade/reset router atau membuka VS-022. Pengecualian sesi VS-019/router LIMITED tetap. Remote pada 3506ab4; kode/kemajuan VS-021 ada pada workspace, belum menjadi commit penutupan dan tidak dipush. Seluruh artefak build berada privat di storage/app/private/secure-tunnel/TASK-NN-021/build. Catatan berikut adalah riwayat sebelumnya.
+
 ## Serah terima terbaru - Panduan konfigurasi jaringan
 
 23 Desember 2026: permintaan push sebelum panduan telah dipenuhi; origin/main mencapai **3a100b4**. [TASK-NN-DOC-003](tasks/plans/TASK-NN-DOC-003/REPORT.md) selesai sebagai dokumentasi pendamping VS-020, dengan [PDF 24 halaman](output/pdf/panduan-konfigurasi-mikrotik-olt-pelanggan.pdf) dan [sumber/petunjuk pembuatan ulang](docs/network/README.md). Topologi dikonfirmasi: modem ISP DHCP → MikroTik → OLT → ONT pelanggan beragam merek. VLAN 100/IP/paket adalah contoh; tipe OLT/PON dan VLAN nyata belum diketahui.

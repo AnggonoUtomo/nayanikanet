@@ -1,0 +1,14 @@
+{
+    "output":  {
+                   "protocol":  "server-read/1",
+                   "code":  "INVALID_REQUEST",
+                   "observed_at":  "2026-12-23T11:23:24.028073Z",
+                   "observation":  null
+               },
+    "stderrEmpty":  true,
+    "exitCode":  2,
+    "credentialsInOutput":  false,
+    "networkCalled":  false,
+    "command":  "nusanet-router-read-windows-amd64.exe --policy \u003cberkas kebijakan kosong lokal\u003e",
+    "note":  "Masukan sengaja tidak lengkap; ditolak sebelum operasi jaringan. Bukan bukti tunnel."
+}

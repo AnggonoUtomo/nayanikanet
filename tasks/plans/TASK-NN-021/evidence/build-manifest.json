@@ -1,0 +1,17 @@
+{
+    "artifacts":  {
+                      "linux-amd64":  {
+                                          "bytes":  5841056,
+                                          "sha256":  "8cfbd7d059fe03da3e75c650a05f68b9e02c5ebb4e45abd70d38345a19565242"
+                                      },
+                      "windows-amd64":  {
+                                            "bytes":  6052864,
+                                            "sha256":  "0132daed84a59669ad7737d565a0b34e92ca8c7925818194b0c224858fbbc8e4"
+                                        }
+                  },
+    "protocol":  "server-read/1",
+    "runtimeVerified":  [
+
+                        ],
+    "tunnelVerified":  false
+}

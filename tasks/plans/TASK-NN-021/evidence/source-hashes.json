@@ -1,0 +1,11 @@
+{
+  "connector/build-router-read.ps1": "0fefdb3e4342ee2462c232bc53741f1ceb98b2ce5eafbdd1f1b2a21ab1a75f13",
+  "connector/cmd/router-read/main.go": "aec83078119a05de915915f80c892123c513a4228352c2471dc9e456936d7524",
+  "connector/internal/routeros/routeros.go": "d6905028bc425a53fe4864599423188c3a2a12d7df72e48fac1b94dc4f894eb4",
+  "connector/internal/routeros/routeros_test.go": "5d9d4510eb9f583823b809baec211d94fa8932665e4401d84a6bf278822a2720",
+  "connector/internal/routerreader/reader.go": "c81a72217e49c6ab3a90fb6444fb5477e2659c1871b7dc8b6951cde46572d796",
+  "connector/internal/routerreader/reader_test.go": "2ff84312c2d15c994e073e78e9257a01947199acce555f8e7281b3c9a7c186c4",
+  "connector/routeros.go": "463f41260e2aa8d31ec48de736b0fa47e57797ecee328030c0e084fcdb0e9626",
+  "tasks/plans/TASK-NN-021/APPROVAL.md": "f053c8d408ddd7cc964550fb0595f393894e5fe0ef4c8c7d6a787c704dd6a032",
+  "tasks/plans/TASK-NN-021/PLAN.md": "cba2255276b71b8459585a843ac61433a472c6c42bf75f6f31b132326d940e71"
+}
