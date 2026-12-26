@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "peers": [
+    {
+      "operator_id": "00000000000000000000000001",
+      "connection_id": "00000000000000000000000101",
+      "peer_id": "peer-pusat-01",
+      "address": "10.203.31.11",
+      "port": 8729,
+      "server_name": "router-pusat-01.example.net",
+      "ca_pem": "GANTI_DENGAN_SERTIFIKAT_CA_PEM",
+      "fingerprint": "0000000000000000000000000000000000000000000000000000000000000001"
+    },
+    {
+      "operator_id": "00000000000000000000000001",
+      "connection_id": "00000000000000000000000102",
+      "peer_id": "peer-pusat-02",
+      "address": "10.203.31.12",
+      "port": 8729,
+      "server_name": "router-pusat-02.example.net",
+      "ca_pem": "GANTI_DENGAN_SERTIFIKAT_CA_PEM",
+      "fingerprint": "0000000000000000000000000000000000000000000000000000000000000002"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "examples": [
+    {
+      "file": "docs/network/examples/peer-policy-pusat.example.json",
+      "json": "PASS",
+      "bytes": 824,
+      "template_only": true
+    },
+    {
+      "file": "docs/network/examples/probe-config-pusat.example.json",
+      "json": "PASS",
+      "bytes": 360,
+      "template_only": true
+    },
+    {
+      "file": "docs/network/examples/tunnel-registry.example.json",
+      "json": "PASS",
+      "bytes": 1425,
+      "template_only": true
+    }
+  ],
+  "local_links_checked": 52,
+  "source_commit": "37527cb",
+  "source_hashes": {
+    "app/Modules/NusaNet/NetworkConnection/Infrastructure/TunnelRegistry.php": "d03e230920af80b0f2415f266b1642d8aba3b3fa7d0f104db87eb4bcac19c0ae",
+    "app/Modules/NusaNet/NetworkConnection/Application/Actions/TunnelProvisioning.php": "922d41fa53ff8201a44a299cff00c4e9dc56c6948b1ba8f98a50bd9beec6cfdc",
+    "app/Modules/NusaNet/NetworkConnection/Infrastructure/TunnelRuntime.php": "c0d869598c1227ca8c87e15860d996c809d05cfa7b6149d108255d6201a78962",
+    "connector/internal/routerreader/reader.go": "68c900813d2c785144c7a8ca2076ced0417e9f9d551f8f9c93a256ada3b0dba9",
+    "config/secure_tunnel.php": "8d1418ac3f16e31f7f82e8cf868711234ff1ab791390e9941517011f54e5d5d4",
+    "scripts/gateway/probe.py": "c3a417e54dad5de8efe567080f9bf5dee225d3492ba35951f179874f56a7f40c"
+  },
+  "live_gateways_tested_this_task": 0,
+  "database_or_network_configuration_changed": false
+}

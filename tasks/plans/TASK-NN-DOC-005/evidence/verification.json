@@ -1,0 +1,96 @@
+{
+  "status": "PASS",
+  "pdf_pages": 80,
+  "chapters": 73,
+  "screenshots": 8,
+  "diagrams": 8,
+  "illustrated_forms": 12,
+  "nonblank_pages": 80,
+  "layout_overflows": 0,
+  "json_and_binding_checks": "PASS",
+  "checks": [
+    {
+      "command": [
+        "node",
+        "--check",
+        "resources/content/gateway-guide.mjs"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "resources/content/installation-guide.mjs"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "scripts/docs/build-installation-guide.mjs"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "python",
+        "agent/scripts/check-report",
+        "tasks/plans/TASK-NN-DOC-005"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "visual_review": {
+    "contact_sheets": [
+      "001",
+      "013",
+      "025",
+      "049",
+      "061",
+      "073"
+    ],
+    "detail_pages": [
+      65,
+      68,
+      77
+    ],
+    "result": "Tidak terlihat potongan isi atau gambar hilang; kotak teks dan label terbaca."
+  },
+  "historical_evidence_reused": [
+    "TASK-NN-021",
+    "TASK-NN-LAB-004"
+  ],
+  "network_operations": false,
+  "production_database_writes": false,
+  "push_authorized": false,
+  "files": {
+    "NEXT_TASK.md": "a6f3b8d356380bc49850f67ec780808fdfca73f3f962c2517feedff91bb68819",
+    "SESSION_HANDOFF.md": "5a67c4e789a68e2197ad71c5088be4c0d9b6ef95d534887f51d8aa7b6831939d",
+    "STATUS.md": "75790c0156b8bef6354d56e45a68f7a7a269316e1ff66e71a6f9e419800c19a8",
+    "TASK_INDEX.md": "d56023b694f29991aa58be43f4aba98d069d8fc525eb7ae8256acd2db6db9ed3",
+    "docs/blueprint/INDEX.md": "fdb7300fe275cb972f90087ad0878eae0f3fda0d10783bce37887f62106a1817",
+    "docs/connector/SERVER_ROUTER_READ_PROTOCOL.md": "be64446022a77239578783f297f221d6852e4f884b5133d44a1df28c456091e3",
+    "docs/installation/INSTALLATION_GUIDE.html": "1044bba3109a1ec70f4e3f44e9c366002373645affd08cb106cd7c1fb92cc3b2",
+    "docs/installation/README.md": "a139a56527d416e3cbb0725e49e8fc4e409209c47694dd0368247ec81f6a2abc",
+    "docs/network/GATEWAY_MANAGEMENT.md": "cd85df456b1857c922c0d2e4b3a3489bdc30d64bf5a93b0c0cb9594efd5e79aa",
+    "docs/network/README.md": "11e5ab1b6d12b7e55d35fbb241dbc3be0d4bd05c269f5ef306e0bd3b899c5347",
+    "docs/network/SECURE_TUNNEL_SETUP.md": "351055bdef47330158983dad4ae378831716723c997a366f89f9adda611d8aeb",
+    "docs/network/SSTP_LAB_GATEWAY.md": "2dbc5e57d14aed8907d1f1765b199b9e4572d201c1ffe04d8734ceb61d0838fb",
+    "docs/network/examples/peer-policy-pusat.example.json": "9a3af69eed7b66c59646cafe72183d8a0a5a4062799eb0f96a8a956b6da5bde8",
+    "docs/network/examples/probe-config-pusat.example.json": "7bfb12227ab34044bd52f93fb8c5820aeb1a7369669974372e7383310c2e6851",
+    "docs/network/examples/tunnel-registry.example.json": "2a56f1c351d1e4e53fcd1854bd0926a4893584374fae994a825c28f6390ce0a2",
+    "output/pdf/installation-guide-manifest.json": "48cede4d65bd78fd4f436b5433fb7a77d51bb680fbb0168141529c57b11ff970",
+    "output/pdf/panduan-instalasi-lengkap-nusanet.pdf": "bcc1d54b262ebf2e9b17adfde4f040da260cb73fb42bece06599cf0382156d53",
+    "resources/content/gateway-guide.mjs": "d7c7611144f1b1a3cb92d65ddb7f2bd1c2c0c8c0cf54c4bd55ac9c7788f3db89",
+    "resources/content/installation-guide.mjs": "1253919adf5401e3b0d9b93661177273c78b5c661238cea0785b6c4972829050",
+    "scripts/docs/build-installation-guide.mjs": "66ba1a54a50de0034a5cac98771008842b3a62e0f8a9d2e07d0d2f35e2327df5",
+    "tasks/plans/TASK-NN-DOC-005/APPROVAL.md": "71448db87c3f2744bde0b0767d1e1819ccf269e5ffa6b660d47eac748461e6e8",
+    "tasks/plans/TASK-NN-DOC-005/PLAN.md": "56e3fce5511d2d7a0e4931e449d1b30c7f0e045648f1ee80d30c7618e06224be",
+    "tasks/plans/TASK-NN-DOC-005/REPORT.md": "604eca6692c9445f77ee970b391d77580225cf9a32522a8b1a67089d8edf18b9",
+    "tasks/plans/TASK-NN-DOC-005/evidence/document-checks.json": "bc98e34265b6783d1418fed70cc80601d5d0fac3358302bea83cf3dfb1838913",
+    "tasks/plans/TASK-NN-DOC-005/evidence/gateway-pages.png": "a6eb4d4a656480036ede5cc68c1178633bbd1d55273866a18f11ad91191ea9c6",
+    "tasks/plans/TASK-NN-DOC-005/evidence/registry-check.json": "2e463bf1cf9896492dd397b61e7a186a52f4a91090eb65da96ece4f07e67412b"
+  }
+}

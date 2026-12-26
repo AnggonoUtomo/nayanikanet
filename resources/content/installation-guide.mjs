@@ -1,5 +1,7 @@
 // Satu sumber naskah. HTML dan PDF dibuat melalui scripts/docs/build-installation-guide.mjs.
-export const edition = '24 Desember 2026';
+import { gatewayPages, gatewayExampleFiles } from './gateway-guide.mjs';
+export const edition = '26 Desember 2026';
+export const supportingSources = ['resources/content/gateway-guide.mjs', ...gatewayExampleFiles];
 const e = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const p = text => `<p>${text}</p>`;
 const h = text => `<h2>${text}</h2>`;
@@ -22,6 +24,7 @@ export const images = {
  pelanggan: {file:'public/guides/manual/04-pelanggan.png',alt:'Tangkapan layar daftar pelanggan dengan data contoh'},
  langganan: {file:'public/guides/manual/05-langganan.png',alt:'Tangkapan layar langganan dengan data contoh'},
  pengaturan: {file:'public/guides/pengaturan.png',alt:'Tangkapan layar Pengaturan Global dari dokumentasi sebelumnya'},
+ 'tunnel-popup': {file:'tasks/plans/TASK-NN-021/evidence/tunnel-popup-desktop.png',alt:'Popup penyiapan Secure Tunnel dengan data sintetis'},
 };
 
 export const pages = [
@@ -240,7 +243,7 @@ list('Minta VPS dengan OS yang masih didukung, akses konsol pemulihan dan penyim
  'Siapkan domain milik Anda, misalnya <code>billing.example.net</code>. Pada pengelola DNS buat A record menuju IPv4 publik VPS. Tambahkan AAAA hanya jika IPv6 VPS, firewall dan web benar-benar siap.',
  'Catat alamat IP, akun SSH dan sidik kunci server dari panel penyedia. Simpan akses konsol pemulihan sebelum mengubah firewall.',
  'Untuk Ubuntu yang masih didukung, alur sama, tetapi nama paket/repositori PHP dapat berbeda. Periksa <code>apt-cache policy php8.4-fpm</code>. Jika tidak ada kandidat, gunakan image resmi/paket yang didukung penyedia untuk PHP 8.4; jangan memasang paket Debian pada Ubuntu.',
- 'Jangan pindahkan gateway Ubuntu 12.04 lab ke internet. Secure Tunnel belum menjadi jalur aplikasi yang selesai; VPS web dengan Local Connector adalah jalur utama buku ini.') +
+ 'Jangan pindahkan gateway Ubuntu 12.04 lab ke internet. Alur Secure Tunnel sudah tersedia dengan batas penerimaan lab; VPS web dengan Local Connector tetap jalur utama bagian awal buku ini. Penyiapan gateway dijelaskan pada bagian H.') +
 table(['Komponen pada VPS','Akses'],[['HTTPS web','Dari pengguna/connector yang diizinkan.'],['PostgreSQL, SSR, berkas privat','Hanya lokal/server; bukan port publik.'],['API MikroTik','Tidak diteruskan ke VPS/internet pada mode Local Connector.']]) +
 box('Bukan jaminan kapasitas', 'Angka 2 vCPU/RAM 4 GB merupakan perkiraan awal latihan. Pantau penggunaan CPU, RAM, ruang disk, waktu ekspor serta cadangan sebelum menambah pelanggan. Build dapat memerlukan kapasitas lebih besar.'),
 'OS, domain, akses pemulihan dan batas port telah disepakati.', ['debian','repo']),
@@ -509,7 +512,7 @@ list('Masuk sebagai Owner/Admin Jaringan pada operator yang benar. Buka <b>Konek
  'Setelah profil disetujui dan tidak dinonaktifkan, pasangkan connector. Setelah sinyal serta diagnostik baru tersedia, pusat melakukan verifikasi dan aktivasi terpisah.',
  'Jangan menunggu profil ACTIVE untuk meminta token jika profil yang disetujui memang masih tahap pemasangan. Sebaliknya, router baru didaftarkan setelah profil benar-benar aktif.') +
 image('koneksi','Tangkapan layar dokumentasi halaman Koneksi jaringan. Kartu alternatif tidak berarti seluruh jalur sudah selesai diterapkan.') +
-box('Jalur buku ini', 'Pilih Local Connector. Secure Tunnel masih IN_PROGRESS dan Direct API-SSL belum menjadi jalur pemasangan yang diterima. Jangan membuka API router ke internet untuk melewati proses ini.'),
+box('Jalur bagian ini', 'Bagian D menjelaskan Local Connector. Secure Tunnel sudah memiliki alur aplikasi dan bukti lab terbatas; lihat bagian H untuk gateway serta penyiapannya. Direct API-SSL belum diimplementasikan; jangan membuka API router ke internet untuk melewati proses ini.'),
 'Profil sudah disetujui pusat dan dapat dipilih pada permintaan token pemasangan.', ['repo']),
 
 page('paket-connector','D / Aplikasi dan connector','Sediakan paket connector di server',
@@ -895,7 +898,7 @@ table(['Urutan','Periksa','Jika belum benar'],[
  ['7. Kecepatan','Uji kabel dua arah sesuai paket serta kapasitas WAN.','Periksa antrean, FastTrack, link 100 Mbps dan beban CPU.'],
  ['8. Isolasi','Pelanggan tidak mengakses Winbox/API/OLT/server/klien lain.','Perbaiki aturan IP serta isolasi Layer 2; jangan anggap NAT cukup.'],
 ]) +
-box('Status proyek tetap jujur', 'Pengujian sesi PPPoE berisi data pada lab proyek masih ditunda. Panduan tidak menjalankan pengujian tersebut. Uji Secure Tunnel RouterOS 6 dan dua router juga tetap DEFERRED_BY_USER.'),
+box('Status proyek tetap jujur', '26 Desember 2026: dua CHR 6.49.24/7.25.3 dan sesi PPPoE berisi data sudah lulus pada lab virtual. Sesi pelanggan fisik, kapasitas internet dan jaringan akses Anda tetap harus dibuktikan; panduan ini tidak menjalankan uji tersebut.'),
 'Hasil pemasangan dicatat berdasarkan pemeriksaan aktual, bukan hanya indikator connected.', ['repo']),
 
 page('data-pelanggan','G / Sambungkan dengan data usaha','Masukkan pelanggan, paket dan langganan',
@@ -905,7 +908,7 @@ list('Owner/Admin yang memiliki izin membuka <b>Paket Internet</b>. Buat paket/h
  'Buat langganan pada pelanggan serta paket yang tepat. Isi tanggal dan keadaan awal sesuai formulir aplikasi. Periksa operator aktif sebelum menyimpan.',
  'Admin Jaringan membaca ulang router/PPP setelah konfigurasi manual benar. Nama akun PPPoE harus persis seperti di router; jangan memangkas spasi atau mengganti huruf tanpa pemeriksaan.') +
 image('pelanggan','Tangkapan layar dokumentasi pelanggan dengan data contoh. Formulir tambah/edit menggunakan popup sesuai hak akses.') +
-box('Pisahkan rahasia dan data usaha', 'Data kontak/tagihan berada di aplikasi. Password RouterOS tetap lokal connector. Akun PPPoE dibuat manual pada router; pendaftaran pelanggan tidak otomatis membuat secret.'),
+box('Pisahkan rahasia dan data usaha', 'Data kontak/tagihan berada di aplikasi. Pada Local Connector, akses router tetap lokal; pada Secure Tunnel, isi melalui popup pusat terenkripsi. Jangan memakai catatan umum. Akun PPPoE dibuat manual; pendaftaran pelanggan tidak otomatis membuat secret.'),
 'Satu pelanggan dan langganan tersimpan pada operator yang benar.', ['repo']),
 
 page('pemetaan-akun','G / Sambungkan dengan data usaha','Cocokkan akun PPPoE ke langganan',
@@ -930,21 +933,23 @@ p('Petunjuk penggunaan per peran lebih rinci tetap tersedia pada <b>Akun → Pan
 'Petugas mengetahui alur paket → pelanggan → langganan → tagihan → pembayaran → kuitansi.', ['repo']),
 
 page('tunnel-status','H / Pemeliharaan dan bantuan','Secure Tunnel: status dan batas pemasangan',
-'Pilihan ini masih dalam pengerjaan pada aplikasi. Jangan menganggap keberhasilan gateway lab berarti seluruh alur sudah tersedia.',
-flow('Yang sudah terbukti pada lab saat ini', [['RouterOS 7.25.3 / satu RB951Ui-2HnD','SSTP keluar dari router; API-SSL tetap memverifikasi identitas.'],['Gateway Ubuntu lab / Accel-PPP 1.15.0','Satu peer 10.203.21.3; gateway 10.203.21.1; rute privat dan boot sudah diperiksa.'],['Pembaca server Linux','ROUTER_INSPECT/PPP_DISCOVER berhasil lewat tunnel; belum terhubung ke alur Laravel.']]) +
+'Alur aplikasi sudah tersedia dengan penerimaan terbatas. Keberhasilan lab tidak menjadi penerimaan produksi penuh.',
+flow('Bukti yang sudah tersedia pada 26 Desember 2026', [['Satu RB951Ui-2HnD / RouterOS 7.25.3','Pembacaan nyata melalui SSTP/API-SSL; sesi pelanggan fisik belum dibuktikan.'],['Dua CHR 6.49.24 dan 7.25.3 / satu gateway salinan','Dua SSTP serta sesi PPPoE berisi data; isolasi API dua arah lulus.'],['Laravel dan pembaca server Linux','Verifikasi, aktivasi, pembacaan per operator dan perubahan sesi 1 → 0 → 1 lulus.']]) +
 table(['Status','Makna untuk pemasang'],[
- ['IN_PROGRESS','Penyiapan/verifier pusat, transport pekerjaan router dan UI Laravel masih perlu diselesaikan. Gunakan Local Connector untuk alur instalasi aplikasi buku ini.'],
- ['DEFERRED_BY_USER','Uji tunnel RouterOS 6 dan isolasi dua router hidup ditunda pengguna. Tidak perlu mencari perangkat kedua atau downgrade router saat ini.'],
+ ['VS-021 COMPLETE','Integrasi diterima dengan pengecualian. Jumlah gateway tidak dibatasi satu/dua oleh aplikasi; contoh pengelolaan ada pada bab berikut.'],
+ ['VIRTUAL_LAB_VERIFIED','Dua router virtual lulus pada satu gateway. Bukan bukti tiga gateway hidup, MIPS, beban atau pemulihan produksi.'],
  ['LIMITED','Bukti satu versi/model tidak membuktikan seluruh perangkat, operasi tulis atau kesiapan produksi.'],
- ['Direct API-SSL','Tahap VS-022 belum dibuka; jangan mengaktifkan mode itu dengan membuka API router ke publik.'],
+ ['Direct API-SSL','Rencana VS-022 DRAFT/PENDING; belum diimplementasikan. Jangan membuka API router ke publik.'],
 ]) +
 box('VM lama tetap lab', 'Tidak ada petunjuk memindahkan Ubuntu 12.04 ke produksi. File/sumber startup lab bergantung konfigurasi privat dan hanya boleh dipakai pada target yang sudah cocok, bukan disalin ke VPS baru tanpa rancangan.'),
 'Anda memahami jalur yang sudah tersedia dan tidak mencoba melewati verifier/aktivasi aplikasi.', ['repo']),
 
+...gatewayPages({page, p, h, list, box, table, pre, flow, image}),
+
 page('tunnel-lab','H / Pemeliharaan dan bantuan','Memahami gateway lab yang sudah ada',
-'Halaman ini membantu mengenali komponen, bukan memasang ulang atau mengubah router.',
+'Tabel berikut adalah lab asal, bukan batas jumlah gateway produk. Salinan dua CHR dijelaskan sesudah tabel.',
 table(['Komponen lab','Keterangan'],[
- ['VM','Ubuntu pada DFIR-RTR2-01 yang sudah ada; fokus Linux. Tidak memasang image baru.'],
+ ['VM asal','DFIR-RTR2-01 tetap dipertahankan; salinan dan dua CHR berizin tersendiri.'],
  ['Jalur SSTP','Router menuju 192.168.88.254:24443, diteruskan ke gateway. Ini alamat lab lokal, bukan endpoint VPS umum.'],
  ['Jalur SSH','Penerusan localhost 127.0.0.1:22221 menuju SSH VM; kunci dan known_hosts privat. SSH forwarding tetap tidak diaktifkan.'],
  ['Daemon aktif','/opt/nusanet-lab/vs021/candidate/runtime/sbin/accel-pppd'],
@@ -955,7 +960,8 @@ table(['Komponen lab','Keterangan'],[
 pre('Terminal Ubuntu lab - hanya baca, akun administrasi sah', String.raw`status nn-vs021-gateway
 ip route get 10.203.21.3
 sysctl net.ipv4.ip_forward`) +
-p('Nilai forwarding lab harus 0; tidak memasang rute default/LAN melalui tunnel. Pemeriksaan lebih rinci memakai catatan pemeliharaan <code>docs/network/SSTP_LAB_GATEWAY.md</code>. Jangan membagikan keluaran yang berisi identitas privat.') +
+p('Perintah di atas hanya untuk VM asal. Salinan bernama <code>NN-LAB004-GATEWAY</code>, SSH 22224, pengelola 10.203.24.1, peer .6/.7. Panduan: <code>tasks/plans/TASK-NN-LAB-004/README.md</code>. Jalur/PID/port kedua VM berbeda.') +
+box('Batas lab salinan', 'max-sessions=2 membatasi dua SSTP, bukan server gateway. Daemon baru belum menjadi layanan boot. Kedua VM Ubuntu 12.04 tetap LAB_ONLY.' ) +
 box('Jangan hidupkan gateway lama', 'SoftEther sudah dihentikan. Jangan jalankan configure-gateway.py start atau helper lama untuk memperbaiki gangguan: tindakan itu dapat mengganti firewall/startup yang sudah benar. Hubungi teknisi dengan catatan keadaan terbaru.', 'warn'),
 'Teknisi mengenali gateway aktif dan tahu sumber petunjuk pemeliharaannya.', ['repo']),
 
@@ -1073,7 +1079,7 @@ table(['Status','Pemeriksaan'],[
  ['[ ]','Data pelanggan/paket/langganan serta pemetaan akun cocok; penagihan dijelaskan ke staf.'],
  ['[ ]','Lokasi cadangan/kunci, kontak teknisi dan prosedur pemulihan sudah diserahkan privat.'],
 ]) +
-box('Batas proyek tidak berubah', 'Pemeriksaan di halaman ini adalah lembar instalasi, bukan laporan hasil lab. VS-021 tetap IN_PROGRESS; router LIMITED; sesi PPPoE nyata berisi data, tunnel ROS6 dan dua router yang ditunda tetap belum dinyatakan lulus.'),
+box('Batas penerimaan', 'VS-021 COMPLETE dengan pengecualian. Dua CHR 6.49.24/7.25.3, PPPoE berisi data dan isolasi dua arah lulus pada satu gateway virtual. Router tetap LIMITED; sesi pelanggan fisik, beberapa gateway hidup serta produksi belum diterima.'),
 'Penanggung jawab menandatangani hasil aktual dan daftar pekerjaan yang masih tersisa.', ['repo']),
 
 page('lembar-serah','H / Pemeliharaan dan bantuan','Lembar serah terima tanpa rahasia',

@@ -1,0 +1,22 @@
+{
+    "kind": "OFFLINE_REAL_REGISTRY_WITH_SYNTHETIC_BINDINGS",
+    "gateway_count": 3,
+    "options": {
+        "gateway-pusat": [
+            "gateway-pusat"
+        ],
+        "gateway-timur": [
+            "gateway-timur"
+        ],
+        "gateway-barat": [
+            "gateway-barat"
+        ]
+    },
+    "network_operations": false,
+    "database_operations": false,
+    "tls_validated": false,
+    "wrong_operator_options": [],
+    "wrong_profile_options": [],
+    "status": "PASS",
+    "at": "2026-12-26T03:48:04+00:00"
+}

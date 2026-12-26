@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "gateways": {
+    "gateway-pusat": {
+      "name": "Gateway Pusat",
+      "policy": "/etc/nusanet/gateways/pusat/peer-policy.json",
+      "probe_command": ["/usr/bin/ssh", "-F", "/etc/nusanet/ssh-config", "gateway-pusat", "/usr/bin/python3 /opt/nusanet/probe.py --config /etc/nusanet/probe-config.json"],
+      "read_command": ["/usr/bin/ssh", "-F", "/etc/nusanet/ssh-config", "gateway-pusat", "/opt/nusanet/nusanet-router-read --policy /etc/nusanet/peer-policy.json"]
+    },
+    "gateway-timur": {
+      "name": "Gateway Timur",
+      "policy": "/etc/nusanet/gateways/timur/peer-policy.json",
+      "probe_command": ["/usr/bin/ssh", "-F", "/etc/nusanet/ssh-config", "gateway-timur", "/usr/bin/python3 /opt/nusanet/probe.py --config /etc/nusanet/probe-config.json"],
+      "read_command": ["/usr/bin/ssh", "-F", "/etc/nusanet/ssh-config", "gateway-timur", "/opt/nusanet/nusanet-router-read --policy /etc/nusanet/peer-policy.json"]
+    },
+    "gateway-barat": {
+      "name": "Gateway Barat",
+      "policy": "/etc/nusanet/gateways/barat/peer-policy.json",
+      "probe_command": ["/usr/bin/ssh", "-F", "/etc/nusanet/ssh-config", "gateway-barat", "/usr/bin/python3 /opt/nusanet/probe.py --config /etc/nusanet/probe-config.json"],
+      "read_command": ["/usr/bin/ssh", "-F", "/etc/nusanet/ssh-config", "gateway-barat", "/opt/nusanet/nusanet-router-read --policy /etc/nusanet/peer-policy.json"]
+    }
+  }
+}

@@ -1,8 +1,16 @@
 # Tugas berikutnya - rencana Direct API-SSL dan perpindahan mode
 
+## Dokumentasi terbaru - satu dan beberapa gateway
+
+26 Desember 2026: [TASK-NN-DOC-005](tasks/plans/TASK-NN-DOC-005/REPORT.md) selesai. Panduan menjelaskan perbedaan jumlah server gateway, peer SSTP dan sesi PPPoE, registry JSON beberapa server, kapasitas tiap layanan, pilihan popup serta pemindahan manual. Angka dua pada lab adalah batas sesi satu gateway, bukan jumlah server aplikasi. Tiga entri registry diperiksa melalui kode aktual secara luring; bukan uji tiga server hidup.
+
+[Panduan gateway](docs/network/GATEWAY_MANAGEMENT.md) menyediakan tiga contoh JSON. [Buku instalasi/PDF](docs/installation/README.md) diperbarui menjadi 80 halaman/73 bab, termasuk gateway pada halaman 64-70. Status lama dalam panduan diselaraskan dengan VS-021 dan LAB-004. Tidak ada perubahan aplikasi domain, database produksi, VM atau router. Kemajuan tetap 22/25; VS-022 DRAFT/PENDING, router LIMITED dan Ubuntu LAB_ONLY. Commit lokal setelah pemeriksaan; push belum diotorisasi.
+
+Bagian di bawah adalah riwayat sebelum revisi panduan ini.
+
 ## Penyelesaian terbaru - dua router virtual dan sesi PPPoE
 
-26 Desember 2026: [TASK-NN-LAB-004](tasks/plans/TASK-NN-LAB-004/REPORT.md) **PASS/VIRTUAL_LAB_VERIFIED**. Dua CHR resmi 6.49.24 dan 7.25.3 beserta gateway salinan Ubuntu sudah diuji bersamaan. API-SSL terverifikasi, satu akun/sesi PPPoE per router, isolasi API dua arah, 12 penolakan akses/TLS/identitas dan pembacaan Laravel lulus. Sesi teramati 1?0?1; sesi operator lain tetap aktif. Seluruh transaksi penerimaan testing dibatalkan. Screenshot konsol asli dan panduan lab tersedia pada laporan.
+26 Desember 2026: [TASK-NN-LAB-004](tasks/plans/TASK-NN-LAB-004/REPORT.md) **PASS/VIRTUAL_LAB_VERIFIED**. Dua CHR resmi 6.49.24 dan 7.25.3 beserta gateway salinan Ubuntu sudah diuji bersamaan. API-SSL terverifikasi, satu akun/sesi PPPoE per router, isolasi API dua arah, 12 penolakan akses/TLS/identitas dan pembacaan Laravel lulus. Sesi teramati 1 -> 0 -> 1; sesi operator lain tetap aktif. Seluruh transaksi penerimaan testing dibatalkan. Screenshot konsol asli dan panduan lab tersedia pada laporan.
 
 Status ditunda sebelumnya telah diselesaikan **pada jalur virtual**; sesi pelanggan fisik tetap NOT_VERIFIED. MikroTik fisik, VM asal dan database produksi tidak diubah. Router tetap LIMITED, Ubuntu LAB_ONLY. Produk tetap **22/25**; **VS-022 DRAFT/PENDING**, VS-023 dan VS-024 belum selesai. Tidak ada klaim siap produksi penuh atau otorisasi push baru. Perubahan disimpan dalam commit lokal setelah pemeriksaan laporan.
 

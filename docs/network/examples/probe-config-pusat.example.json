@@ -1,0 +1,9 @@
+{
+  "policy": "/etc/nusanet/peer-policy.json",
+  "daemon_config": "/etc/accel-ppp/gateway-pusat.conf",
+  "firewall_sha256": "GANTI_DENGAN_HASH_ATURAN_YANG_DITINJAU",
+  "peers": {
+    "peer-pusat-01": {"session_user": "sstp-pusat-01", "local_address": "10.203.31.1"},
+    "peer-pusat-02": {"session_user": "sstp-pusat-02", "local_address": "10.203.31.1"}
+  }
+}

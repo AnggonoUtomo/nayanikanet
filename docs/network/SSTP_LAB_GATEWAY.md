@@ -1,5 +1,9 @@
 # Pemeliharaan gateway SSTP lab Ubuntu
 
+**Pembaruan 26 Desember 2026:** dokumen ini merawat **lab asal** `DFIR-RTR2-01`, bukan gateway salinan `NN-LAB004-GATEWAY`. Lab asal terakhir dicatat dengan satu peer, sedangkan [lab virtual terbaru](../../tasks/plans/TASK-NN-LAB-004/REPORT.md) memakai satu salinan gateway dengan dua SSTP/dua CHR dan lulus pembacaan Laravel. Port SSH, alamat, konfigurasi serta status boot keduanya berbeda. VM asal tetap dipertahankan; jangan menghidupkan/mengubahnya dengan perintah salinan.
+
+Jumlah satu/dua peer di lab **bukan batas jumlah server gateway** aplikasi. Pendaftaran beberapa server dan kapasitas per layanan dijelaskan pada [panduan pengelolaan gateway](GATEWAY_MANAGEMENT.md). Keterangan IN_PROGRESS/penundaan di akhir dokumen ini adalah riwayat 24 Desember, bukan status aplikasi terkini. VS-021 kini COMPLETE/ACCEPTED_WITH_EXCEPTION, router LIMITED dan Ubuntu tetap LAB_ONLY.
+
 Dokumen ini khusus VM lab `DFIR-RTR2-01`, bukan petunjuk pemasangan produksi. Gateway adalah gerbang jaringan yang menerima sambungan keluar dari router. Peer adalah ujung sambungan tunnel. Keadaan terakhir diverifikasi 24 Desember 2026 melalui [laporan perbaikan](../../tasks/plans/TASK-NN-021/GATEWAY_REVIEW_REPORT.md).
 
 ## Konfigurasi yang sedang dipakai

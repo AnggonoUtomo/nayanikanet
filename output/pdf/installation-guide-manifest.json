@@ -1,619 +1,691 @@
 {
-  "title": "Panduan instalasi lengkap NusaNet",
-  "edition": "24 Desember 2026",
-  "source": "resources/content/installation-guide.mjs",
-  "sourceSha256": "09daf6349e9a24d72abf44246b37219a9a4ac412c5703cbb59b219b6af88b824",
-  "html": "docs/installation/INSTALLATION_GUIDE.html",
-  "htmlSha256": "ee5f69a454b2b1f82e134dbffd7cb39bf31d54dd8f20ec620289bb56eb1fca5b",
-  "file": "output/pdf/panduan-instalasi-lengkap-nusanet.pdf",
-  "sha256": "2e5c8d2376e244765131e45d6f0ac02188b9a80d5e0bcff43677bff38ed30c7a",
-  "bytes": 1324324,
-  "expectedPages": 74,
-  "chapters": 67,
-  "screenshots": 7,
-  "diagrams": 7,
-  "illustratedForms": 12,
-  "pageIds": [
-    "sampul",
-    "isi-1",
-    "isi-2",
-    "isi-3",
-    "isi-4",
-    "mulai",
-    "istilah",
-    "topologi",
-    "kebutuhan",
-    "lembar-alamat",
-    "lokal-program",
-    "lokal-database",
-    "lokal-kode",
-    "lokal-env",
-    "lokal-setup",
-    "lokal-https",
-    "lokal-runtime",
-    "lokal-selesai",
-    "vps-pilihan",
-    "vps-ssh",
-    "vps-paket",
-    "vps-node",
-    "vps-kode-db",
-    "vps-env",
-    "vps-admin",
-    "vps-nginx",
-    "vps-https",
-    "vps-runtime",
-    "vps-pemeriksaan",
-    "pengaturan-awal",
-    "operator-peran",
-    "profil-lokal",
-    "paket-connector",
-    "connector-windows-awal",
-    "connector-windows-pair",
-    "connector-windows-rahasia",
-    "connector-windows-layanan",
-    "connector-linux",
-    "connector-linux-rahasia",
-    "connector-diagnostik",
-    "router-daftar",
-    "mikrotik-persiapan",
-    "mikrotik-port",
-    "mikrotik-wan",
-    "mikrotik-vlan",
-    "mikrotik-pool",
-    "mikrotik-pppoe",
-    "mikrotik-nat",
-    "mikrotik-firewall",
-    "mikrotik-ca",
-    "mikrotik-api-sertifikat",
-    "mikrotik-akun-api",
-    "olt-konfigurasi",
-    "vlan-handoff",
-    "ont-router",
-    "ont-menu",
-    "ont-bridge",
-    "pelanggan-wifi",
-    "pelanggan-cek",
-    "data-pelanggan",
-    "pemetaan-akun",
-    "billing-awal",
-    "tunnel-status",
-    "tunnel-lab",
-    "cadangan",
-    "pemulihan",
-    "pembaruan",
-    "kendala-web",
-    "kendala-connector",
-    "kendala-pelanggan",
-    "daftar-terima",
-    "lembar-serah",
-    "sumber-1",
-    "sumber-2"
-  ],
-  "assets": [
-    {
-      "id": "operator",
-      "file": "public/guides/manual/02-operator.png",
-      "sha256": "67e3deaffcb5be648eccf332e3586960dc32f03946cfb445a4fcf2939557db46",
-      "bytes": 63291
-    },
-    {
-      "id": "koneksi",
-      "file": "public/guides/manual/10-koneksi.png",
-      "sha256": "b06a0c5edd62791ccd72fb12e0af9b464b3cc2a8181d44fa1231060974dc3115",
-      "bytes": 82581
-    },
-    {
-      "id": "diagnostik",
-      "file": "public/guides/manual/11-diagnostik.png",
-      "sha256": "9a9ddd14aac972fb0c26bf2c26b1fb25f7b9244427ee62e532c6070424b8a830",
-      "bytes": 77887
-    },
-    {
-      "id": "router",
-      "file": "public/guides/manual/12-router.png",
-      "sha256": "a79ca449392763495a1b52ee3a5bc682b44dfdec46d85d20b7ebb08588c1298b",
-      "bytes": 72794
-    },
-    {
-      "id": "pelanggan",
-      "file": "public/guides/manual/04-pelanggan.png",
-      "sha256": "bb43b9e804be6247077afb0c239e24c33be5401165319cf6bc9a14bd6acebae0",
-      "bytes": 26679
-    },
-    {
-      "id": "pemetaan",
-      "file": "public/guides/manual/pemetaan-pppoe.png",
-      "sha256": "e5a95bdec1ee44697f28b27e1d30400ce3b57277c42a320c72fd3d4478788cfd",
-      "bytes": 97880
-    },
-    {
-      "id": "langganan",
-      "file": "public/guides/manual/05-langganan.png",
-      "sha256": "2fd076233a044a018d48fa5182fd5886bca0a21868d09b1eeee6730c199ba72e",
-      "bytes": 73453
-    }
-  ],
-  "layout": {
-    "pageCount": 74,
-    "expectedPages": 74,
-    "pages": [
-      {
-        "page": 1,
-        "id": "sampul",
-        "heightMm": 250,
-        "overflowX": false
-      },
-      {
-        "page": 2,
-        "id": "isi-1",
-        "heightMm": 245,
-        "overflowX": false
-      },
-      {
-        "page": 3,
-        "id": "isi-2",
-        "heightMm": 245,
-        "overflowX": false
-      },
-      {
-        "page": 4,
-        "id": "isi-3",
-        "heightMm": 245,
-        "overflowX": false
-      },
-      {
-        "page": 5,
-        "id": "isi-4",
-        "heightMm": 245,
-        "overflowX": false
-      },
-      {
-        "page": 6,
-        "id": "mulai",
-        "heightMm": 245,
-        "overflowX": false
-      },
-      {
-        "page": 7,
-        "id": "istilah",
-        "heightMm": 245,
-        "overflowX": false
-      },
-      {
-        "page": 8,
-        "id": "topologi",
-        "heightMm": 245,
-        "overflowX": false
-      },
-      {
-        "page": 9,
-        "id": "kebutuhan",
-        "heightMm": 245,
-        "overflowX": false
-      },
-      {
-        "page": 10,
-        "id": "lembar-alamat",
-        "heightMm": 245,
-        "overflowX": false
-      },
-      {
-        "page": 11,
-        "id": "lokal-program",
-        "heightMm": 245,
-        "overflowX": false
-      },
-      {
-        "page": 12,
-        "id": "lokal-database",
-        "heightMm": 245.35,
-        "overflowX": false
-      },
-      {
-        "page": 13,
-        "id": "lokal-kode",
-        "heightMm": 245,
-        "overflowX": false
-      },
-      {
-        "page": 14,
-        "id": "lokal-env",
-        "heightMm": 245,
-        "overflowX": false
-      },
-      {
-        "page": 15,
-        "id": "lokal-setup",
-        "heightMm": 245,
-        "overflowX": false
-      },
-      {
-        "page": 16,
-        "id": "lokal-https",
-        "heightMm": 245,
-        "overflowX": false
-      },
-      {
-        "page": 17,
-        "id": "lokal-runtime",
-        "heightMm": 245,
-        "overflowX": false
-      },
-      {
-        "page": 18,
-        "id": "lokal-selesai",
-        "heightMm": 258.64,
-        "overflowX": false
-      },
-      {
-        "page": 19,
-        "id": "vps-pilihan",
-        "heightMm": 245,
-        "overflowX": false
-      },
-      {
-        "page": 20,
-        "id": "vps-ssh",
-        "heightMm": 245,
-        "overflowX": false
-      },
-      {
-        "page": 21,
-        "id": "vps-paket",
-        "heightMm": 245,
-        "overflowX": false
-      },
-      {
-        "page": 22,
-        "id": "vps-node",
-        "heightMm": 245,
-        "overflowX": false
-      },
-      {
-        "page": 23,
-        "id": "vps-kode-db",
-        "heightMm": 245,
-        "overflowX": false
-      },
-      {
-        "page": 24,
-        "id": "vps-env",
-        "heightMm": 249.96,
-        "overflowX": false
-      },
-      {
-        "page": 25,
-        "id": "vps-admin",
-        "heightMm": 245,
-        "overflowX": false
-      },
-      {
-        "page": 26,
-        "id": "vps-nginx",
-        "heightMm": 245,
-        "overflowX": false
-      },
-      {
-        "page": 27,
-        "id": "vps-https",
-        "heightMm": 245,
-        "overflowX": false
-      },
-      {
-        "page": 28,
-        "id": "vps-runtime",
-        "heightMm": 245,
-        "overflowX": false
-      },
-      {
-        "page": 29,
-        "id": "vps-pemeriksaan",
-        "heightMm": 245,
-        "overflowX": false
-      },
-      {
-        "page": 30,
-        "id": "pengaturan-awal",
-        "heightMm": 247.06,
-        "overflowX": false
-      },
-      {
-        "page": 31,
-        "id": "operator-peran",
-        "heightMm": 251.13,
-        "overflowX": false
-      },
-      {
-        "page": 32,
-        "id": "profil-lokal",
-        "heightMm": 245.6,
-        "overflowX": false
-      },
-      {
-        "page": 33,
-        "id": "paket-connector",
-        "heightMm": 245,
-        "overflowX": false
-      },
-      {
-        "page": 34,
-        "id": "connector-windows-awal",
-        "heightMm": 245,
-        "overflowX": false
-      },
-      {
-        "page": 35,
-        "id": "connector-windows-pair",
-        "heightMm": 245,
-        "overflowX": false
-      },
-      {
-        "page": 36,
-        "id": "connector-windows-rahasia",
-        "heightMm": 245,
-        "overflowX": false
-      },
-      {
-        "page": 37,
-        "id": "connector-windows-layanan",
-        "heightMm": 245,
-        "overflowX": false
-      },
-      {
-        "page": 38,
-        "id": "connector-linux",
-        "heightMm": 245,
-        "overflowX": false
-      },
-      {
-        "page": 39,
-        "id": "connector-linux-rahasia",
-        "heightMm": 245,
-        "overflowX": false
-      },
-      {
-        "page": 40,
-        "id": "connector-diagnostik",
-        "heightMm": 254.83,
-        "overflowX": false
-      },
-      {
-        "page": 41,
-        "id": "router-daftar",
-        "heightMm": 255.37,
-        "overflowX": false
-      },
-      {
-        "page": 42,
-        "id": "mikrotik-persiapan",
-        "heightMm": 245,
-        "overflowX": false
-      },
-      {
-        "page": 43,
-        "id": "mikrotik-port",
-        "heightMm": 252.13,
-        "overflowX": false
-      },
-      {
-        "page": 44,
-        "id": "mikrotik-wan",
-        "heightMm": 245,
-        "overflowX": false
-      },
-      {
-        "page": 45,
-        "id": "mikrotik-vlan",
-        "heightMm": 245,
-        "overflowX": false
-      },
-      {
-        "page": 46,
-        "id": "mikrotik-pool",
-        "heightMm": 245,
-        "overflowX": false
-      },
-      {
-        "page": 47,
-        "id": "mikrotik-pppoe",
-        "heightMm": 251.8,
-        "overflowX": false
-      },
-      {
-        "page": 48,
-        "id": "mikrotik-nat",
-        "heightMm": 245,
-        "overflowX": false
-      },
-      {
-        "page": 49,
-        "id": "mikrotik-firewall",
-        "heightMm": 245,
-        "overflowX": false
-      },
-      {
-        "page": 50,
-        "id": "mikrotik-ca",
-        "heightMm": 245,
-        "overflowX": false
-      },
-      {
-        "page": 51,
-        "id": "mikrotik-api-sertifikat",
-        "heightMm": 246.28,
-        "overflowX": false
-      },
-      {
-        "page": 52,
-        "id": "mikrotik-akun-api",
-        "heightMm": 245,
-        "overflowX": false
-      },
-      {
-        "page": 53,
-        "id": "olt-konfigurasi",
-        "heightMm": 245,
-        "overflowX": false
-      },
-      {
-        "page": 54,
-        "id": "vlan-handoff",
-        "heightMm": 245,
-        "overflowX": false
-      },
-      {
-        "page": 55,
-        "id": "ont-router",
-        "heightMm": 245,
-        "overflowX": false
-      },
-      {
-        "page": 56,
-        "id": "ont-menu",
-        "heightMm": 245,
-        "overflowX": false
-      },
-      {
-        "page": 57,
-        "id": "ont-bridge",
-        "heightMm": 245,
-        "overflowX": false
-      },
-      {
-        "page": 58,
-        "id": "pelanggan-wifi",
-        "heightMm": 245,
-        "overflowX": false
-      },
-      {
-        "page": 59,
-        "id": "pelanggan-cek",
-        "heightMm": 245,
-        "overflowX": false
-      },
-      {
-        "page": 60,
-        "id": "data-pelanggan",
-        "heightMm": 245.6,
-        "overflowX": false
-      },
-      {
-        "page": 61,
-        "id": "pemetaan-akun",
-        "heightMm": 255.86,
-        "overflowX": false
-      },
-      {
-        "page": 62,
-        "id": "billing-awal",
-        "heightMm": 249.38,
-        "overflowX": false
-      },
-      {
-        "page": 63,
-        "id": "tunnel-status",
-        "heightMm": 252.76,
-        "overflowX": false
-      },
-      {
-        "page": 64,
-        "id": "tunnel-lab",
-        "heightMm": 245,
-        "overflowX": false
-      },
-      {
-        "page": 65,
-        "id": "cadangan",
-        "heightMm": 245,
-        "overflowX": false
-      },
-      {
-        "page": 66,
-        "id": "pemulihan",
-        "heightMm": 245,
-        "overflowX": false
-      },
-      {
-        "page": 67,
-        "id": "pembaruan",
-        "heightMm": 245,
-        "overflowX": false
-      },
-      {
-        "page": 68,
-        "id": "kendala-web",
-        "heightMm": 245,
-        "overflowX": false
-      },
-      {
-        "page": 69,
-        "id": "kendala-connector",
-        "heightMm": 245,
-        "overflowX": false
-      },
-      {
-        "page": 70,
-        "id": "kendala-pelanggan",
-        "heightMm": 245,
-        "overflowX": false
-      },
-      {
-        "page": 71,
-        "id": "daftar-terima",
-        "heightMm": 261.55,
-        "overflowX": false
-      },
-      {
-        "page": 72,
-        "id": "lembar-serah",
-        "heightMm": 255.9,
-        "overflowX": false
-      },
-      {
-        "page": 73,
-        "id": "sumber-1",
-        "heightMm": 245,
-        "overflowX": false
-      },
-      {
-        "page": 74,
-        "id": "sumber-2",
-        "heightMm": 245,
-        "overflowX": false
-      }
-    ],
-    "images": [
-      {
-        "ok": true,
-        "alt": "Tangkapan layar pilihan operator dengan data contoh"
-      },
-      {
-        "ok": true,
-        "alt": "Tangkapan layar halaman Koneksi jaringan"
-      },
-      {
-        "ok": true,
-        "alt": "Tangkapan layar Tugas dan diagnostik connector"
-      },
-      {
-        "ok": true,
-        "alt": "Tangkapan layar daftar Router"
-      },
-      {
-        "ok": true,
-        "alt": "Tangkapan layar daftar pelanggan dengan data contoh"
-      },
-      {
-        "ok": true,
-        "alt": "Tangkapan layar pemetaan akun PPPoE dengan data contoh"
-      },
-      {
-        "ok": true,
-        "alt": "Tangkapan layar langganan dengan data contoh"
-      }
-    ],
-    "missingLinks": []
-  },
-  "pageCount": 74,
-  "nonblankPages": 74
+    "title":  "Panduan instalasi lengkap NusaNet",
+    "edition":  "26 Desember 2026",
+    "source":  "resources/content/installation-guide.mjs",
+    "sourceSha256":  "1253919adf5401e3b0d9b93661177273c78b5c661238cea0785b6c4972829050",
+    "html":  "docs/installation/INSTALLATION_GUIDE.html",
+    "htmlSha256":  "1044bba3109a1ec70f4e3f44e9c366002373645affd08cb106cd7c1fb92cc3b2",
+    "file":  "output/pdf/panduan-instalasi-lengkap-nusanet.pdf",
+    "sha256":  "bcc1d54b262ebf2e9b17adfde4f040da260cb73fb42bece06599cf0382156d53",
+    "bytes":  1611788,
+    "expectedPages":  80,
+    "chapters":  73,
+    "screenshots":  8,
+    "diagrams":  8,
+    "illustratedForms":  12,
+    "pageIds":  [
+                    "sampul",
+                    "isi-1",
+                    "isi-2",
+                    "isi-3",
+                    "isi-4",
+                    "mulai",
+                    "istilah",
+                    "topologi",
+                    "kebutuhan",
+                    "lembar-alamat",
+                    "lokal-program",
+                    "lokal-database",
+                    "lokal-kode",
+                    "lokal-env",
+                    "lokal-setup",
+                    "lokal-https",
+                    "lokal-runtime",
+                    "lokal-selesai",
+                    "vps-pilihan",
+                    "vps-ssh",
+                    "vps-paket",
+                    "vps-node",
+                    "vps-kode-db",
+                    "vps-env",
+                    "vps-admin",
+                    "vps-nginx",
+                    "vps-https",
+                    "vps-runtime",
+                    "vps-pemeriksaan",
+                    "pengaturan-awal",
+                    "operator-peran",
+                    "profil-lokal",
+                    "paket-connector",
+                    "connector-windows-awal",
+                    "connector-windows-pair",
+                    "connector-windows-rahasia",
+                    "connector-windows-layanan",
+                    "connector-linux",
+                    "connector-linux-rahasia",
+                    "connector-diagnostik",
+                    "router-daftar",
+                    "mikrotik-persiapan",
+                    "mikrotik-port",
+                    "mikrotik-wan",
+                    "mikrotik-vlan",
+                    "mikrotik-pool",
+                    "mikrotik-pppoe",
+                    "mikrotik-nat",
+                    "mikrotik-firewall",
+                    "mikrotik-ca",
+                    "mikrotik-api-sertifikat",
+                    "mikrotik-akun-api",
+                    "olt-konfigurasi",
+                    "vlan-handoff",
+                    "ont-router",
+                    "ont-menu",
+                    "ont-bridge",
+                    "pelanggan-wifi",
+                    "pelanggan-cek",
+                    "data-pelanggan",
+                    "pemetaan-akun",
+                    "billing-awal",
+                    "tunnel-status",
+                    "gateway-jumlah",
+                    "gateway-registry",
+                    "gateway-peer",
+                    "gateway-kapasitas",
+                    "gateway-pilihan",
+                    "gateway-tambah",
+                    "tunnel-lab",
+                    "cadangan",
+                    "pemulihan",
+                    "pembaruan",
+                    "kendala-web",
+                    "kendala-connector",
+                    "kendala-pelanggan",
+                    "daftar-terima",
+                    "lembar-serah",
+                    "sumber-1",
+                    "sumber-2"
+                ],
+    "assets":  [
+                   {
+                       "id":  "operator",
+                       "file":  "public/guides/manual/02-operator.png",
+                       "sha256":  "67e3deaffcb5be648eccf332e3586960dc32f03946cfb445a4fcf2939557db46",
+                       "bytes":  63291
+                   },
+                   {
+                       "id":  "koneksi",
+                       "file":  "public/guides/manual/10-koneksi.png",
+                       "sha256":  "b06a0c5edd62791ccd72fb12e0af9b464b3cc2a8181d44fa1231060974dc3115",
+                       "bytes":  82581
+                   },
+                   {
+                       "id":  "diagnostik",
+                       "file":  "public/guides/manual/11-diagnostik.png",
+                       "sha256":  "9a9ddd14aac972fb0c26bf2c26b1fb25f7b9244427ee62e532c6070424b8a830",
+                       "bytes":  77887
+                   },
+                   {
+                       "id":  "router",
+                       "file":  "public/guides/manual/12-router.png",
+                       "sha256":  "a79ca449392763495a1b52ee3a5bc682b44dfdec46d85d20b7ebb08588c1298b",
+                       "bytes":  72794
+                   },
+                   {
+                       "id":  "pelanggan",
+                       "file":  "public/guides/manual/04-pelanggan.png",
+                       "sha256":  "bb43b9e804be6247077afb0c239e24c33be5401165319cf6bc9a14bd6acebae0",
+                       "bytes":  26679
+                   },
+                   {
+                       "id":  "pemetaan",
+                       "file":  "public/guides/manual/pemetaan-pppoe.png",
+                       "sha256":  "e5a95bdec1ee44697f28b27e1d30400ce3b57277c42a320c72fd3d4478788cfd",
+                       "bytes":  97880
+                   },
+                   {
+                       "id":  "langganan",
+                       "file":  "public/guides/manual/05-langganan.png",
+                       "sha256":  "2fd076233a044a018d48fa5182fd5886bca0a21868d09b1eeee6730c199ba72e",
+                       "bytes":  73453
+                   },
+                   {
+                       "id":  "tunnel-popup",
+                       "file":  "tasks/plans/TASK-NN-021/evidence/tunnel-popup-desktop.png",
+                       "sha256":  "00f3dc9997a647417ab0556ea1ee444f37e84a3fbe44be7eb410cc3c0a0827b4",
+                       "bytes":  168746
+                   }
+               ],
+    "layout":  {
+                   "pageCount":  80,
+                   "expectedPages":  80,
+                   "pages":  [
+                                 {
+                                     "page":  1,
+                                     "id":  "sampul",
+                                     "heightMm":  250,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  2,
+                                     "id":  "isi-1",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  3,
+                                     "id":  "isi-2",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  4,
+                                     "id":  "isi-3",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  5,
+                                     "id":  "isi-4",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  6,
+                                     "id":  "mulai",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  7,
+                                     "id":  "istilah",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  8,
+                                     "id":  "topologi",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  9,
+                                     "id":  "kebutuhan",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  10,
+                                     "id":  "lembar-alamat",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  11,
+                                     "id":  "lokal-program",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  12,
+                                     "id":  "lokal-database",
+                                     "heightMm":  245.35,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  13,
+                                     "id":  "lokal-kode",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  14,
+                                     "id":  "lokal-env",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  15,
+                                     "id":  "lokal-setup",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  16,
+                                     "id":  "lokal-https",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  17,
+                                     "id":  "lokal-runtime",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  18,
+                                     "id":  "lokal-selesai",
+                                     "heightMm":  258.64,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  19,
+                                     "id":  "vps-pilihan",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  20,
+                                     "id":  "vps-ssh",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  21,
+                                     "id":  "vps-paket",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  22,
+                                     "id":  "vps-node",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  23,
+                                     "id":  "vps-kode-db",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  24,
+                                     "id":  "vps-env",
+                                     "heightMm":  249.96,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  25,
+                                     "id":  "vps-admin",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  26,
+                                     "id":  "vps-nginx",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  27,
+                                     "id":  "vps-https",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  28,
+                                     "id":  "vps-runtime",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  29,
+                                     "id":  "vps-pemeriksaan",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  30,
+                                     "id":  "pengaturan-awal",
+                                     "heightMm":  247.06,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  31,
+                                     "id":  "operator-peran",
+                                     "heightMm":  251.13,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  32,
+                                     "id":  "profil-lokal",
+                                     "heightMm":  250.63,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  33,
+                                     "id":  "paket-connector",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  34,
+                                     "id":  "connector-windows-awal",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  35,
+                                     "id":  "connector-windows-pair",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  36,
+                                     "id":  "connector-windows-rahasia",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  37,
+                                     "id":  "connector-windows-layanan",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  38,
+                                     "id":  "connector-linux",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  39,
+                                     "id":  "connector-linux-rahasia",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  40,
+                                     "id":  "connector-diagnostik",
+                                     "heightMm":  254.83,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  41,
+                                     "id":  "router-daftar",
+                                     "heightMm":  255.37,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  42,
+                                     "id":  "mikrotik-persiapan",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  43,
+                                     "id":  "mikrotik-port",
+                                     "heightMm":  252.13,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  44,
+                                     "id":  "mikrotik-wan",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  45,
+                                     "id":  "mikrotik-vlan",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  46,
+                                     "id":  "mikrotik-pool",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  47,
+                                     "id":  "mikrotik-pppoe",
+                                     "heightMm":  251.8,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  48,
+                                     "id":  "mikrotik-nat",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  49,
+                                     "id":  "mikrotik-firewall",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  50,
+                                     "id":  "mikrotik-ca",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  51,
+                                     "id":  "mikrotik-api-sertifikat",
+                                     "heightMm":  246.28,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  52,
+                                     "id":  "mikrotik-akun-api",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  53,
+                                     "id":  "olt-konfigurasi",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  54,
+                                     "id":  "vlan-handoff",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  55,
+                                     "id":  "ont-router",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  56,
+                                     "id":  "ont-menu",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  57,
+                                     "id":  "ont-bridge",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  58,
+                                     "id":  "pelanggan-wifi",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  59,
+                                     "id":  "pelanggan-cek",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  60,
+                                     "id":  "data-pelanggan",
+                                     "heightMm":  250.63,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  61,
+                                     "id":  "pemetaan-akun",
+                                     "heightMm":  255.86,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  62,
+                                     "id":  "billing-awal",
+                                     "heightMm":  249.38,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  63,
+                                     "id":  "tunnel-status",
+                                     "heightMm":  252.76,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  64,
+                                     "id":  "gateway-jumlah",
+                                     "heightMm":  248.02,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  65,
+                                     "id":  "gateway-registry",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  66,
+                                     "id":  "gateway-peer",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  67,
+                                     "id":  "gateway-kapasitas",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  68,
+                                     "id":  "gateway-pilihan",
+                                     "heightMm":  256.99,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  69,
+                                     "id":  "gateway-tambah",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  70,
+                                     "id":  "tunnel-lab",
+                                     "heightMm":  256.9,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  71,
+                                     "id":  "cadangan",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  72,
+                                     "id":  "pemulihan",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  73,
+                                     "id":  "pembaruan",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  74,
+                                     "id":  "kendala-web",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  75,
+                                     "id":  "kendala-connector",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  76,
+                                     "id":  "kendala-pelanggan",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  77,
+                                     "id":  "daftar-terima",
+                                     "heightMm":  261.55,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  78,
+                                     "id":  "lembar-serah",
+                                     "heightMm":  255.9,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  79,
+                                     "id":  "sumber-1",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  80,
+                                     "id":  "sumber-2",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 }
+                             ],
+                   "images":  [
+                                  {
+                                      "ok":  true,
+                                      "alt":  "Tangkapan layar pilihan operator dengan data contoh"
+                                  },
+                                  {
+                                      "ok":  true,
+                                      "alt":  "Tangkapan layar halaman Koneksi jaringan"
+                                  },
+                                  {
+                                      "ok":  true,
+                                      "alt":  "Tangkapan layar Tugas dan diagnostik connector"
+                                  },
+                                  {
+                                      "ok":  true,
+                                      "alt":  "Tangkapan layar daftar Router"
+                                  },
+                                  {
+                                      "ok":  true,
+                                      "alt":  "Tangkapan layar daftar pelanggan dengan data contoh"
+                                  },
+                                  {
+                                      "ok":  true,
+                                      "alt":  "Tangkapan layar pemetaan akun PPPoE dengan data contoh"
+                                  },
+                                  {
+                                      "ok":  true,
+                                      "alt":  "Tangkapan layar langganan dengan data contoh"
+                                  },
+                                  {
+                                      "ok":  true,
+                                      "alt":  "Popup penyiapan Secure Tunnel dengan data sintetis"
+                                  }
+                              ],
+                   "missingLinks":  [
+
+                                    ]
+               },
+    "supportingSources":  [
+                              {
+                                  "file":  "resources/content/gateway-guide.mjs",
+                                  "sha256":  "d7c7611144f1b1a3cb92d65ddb7f2bd1c2c0c8c0cf54c4bd55ac9c7788f3db89"
+                              },
+                              {
+                                  "file":  "docs/network/examples/tunnel-registry.example.json",
+                                  "sha256":  "2a56f1c351d1e4e53fcd1854bd0926a4893584374fae994a825c28f6390ce0a2"
+                              },
+                              {
+                                  "file":  "docs/network/examples/peer-policy-pusat.example.json",
+                                  "sha256":  "9a3af69eed7b66c59646cafe72183d8a0a5a4062799eb0f96a8a956b6da5bde8"
+                              },
+                              {
+                                  "file":  "docs/network/examples/probe-config-pusat.example.json",
+                                  "sha256":  "7bfb12227ab34044bd52f93fb8c5820aeb1a7369669974372e7383310c2e6851"
+                              }
+                          ],
+    "pageCount":  80,
+    "nonblankPages":  80
 }

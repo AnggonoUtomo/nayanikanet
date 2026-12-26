@@ -4,7 +4,13 @@ Edisi: 26 Desember 2026. Perubahan domain: `NUSANET-DOMAIN`, VS-021.
 
 Panduan ini melengkapi [panduan instalasi lengkap](../../output/pdf/panduan-instalasi-lengkap-nusanet.pdf) dan [kontrak pembaca server](../connector/SERVER_ROUTER_READ_PROTOCOL.md). Secure Tunnel adalah jalur privat dari MikroTik ke gateway, yaitu server penghubung. Aplikasi membaca API-SSL router melalui jalur tersebut. Operator tidak perlu memasang Local Connector untuk mode ini.
 
-**Batas hasil saat ini:** alur aplikasi dan satu RB951Ui-2HnD RouterOS 7.25.3 melalui SSTP/API-SSL telah diuji. Router tetap `LIMITED` (dukungan terbatas). Uji RouterOS 6 melalui tunnel dan isolasi dua router hidup ditunda pengguna, hasilnya `NOT_VERIFIED`. SSTP belum diputuskan sebagai protokol final lintas versi. Ubuntu 12.04 yang tersedia hanya untuk lab; hasil lab bukan izin memakai server lama itu untuk produksi. Fitur ini hanya membaca, belum menghentikan atau memulihkan layanan pelanggan.
+**Batas hasil saat ini:** alur aplikasi dan satu RB951Ui-2HnD RouterOS 7.25.3 melalui SSTP/API-SSL telah diuji. Pada 26 Desember 2026, dua CHR 6.49.24/7.25.3 dengan sesi PPPoE berisi data dan isolasi API dua arah juga lulus melalui satu gateway salinan; lihat [laporan virtual](../../tasks/plans/TASK-NN-LAB-004/REPORT.md). Router tetap `LIMITED`; sesi pelanggan fisik, beberapa server gateway hidup dan kapasitas produksi belum terbukti. SSTP belum diputuskan sebagai protokol final produksi. Ubuntu 12.04 hanya untuk lab. Fitur ini hanya membaca, belum menghentikan atau memulihkan layanan pelanggan.
+
+## Jumlah gateway dan jumlah tunnel berbeda
+
+Aplikasi menerima beberapa entri pada objek `gateways` dalam registry; tidak ada batas khusus satu/dua atau pengaturan `GATEWAY_COUNT`. Batas ukuran berkas tetap berlaku. Satu gateway bisa melayani beberapa router/peer; satu penyiapan profil memilih satu gateway dan satu peer. Angka `max-sessions=2` hanya batas dua SSTP pada layanan gateway lab, bukan jumlah gateway produk atau pelanggan PPPoE.
+
+Belum tersedia menu untuk menambah server gateway. Pengelola mengedit registry/kebijakan server; pusat memilih hasilnya pada popup. Pilihan disaring sesuai operator, ID profil dan peer, sehingga tiga entri registry tidak selalu menampilkan tiga pilihan pada satu profil. [Panduan beberapa gateway](GATEWAY_MANAGEMENT.md) menjelaskan lokasi Linux/Windows, contoh tiga server, kapasitas per layanan, pemindahan dan penanganan masalah. [Contoh registry](examples/tunnel-registry.example.json) serta [contoh peer](examples/peer-policy-pusat.example.json) belum berisi target/CA/sidik yang dapat dipakai. Aplikasi belum menyediakan pembagian beban atau perpindahan gateway otomatis.
 
 ## 1. Siapkan jalur privat terlebih dahulu
 

@@ -1,16 +1,16 @@
 # Kontrak pembaca router di server
 
-Status: IMPLEMENTED_COMPONENT_ONLY
+Status: IMPLEMENTED_WITH_LAB_LIMITS
 Task-ID: TASK-NN-021
 Protokol: `server-read/1`
 
-Komponen ini adalah program baca di server pusat untuk persiapan Secure Tunnel. **Belum terhubung ke alur Laravel, belum mengaktifkan profil tunnel aplikasi, dan bukan server VPN.** Pada 24 Desember 2026, program Linux dijalankan pada gateway Ubuntu pengguna dan berhasil membaca RouterOS 7.25.3 melalui SSTP/API-SSL. Setelah tahap manual, satu sambung ulang tambahan lulus tanpa pemicu manual menggunakan profil khusus SSTP yang disetujui; target ROS6, isolasi dua peer hidup serta alur aplikasi tetap terbuka. [Laporan perangkat](../../tasks/plans/TASK-NN-021/ROUTER_LAB_REPORT.md) memisahkan bukti nyata dan keterbatasannya.
+Program pembaca server ini sudah diintegrasikan dengan Laravel pada [VS-021](../../tasks/plans/TASK-NN-021/REPORT.md); program tersebut bukan server VPN. Bukti fisik RouterOS 7 tetap terpisah dari [dua CHR 6.49.24/7.25.3](../../tasks/plans/TASK-NN-LAB-004/REPORT.md) yang lulus dengan PPPoE berisi data dan isolasi dua arah pada satu gateway salinan. Router tetap LIMITED, Ubuntu LAB_ONLY; beberapa gateway hidup, sesi pelanggan fisik dan kapasitas produksi belum dibuktikan. [Panduan beberapa gateway](../network/GATEWAY_MANAGEMENT.md) menjelaskan pendaftaran server dan batasnya.
 
 ## Batas tanggung jawab
 
 - `internal/routeros` adalah adapter API asli bersama. Local Connector dan program pembaca server memakai fungsi `Inspect` yang sama. Perintah, login, batas penguraian dan hasil `native-read/1` mengikuti [kontrak baca router](ROUTER_READ_PROTOCOL.md).
 - `internal/routerreader` memeriksa satu permintaan proses, memilih tujuan dari kebijakan milik host server, menjalankan adapter sekali dan mengeluarkan satu JSON. Tidak membuka port atau menerima perintah RouterOS bebas.
-- Laravel yang kelak menjadi pemanggil wajib memeriksa aktor/izin, operator, profil aktif, bukti gateway, revisi terkini, identitas perangkat dan masa berlaku sebelum menyimpan pengamatan. Validasi program tidak menggantikan aturan domain.
+- Laravel sebagai pemanggil memeriksa aktor/izin, operator, profil aktif, bukti gateway, revisi terkini, identitas perangkat dan masa berlaku sebelum menyimpan pengamatan. Validasi program tidak menggantikan aturan domain.
 - Berkas kebijakan adalah daftar tujuan tepercaya, **bukan bukti tunnel, firewall atau rute sudah aman**. Jangan mengaktifkan profil hanya karena berkas dapat dibaca atau program mengembalikan hasil.
 
 ## Membuat dan menjalankan program
