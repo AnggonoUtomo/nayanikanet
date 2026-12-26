@@ -4,6 +4,8 @@ namespace App\Modules\NusaNet\RouterOperations\Application\Queries;
 
 use App\Modules\NusaNet\LocalConnector\Infrastructure\Persistence\Models\Connector;
 use App\Modules\NusaNet\NetworkConnection\Application\Queries\PairingProfiles;
+use App\Modules\NusaNet\NetworkConnection\Infrastructure\DirectRegistry;
+use App\Modules\NusaNet\NetworkConnection\Infrastructure\Persistence\Models\DirectProvision;
 use App\Modules\NusaNet\NetworkConnection\Infrastructure\Persistence\Models\NetworkConnection;
 use App\Modules\NusaNet\NetworkConnection\Infrastructure\Persistence\Models\TunnelProvision;
 use App\Modules\NusaNet\NetworkConnection\Infrastructure\TunnelRegistry;
@@ -23,6 +25,13 @@ class RouterTransport implements RouterAccessGateway
         abort_unless(DB::transactionLevel() > 0, 409);
         $op = Operator::whereKey($operator)->lockForUpdate()->firstOrFail();
         $profileRow = NetworkConnection::where('operator_id', $operator)->lockForUpdate()->findOrFail($profile);
+        if ($profileRow->mode === 'direct_api_ssl') {
+            abort_unless($id === null && $op->status === 'ACTIVE' && $profileRow->status === 'ACTIVE', 409);
+            $t = DirectProvision::where('operator_id', $operator)->where('network_connection_id', $profile)->lockForUpdate()->firstOrFail();
+            abort_unless($this->directReady($profileRow, $t), 409);
+
+            return [$profileRow, null, $t];
+        }
         if ($profileRow->mode === 'secure_tunnel') {
             abort_unless($id === null && $op->status === 'ACTIVE' && $profileRow->status === 'ACTIVE', 409);
             $t = TunnelProvision::where('operator_id', $operator)->where('network_connection_id', $profile)->lockForUpdate()->firstOrFail();
@@ -61,6 +70,26 @@ class RouterTransport implements RouterAccessGateway
             }
         }
 
+        foreach (NetworkConnection::where('operator_id', $operator)->where('mode', 'direct_api_ssl')->where('status', 'ACTIVE')->get() as $p) {
+            $t = DirectProvision::where('operator_id', $operator)->where('network_connection_id', $p->id)->first();
+            if ($t && $this->directReady($p, $t)) {
+                $tunnel[] = ['id' => $t->id, 'name' => $p->name.' (Direct API-SSL)', 'network_connection_id' => $p->id, 'connector_id' => null, 'transport' => 'direct_api_ssl', 'peer_id' => $t->target_key];
+            }
+        }
+
         return [...$local, ...$tunnel];
+    }
+
+    public function directReady(NetworkConnection $p, DirectProvision $t): bool
+    {
+        try {
+            $registry = app(DirectRegistry::class);
+            $target = $registry->target($t->reader_key, $t->target_key, $p->operator_id, $p->id);
+
+            return $p->mode === 'direct_api_ssl' && $t->operator_id === $p->operator_id && $t->network_connection_id === $p->id
+                && hash_equals($t->target_hash, DirectRegistry::digest($target, $registry->reader($t->reader_key)));
+        } catch (\Throwable) {
+            return false;
+        }
     }
 }

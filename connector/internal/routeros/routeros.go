@@ -24,28 +24,31 @@ const ClientVersion = "native-read/1"
 
 // Credentials hanya dipakai di memori adapter; penyimpanan rahasia dimiliki caller.
 type Credentials struct {
-	Host       string
-	Port       int
-	Username   string
-	Password   string
-	CA         string
-	ServerName string
-	CAPEM      []byte
+	Host        string
+	Port        int
+	Username    string
+	Password    string
+	CA          string
+	ServerName  string
+	CAPEM       []byte
+	SourceCIDRs []string
+	ServicePort int
 }
 
 type Observation struct {
-	Identity     string              `json:"identity"`
-	Version      string              `json:"version"`
-	Model        string              `json:"model"`
-	Architecture string              `json:"architecture"`
-	Uptime       string              `json:"uptime"`
-	Fingerprint  string              `json:"fingerprint"`
-	Client       string              `json:"client"`
-	Permissions  string              `json:"permissions"`
-	Capabilities map[string]bool     `json:"capabilities"`
-	Profiles     []map[string]string `json:"profiles"`
-	Secrets      []map[string]string `json:"secrets"`
-	Active       []map[string]string `json:"active"`
+	Identity         string              `json:"identity"`
+	Version          string              `json:"version"`
+	Model            string              `json:"model"`
+	Architecture     string              `json:"architecture"`
+	Uptime           string              `json:"uptime"`
+	Fingerprint      string              `json:"fingerprint"`
+	Client           string              `json:"client"`
+	Permissions      string              `json:"permissions"`
+	Capabilities     map[string]bool     `json:"capabilities"`
+	Profiles         []map[string]string `json:"profiles"`
+	Secrets          []map[string]string `json:"secrets"`
+	Active           []map[string]string `json:"active"`
+	SourceRestricted bool                `json:"-"`
 }
 
 func routerJSON(v any) []byte { b, _ := json.Marshal(v); return b }
@@ -269,7 +272,7 @@ func (a *rosAPI) login(s Credentials) error {
 // Inspect menjalankan daftar operasi baca tetap melalui API-SSL yang terverifikasi.
 func Inspect(ctx context.Context, s Credentials, discovery bool) (string, *Observation) {
 	roots, e := x509.SystemCertPool()
-	if e != nil {
+	if e != nil || len(s.CAPEM) > 0 || s.CA != "" {
 		roots = x509.NewCertPool()
 	}
 	if len(s.CAPEM) > 0 {
@@ -386,6 +389,13 @@ func Inspect(ctx context.Context, s Credentials, discovery bool) (string, *Obser
 		return "PERMISSION_DENIED", nil
 	}
 	o.Permissions = groups[0]["policy"]
+	if len(s.SourceCIDRs) > 0 {
+		services, err := a.print("/ip/service", []string{"name", "disabled", "port", "address", "available-from", "certificate"}, "?name=api-ssl")
+		if err != nil || !sourceRestricted(services, s.SourceCIDRs, s.ServicePort) {
+			return "SOURCE_RESTRICTION_FAILED", nil
+		}
+		o.SourceRestricted = true
+	}
 	for _, p := range []struct {
 		name   string
 		fields []string

@@ -2,6 +2,7 @@
 
 namespace App\Modules\NusaNet\RouterOperations\Application\Queries;
 
+use App\Modules\NusaNet\NetworkConnection\Infrastructure\Persistence\Models\DirectProvision;
 use App\Modules\NusaNet\NetworkConnection\Infrastructure\Persistence\Models\NetworkConnection;
 use App\Modules\NusaNet\NetworkConnection\Infrastructure\Persistence\Models\TunnelProvision;
 use App\Modules\NusaNet\RouterOperations\Domain\RouterAccessGateway;
@@ -22,28 +23,33 @@ class NetworkAccountEvidence
             ->leftJoin('connectors as c', fn ($q) => $q->on('c.id', '=', 'j.connector_id')->on('c.operator_id', '=', 'o.operator_id')->on('c.network_connection_id', '=', 'j.network_connection_id'))
             ->join('network_connections as p', fn ($q) => $q->on('p.id', '=', 'j.network_connection_id')->on('p.operator_id', '=', 'o.operator_id'))
             ->whereIn('o.operator_id', $routers->pluck('operator_id')->unique())->whereIn('o.id', $routers->pluck('observation_id')->filter())
-            ->select('o.*', 'j.transport', 'j.tunnel_provision_id', 'j.tunnel_revision', 'j.type', 'j.status as job_status', 'j.router_revision', 'j.profile_revision', 'j.connector_revision', 'j.connector_id', 'j.network_connection_id', 'p.mode', 'p.status as profile_status', 'p.revision as current_profile_revision', 'c.revision as current_connector_revision', 'c.version as connector_version', 'c.revoked_at', 'c.last_seen_at')->get()->keyBy('id');
+            ->select('o.*', 'j.transport', 'j.direct_provision_id', 'j.direct_revision', 'j.tunnel_provision_id', 'j.tunnel_revision', 'j.type', 'j.status as job_status', 'j.router_revision', 'j.profile_revision', 'j.connector_revision', 'j.connector_id', 'j.network_connection_id', 'p.mode', 'p.status as profile_status', 'p.revision as current_profile_revision', 'c.revision as current_connector_revision', 'c.version as connector_version', 'c.revoked_at', 'c.last_seen_at')->get()->keyBy('id');
 
         $profiles = NetworkConnection::whereIn('id', $routers->pluck('network_connection_id'))->get()->keyBy('id');
         $provisions = TunnelProvision::whereIn('id', $routers->pluck('tunnel_provision_id')->filter())->get()->keyBy('id');
+        $directProvisions = DirectProvision::whereIn('id', $routers->pluck('direct_provision_id')->filter())->get()->keyBy('id');
 
-        return $routers->mapWithKeys(function ($r) use ($observations, $profiles, $provisions) {
+        return $routers->mapWithKeys(function ($r) use ($observations, $profiles, $provisions, $directProvisions) {
             $p = $profiles[$r->network_connection_id] ?? null;
             $t = $provisions[$r->tunnel_provision_id] ?? null;
             $tunnelReady = $p && $t && app(RouterAccessGateway::class)->tunnelReady($p, $t);
 
-            return [$r->id => $this->evaluate($r, $observations[$r->observation_id] ?? null, $tunnelReady, $t?->binding_revision)];
+            $d = $directProvisions[$r->direct_provision_id] ?? null;
+            $directReady = $p && $d && app(RouterAccessGateway::class)->directReady($p, $d);
+
+            return [$r->id => $this->evaluate($r, $observations[$r->observation_id] ?? null, $tunnelReady, $t?->binding_revision, $directReady, $d?->binding_revision)];
         })->all();
     }
 
-    private function evaluate(Router $router, ?object $o, bool $tunnelReady, ?int $tunnelRevision): array
+    private function evaluate(Router $router, ?object $o, bool $tunnelReady, ?int $tunnelRevision, bool $directReady, ?int $directRevision): array
     {
         $data = $o?->data ? json_decode($o->data, true) : [];
         $ready = $o && $o->router_id === $router->id && $o->operator_id === $router->operator_id
             && $o->profile_status === 'ACTIVE'
             && (($o->mode === 'local_connector' && $o->transport === 'local_connector' && ! $o->revoked_at && preg_match('/^0[.]4[.](0|[1-9][0-9]*)$/D', $o->connector_version)
                 && (int) $o->connector_revision === (int) $o->current_connector_revision && $o->last_seen_at && CarbonImmutable::parse($o->last_seen_at)->gte(now()->subMinutes(5)))
-                || ($o->mode === 'secure_tunnel' && $o->transport === 'secure_tunnel' && $tunnelReady && $o->tunnel_provision_id === $router->tunnel_provision_id && (int) $o->tunnel_revision === $tunnelRevision))
+                || ($o->mode === 'secure_tunnel' && $o->transport === 'secure_tunnel' && $tunnelReady && $o->tunnel_provision_id === $router->tunnel_provision_id && (int) $o->tunnel_revision === $tunnelRevision)
+                || ($o->mode === 'direct_api_ssl' && $o->transport === 'direct_api_ssl' && $directReady && $o->direct_provision_id === $router->direct_provision_id && (int) $o->direct_revision === $directRevision))
             && $o->code === 'COMPLETED' && $o->type === 'PPP_DISCOVER' && $o->job_status === 'SUCCEEDED'
             && $o->job_id === $router->latest_job_id && in_array($router->status, ['LIMITED', 'SUPPORTED'], true)
             && $router->fingerprint && ($data['fingerprint'] ?? null) === $router->fingerprint

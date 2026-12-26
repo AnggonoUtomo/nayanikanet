@@ -2,6 +2,7 @@
 
 namespace App\Modules\NusaNet\NetworkConnection\Application\Queries;
 
+use App\Modules\NusaNet\NetworkConnection\Infrastructure\Persistence\Models\DirectProvision;
 use App\Modules\NusaNet\NetworkConnection\Infrastructure\Persistence\Models\NetworkConnection;
 use App\Modules\NusaNet\NetworkConnection\Infrastructure\Persistence\Models\TunnelProvision;
 use App\Modules\NusaNet\RouterOperations\Domain\RouterAccessGateway;
@@ -11,6 +12,12 @@ class ConnectionEvidence
     public function ready(NetworkConnection $profile): bool
     {
         $v = $profile->verification;
+        if ($profile->mode === 'direct_api_ssl') {
+            $t = DirectProvision::where('operator_id', $profile->operator_id)->where('network_connection_id', $profile->id)->first();
+            if (! $t || ! app(RouterAccessGateway::class)->directReady($profile, $t)) {
+                return false;
+            }
+        }
         if ($profile->mode === 'secure_tunnel') {
             $t = TunnelProvision::where('operator_id', $profile->operator_id)->where('network_connection_id', $profile->id)->first();
             if (! $t || ! app(RouterAccessGateway::class)->tunnelReady($profile, $t)) {

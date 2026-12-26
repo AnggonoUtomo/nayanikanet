@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "source": "SYNTHETIC_BROWSER_FIXTURE",
+  "checks": {
+    "direct_dialog": true,
+    "direct_focus": true,
+    "direct_mobile": true,
+    "encrypted_notice": true,
+    "no_secret": true,
+    "queued": true,
+    "unknown_and_activation_hidden": true,
+    "switch_dialog": true,
+    "switch_mobile": true,
+    "owner_no_review": true,
+    "review_focus": true,
+    "applied": true,
+    "owner_central_controls_hidden": true,
+    "admin_central_controls_hidden": true,
+    "network-admin_central_controls_hidden": true,
+    "cashier_network_links_hidden": true,
+    "profile_names_and_read_summary": true,
+    "history_mobile": true
+  },
+  "errors": [],
+  "reused_checks_from_unchanged_application": true
+}

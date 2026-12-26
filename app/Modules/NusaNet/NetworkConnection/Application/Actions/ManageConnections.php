@@ -5,7 +5,9 @@ namespace App\Modules\NusaNet\NetworkConnection\Application\Actions;
 use App\Modules\NusaNet\NetworkConnection\Application\Queries\ConnectionEvidence;
 use App\Modules\NusaNet\NetworkConnection\Domain\ConnectionTarget;
 use App\Modules\NusaNet\NetworkConnection\Domain\ConnectionVerifier;
+use App\Modules\NusaNet\NetworkConnection\Infrastructure\Jobs\VerifyDirectConnection;
 use App\Modules\NusaNet\NetworkConnection\Infrastructure\Jobs\VerifyTunnelConnection;
+use App\Modules\NusaNet\NetworkConnection\Infrastructure\Persistence\Models\DirectProvision;
 use App\Modules\NusaNet\NetworkConnection\Infrastructure\Persistence\Models\NetworkConnection;
 use App\Modules\NusaNet\NetworkConnection\Infrastructure\Persistence\Models\TunnelProvision;
 use App\Modules\NusaNet\OperatorManagement\Domain\OperatorContext;
@@ -206,6 +208,11 @@ class ManageConnections
             return $p;
         });
         if ($action !== 'verify' || ! $started) {
+            return $p;
+        }
+        if ($p->mode === 'direct_api_ssl' && DirectProvision::where('operator_id', $p->operator_id)->where('network_connection_id', $p->id)->exists()) {
+            VerifyDirectConnection::dispatch($actor->id, $p->id, $p->revision, $p->attempt_id)->onConnection('database')->afterCommit();
+
             return $p;
         }
         if ($p->mode === 'secure_tunnel' && TunnelProvision::where('operator_id', $p->operator_id)->where('network_connection_id', $p->id)->exists()) {

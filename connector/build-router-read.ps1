@@ -1,6 +1,9 @@
+param([string]$OutputDirectory = '')
 $ErrorActionPreference = 'Stop'
 $readerTaskRoot = Split-Path -Parent $PSScriptRoot
-$readerBuildRoot = Join-Path $readerTaskRoot 'storage/app/private/secure-tunnel/TASK-NN-021/build'
+$readerBuildRoot = if ($OutputDirectory) { [IO.Path]::GetFullPath($OutputDirectory) } else { Join-Path $readerTaskRoot 'storage/app/private/secure-tunnel/TASK-NN-021/build' }
+$readerPrivateRoot = [IO.Path]::GetFullPath((Join-Path $readerTaskRoot 'storage/app/private')) + [IO.Path]::DirectorySeparatorChar
+if (-not ([IO.Path]::GetFullPath($readerBuildRoot) + [IO.Path]::DirectorySeparatorChar).StartsWith($readerPrivateRoot, [StringComparison]::OrdinalIgnoreCase)) { throw 'Hasil build harus berada dalam penyimpanan privat workspace.' }
 New-Item -ItemType Directory -Force -Path $readerBuildRoot | Out-Null
 $readerOriginalGoOS = $env:GOOS
 $readerOriginalGoArch = $env:GOARCH

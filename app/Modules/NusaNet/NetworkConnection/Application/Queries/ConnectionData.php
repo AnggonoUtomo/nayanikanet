@@ -2,12 +2,16 @@
 
 namespace App\Modules\NusaNet\NetworkConnection\Application\Queries;
 
+use App\Modules\NusaNet\NetworkConnection\Infrastructure\DirectRegistry;
+use App\Modules\NusaNet\NetworkConnection\Infrastructure\Persistence\Models\ConnectionSwitch;
+use App\Modules\NusaNet\NetworkConnection\Infrastructure\Persistence\Models\DirectProvision;
 use App\Modules\NusaNet\NetworkConnection\Infrastructure\Persistence\Models\NetworkConnection;
 use App\Modules\NusaNet\NetworkConnection\Infrastructure\Persistence\Models\TunnelProvision;
 use App\Modules\NusaNet\NetworkConnection\Infrastructure\TunnelRegistry;
 use App\Modules\NusaNet\OperatorManagement\Domain\OperatorContext;
 use App\Modules\NusaNet\RouterOperations\Infrastructure\Persistence\Models\Router;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
+use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Str;
@@ -40,13 +44,36 @@ class ConnectionData
         }
 
         $tunnel = null;
+        $direct = null;
+        $switches = ConnectionSwitch::where('operator_id', $p->operator_id)
+            ->where(fn ($q) => $q->where('from_binding->network_connection_id', $p->id)->orWhere('to_binding->network_connection_id', $p->id))
+            ->orderByDesc('id')->limit(30)->get();
+        $routerNames = Router::where('operator_id', $p->operator_id)->whereIn('id', $switches->pluck('router_id'))->pluck('name', 'id');
+        $profileNames = NetworkConnection::where('operator_id', $p->operator_id)->whereIn('id', $switches->flatMap(fn ($s) => [$s->from_binding['network_connection_id'], $s->to_binding['network_connection_id']])->unique())->pluck('name', 'id');
+        $observations = DB::table('router_observations')->where('operator_id', $p->operator_id)->whereIn('id', $switches->flatMap(fn ($s) => [$s->source_observation_id, $s->candidate_observation_id])->filter()->unique())->get(['id', 'data', 'observed_at'])->keyBy('id');
+        $summary = function (?string $id) use ($observations): ?array {
+            $row = $id ? ($observations[$id] ?? null) : null;
+            $o = $row?->data ? json_decode($row->data, true) : null;
+
+            return $o ? ['device' => $o['model'].' / '.$o['version'], 'fingerprint' => substr($o['fingerprint'], 0, 12), 'profiles' => count($o['profiles']), 'accounts' => count($o['secrets']), 'sessions' => count($o['active']), 'observed_at' => CarbonImmutable::parse($row->observed_at)->toIso8601String()] : null;
+        };
+        $switches = $switches->map(fn ($s) => [...$s->only('id', 'router_id', 'status', 'reason', 'review_reason'), 'router_name' => $routerNames[$s->router_id] ?? 'Router',
+            'from_name' => $profileNames[$s->from_binding['network_connection_id']] ?? 'Profil sebelumnya', 'to_name' => $profileNames[$s->to_binding['network_connection_id']] ?? 'Profil tujuan', 'source_summary' => $summary($s->source_observation_id), 'candidate_summary' => $summary($s->candidate_observation_id),
+            'from_mode' => $s->from_binding['transport'], 'to_mode' => $s->to_binding['transport'], 'created_at' => $s->created_at->toIso8601String(), 'expires_at' => $s->expires_at->toIso8601String(), 'expired' => $s->expires_at->isPast(),
+            'can_review' => ! $ctx && Gate::forUser($actor)->allows('review', NetworkConnection::class) && in_array($s->status, ['PENDING_READ', 'READY'], true),
+            'can_cancel' => $ctx && Gate::forUser($actor)->allows('tenantCreate', [NetworkConnection::class, $ctx]) && in_array($s->status, ['PENDING_READ', 'READY'], true)])->all();
+        if ($p->mode === 'direct_api_ssl') {
+            $t = DirectProvision::where('operator_id', $p->operator_id)->where('network_connection_id', $p->id)->first();
+            $can = ! $ctx && Gate::forUser($actor)->allows('prepare', NetworkConnection::class) && in_array($p->status, ['PROVISIONING', 'VERIFYING', 'DEGRADED', 'OFFLINE', 'DISABLED'], true);
+            $direct = ['prepared' => (bool) $t, 'reader_key' => $t?->reader_key, 'target_key' => $t?->target_key, 'binding_revision' => $t?->binding_revision, 'can_prepare' => $can, 'options' => $can ? app(DirectRegistry::class)->options($p->operator_id, $p->id) : []];
+        }
         if ($p->mode === 'secure_tunnel') {
             $t = TunnelProvision::where('operator_id', $p->operator_id)->where('network_connection_id', $p->id)->first();
             $can = ! $ctx && Gate::forUser($actor)->allows('prepare', NetworkConnection::class) && in_array($p->status, ['PROVISIONING', 'VERIFYING', 'DEGRADED', 'OFFLINE', 'DISABLED'], true);
             $tunnel = ['prepared' => (bool) $t, 'peer_id' => $t?->peer_id ?? $p->requirements['peer_identity'], 'gateway_key' => $t?->gateway_key, 'binding_revision' => $t?->binding_revision, 'can_prepare' => $can, 'options' => $can ? app(TunnelRegistry::class)->options($p->operator_id, $p->id, $p->requirements['peer_identity']) : []];
         }
 
-        return [...$result, 'verification_pending' => $p->attempt_id !== null && $p->updated_at->gte(now()->subMinutes(2)), 'tunnel' => $tunnel, 'router_count' => Router::where('operator_id', $p->operator_id)->where('network_connection_id', $p->id)->count(), 'requirements' => $p->requirements, 'checklist' => $p->checklist, 'verification' => $v ? ['outcome' => $v->outcome, 'code' => $v->code, 'checks' => $v->checks, 'observed_at' => $v->observed_at->toIso8601String(), 'expires_at' => $v->expires_at?->toIso8601String()] : null,
+        return [...$result, 'verification_pending' => $p->attempt_id !== null && $p->updated_at->gte(now()->subMinutes(2)), 'tunnel' => $tunnel, 'direct' => $direct, 'switches' => $switches, 'router_count' => Router::where('operator_id', $p->operator_id)->where('network_connection_id', $p->id)->count(), 'requirements' => $p->requirements, 'checklist' => $p->checklist, 'verification' => $v ? ['outcome' => $v->outcome, 'code' => $v->code, 'checks' => $v->checks, 'observed_at' => $v->observed_at->toIso8601String(), 'expires_at' => $v->expires_at?->toIso8601String()] : null,
             'events' => DB::table('connection_events')->where('operator_id', $p->operator_id)->where('connection_id', $p->id)->orderByDesc('revision')->limit(30)->get(['id', 'action', 'from_status', 'to_status', 'revision', 'reason', 'created_at'])->all(),
             'request_keys' => collect([...array_keys($states), 'create'])->mapWithKeys(fn ($key) => [$key => (string) Str::uuid()])->all()];
     }

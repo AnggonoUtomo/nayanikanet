@@ -1,0 +1,84 @@
+{
+  "task": "TASK-NN-022",
+  "application_checks": "PASS",
+  "public_endpoint": "NOT_VERIFIED",
+  "vs_status": "IN_PROGRESS",
+  "vs023_implemented": false,
+  "real_router_writes": false,
+  "router_or_gateway_changed": false,
+  "connector_download_replaced": false,
+  "build": {
+    "artifacts": {
+      "linux-amd64": {
+        "bytes": 5869728,
+        "sha256": "98e10fd080d95aadc0165e792ecc087f9030fc92ffa78603f521085d32eaa5f6"
+      },
+      "windows-amd64": {
+        "bytes": 6076928,
+        "sha256": "62f18ccb2c108caa762468c78712c939dfd8e0ae4a653b231daa0ab432037e6d"
+      }
+    },
+    "protocol": "server-read/1",
+    "runtimeVerified": [],
+    "tunnelVerified": false
+  },
+  "phpunit": {
+    "tool": "phpunit",
+    "result": "passed",
+    "tests": 44,
+    "passed": 44,
+    "assertions": 414,
+    "duration_ms": 78896
+  },
+  "go": {
+    "commands": [
+      "go test ./internal/routerreader ./internal/routeros",
+      "go vet ./internal/routerreader ./internal/routeros",
+      "go test ."
+    ],
+    "result": "PASS",
+    "source_tests_reused_after_private_build": true
+  },
+  "browser": {
+    "status": "PASS",
+    "source": "SYNTHETIC_BROWSER_FIXTURE",
+    "checks": {
+      "direct_dialog": true,
+      "direct_focus": true,
+      "direct_mobile": true,
+      "encrypted_notice": true,
+      "no_secret": true,
+      "queued": true,
+      "unknown_and_activation_hidden": true,
+      "switch_dialog": true,
+      "switch_mobile": true,
+      "owner_no_review": true,
+      "review_focus": true,
+      "applied": true,
+      "owner_central_controls_hidden": true,
+      "admin_central_controls_hidden": true,
+      "network-admin_central_controls_hidden": true,
+      "cashier_network_links_hidden": true,
+      "profile_names_and_read_summary": true,
+      "history_mobile": true
+    },
+    "errors": [],
+    "reused_checks_from_unchanged_application": true
+  },
+  "pdf_pages": {
+    "lengkap": 56,
+    "super-system": 51,
+    "super-admin": 26,
+    "owner": 50,
+    "admin": 38,
+    "kasir": 24,
+    "admin-jaringan": 31
+  },
+  "database_restore_tested": false,
+  "verified_at": "2026-12-26T09:47:07.522367+00:00",
+  "report_gate": {
+    "exit": 1,
+    "status": "BLOCKED: REPORT status not PASS",
+    "reason": "PUBLIC_ENDPOINT_NOT_VERIFIED"
+  }
+}

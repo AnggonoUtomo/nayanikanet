@@ -27,3 +27,7 @@ Panduan utama aplikasi beserta tujuh PDF peran tetap memakai sumber terpisah `re
 [Penyiapan Secure Tunnel pada aplikasi](SECURE_TUNNEL_SETUP.md) menjelaskan registry pusat, target yang ditetapkan, pekerja antrean, popup akses terenkripsi, verifikasi dan pemulihan alur baca. Bukti dua CHR virtual dipisahkan dari sesi pelanggan fisik dan beberapa gateway hidup yang belum dibuktikan.
 
 [Catatan pemeliharaan gateway Ubuntu](SSTP_LAB_GATEWAY.md) menjelaskan keadaan Accel-PPP yang sudah diuji, alamat privat, startup dan batas pemulihannya. Ini dokumentasi lab TASK-NN-021; bukan perluasan fitur OLT/ONT atau klaim penerimaan seluruh Secure Tunnel.
+
+## Akses langsung dan perpindahan koneksi
+
+[Panduan Direct API-SSL dan perpindahan](DIRECT_API_SSL_SETUP.md) menjelaskan registry privat, akun baca terenkripsi, verifikasi DNS/TLS/sumber, antrean dan popup perpindahan satu router. Endpoint publik nyata masih NOT_VERIFIED; ketersediaan aplikasi bukan penerimaan produksi. Panduan utama dan tujuh PDF diperbarui melalui TASK-NN-022 dengan dua bab/screenshot tambahan; buku instalasi 80 halaman dan buku lapangan 24 halaman tidak ditulis ulang pada tugas ini.

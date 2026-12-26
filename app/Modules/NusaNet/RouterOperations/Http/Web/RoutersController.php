@@ -2,6 +2,7 @@
 
 namespace App\Modules\NusaNet\RouterOperations\Http\Web;
 
+use App\Modules\NusaNet\NetworkConnection\Infrastructure\Persistence\Models\NetworkConnection;
 use App\Modules\NusaNet\OperatorManagement\Domain\RequestOperatorContext;
 use App\Modules\NusaNet\RouterOperations\Application\Actions\ManageRouters;
 use App\Modules\NusaNet\RouterOperations\Application\Queries\RoutersTable;
@@ -20,7 +21,7 @@ class RoutersController
         app(ManageRouters::class)->authorize($r->user(), $ctx, 'viewAny');
         $can = Gate::forUser($r->user())->allows('create', [Router::class, $ctx]);
 
-        return Inertia::render('NusaNet/Routers/Index', ['table' => $table->for($r), 'options' => $can ? app(RouterAccessGateway::class)->options($ctx->operatorId) : [], 'canCreate' => $can, 'requestKey' => (string) Str::uuid()]);
+        return Inertia::render('NusaNet/Routers/Index', ['table' => $table->for($r), 'options' => ($can || Gate::forUser($r->user())->allows('tenantCreate', [NetworkConnection::class, $ctx])) ? app(RouterAccessGateway::class)->options($ctx->operatorId) : [], 'canCreate' => $can, 'requestKey' => (string) Str::uuid()]);
     }
 
     public function store(Request $r, ManageRouters $a)

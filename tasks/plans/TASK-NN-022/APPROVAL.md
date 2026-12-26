@@ -1,12 +1,12 @@
 # Persetujuan - Direct API-SSL dan perpindahan mode
 
-Status: PENDING
+Status: APPROVED
 Task-ID: TASK-NN-022
 VS: VS-022
 Plan-SHA256: 50fdb06f20bb93e467668b5cbae4a15b7ffb245146b112c496c7872da5196001
-Approver: Belum ada
-Date: Belum ada
+Approver: Pengguna melalui percakapan
+Date: 2026-12-26
 
-Rencana konkret tersedia pada [PLAN](PLAN.md). Belum ada persetujuan untuk implementasi VS-022. Permintaan menyelesaikan pekerjaan yang terputus melanjutkan VS-021 yang sudah disetujui; tidak dianggap persetujuan otomatis untuk rencana baru ini.
+Pengguna menyatakan "jalankan VS-022 dan VS-023 bro." setelah rincian rencana VS-022 dan urutan pekerjaan ditunjukkan. Instruksi ini menyetujui implementasi VS-022 sesuai PLAN yang sudah tersedia, termasuk migrasi aditif setelah cadangan dan pengujian terarah. PLAN asli tetap dibekukan, termasuk label DRAFT historis pada naskah.
 
-Isi hash PLAN dan bukti persetujuan pengguna setelah persetujuan eksplisit diterima. Jangan mengubah status menjadi APPROVED sendiri atau menjalankan migrasi/implementasi VS-022 sebelum check-plan lulus.
+VS-023 dilanjutkan setelah penerimaan VS-022 dan rencana/persetujuan sendiri sesuai instruksi proyek. Izin ini tidak otomatis membuka endpoint publik, mengubah router fisik, memakai server milik pihak lain, menambah dependensi, mengabaikan penerimaan nyata atau mengotorisasi push. Pengujian endpoint nyata tetap memerlukan target dan batas operasi yang jelas.

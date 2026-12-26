@@ -3,9 +3,11 @@
 namespace App\Modules\NusaNet\RouterOperations\Application\Actions;
 
 use App\Modules\NusaNet\LocalConnector\Application\Actions\ManageInstallations;
+use App\Modules\NusaNet\NetworkConnection\Application\Actions\ConnectionSwitches;
 use App\Modules\NusaNet\OperatorManagement\Domain\OperatorContext;
 use App\Modules\NusaNet\OperatorManagement\Infrastructure\Persistence\Models\Operator;
 use App\Modules\NusaNet\RouterOperations\Domain\RouterAccessGateway;
+use App\Modules\NusaNet\RouterOperations\Infrastructure\Jobs\ReadDirectRouter;
 use App\Modules\NusaNet\RouterOperations\Infrastructure\Jobs\ReadTunnelRouter;
 use App\Modules\NusaNet\RouterOperations\Infrastructure\Persistence\Models\Router;
 use App\Modules\NusaNet\RouterOperations\Infrastructure\Persistence\Models\RouterReadJob;
@@ -67,13 +69,13 @@ class ManageRouters
 
                 return $old;
             }
-            if ($t && Router::where('tunnel_provision_id', $t->id)->exists()) {
-                throw ValidationException::withMessages(['network_connection_id' => 'Peer tunnel ini sudah memiliki router terdaftar.']);
+            if ($t && Router::where($p->mode === 'direct_api_ssl' ? 'direct_provision_id' : 'tunnel_provision_id', $t->id)->exists()) {
+                throw ValidationException::withMessages(['network_connection_id' => 'Target koneksi ini sudah memiliki router terdaftar.']);
             }
             if ($c && Router::where('connector_id', $c->id)->where('reference', $d['reference'])->exists()) {
                 throw ValidationException::withMessages(['reference' => 'Referensi sudah terdaftar pada connector ini.']);
             }
-            $r = Router::create(['operator_id' => $ctx->operatorId, 'name' => $d['name'], 'network_connection_id' => $d['network_connection_id'], 'connector_id' => $d['connector_id'], 'reference' => $d['reference'], 'request_key' => $d['request_key'], 'request_hash' => $hash, 'transport' => $p->mode, 'tunnel_provision_id' => $t?->id, 'tunnel_revision' => $t?->binding_revision]);
+            $r = Router::create(['operator_id' => $ctx->operatorId, 'name' => $d['name'], 'network_connection_id' => $d['network_connection_id'], 'connector_id' => $d['connector_id'], 'reference' => $d['reference'], 'request_key' => $d['request_key'], 'request_hash' => $hash, 'transport' => $p->mode, 'tunnel_provision_id' => $p->mode === 'secure_tunnel' ? $t?->id : null, 'tunnel_revision' => $p->mode === 'secure_tunnel' ? $t?->binding_revision : null, 'direct_provision_id' => $p->mode === 'direct_api_ssl' ? $t?->id : null, 'direct_revision' => $p->mode === 'direct_api_ssl' ? $t?->binding_revision : null]);
             $this->event($r, 'registered', $actor);
 
             return $r;
@@ -102,14 +104,17 @@ class ManageRouters
                 return $old;
             }
             abort_unless($r->revision === (int) $d['revision'], 409);
+            app(ConnectionSwitches::class)->cancelPending($r, $actor);
             RouterReadJob::where('router_id', $r->id)->whereIn('status', ['PENDING', 'VALIDATING', 'RUNNING'])->update(['status' => 'SUPERSEDED', 'code' => 'NEWER_REQUEST', 'finished_at' => now()]);
             $r->revision++;
             $r->save();
-            $j = RouterReadJob::create(['operator_id' => $ctx->operatorId, 'router_id' => $r->id, 'connector_id' => $c?->id, 'network_connection_id' => $p->id, 'type' => $d['type'], 'requested_by' => $actor->id, 'reason' => $d['reason'], 'request_key' => $d['request_key'], 'request_hash' => $hash, 'router_revision' => $r->revision, 'profile_revision' => $p->revision, 'connector_revision' => $c?->revision, 'expires_at' => now()->addMinutes(10), 'transport' => $p->mode, 'tunnel_provision_id' => $t?->id, 'tunnel_revision' => $t?->binding_revision]);
+            $j = RouterReadJob::create(['operator_id' => $ctx->operatorId, 'router_id' => $r->id, 'connector_id' => $c?->id, 'network_connection_id' => $p->id, 'type' => $d['type'], 'requested_by' => $actor->id, 'reason' => $d['reason'], 'request_key' => $d['request_key'], 'request_hash' => $hash, 'router_revision' => $r->revision, 'profile_revision' => $p->revision, 'connector_revision' => $c?->revision, 'expires_at' => now()->addMinutes(10), 'transport' => $p->mode, 'tunnel_provision_id' => $p->mode === 'secure_tunnel' ? $t?->id : null, 'tunnel_revision' => $p->mode === 'secure_tunnel' ? $t?->binding_revision : null, 'direct_provision_id' => $p->mode === 'direct_api_ssl' ? $t?->id : null, 'direct_revision' => $p->mode === 'direct_api_ssl' ? $t?->binding_revision : null]);
             $r->latest_job_id = $j->id;
             $r->save();
             $this->event($r, 'requested', $actor, $j->id);
-            if ($t) {
+            if ($p->mode === 'direct_api_ssl') {
+                ReadDirectRouter::dispatch($j->id)->onConnection('database')->afterCommit();
+            } elseif ($t) {
                 ReadTunnelRouter::dispatch($j->id)->onConnection('database')->afterCommit();
             }
 

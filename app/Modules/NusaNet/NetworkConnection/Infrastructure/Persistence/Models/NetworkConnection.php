@@ -40,6 +40,10 @@ class NetworkConnection extends Model
 
         $binding = $this->mode === 'secure_tunnel' ? TunnelProvision::where('operator_id', $this->operator_id)->where('network_connection_id', $this->id)->first()?->only('id', 'target_hash', 'binding_revision') : null;
 
-        return hash('sha256', json_encode([$this->operator_id, $this->id, $this->mode, $requirements, $checklist, ...($this->mode === 'secure_tunnel' ? [$binding] : [])], JSON_THROW_ON_ERROR));
+        if ($this->mode === 'direct_api_ssl') {
+            $binding = DirectProvision::where('operator_id', $this->operator_id)->where('network_connection_id', $this->id)->first()?->only('id', 'target_hash', 'binding_revision');
+        }
+
+        return hash('sha256', json_encode([$this->operator_id, $this->id, $this->mode, $requirements, $checklist, ...(in_array($this->mode, ['secure_tunnel', 'direct_api_ssl'], true) ? [$binding] : [])], JSON_THROW_ON_ERROR));
     }
 }

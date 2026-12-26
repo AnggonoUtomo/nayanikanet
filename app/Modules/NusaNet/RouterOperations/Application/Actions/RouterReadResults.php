@@ -2,6 +2,7 @@
 
 namespace App\Modules\NusaNet\RouterOperations\Application\Actions;
 
+use App\Modules\NusaNet\NetworkConnection\Application\Actions\ConnectionSwitches;
 use App\Modules\NusaNet\RouterOperations\Infrastructure\Persistence\Models\Router;
 use App\Modules\NusaNet\RouterOperations\Infrastructure\Persistence\Models\RouterReadJob;
 use Illuminate\Support\Facades\DB;
@@ -11,6 +12,11 @@ class RouterReadResults
 {
     public function accept(Router $r, RouterReadJob $j, string $code, ?array $obs, string $hash): void
     {
+        if ($j->connection_switch_id) {
+            app(ConnectionSwitches::class)->accept($r, $j, $code, $obs, $hash);
+
+            return;
+        }
         if ($obs && $j->type === 'ROUTER_INSPECT') {
             abort_unless($obs['profiles'] === [] && $obs['secrets'] === [] && $obs['active'] === [], 422);
         }

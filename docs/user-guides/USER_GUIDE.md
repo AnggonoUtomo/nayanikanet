@@ -1,6 +1,6 @@
 # Panduan pengguna NusaNet Cloud
 
-Edisi: 26 Desember 2026. Versi: 1.2.
+Edisi: 26 Desember 2026. Versi: 1.3.
 
 > Naskah ini dibuat dari resources/content/user-guide.json. Ubah sumber tersebut lalu jalankan node scripts/docs/build-user-guide.mjs agar halaman, naskah dan PDF tetap sama.
 
@@ -26,20 +26,22 @@ Siklus kerja dari awal sampai akhir, langkah per peran, screenshot dan pemeriksa
 16. [Kuitansi dan koreksi pembayaran](#kuitansi)
 17. [Memeriksa dasbor, piutang dan laporan](#laporan)
 18. [Profil koneksi dan persetujuan pusat](#koneksi)
-19. [Memasang, memantau dan mencabut connector](#connector)
-20. [Meminta dan membaca diagnostik connector](#diagnostik)
-21. [Mendaftarkan dan membaca router: batas uji](#router)
-22. [Mencocokkan akun PPPoE dengan langganan](#pemetaan)
-23. [Memberi akses API kepada pelanggan](#android)
-24. [Menangguhkan, mengakhiri dan mengarsipkan](#penutupan)
-25. [Keamanan, bantuan dan pemeliharaan](#pemeliharaan)
-26. [Jalur kerja Super System](#peran-super-system)
-27. [Jalur kerja Super Admin](#peran-super-admin)
-28. [Jalur kerja Owner](#peran-owner)
-29. [Jalur kerja Admin](#peran-admin)
-30. [Jalur kerja Kasir](#peran-kasir)
-31. [Jalur kerja Admin Jaringan](#peran-admin-jaringan)
-32. [Kendala umum dan istilah penting](#kendala)
+19. [Menyiapkan akses Direct API-SSL](#direct-api-ssl)
+20. [Memindahkan dan memulihkan jalur satu router](#perpindahan-koneksi)
+21. [Memasang, memantau dan mencabut connector](#connector)
+22. [Meminta dan membaca diagnostik connector](#diagnostik)
+23. [Mendaftarkan dan membaca router: batas uji](#router)
+24. [Mencocokkan akun PPPoE dengan langganan](#pemetaan)
+25. [Memberi akses API kepada pelanggan](#android)
+26. [Menangguhkan, mengakhiri dan mengarsipkan](#penutupan)
+27. [Keamanan, bantuan dan pemeliharaan](#pemeliharaan)
+28. [Jalur kerja Super System](#peran-super-system)
+29. [Jalur kerja Super Admin](#peran-super-admin)
+30. [Jalur kerja Owner](#peran-owner)
+31. [Jalur kerja Admin](#peran-admin)
+32. [Jalur kerja Kasir](#peran-kasir)
+33. [Jalur kerja Admin Jaringan](#peran-admin-jaringan)
+34. [Kendala umum dan istilah penting](#kendala)
 
 <a id="mulai"></a>
 
@@ -566,7 +568,7 @@ Profil koneksi mencatat cara operator terhubung. Persetujuan profil tidak sama d
 
 **Pelaksana:** Owner/Admin Jaringan mengajukan; pusat meninjau/menyiapkan/mengaktifkan sesuai izin. Admin membaca.
 
-**Sebelum mulai:** Topologi, mode koneksi dan penanggung jawab diketahui. Kredensial Local Connector tetap lokal; akses Secure Tunnel hanya diisi pusat melalui popup khusus.
+**Sebelum mulai:** Topologi, mode koneksi dan penanggung jawab diketahui. Kredensial Local Connector tetap lokal; akses Secure Tunnel/Direct API-SSL hanya diisi pusat melalui popup khusus.
 
 **Letak menu:** Operator > Koneksi jaringan; Platform > Koneksi jaringan.
 
@@ -574,9 +576,9 @@ Profil koneksi mencatat cara operator terhubung. Persetujuan profil tidak sama d
 
 2. **Ajukan dan tinjau.** Simpan draf, lengkapi lalu ajukan. Pusat meninjau dan menyetujui penyiapan atau menolak dengan alasan. Perbaiki penolakan lalu ajukan ulang; perubahan revisi membuat bukti lama tidak otomatis sah.
 
-3. **Siapkan sesuai mode.** Untuk Local Connector, siapkan program lokal. Untuk Secure Tunnel, pengelola server menetapkan gateway, peer, target dan sertifikat; pusat membuka Siapkan akses tunnel dan memasukkan akun baca khusus. Kata sandi disimpan terenkripsi dan tidak ditampilkan kembali. Setelah itu tinjau daftar periksa. Jangan menaruh rahasia pada metadata atau alasan.
+3. **Siapkan sesuai mode.** Untuk Local Connector, siapkan program lokal. Untuk Secure Tunnel, pengelola server menetapkan gateway, peer, target dan sertifikat; pusat membuka Siapkan akses tunnel dan memasukkan akun baca khusus. Kata sandi disimpan terenkripsi dan tidak ditampilkan kembali. Setelah itu tinjau daftar periksa. Jangan menaruh rahasia pada metadata atau alasan. Untuk Direct API-SSL, pengelola menetapkan pembaca, IP publik yang dipatok, nama/CA TLS dan daftar sumber; pusat memakai Siapkan akses langsung.
 
-4. **Verifikasi bukti terbaru.** Local Connector memakai diagnostik bertanda identitas dan sinyal segar. Secure Tunnel membaca sesi gateway, pembatas jaringan, sertifikat API-SSL dan identitas router. Bukti terikat operator/profil/peer/revisi dan berlaku lima menit untuk aktivasi. Daftar periksa saja tidak cukup; kegagalan tetap belum diketahui. Tekan Verifikasi tanpa perubahan; proses masuk antrean. Setelah selesai, tekan Perbarui hasil. Jika belum berjalan setelah dua menit, minta pengelola memeriksa pekerja antrean sebelum mencoba lagi.
+4. **Verifikasi bukti terbaru.** Local Connector memakai diagnostik bertanda identitas dan sinyal segar. Secure Tunnel membaca sesi gateway, pembatas jaringan, sertifikat API-SSL dan identitas router. Bukti terikat operator/profil/peer/revisi dan berlaku lima menit untuk aktivasi. Daftar periksa saja tidak cukup; kegagalan tetap belum diketahui. Tekan Verifikasi tanpa perubahan; proses masuk antrean. Setelah selesai, tekan Perbarui hasil. Jika belum berjalan setelah dua menit, minta pengelola memeriksa pekerja antrean sebelum mencoba lagi. Direct API-SSL memeriksa DNS/IP tujuan, TLS, sidik perangkat, izin read,api dan daftar sumber layanan API-SSL yang benar-benar dibaca. Target atau pembatas sumber yang tidak terbukti tetap Belum diketahui.
 
 5. **Aktifkan secara terpisah.** Pusat mengaktifkan hanya setelah syarat lolos. Menonaktifkan profil membatasi jalur aplikasi; tidak menulis router, memutus pelanggan atau membatalkan pembayaran.
 
@@ -584,7 +586,7 @@ Profil koneksi mencatat cara operator terhubung. Persetujuan profil tidak sama d
 
 **Periksa hasil:** Periksa mode, revisi, waktu sinyal, hasil verifikasi dan aktivasi; jangan mengandalkan label persetujuan saja.
 
-**Jika ada kendala:** Gateway belum ditetapkan: hubungi pengelola server. Penyiapan ulang membatalkan bukti lama; lakukan verifikasi baru. Direct API-SSL masih menunggu VS-022. Uji tunnel RouterOS 6 dan dua router nyata ditunda pengguna; keberhasilan satu RouterOS 7 tidak membuktikan keduanya.
+**Jika ada kendala:** Pilihan gateway/target belum tersedia: hubungi pengelola server. Penyiapan ulang membatalkan bukti lama; lakukan verifikasi baru. VS-022 masih memerlukan penerimaan endpoint publik nyata. LAB-004 telah memverifikasi dua CHR virtual beserta PPPoE, tetapi sesi pelanggan fisik dan produksi belum terbukti.
 
 > Akses penyiapan hanya untuk pusat yang berizin; Owner/Admin Jaringan mengajukan dan membaca hasil. Tombol tanpa izin disembunyikan.
 
@@ -594,9 +596,75 @@ Profil koneksi mencatat cara operator terhubung. Persetujuan profil tidak sama d
 
 Gambar 10. Profil koneksi contoh; tidak ada klaim koneksi perangkat aktif. Akun: Super System. Data contoh; bukan bukti perangkat nyata.
 
+<a id="direct-api-ssl"></a>
+
+## 19. Menyiapkan akses Direct API-SSL
+
+Server membaca MikroTik langsung melalui API-SSL publik yang ditetapkan. Aplikasi tersedia, sedangkan penerimaan endpoint publik nyata masih belum selesai.
+
+**Pelaksana:** Owner/Admin Jaringan mengajukan profil; pengelola server menetapkan target; pusat menyiapkan akses dan mengaktifkan.
+
+**Sebelum mulai:** Endpoint lab yang sah, daftar sumber keluar server, nama/CA TLS dan akun read,api tersedia. Jangan menaruh kata sandi pada metadata atau alasan.
+
+**Letak menu:** Platform > Koneksi jaringan > rincian profil > Akses Direct API-SSL.
+
+1. **Tetapkan target pada server.** Owner/Admin Jaringan membuat profil dan mengajukannya. Setelah pusat menyetujui, pengelola server mengikat ID operator/profil, host, IP publik yang disetujui, port, sertifikat, sidik perangkat dan sumber akses melalui registry privat. Browser tidak dapat menambah target sendiri.
+
+2. **Simpan akun baca melalui popup.** Pusat menekan Siapkan akses langsung, memilih target, lalu memasukkan akun baca khusus dan kata sandi. Penyimpanan terenkripsi membatalkan bukti sebelumnya. Kata sandi tidak ditampilkan kembali.
+
+3. **Periksa tanpa perubahan.** Catat penyiapan, tinjau daftar periksa lalu tekan Verifikasi tanpa perubahan. Pekerja antrean membaca tujuan di luar transaksi. Setelah selesai, tekan Perbarui hasil. DNS berubah/campuran, sertifikat salah, hak berlebih atau sumber yang tidak dapat dibuktikan membuat hasil tetap belum diketahui.
+
+4. **Aktifkan setelah bukti lulus.** Pusat hanya dapat mengaktifkan bukti yang sesuai revisi dan belum melewati lima menit. Daftarkan atau ajukan perpindahan router melalui jalur tersebut. Jangan membuka API ke semua sumber atau mematikan TLS agar verifikasi terlihat berhasil.
+
+**Hasil yang diharapkan:** Akses tersimpan aman, dengan hasil verifikasi yang jujur dan aktivasi terpisah.
+
+**Periksa hasil:** Periksa target yang tepat, waktu bukti, daftar sumber dan tombol aktivasi; contoh sintetis tidak boleh dianggap perangkat nyata.
+
+**Jika ada kendala:** Tidak ada pilihan target: minta pengelola memeriksa registry/ID. Hasil belum diketahui: periksa DNS, CA/nama/waktu, izin akun dan sumber API-SSL. Ubah penyiapan lalu verifikasi ulang; jangan mengulang tanpa memahami hasil.
+
+> Acuan rinci: docs/network/DIRECT_API_SSL_SETUP.md. Tidak ada perubahan router/firewall otomatis. Endpoint publik nyata VS-022 tetap NOT_VERIFIED sampai diuji dengan target yang disetujui.
+
+![Popup penyiapan akses langsung dengan target sintetis yang tidak dapat dihubungi.](../../public/guides/manual/14-direct-api-ssl.png)
+
+Gambar 14. Popup penyiapan akses langsung dengan target sintetis yang tidak dapat dihubungi. Akun: Super System. Data contoh; bukan bukti perangkat nyata.
+
+<a id="perpindahan-koneksi"></a>
+
+## 20. Memindahkan dan memulihkan jalur satu router
+
+Perpindahan memakai pembacaan tujuan dan persetujuan pusat. Jalur aktif dipertahankan sampai identitas dan data setara.
+
+**Pelaksana:** Owner/Admin Jaringan mengajukan atau membatalkan; pusat meninjau dan menerapkan sesuai izin.
+
+**Sebelum mulai:** Profil tujuan ACTIVE pada operator yang sama; pembacaan data PPP sumber berhasil dan belum melewati lima menit. Jangan mendaftarkan router duplikat.
+
+**Letak menu:** Operator > Router > Pindahkan koneksi; kemudian rincian profil tujuan > Perpindahan koneksi.
+
+1. **Perbarui sumber.** Admin Jaringan menjalankan Temukan data PPP pada jalur kini. Catat identitas router dan pastikan hasil segar, tanpa tugas lain yang masih aktif.
+
+2. **Ajukan tujuan melalui popup.** Owner/Admin Jaringan menekan Pindahkan koneksi, memilih jalur aktif dan menulis alasan. Untuk Local Connector, isi referensi kredensial lokal pada connector tujuan. Aplikasi membuat tugas baru; jalur aktif dan riwayat lama tidak ditimpa.
+
+3. **Tinjau kesetaraan.** Buka rincian profil tujuan dan tekan Perbarui hasil. Hasil setara; menunggu pusat berarti identitas, versi/model dan data PPP cocok. Pusat memeriksa nama profil, sidik perangkat, jumlah profil/akun/sesi, waktu dan alasan sebelum menekan Tinjau dan terapkan.
+
+4. **Terapkan keputusan.** Pusat memberi alasan dan menekan Setujui dan terapkan. Sistem memeriksa ulang revisi dan masa bukti. Perpindahan selesai mengganti ikatan koneksi satu router sambil mempertahankan ID, pemetaan pelanggan serta pekerjaan/pengamatan lama. Tidak ada penulisan akun/sesi atau perubahan pembayaran.
+
+5. **Pulihkan dengan bukti baru.** Profil lama tetap disimpan dan tidak dinonaktifkan otomatis. Untuk kembali, pastikan profil lama masih aktif, perbarui sumber lalu ajukan perpindahan baru ke profil lama. Pemulihan gagal mempertahankan jalur kini; tidak ada pengalihan otomatis.
+
+**Hasil yang diharapkan:** Satu identitas router menggunakan jalur yang sudah dibuktikan setara; pilihan pemulihan dan riwayat tetap ada.
+
+**Periksa hasil:** Periksa status Perpindahan selesai dan jalur router. Tunggu hasil atau batalkan permintaan kedaluwarsa; jangan menganggap antrean sebagai keberhasilan.
+
+**Jika ada kendala:** Identitas/data berbeda: periksa target; jangan memilih pelanggan/router pengganti. Bukti kedaluwarsa: batalkan dan perbarui sumber. Pembacaan normal yang lebih baru membatalkan permintaan lama. Tugas lama tidak boleh mengganti keputusan terbaru.
+
+> Pengujian aplikasi/screenshot memakai data sintetis. Perpindahan melalui endpoint publik nyata masih belum diverifikasi. Pembayaran tidak otomatis memulihkan koneksi atau memindahkan jalur.
+
+![Popup pengajuan perpindahan satu router dari Owner pada database testing.](../../public/guides/manual/15-connection-switch.png)
+
+Gambar 15. Popup pengajuan perpindahan satu router dari Owner pada database testing. Akun: Owner. Data contoh; bukan bukti perangkat nyata.
+
 <a id="connector"></a>
 
-## 19. Memasang, memantau dan mencabut connector
+## 21. Memasang, memantau dan mencabut connector
 
 Local Connector menyimpan identitas perangkat dan kredensial router di komputer operator. Versi publikasi saat panduan disusun 0.4.0, protokol 1.
 
@@ -624,7 +692,7 @@ Local Connector menyimpan identitas perangkat dan kredensial router di komputer 
 
 <a id="diagnostik"></a>
 
-## 20. Meminta dan membaca diagnostik connector
+## 22. Meminta dan membaca diagnostik connector
 
 Diagnostik memeriksa program lokal melalui daftar operasi yang diizinkan. Ini bukan eksekusi perintah bebas dan bukan pengendalian layanan pelanggan.
 
@@ -656,7 +724,7 @@ Gambar 11. Daftar tugas connector contoh dan waktu/status pengamatan. Akun: Admi
 
 <a id="router"></a>
 
-## 21. Mendaftarkan dan membaca router: batas uji
+## 23. Mendaftarkan dan membaca router: batas uji
 
 Pembacaan nyata RouterOS 6.49.24 dan 7.25.3 sudah diperiksa pada router lab. VS-019 diterima dengan pengecualian: pengujian akun/sesi nyata berisi data ditunda pengguna. Seluruh penemuan tetap hanya membaca; contoh panduan bukan bukti perangkat produksi.
 
@@ -690,7 +758,7 @@ Gambar 12. Daftar router contoh dengan batas hasil yang belum diuji. Akun: Admin
 
 <a id="pemetaan"></a>
 
-## 22. Mencocokkan akun PPPoE dengan langganan
+## 24. Mencocokkan akun PPPoE dengan langganan
 
 Pemetaan menghubungkan satu akun pada satu router dengan satu langganan. Semua keputusan pada tahap ini tersimpan di aplikasi, tanpa mengubah akun atau sesi router.
 
@@ -728,7 +796,7 @@ Gambar 13. Akun PPPoE sintetis berstatus Dikelola setelah pencocokan dan persetu
 
 <a id="android"></a>
 
-## 23. Memberi akses API kepada pelanggan
+## 25. Memberi akses API kepada pelanggan
 
 REST API adalah jalur pertukaran data untuk aplikasi Android pelanggan. Kode Android dan portal web pelanggan belum dibuat. API yang tersedia hanya autentikasi dan pembacaan data pelanggan sendiri.
 
@@ -754,7 +822,7 @@ REST API adalah jalur pertukaran data untuk aplikasi Android pelanggan. Kode And
 
 <a id="penutupan"></a>
 
-## 24. Menangguhkan, mengakhiri dan mengarsipkan
+## 26. Menangguhkan, mengakhiri dan mengarsipkan
 
 Penutupan administrasi harus mempertahankan kewajiban dan riwayat. Status pelanggan/layanan tidak boleh digunakan untuk menyembunyikan piutang.
 
@@ -782,7 +850,7 @@ Penutupan administrasi harus mempertahankan kewajiban dan riwayat. Status pelang
 
 <a id="pemeliharaan"></a>
 
-## 25. Keamanan, bantuan dan pemeliharaan
+## 27. Keamanan, bantuan dan pemeliharaan
 
 Pemeliharaan menjaga akses serta riwayat. Operasi sistem seperti pemulihan cadangan memerlukan pengelola yang berwenang dan keputusan terpisah.
 
@@ -810,7 +878,7 @@ Pemeliharaan menjaga akses serta riwayat. Operasi sistem seperti pemulihan cadan
 
 <a id="peran-super-system"></a>
 
-## 26. Jalur kerja Super System
+## 28. Jalur kerja Super System
 
 Pengelola teknis tertinggi memakai satu peran Super System dengan seluruh izin sistem.
 
@@ -838,7 +906,7 @@ Pengelola teknis tertinggi memakai satu peran Super System dengan seluruh izin s
 
 <a id="peran-super-admin"></a>
 
-## 27. Jalur kerja Super Admin
+## 29. Jalur kerja Super Admin
 
 Pengelola pusat mendampingi kesiapan operator dan koneksi, mengikuti izin yang diberikan.
 
@@ -866,7 +934,7 @@ Pengelola pusat mendampingi kesiapan operator dan koneksi, mengikuti izin yang d
 
 <a id="peran-owner"></a>
 
-## 28. Jalur kerja Owner
+## 30. Jalur kerja Owner
 
 Pemilik usaha memegang keputusan operasional, keuangan dan pembagian tugas staf.
 
@@ -896,7 +964,7 @@ Pemilik usaha memegang keputusan operasional, keuangan dan pembagian tugas staf.
 
 <a id="peran-admin"></a>
 
-## 29. Jalur kerja Admin
+## 31. Jalur kerja Admin
 
 Admin menjaga kelengkapan pelanggan, layanan dan tagihan; penerimaan uang menjadi tugas Owner/Kasir.
 
@@ -924,7 +992,7 @@ Admin menjaga kelengkapan pelanggan, layanan dan tagihan; penerimaan uang menjad
 
 <a id="peran-kasir"></a>
 
-## 30. Jalur kerja Kasir
+## 32. Jalur kerja Kasir
 
 Kasir menerima uang, mencatat penerimaan yang benar dan memberikan kuitansi.
 
@@ -952,7 +1020,7 @@ Kasir menerima uang, mencatat penerimaan yang benar dan memberikan kuitansi.
 
 <a id="peran-admin-jaringan"></a>
 
-## 31. Jalur kerja Admin Jaringan
+## 33. Jalur kerja Admin Jaringan
 
 Petugas jaringan menyiapkan jalur koneksi dan membaca perangkat sesuai tahap yang tersedia, tanpa mengakses nominal penagihan.
 
@@ -980,7 +1048,7 @@ Petugas jaringan menyiapkan jalur koneksi dan membaca perangkat sesuai tahap yan
 
 <a id="kendala"></a>
 
-## 32. Kendala umum dan istilah penting
+## 34. Kendala umum dan istilah penting
 
 Gunakan pemeriksaan sederhana ini sebelum meminta bantuan. Jangan menyelesaikan masalah dengan menghapus data, membagi akun atau mematikan pengaman.
 

@@ -7,11 +7,13 @@ import (
 	"encoding/json"
 	"errors"
 	"io"
+	"net"
 	"net/netip"
 	"os"
 	"path/filepath"
 	"regexp"
 	"runtime"
+	"strconv"
 	"strings"
 	"time"
 	"unicode"
@@ -31,6 +33,7 @@ var fingerprintPattern = regexp.MustCompile(`^[a-f0-9]{64}$`)
 var dnsLabelPattern = regexp.MustCompile(`^[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?$`)
 
 type request struct {
+	Transport       string `json:"transport,omitempty"`
 	Version         int    `json:"version"`
 	OperatorID      string `json:"operator_id"`
 	ConnectionID    string `json:"connection_id"`
@@ -45,14 +48,18 @@ type request struct {
 }
 
 type peer struct {
-	OperatorID   string `json:"operator_id"`
-	ConnectionID string `json:"connection_id"`
-	PeerID       string `json:"peer_id"`
-	Address      string `json:"address"`
-	Port         int    `json:"port"`
-	ServerName   string `json:"server_name"`
-	CAPEM        string `json:"ca_pem"`
-	Fingerprint  string `json:"fingerprint"`
+	Transport    string   `json:"transport,omitempty"`
+	Host         string   `json:"host,omitempty"`
+	SourceCIDRs  []string `json:"source_cidrs,omitempty"`
+	ServicePort  int      `json:"service_port,omitempty"`
+	OperatorID   string   `json:"operator_id"`
+	ConnectionID string   `json:"connection_id"`
+	PeerID       string   `json:"peer_id"`
+	Address      string   `json:"address"`
+	Port         int      `json:"port"`
+	ServerName   string   `json:"server_name"`
+	CAPEM        string   `json:"ca_pem"`
+	Fingerprint  string   `json:"fingerprint"`
 }
 
 type policy struct {
@@ -62,18 +69,20 @@ type policy struct {
 
 // Result tidak menyematkan request agar kredensial tidak ikut terserialisasi.
 type Result struct {
-	Protocol        string                `json:"protocol"`
-	Code            string                `json:"code"`
-	OperatorID      string                `json:"operator_id,omitempty"`
-	ConnectionID    string                `json:"connection_id,omitempty"`
-	RouterID        string                `json:"router_id,omitempty"`
-	JobID           string                `json:"job_id,omitempty"`
-	PeerID          string                `json:"peer_id,omitempty"`
-	RouterRevision  uint64                `json:"router_revision,omitempty"`
-	ProfileRevision uint64                `json:"profile_revision,omitempty"`
-	Operation       string                `json:"operation,omitempty"`
-	ObservedAt      string                `json:"observed_at"`
-	Observation     *routeros.Observation `json:"observation"`
+	Transport        string                `json:"transport,omitempty"`
+	SourceRestricted bool                  `json:"source_restricted,omitempty"`
+	Protocol         string                `json:"protocol"`
+	Code             string                `json:"code"`
+	OperatorID       string                `json:"operator_id,omitempty"`
+	ConnectionID     string                `json:"connection_id,omitempty"`
+	RouterID         string                `json:"router_id,omitempty"`
+	JobID            string                `json:"job_id,omitempty"`
+	PeerID           string                `json:"peer_id,omitempty"`
+	RouterRevision   uint64                `json:"router_revision,omitempty"`
+	ProfileRevision  uint64                `json:"profile_revision,omitempty"`
+	Operation        string                `json:"operation,omitempty"`
+	ObservedAt       string                `json:"observed_at"`
+	Observation      *routeros.Observation `json:"observation"`
 }
 
 type inspector func(context.Context, routeros.Credentials, bool) (string, *routeros.Observation)
@@ -139,7 +148,7 @@ func decodeStrict(data []byte, target any) error {
 
 func validName(name string) bool {
 	if ip, err := netip.ParseAddr(name); err == nil {
-		return ip.Is4() && !ip.IsUnspecified()
+		return !ip.IsUnspecified() && !ip.Is4In6() && ip.Zone() == ""
 	}
 	if len(name) < 1 || len(name) > 253 {
 		return false
@@ -177,10 +186,19 @@ func loadPolicy(filename string) (policy, error) {
 	addresses, identities := map[string]bool{}, map[string]bool{}
 	for _, peer := range p.Peers {
 		ip, err := netip.ParseAddr(peer.Address)
-		if err != nil || !ip.Is4() || !ip.IsPrivate() || ip.String() != peer.Address || peer.Port < 1024 || peer.Port > 65535 || !ulidPattern.MatchString(peer.OperatorID) || !ulidPattern.MatchString(peer.ConnectionID) || !peerPattern.MatchString(peer.PeerID) || !validName(peer.ServerName) || len(peer.CAPEM) > 65536 || (peer.Fingerprint != "" && !fingerprintPattern.MatchString(peer.Fingerprint)) || addresses[peer.Address] || identities[peer.PeerID] {
+		direct := peer.Transport == "direct_api_ssl"
+		addressKey := peer.Address
+		if direct {
+			addressKey = net.JoinHostPort(peer.Address, strconv.Itoa(peer.Port))
+		}
+		validTarget := peer.Transport == "" && ip.Is4() && ip.IsPrivate() && peer.Port >= 1024 && peer.Host == "" && len(peer.SourceCIDRs) == 0 && peer.ServicePort == 0
+		if direct {
+			validTarget = publicAddress(ip) && peer.Host != "" && validName(peer.Host) && validSources(peer.SourceCIDRs) && peer.ServicePort > 0 && peer.ServicePort <= 65535 && fingerprintPattern.MatchString(peer.Fingerprint)
+		}
+		if err != nil || !validTarget || ip.String() != peer.Address || peer.Port < 1 || peer.Port > 65535 || !ulidPattern.MatchString(peer.OperatorID) || !ulidPattern.MatchString(peer.ConnectionID) || !peerPattern.MatchString(peer.PeerID) || !validName(peer.ServerName) || len(peer.CAPEM) > 65536 || (peer.Fingerprint != "" && !fingerprintPattern.MatchString(peer.Fingerprint)) || addresses[addressKey] || identities[peer.PeerID] {
 			return p, errors.New("Pemetaan peer tidak sah")
 		}
-		addresses[peer.Address], identities[peer.PeerID] = true, true
+		addresses[addressKey], identities[peer.PeerID] = true, true
 	}
 	return p, nil
 }
@@ -253,7 +271,7 @@ func execute(ctx context.Context, args []string, in io.Reader, inspect inspector
 	}
 	var target *peer
 	for i := range p.Peers {
-		if p.Peers[i].OperatorID == req.OperatorID && p.Peers[i].ConnectionID == req.ConnectionID && p.Peers[i].PeerID == req.PeerID {
+		if p.Peers[i].OperatorID == req.OperatorID && p.Peers[i].ConnectionID == req.ConnectionID && p.Peers[i].PeerID == req.PeerID && p.Peers[i].Transport == req.Transport {
 			target = &p.Peers[i]
 			break
 		}
@@ -262,7 +280,26 @@ func execute(ctx context.Context, args []string, in io.Reader, inspect inspector
 		return invalid("TARGET_NOT_ALLOWED")
 	}
 	result := Result{OperatorID: req.OperatorID, ConnectionID: req.ConnectionID, RouterID: req.RouterID, JobID: req.JobID, PeerID: req.PeerID, RouterRevision: req.RouterRevision, ProfileRevision: req.ProfileRevision, Operation: req.Operation}
-	result.Code, result.Observation = inspect(ctx, routeros.Credentials{Host: target.Address, Port: target.Port, ServerName: target.ServerName, CAPEM: []byte(target.CAPEM), Username: req.Username, Password: req.Password}, req.Operation == "PPP_DISCOVER")
+	address := target.Address
+	if target.Transport == "direct_api_ssl" {
+		bounded, cancel := context.WithTimeout(ctx, 5*time.Second)
+		defer cancel()
+		address, err = directAddress(bounded, target.Host, target.Address, func(ctx context.Context, host string) ([]netip.Addr, error) {
+			return net.DefaultResolver.LookupNetIP(ctx, "ip", host)
+		})
+		if err != nil {
+			result.Code = "TARGET_CHANGED"
+			return result, 1
+		}
+		result.Transport = target.Transport
+	}
+	result.Code, result.Observation = inspect(ctx, routeros.Credentials{Host: address, Port: target.Port, ServerName: target.ServerName, CAPEM: []byte(target.CAPEM), Username: req.Username, Password: req.Password, SourceCIDRs: target.SourceCIDRs, ServicePort: target.ServicePort}, req.Operation == "PPP_DISCOVER")
+	if target.Transport == "direct_api_ssl" && result.Observation != nil {
+		result.SourceRestricted = result.Observation.SourceRestricted
+		if !result.SourceRestricted {
+			result.Code, result.Observation = "SOURCE_RESTRICTION_FAILED", nil
+		}
+	}
 	if result.Observation != nil && target.Fingerprint != "" && result.Observation.Fingerprint != target.Fingerprint {
 		result.Code, result.Observation = "IDENTITY_CONFLICT", nil
 	}

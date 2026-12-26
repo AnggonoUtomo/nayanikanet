@@ -1,5 +1,13 @@
 # Catatan Serah Terima Sesi
 
+## Kemajuan terbaru - aplikasi VS-022 tersedia, endpoint publik belum terverifikasi
+
+26 Desember 2026: [TASK-NN-022](tasks/plans/TASK-NN-022/REPORT.md) **IN_PROGRESS**. Persetujuan sudah APPROVED/check-plan lulus. Penyiapan Direct API-SSL terenkripsi, pembacaan publik yang dibatasi, perpindahan/pemulihan satu router, popup, izin, audit dan riwayat tersedia. Tes domain 44/44 (414 assertion), pembaca Go/vet, 18 pemeriksaan browser serta TypeScript/build lulus. Tujuh PDF diperbarui menjadi 34 bab/15 gambar pada panduan lengkap; seluruh 276 halaman dirender.
+
+Migrasi aditif 35-38 dipasang setelah cadangan terenkripsi; perbandingan tabel lama tetap sama. Registry bawaan masih kosong dan tidak ada profil produksi yang diaktifkan otomatis. MikroTik/VM/gateway tidak diubah. **Endpoint API-SSL publik beserta sumber server belum dikonfirmasi; hasil nyata NOT_VERIFIED.** check-report belum boleh lulus. VS-023 belum diimplementasikan dan menunggu penerimaan VS-022 serta rencana konkret sesuai AGENTS; kemajuan selesai tetap **22/25**. Pengguna mengotorisasi commit/push kemajuan aplikasi pada 26 Desember 2026; penyimpanan kemajuan ini bukan penutupan VS-022. Permintaan berikutnya adalah menyiapkan VS-024, dengan dependensi yang belum lulus tetap dicatat. [Panduan baru](docs/network/DIRECT_API_SSL_SETUP.md) dan [TODO](tasks/plans/TASK-NN-022/TODO.md).
+
+Bagian berikut adalah riwayat sebelum kemajuan ini.
+
 ## Dokumentasi terbaru - satu dan beberapa gateway
 
 26 Desember 2026: [TASK-NN-DOC-005](tasks/plans/TASK-NN-DOC-005/REPORT.md) selesai. Panduan menjelaskan perbedaan jumlah server gateway, peer SSTP dan sesi PPPoE, registry JSON beberapa server, kapasitas tiap layanan, pilihan popup serta pemindahan manual. Angka dua pada lab adalah batas sesi satu gateway, bukan jumlah server aplikasi. Tiga entri registry diperiksa melalui kode aktual secara luring; bukan uji tiga server hidup.

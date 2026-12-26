@@ -5,6 +5,9 @@ namespace App\Modules\NusaNet\RouterOperations\Application\Actions;
 use App\Core\Features\ModuleAvailability;
 use App\Modules\NusaNet\LocalConnector\Application\Actions\ConnectorRequests;
 use App\Modules\NusaNet\LocalConnector\Application\Queries\ConnectorCondition;
+use App\Modules\NusaNet\NetworkConnection\Application\Actions\ConnectionSwitches;
+use App\Modules\NusaNet\NetworkConnection\Infrastructure\Persistence\Models\ConnectionSwitch;
+use App\Modules\NusaNet\NetworkConnection\Infrastructure\Persistence\Models\NetworkConnection;
 use App\Modules\NusaNet\OperatorManagement\Application\Queries\ResolveOperatorContext;
 use App\Modules\NusaNet\RouterOperations\Infrastructure\Persistence\Models\Router;
 use App\Modules\NusaNet\RouterOperations\Infrastructure\Persistence\Models\RouterReadJob;
@@ -24,7 +27,7 @@ class RouterJobProtocol
             }
             $ctx = app(ResolveOperatorContext::class)->resolve($u, $j->operator_id);
 
-            return Gate::forUser($u)->allows($j->type === 'PPP_DISCOVER' ? 'discover' : 'inspect', [Router::class, $ctx]);
+            return $j->connection_switch_id ? Gate::forUser($u)->allows('tenantCreate', [NetworkConnection::class, $ctx]) : Gate::forUser($u)->allows($j->type === 'PPP_DISCOVER' ? 'discover' : 'inspect', [Router::class, $ctx]);
         } catch (AuthorizationException) {
             return false;
         }
@@ -32,6 +35,12 @@ class RouterJobProtocol
 
     private function offer(RouterReadJob $j, Router $r): array
     {
+        if ($j->connection_switch_id) {
+            $switch = ConnectionSwitch::where('operator_id', $j->operator_id)->where('router_id', $r->id)->findOrFail($j->connection_switch_id);
+            $r = clone $r;
+            $r->reference = $switch->to_binding['reference'];
+        }
+
         return $j->only('id', 'type', 'operator_id', 'network_connection_id', 'connector_id', 'profile_revision', 'connector_revision', 'router_id', 'router_revision', 'lease_id') + ['reference' => $r->reference, 'expires_at' => $j->expires_at->toIso8601String(), 'leased_until' => $j->leased_until->toIso8601String(), 'acknowledged' => $j->acknowledged_at !== null];
     }
 
@@ -49,9 +58,21 @@ class RouterJobProtocol
             // Transport mengunci operator/profil/connector sebelum router/tugas.
             $r = Router::where('operator_id', $c->operator_id)->lockForUpdate()->findOrFail($j->router_id);
             $j = RouterReadJob::lockForUpdate()->findOrFail($j->id);
-            $current = $j->connector_revision === $c->revision && $j->profile_revision === $p->revision && $j->router_revision === $r->revision && $r->latest_job_id === $j->id && $this->actorAllowed($j);
+            // Pengiriman ulang hasil yang sama hanya membaca keputusan historis.
+            // Jangan menerapkan hasil lagi, termasuk sesudah binding telah berpindah.
+            $hash = hash('sha256', ConnectorRequests::json($d));
+            if ($op === 'result' && $j->result_hash) {
+                abort_unless($j->lease_id === $d['lease_id'] && hash_equals($j->result_hash, $hash), 409);
+
+                return $cached ?? ['accepted' => true, 'job_id' => $j->id, 'state' => $j->status, 'code' => $j->code];
+            }
+            $candidate = $j->connection_switch_id ? app(ConnectionSwitches::class)->current($j, $r, $p, $c, null) : ($j->router_revision === $r->revision && $r->latest_job_id === $j->id && $r->network_connection_id === $j->network_connection_id && $r->connector_id === $j->connector_id);
+            $current = $j->connector_revision === $c->revision && $j->profile_revision === $p->revision && $candidate && $this->actorAllowed($j);
             if (! $current) {
                 if (in_array($j->status, ['PENDING', 'VALIDATING', 'RUNNING'], true)) {
+                    if ($j->connection_switch_id) {
+                        app(ConnectionSwitches::class)->cancelPending($r);
+                    }
                     $j->status = 'SUPERSEDED';
                     $j->code = 'DECISION_CHANGED';
                     $j->finished_at = now();
@@ -62,12 +83,6 @@ class RouterJobProtocol
                     return ['job' => null];
                 }
                 abort(409);
-            }
-            $hash = hash('sha256', ConnectorRequests::json($d));
-            if ($op === 'result' && $j->result_hash) {
-                abort_unless($j->lease_id === $d['lease_id'] && hash_equals($j->result_hash, $hash), 409);
-
-                return $cached ?? ['accepted' => true, 'job_id' => $j->id, 'state' => $j->status, 'code' => $j->code];
             }
             if (! in_array($j->status, ['PENDING', 'VALIDATING', 'RUNNING'], true)) {
                 if ($op === 'lease') {

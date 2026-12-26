@@ -8,6 +8,7 @@ use App\Core\Tables\TableDefinition;
 use App\Core\Tables\TableSettings;
 use App\Core\Tables\TableState;
 use App\Core\Tables\TableValidation;
+use App\Modules\NusaNet\NetworkConnection\Infrastructure\Persistence\Models\NetworkConnection;
 use App\Modules\NusaNet\OperatorManagement\Domain\RequestOperatorContext;
 use App\Modules\NusaNet\RouterOperations\Domain\RouterAccessGateway;
 use App\Modules\NusaNet\RouterOperations\Infrastructure\Persistence\Models\Router;
@@ -58,7 +59,8 @@ class RoutersTable
         $rows = $q->forPage($state['page'], $state['per_page'])->get();
         $jobs = RouterReadJob::whereIn('id', $rows->pluck('latest_job_id')->filter())->get()->keyBy('id');
         $eligible = array_column(app(RouterAccessGateway::class)->options($ctx->operatorId), 'network_connection_id');
-        $data = $rows->map(function ($r) use ($actor, $ctx, $jobs, $eligible) {
+        $evidence = app(NetworkAccountEvidence::class)->forRouters($rows);
+        $data = $rows->map(function ($r) use ($actor, $ctx, $jobs, $eligible, $evidence) {
             $j = $jobs[$r->latest_job_id] ?? null;
             $expired = $j && in_array($j->status, ['PENDING', 'VALIDATING', 'RUNNING'], true) && ($j->expires_at->isPast() || $j->leased_until?->isPast());
             $state = $expired ? ($j->acknowledged_at ? 'VERIFYING' : 'FAILED') : $j?->status;
@@ -69,7 +71,7 @@ class RoutersTable
                 }
             }
 
-            return ['id' => $r->id, 'name' => $r->name, 'transport' => $r->transport, 'connector_name' => $r->connector_name ?? $r->profile_name.' (Secure Tunnel)', 'reference' => $r->reference, 'revision' => $r->revision, 'status' => $r->status, 'state_label' => Router::LABELS[$r->status], 'observed_at' => $r->observed_at?->toIso8601String(), 'stale' => ! in_array($r->network_connection_id, $eligible, true) || ($j && $j->profile_revision !== (int) $r->current_profile_revision) || $r->profile_status !== 'ACTIVE' || ($j && $j->id !== $r->observed_job_id) || $r->connector_revoked_at !== null || ! $r->observed_at || $r->observed_at->lt(now()->subMinutes(5)), 'code' => $r->observation_code, 'observation' => $observation, 'job' => $j ? ['id' => $j->id, 'type' => $j->type, 'status' => $state, 'code' => $expired ? ($j->acknowledged_at ? 'EXECUTION_UNKNOWN' : 'JOB_EXPIRED') : $j->code, 'attempts' => $j->attempts, 'reason' => $j->reason, 'expires_at' => $j->expires_at->toIso8601String()] : null, 'can_inspect' => in_array($r->network_connection_id, $eligible, true) && Gate::forUser($actor)->allows('inspect', [Router::class, $ctx]), 'can_discover' => in_array($r->network_connection_id, $eligible, true) && Gate::forUser($actor)->allows('discover', [Router::class, $ctx])];
+            return ['can_switch' => ($evidence[$r->id]['ready'] ?? false) && Gate::forUser($actor)->allows('tenantCreate', [NetworkConnection::class, $ctx]), 'network_connection_id' => $r->network_connection_id, 'id' => $r->id, 'name' => $r->name, 'transport' => $r->transport, 'connector_name' => $r->connector_name ?? $r->profile_name.' ('.NetworkConnection::MODES[$r->transport].')', 'reference' => $r->reference, 'revision' => $r->revision, 'status' => $r->status, 'state_label' => Router::LABELS[$r->status], 'observed_at' => $r->observed_at?->toIso8601String(), 'stale' => ! in_array($r->network_connection_id, $eligible, true) || ($j && $j->profile_revision !== (int) $r->current_profile_revision) || $r->profile_status !== 'ACTIVE' || ($j && $j->id !== $r->observed_job_id) || $r->connector_revoked_at !== null || ! $r->observed_at || $r->observed_at->lt(now()->subMinutes(5)), 'code' => $r->observation_code, 'observation' => $observation, 'job' => $j ? ['id' => $j->id, 'type' => $j->type, 'status' => $state, 'code' => $expired ? ($j->acknowledged_at ? 'EXECUTION_UNKNOWN' : 'JOB_EXPIRED') : $j->code, 'attempts' => $j->attempts, 'reason' => $j->reason, 'expires_at' => $j->expires_at->toIso8601String()] : null, 'can_inspect' => in_array($r->network_connection_id, $eligible, true) && Gate::forUser($actor)->allows('inspect', [Router::class, $ctx]), 'can_discover' => in_array($r->network_connection_id, $eligible, true) && Gate::forUser($actor)->allows('discover', [Router::class, $ctx])];
         })->all();
         $views = SavedTableView::where('owner_user_id', $actor->id)->where('table_id', $id)->orderBy('name')->get()->map(fn ($v) => ['id' => $v->id, 'name' => $v->name, 'is_default' => $v->is_default, 'url' => route('table-views.update', ['table' => $id, 'view' => $v->id])])->all();
 

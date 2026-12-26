@@ -1,0 +1,124 @@
+import {spawn} from 'node:child_process';
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import path from 'node:path';
+const root=process.cwd(), scratch=path.join(root,'storage/framework/testing/vs022-browser');
+await mkdir(scratch,{recursive:true});
+const fixture=JSON.parse(await readFile(path.join(root,'storage/app/private/direct-api-ssl/TASK-NN-022/browser-fixture.json'),'utf8'));
+const privateRoot=path.join(root,'storage/app/private/direct-api-ssl/TASK-NN-022');
+const testEnv={...process.env,APP_ENV:'testing',APP_DEBUG:'false',APP_URL:'http://127.0.0.1:8024',DB_DATABASE:'nayanikanet_testing',DB_URL:'',CACHE_STORE:'array',SESSION_DRIVER:'file',QUEUE_CONNECTION:'database',DB_QUEUE:'vs022-browser',INERTIA_SSR_ENABLED:'false',DIRECT_API_SSL_REGISTRY:path.join(privateRoot,'browser-registry.json'),LARAVEL_PUBLIC_PATH:path.join(root,'public')};
+const php=process.env.PHP_BINARY ?? 'C:/laragon/bin/php/php-8.4.16-Win32-vs17-x64/php.exe';
+const server=spawn(php,['-S','127.0.0.1:8024',path.join(root,'vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php')],{cwd:path.join(root,'public'),windowsHide:true,stdio:'ignore',env:testEnv});
+await new Promise((resolve,reject)=>{server.on('error',reject);setTimeout(resolve,600);});
+const chrome=spawn('C:/Program Files/Google/Chrome/Application/chrome.exe',['--headless','--disable-gpu','--disable-background-networking','--no-first-run','--no-default-browser-check','--remote-debugging-port=0',`--user-data-dir=${path.join(scratch,'profile-'+Date.now())}`,'about:blank'],{windowsHide:true,stdio:['ignore','ignore','pipe']});
+let stderr='';
+const endpoint=await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(new Error('Browser gagal mulai')),15000);chrome.stderr.on('data',b=>{stderr+=b;const m=stderr.match(/DevTools listening on (ws:\/\/[^\s]+)/);if(m){clearTimeout(timer);resolve(m[1]);}});chrome.on('error',reject);});
+const ws=new WebSocket(endpoint);await new Promise((resolve,reject)=>{const t=setTimeout(()=>reject(new Error('Koneksi DevTools melewati batas')),10000);ws.addEventListener('open',()=>{clearTimeout(t);resolve();},{once:true});ws.addEventListener('error',reject,{once:true});});
+let n=0;const pending=new Map(),events=[],errors=[];
+ws.addEventListener('close',()=>{for(const p of pending.values())p.reject(new Error('Koneksi browser tertutup'));pending.clear();});
+chrome.on('close',code=>{if(code)errors.push('BROWSER_EXIT_'+code);});
+ws.addEventListener('message',e=>{const d=JSON.parse(e.data);if(d.id){const p=pending.get(d.id);if(p){pending.delete(d.id);d.error?p.reject(new Error(d.error.message)):p.resolve(d.result);}}else {events.push(d);if(d.method==='Runtime.exceptionThrown')errors.push(d.params.exceptionDetails.text+': '+(d.params.exceptionDetails.exception?.description??''));if(d.method==='Log.entryAdded'&&d.params.entry.level==='error')errors.push(d.params.entry.text);}});
+const send=(method,params={},sessionId)=>new Promise((resolve,reject)=>{const id=++n;const timer=setTimeout(()=>{pending.delete(id);reject(new Error('Batas waktu DevTools: '+method));},10000);pending.set(id,{resolve:value=>{clearTimeout(timer);resolve(value);},reject:error=>{clearTimeout(timer);reject(error);}});ws.send(JSON.stringify({id,method,params,sessionId}));});
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const reviewOnly=process.argv.includes('--review-display-only');
+const cashierOnly=process.argv.includes('--cashier-only')||reviewOnly;
+const proof=cashierOnly?JSON.parse(await readFile(path.join(root,'tasks/plans/TASK-NN-022/evidence/browser-acceptance.json'),'utf8')):{status:'FAIL',source:'SYNTHETIC_BROWSER_FIXTURE',checks:{},errors:[]};
+proof.status='FAIL';
+if(cashierOnly){delete proof.failure;proof.reused_checks_from_unchanged_application=true;}
+const child=async args=>new Promise((resolve,reject)=>{const p=spawn(php,args,{cwd:root,windowsHide:true,stdio:'ignore',env:testEnv});const timer=setTimeout(()=>{p.kill();reject(new Error('Proses testing melewati batas'));},20000);p.on('error',reject);p.on('close',code=>{clearTimeout(timer);code===0?resolve():reject(new Error('Proses testing gagal'));});});
+let session;
+const c=(method,params={})=>send(method,params,session);
+const evaluate=async expression=>{const r=await c('Runtime.evaluate',{expression,returnByValue:true});if(r.exceptionDetails)throw new Error('Pemeriksaan DOM gagal');return r.result.value;};
+const check=(ok,message)=>{if(!ok)throw new Error(message);};
+const wait=async(fn,label)=>{for(let i=0;i<75;i++){if(await fn())return;await sleep(150);}throw new Error('Menunggu: '+label);};
+const nav=async url=>{await c('Page.navigate',{url:'http://127.0.0.1:8024'+url});await wait(()=>evaluate('document.readyState === "complete"'),'halaman');await sleep(350);};
+const box=async selector=>evaluate(`(()=>{const e=document.querySelector(${JSON.stringify(selector)});if(!e)return null;const r=e.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2,width:r.width,height:r.height};})()`);
+const click=async selector=>{const b=await box(selector);check(b&&b.width&&b.height,'Elemen tidak terlihat '+selector);await c('Input.dispatchMouseEvent',{type:'mousePressed',x:b.x,y:b.y,button:'left',clickCount:1});await c('Input.dispatchMouseEvent',{type:'mouseReleased',x:b.x,y:b.y,button:'left',clickCount:1});};
+const text=async(selector,value)=>{await click(selector);await c('Input.insertText',{text:value});};
+const button=async label=>{const selector=await evaluate(`(()=>{const els=[...document.querySelectorAll('button')];const i=els.findIndex(e=>e.textContent.trim()===${JSON.stringify(label)});return i<0?null:'button:nth-of-type(1)';})()`);const b=await evaluate(`(()=>{const e=[...document.querySelectorAll('button')].find(e=>e.textContent.trim()===${JSON.stringify(label)});if(!e)return null;e.scrollIntoView({block:'center'});const r=e.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()`);check(b,'Tombol tidak ditemukan: '+label);await c('Input.dispatchMouseEvent',{type:'mousePressed',...b,button:'left',clickCount:1});await c('Input.dispatchMouseEvent',{type:'mouseReleased',...b,button:'left',clickCount:1});};
+const shot=async name=>{const r=await c('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});await writeFile(path.join(scratch,name),Buffer.from(r.data,'base64'));};
+const login=async role=>{const target=await send('Target.createTarget',{url:'about:blank',browserContextId:(await send('Target.createBrowserContext')).browserContextId});session=(await send('Target.attachToTarget',{targetId:target.targetId,flatten:true})).sessionId;await c('Page.enable');await c('Runtime.enable');await c('Log.enable');await c('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false});await nav('/login');await wait(()=>evaluate('document.querySelector("#email") && !document.querySelector("fieldset")?.disabled'),'form masuk');await text('#email',fixture.users[role].email);await text('#password',fixture.password);await click('button.primary-button');await wait(()=>evaluate('!location.pathname.startsWith("/login")'),'masuk');};
+try {
+    if(!cashierOnly){
+    console.log('Browser: menguji akses langsung.');
+    await login('super-system');
+    await nav('/platform/network-connections/'+fixture.connection_id);
+    await button(await evaluate('document.body.innerText.includes("Perbarui akses langsung")') ? 'Perbarui akses langsung' : 'Siapkan akses langsung');
+    await wait(()=>evaluate('!!document.querySelector("[role=dialog]")'),'popup akses langsung');
+    proof.checks.direct_dialog=await evaluate('!!document.querySelector("[role=dialog] #direct-password[type=password]")');
+    proof.checks.direct_focus=await evaluate('document.querySelector("[role=dialog]").contains(document.activeElement)');
+    await shot('direct-popup-desktop.png');
+    await c('Emulation.setDeviceMetricsOverride',{width:320,height:960,deviceScaleFactor:1,mobile:true});
+    await sleep(350);
+    proof.checks.direct_mobile=await evaluate('(()=>{const r=document.querySelector("[role=dialog]").getBoundingClientRect();return document.documentElement.scrollWidth<=320&&r.left>=0&&r.right<=320;})()');
+    await shot('direct-popup-mobile.png');
+    await c('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false});
+    await text('#direct-username','reader-sintetis'); await text('#direct-password','Khusus-UI-Sintetis-022');
+    await button('Simpan penyiapan');
+    await wait(()=>evaluate('!document.querySelector("[role=dialog]")'),'simpan akses');
+    proof.checks.encrypted_notice=await evaluate('document.body.innerText.includes("Akses tersimpan terenkripsi")');
+    proof.checks.no_secret=await evaluate('!document.documentElement.outerHTML.includes("Khusus-UI-Sintetis-022")&&!JSON.stringify(history.state).includes("Khusus-UI-Sintetis-022")');
+    await button('Catat penyiapan');
+    const count=await evaluate('document.querySelectorAll("[role=dialog] input[type=checkbox]").length');
+    for(let i=1;i<=count;i++)await click('[role=dialog] label.settings-toggle:nth-of-type('+i+') input');
+    await text('#connection-action-reason','Peninjauan data contoh tanpa perangkat nyata');
+    await click('[role=dialog] button[type=submit]');
+    await wait(()=>evaluate('!document.querySelector("[role=dialog]")'),'catat penyiapan');
+    await button('Verifikasi tanpa perubahan');
+    await text('#connection-action-reason','Target sintetis harus tetap belum diketahui');
+    await click('[role=dialog] button[type=submit]');
+    await wait(()=>evaluate('!document.querySelector("[role=dialog]")'),'antrean verifikasi');
+    proof.checks.queued=await evaluate('document.body.innerText.includes("Pemeriksaan sedang mengantre")');
+    await child(['artisan','queue:work','database','--once','--queue=vs022-browser','--tries=1']);
+    await button('Perbarui hasil');
+    await wait(()=>evaluate('!document.body.innerText.includes("Pemeriksaan sedang mengantre")'),'hasil verifikasi');
+    proof.checks.unknown_and_activation_hidden=await evaluate('document.body.innerText.includes("Belum diketahui")&&![...document.querySelectorAll("button")].some(b=>b.textContent.trim()==="Aktifkan profil")');
+    await shot('direct-verification-unknown.png');
+    await child(['agent/scripts/lab/direct-api-browser-fixture.php','source']);
+    console.log('Browser: menguji pengajuan perpindahan.');
+    await login('owner');
+    await nav('/tenant/routers');
+    await button('Pindahkan koneksi');
+    proof.checks.switch_dialog=await evaluate('!!document.querySelector("[role=dialog] #switch-target")');
+    await shot('switch-popup-desktop.png');
+    await c('Emulation.setDeviceMetricsOverride',{width:320,height:960,deviceScaleFactor:1,mobile:true}); await sleep(350);
+    proof.checks.switch_mobile=await evaluate('(()=>{const r=document.querySelector("[role=dialog]").getBoundingClientRect();return document.documentElement.scrollWidth<=320&&r.left>=0&&r.right<=320;})()');
+    await shot('switch-popup-mobile.png');
+    await c('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false});
+    await text('#switch-reason','Pengajuan UI sintetis mempertahankan jalur lama');
+    await button('Baca dan ajukan');
+    await wait(()=>evaluate('document.body.innerText.includes("Menunggu pembacaan tujuan")'),'pengajuan perpindahan');
+    proof.checks.owner_no_review=await evaluate('![...document.querySelectorAll("button")].some(b=>b.textContent.trim()==="Tinjau dan terapkan")');
+    await child(['agent/scripts/lab/direct-api-browser-fixture.php','candidate']);
+    await button('Perbarui hasil');
+    await wait(()=>evaluate('document.body.innerText.includes("Hasil setara; menunggu pusat")'),'hasil setara sintetis');
+    await shot('switch-ready-owner.png');
+    await login('super-system'); await nav('/platform/network-connections/'+fixture.target_connection_id);
+    await button('Tinjau dan terapkan');
+    proof.checks.review_focus=await evaluate('document.querySelector("[role=dialog]").contains(document.activeElement)');
+    await text('#switch-decision-reason','Bukti sintetis setara; persetujuan browser uji');
+    await button('Setujui dan terapkan');
+    await wait(()=>evaluate('document.body.innerText.includes("Perpindahan selesai")'),'perpindahan tersimpan');
+    proof.checks.applied=await evaluate('document.body.innerText.includes("Perpindahan selesai")');
+    await shot('switch-applied.png');
+    for(const role of ['owner','admin','network-admin']){
+        await login(role);await nav('/tenant/network-connections/'+fixture.connection_id);
+        proof.checks[role+'_central_controls_hidden']=await evaluate('![...document.querySelectorAll("button")].some(b=>["Perbarui akses langsung","Siapkan akses langsung","Aktifkan profil","Tinjau dan terapkan"].includes(b.textContent.trim()))');
+    }
+    }
+    if(reviewOnly){
+        await login('super-system');await nav('/platform/network-connections/'+fixture.target_connection_id);
+        proof.checks.profile_names_and_read_summary=await evaluate('document.body.innerText.includes("Fixture lama (Direct API-SSL)")&&document.body.innerText.includes("Fixture baru (Direct API-SSL)")&&document.body.innerText.includes("Sidik perangkat")');
+        await evaluate('[...document.querySelectorAll("h2")].find(e=>e.textContent==="Perpindahan koneksi")?.scrollIntoView({block:"center"})');
+        await shot('switch-applied.png');
+        await c('Emulation.setDeviceMetricsOverride',{width:320,height:960,deviceScaleFactor:1,mobile:true});await sleep(350);
+        await evaluate('[...document.querySelectorAll("h2")].find(e=>e.textContent==="Perpindahan koneksi")?.scrollIntoView({block:"start"})');
+        proof.checks.history_mobile=await evaluate('document.documentElement.scrollWidth<=320');
+        await shot('switch-history-mobile.png');
+    }else{
+    await login('cashier');
+    proof.checks.cashier_network_links_hidden=await evaluate('![...document.querySelectorAll("a[href]")].some(a=>new URL(a.href).pathname.split("/").some(p=>["network-connections","routers"].includes(p)))');
+    }
+    proof.errors=errors;
+    check(!errors.length,'Ada kesalahan konsol');check(Object.values(proof.checks).every(v=>v===true),'Pemeriksaan UI gagal');proof.status='PASS';
+} catch(e){proof.failure=String(e.message).slice(0,180);await shot('failure.png').catch(()=>{});process.exitCode=1;}
+finally{await mkdir(path.join(root,'tasks/plans/TASK-NN-022/evidence'),{recursive:true});await writeFile(path.join(root,'tasks/plans/TASK-NN-022/evidence/browser-acceptance.json'),JSON.stringify(proof,null,2));console.log(JSON.stringify(proof));ws.close();chrome.kill();server.kill();}

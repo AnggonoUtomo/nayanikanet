@@ -70,7 +70,7 @@ Objek JSON versi 1 dibatasi 4.096 bita, UTF-8 sah, tanpa kolom asing/berulang te
 
 Pemeriksaan awal profil boleh tanpa tiga kolom pekerjaan router, tetapi hanya memakai `ROUTER_INSPECT`. `PPP_DISCOVER` tanpa pekerjaan router ditolak. Masukan tidak menerima host, port, CA, nama sertifikat, skrip atau perintah bebas; tujuan diambil dari kebijakan server.
 
-Kredensial pusat kelak berasal dari penyimpanan terenkripsi aplikasi setelah otorisasi dan didekripsi hanya di proses server. Komponen ini belum menyediakan penyimpanan terenkripsi/endpoint pengisian rahasia. Kredensial Local Connector tetap lokal dan tidak dipindahkan ke cloud.
+Kredensial pusat berasal dari penyimpanan terenkripsi aplikasi setelah otorisasi dan didekripsi hanya di proses server. VS-021 menyediakan popup penyiapan tunnel; VS-022 menambahkan popup akses langsung. Kredensial Local Connector tetap lokal dan tidak dipindahkan ke cloud.
 
 ## Hasil dan kode keluar
 
@@ -93,10 +93,20 @@ Kode sebelum adapter: `INVALID_REQUEST`, `POLICY_UNAVAILABLE`, `TARGET_NOT_ALLOW
 
 Tes sintetis meliputi binding operator/profil/peer, operasi tulis/kolom host/JSON ambigu ditolak sebelum adapter, tujuan aman, penyamaran, konflik sidik, pembatalan, kegagalan jaringan tanpa pengulangan serta Local Connector lama. Server API-SSL sintetis menguji CA berkas dan CA dari memori. Program Windows diuji dengan masukan yang sengaja ditolak sebelum jaringan.
 
-Pengujian perangkat nyata mencakup RouterOS 7.25.3 melalui SSTP/API-SSL, satu putus/sambung manual dan satu memakai profil khusus dengan pemicu otomatis, UNREACHABLE saat putus, penolakan CA/nama sertifikat salah, serta pembatasan tujuan gateway. Kredensial uji dari vault lokal diteruskan hanya di memori/stdin melalui SSH dengan kunci host dipercaya dan tidak disimpan pada gateway; metadata ULID pengikat hanyalah fixture lab. Satu pengujian tanpa pemicu manual sudah lulus; target ROS6, dua peer hidup dan UI/alur Laravel baru belum tersedia. [Laporan sementara](../../tasks/plans/TASK-NN-021/REPORT.md) tidak menutup VS-021.
+Pengujian perangkat nyata mencakup RouterOS 7.25.3 melalui SSTP/API-SSL, satu putus/sambung manual dan satu memakai profil khusus dengan pemicu otomatis, UNREACHABLE saat putus, penolakan CA/nama sertifikat salah, serta pembatasan tujuan gateway. Kredensial uji dari vault lokal diteruskan hanya di memori/stdin melalui SSH dengan kunci host dipercaya dan tidak disimpan pada gateway; metadata ULID pengikat hanyalah fixture lab. Bukti tersebut kemudian dilengkapi integrasi Laravel VS-021 dan dua CHR/PPPoE pada LAB-004. Keduanya tetap terpisah dari endpoint publik VS-022 yang belum diverifikasi; tidak membuktikan produksi.
 
 Rujukan pustaka resmi: [JSON Go](https://pkg.go.dev/encoding/json), [alamat IP Go](https://pkg.go.dev/net/netip), [TLS Go](https://pkg.go.dev/crypto/tls). Tidak menambah implementasi kriptografi sendiri.
 
 ## Perbaikan gateway lab 24 Desember 2026
 
 Gateway Ubuntu kini memakai Accel-PPP 1.15.0 dengan pasangan alamat PPP privat; SoftEther sudah berhenti dan rute publik lawan semu tidak ada lagi. Pembaca Linux dengan hash yang sama lulus sebelum/sesudah satu boot VM; sumber/protokol pembaca dan Local Connector tidak berubah. [Laporan komponen](../../tasks/plans/TASK-NN-021/GATEWAY_REVIEW_REPORT.md) tetap membedakan lab satu RouterOS 7 dari ROS6/dua peer yang belum tersedia dan integrasi Laravel yang belum selesai.
+
+## Tambahan Direct API-SSL pada VS-022
+
+Mode langsung memakai `transport: direct_api_ssl` pada kebijakan dan permintaan. Mode tunnel lama tetap menghilangkan kolom tersebut dan hanya menerima IPv4 privat. Kebijakan langsung menambahkan `host`, `source_cidrs` dan `service_port`; `address` harus IP publik yang disetujui, `fingerprint` wajib. Host, port luar dan sumber harus cocok dengan profil Laravel. Dua target dengan IP sama hanya dapat memakai port luar yang berbeda; endpoint yang sama tidak boleh dipinjam target lain.
+
+Pembaca memeriksa seluruh jawaban DNS dan hanya menyambung ke IP literal yang sesuai kebijakan. Alamat berubah/campuran/kategori terlarang ditolak dengan `TARGET_CHANGED`. TLS selalu memeriksa nama, waktu dan CA. CA khusus menggantikan himpunan CA sistem untuk sambungan itu, bukan melonggarkannya.
+
+Setelah autentikasi, operasi tambahan hanya membaca `/ip/service/print` untuk `api-ssl`, dengan daftar kolom `name,disabled,port,address,available-from,certificate`. Daftar sumber harus sama persis, layanan aktif, port internal benar dan sertifikat tersedia. `SOURCE_RESTRICTION_FAILED` berarti pembatas belum terbukti dan pengamatan dibuang. Hasil mode langsung membawa `transport` dan `source_restricted`; rincian layanan tidak diterbitkan. Laravel tetap memeriksa pengikatan, masa bukti, izin read,api dan bentuk pengamatan. Hasil yang meragukan menjadi UNKNOWN, bukan izin aktivasi.
+
+Build VS-022 disimpan terpisah melalui parameter `-OutputDirectory`, misalnya di `storage/app/private/direct-api-ssl/TASK-NN-022/build`. Jangan menimpa binary bukti LAB-004 atau memasang paket connector lama seolah sudah diperbarui. Build baru Windows/Linux adalah bukti kompilasi, bukan pembacaan publik nyata. [Panduan pengelola dan pengguna](../network/DIRECT_API_SSL_SETUP.md) menjelaskan berkas privat, penyiapan, aktivasi dan perpindahan dengan pembacaan tujuan terpisah.

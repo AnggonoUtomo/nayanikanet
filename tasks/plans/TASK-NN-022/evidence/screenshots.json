@@ -1,0 +1,11 @@
+{
+  "source": "SYNTHETIC_BROWSER_FIXTURE",
+  "sha256": {
+    "tasks/plans/TASK-NN-022/evidence/direct-popup-desktop.png": "982b0a71077827e12f98c87c76c423e3aa7c998324af933ccaf364985b61f81c",
+    "tasks/plans/TASK-NN-022/evidence/direct-popup-mobile.png": "4c5587718af9fb0de7f524dd1c087253f1e3216b41e8c95afaec81bcd2bbc992",
+    "tasks/plans/TASK-NN-022/evidence/switch-applied.png": "47efddcf73c894a3dca8598da0adea5c0160740bd343fb50f2066a91fc1852f9",
+    "tasks/plans/TASK-NN-022/evidence/switch-history-mobile.png": "4839a772d9153aa94b8aaeff297adeb595167f3fe91643dceb8febf64dda86b7",
+    "tasks/plans/TASK-NN-022/evidence/switch-popup-desktop.png": "1a9d499cf1ba19c371f547d213b950a1ef7d98da088a1d00d30390d6c1c9b57e",
+    "tasks/plans/TASK-NN-022/evidence/switch-popup-mobile.png": "d92048c74a1b3640e1ab1919f934ef4da88bcdbb383dc5aa2802902e2ede59ca"
+  }
+}

@@ -1,8 +1,8 @@
 {
   "title": "Panduan pengguna NusaNet Cloud",
   "edition": "26 Desember 2026",
-  "version": "1.2",
-  "sourceRevision": "TASK-NN-021",
+  "version": "1.3",
+  "sourceRevision": "TASK-NN-022",
   "description": "Siklus kerja dari awal sampai akhir, langkah per peran, screenshot dan pemeriksaan hasil.",
   "roles": [
     {
@@ -749,7 +749,7 @@
       ],
       "intro": "Profil koneksi mencatat cara operator terhubung. Persetujuan profil tidak sama dengan koneksi aktif atau router sehat.",
       "actor": "Owner/Admin Jaringan mengajukan; pusat meninjau/menyiapkan/mengaktifkan sesuai izin. Admin membaca.",
-      "prerequisite": "Topologi, mode koneksi dan penanggung jawab diketahui. Kredensial Local Connector tetap lokal; akses Secure Tunnel hanya diisi pusat melalui popup khusus.",
+      "prerequisite": "Topologi, mode koneksi dan penanggung jawab diketahui. Kredensial Local Connector tetap lokal; akses Secure Tunnel/Direct API-SSL hanya diisi pusat melalui popup khusus.",
       "menu": "Operator > Koneksi jaringan; Platform > Koneksi jaringan.",
       "steps": [
         {
@@ -762,11 +762,11 @@
         },
         {
           "title": "Siapkan sesuai mode",
-          "body": "Untuk Local Connector, siapkan program lokal. Untuk Secure Tunnel, pengelola server menetapkan gateway, peer, target dan sertifikat; pusat membuka Siapkan akses tunnel dan memasukkan akun baca khusus. Kata sandi disimpan terenkripsi dan tidak ditampilkan kembali. Setelah itu tinjau daftar periksa. Jangan menaruh rahasia pada metadata atau alasan."
+          "body": "Untuk Local Connector, siapkan program lokal. Untuk Secure Tunnel, pengelola server menetapkan gateway, peer, target dan sertifikat; pusat membuka Siapkan akses tunnel dan memasukkan akun baca khusus. Kata sandi disimpan terenkripsi dan tidak ditampilkan kembali. Setelah itu tinjau daftar periksa. Jangan menaruh rahasia pada metadata atau alasan. Untuk Direct API-SSL, pengelola menetapkan pembaca, IP publik yang dipatok, nama/CA TLS dan daftar sumber; pusat memakai Siapkan akses langsung."
         },
         {
           "title": "Verifikasi bukti terbaru",
-          "body": "Local Connector memakai diagnostik bertanda identitas dan sinyal segar. Secure Tunnel membaca sesi gateway, pembatas jaringan, sertifikat API-SSL dan identitas router. Bukti terikat operator/profil/peer/revisi dan berlaku lima menit untuk aktivasi. Daftar periksa saja tidak cukup; kegagalan tetap belum diketahui. Tekan Verifikasi tanpa perubahan; proses masuk antrean. Setelah selesai, tekan Perbarui hasil. Jika belum berjalan setelah dua menit, minta pengelola memeriksa pekerja antrean sebelum mencoba lagi."
+          "body": "Local Connector memakai diagnostik bertanda identitas dan sinyal segar. Secure Tunnel membaca sesi gateway, pembatas jaringan, sertifikat API-SSL dan identitas router. Bukti terikat operator/profil/peer/revisi dan berlaku lima menit untuk aktivasi. Daftar periksa saja tidak cukup; kegagalan tetap belum diketahui. Tekan Verifikasi tanpa perubahan; proses masuk antrean. Setelah selesai, tekan Perbarui hasil. Jika belum berjalan setelah dua menit, minta pengelola memeriksa pekerja antrean sebelum mencoba lagi. Direct API-SSL memeriksa DNS/IP tujuan, TLS, sidik perangkat, izin read,api dan daftar sumber layanan API-SSL yang benar-benar dibaca. Target atau pembatas sumber yang tidak terbukti tetap Belum diketahui."
         },
         {
           "title": "Aktifkan secara terpisah",
@@ -775,11 +775,93 @@
       ],
       "result": "Profil mempunyai status, revisi dan bukti kesiapan yang dapat diperiksa.",
       "check": "Periksa mode, revisi, waktu sinyal, hasil verifikasi dan aktivasi; jangan mengandalkan label persetujuan saja.",
-      "problem": "Gateway belum ditetapkan: hubungi pengelola server. Penyiapan ulang membatalkan bukti lama; lakukan verifikasi baru. Direct API-SSL masih menunggu VS-022. Uji tunnel RouterOS 6 dan dua router nyata ditunda pengguna; keberhasilan satu RouterOS 7 tidak membuktikan keduanya.",
+      "problem": "Pilihan gateway/target belum tersedia: hubungi pengelola server. Penyiapan ulang membatalkan bukti lama; lakukan verifikasi baru. VS-022 masih memerlukan penerimaan endpoint publik nyata. LAB-004 telah memverifikasi dua CHR virtual beserta PPPoE, tetapi sesi pelanggan fisik dan produksi belum terbukti.",
       "image": "koneksi",
       "notes": [
         "Akses penyiapan hanya untuk pusat yang berizin; Owner/Admin Jaringan mengajukan dan membaca hasil. Tombol tanpa izin disembunyikan.",
         "Gateway Ubuntu lama adalah lab. Gunakan infrastruktur yang diterima untuk produksi; panduan ini bukan persetujuan produksi."
+      ]
+    },
+    {
+      "id": "direct-api-ssl",
+      "title": "Menyiapkan akses Direct API-SSL",
+      "audiences": [
+        "super-system",
+        "super-admin",
+        "owner",
+        "admin-jaringan"
+      ],
+      "intro": "Server membaca MikroTik langsung melalui API-SSL publik yang ditetapkan. Aplikasi tersedia, sedangkan penerimaan endpoint publik nyata masih belum selesai.",
+      "actor": "Owner/Admin Jaringan mengajukan profil; pengelola server menetapkan target; pusat menyiapkan akses dan mengaktifkan.",
+      "prerequisite": "Endpoint lab yang sah, daftar sumber keluar server, nama/CA TLS dan akun read,api tersedia. Jangan menaruh kata sandi pada metadata atau alasan.",
+      "menu": "Platform > Koneksi jaringan > rincian profil > Akses Direct API-SSL.",
+      "steps": [
+        {
+          "title": "Tetapkan target pada server",
+          "body": "Owner/Admin Jaringan membuat profil dan mengajukannya. Setelah pusat menyetujui, pengelola server mengikat ID operator/profil, host, IP publik yang disetujui, port, sertifikat, sidik perangkat dan sumber akses melalui registry privat. Browser tidak dapat menambah target sendiri."
+        },
+        {
+          "title": "Simpan akun baca melalui popup",
+          "body": "Pusat menekan Siapkan akses langsung, memilih target, lalu memasukkan akun baca khusus dan kata sandi. Penyimpanan terenkripsi membatalkan bukti sebelumnya. Kata sandi tidak ditampilkan kembali."
+        },
+        {
+          "title": "Periksa tanpa perubahan",
+          "body": "Catat penyiapan, tinjau daftar periksa lalu tekan Verifikasi tanpa perubahan. Pekerja antrean membaca tujuan di luar transaksi. Setelah selesai, tekan Perbarui hasil. DNS berubah/campuran, sertifikat salah, hak berlebih atau sumber yang tidak dapat dibuktikan membuat hasil tetap belum diketahui."
+        },
+        {
+          "title": "Aktifkan setelah bukti lulus",
+          "body": "Pusat hanya dapat mengaktifkan bukti yang sesuai revisi dan belum melewati lima menit. Daftarkan atau ajukan perpindahan router melalui jalur tersebut. Jangan membuka API ke semua sumber atau mematikan TLS agar verifikasi terlihat berhasil."
+        }
+      ],
+      "result": "Akses tersimpan aman, dengan hasil verifikasi yang jujur dan aktivasi terpisah.",
+      "check": "Periksa target yang tepat, waktu bukti, daftar sumber dan tombol aktivasi; contoh sintetis tidak boleh dianggap perangkat nyata.",
+      "problem": "Tidak ada pilihan target: minta pengelola memeriksa registry/ID. Hasil belum diketahui: periksa DNS, CA/nama/waktu, izin akun dan sumber API-SSL. Ubah penyiapan lalu verifikasi ulang; jangan mengulang tanpa memahami hasil.",
+      "image": "direct-api-ssl",
+      "notes": [
+        "Acuan rinci: docs/network/DIRECT_API_SSL_SETUP.md. Tidak ada perubahan router/firewall otomatis. Endpoint publik nyata VS-022 tetap NOT_VERIFIED sampai diuji dengan target yang disetujui."
+      ]
+    },
+    {
+      "id": "perpindahan-koneksi",
+      "title": "Memindahkan dan memulihkan jalur satu router",
+      "audiences": [
+        "super-system",
+        "super-admin",
+        "owner",
+        "admin-jaringan"
+      ],
+      "intro": "Perpindahan memakai pembacaan tujuan dan persetujuan pusat. Jalur aktif dipertahankan sampai identitas dan data setara.",
+      "actor": "Owner/Admin Jaringan mengajukan atau membatalkan; pusat meninjau dan menerapkan sesuai izin.",
+      "prerequisite": "Profil tujuan ACTIVE pada operator yang sama; pembacaan data PPP sumber berhasil dan belum melewati lima menit. Jangan mendaftarkan router duplikat.",
+      "menu": "Operator > Router > Pindahkan koneksi; kemudian rincian profil tujuan > Perpindahan koneksi.",
+      "steps": [
+        {
+          "title": "Perbarui sumber",
+          "body": "Admin Jaringan menjalankan Temukan data PPP pada jalur kini. Catat identitas router dan pastikan hasil segar, tanpa tugas lain yang masih aktif."
+        },
+        {
+          "title": "Ajukan tujuan melalui popup",
+          "body": "Owner/Admin Jaringan menekan Pindahkan koneksi, memilih jalur aktif dan menulis alasan. Untuk Local Connector, isi referensi kredensial lokal pada connector tujuan. Aplikasi membuat tugas baru; jalur aktif dan riwayat lama tidak ditimpa."
+        },
+        {
+          "title": "Tinjau kesetaraan",
+          "body": "Buka rincian profil tujuan dan tekan Perbarui hasil. Hasil setara; menunggu pusat berarti identitas, versi/model dan data PPP cocok. Pusat memeriksa nama profil, sidik perangkat, jumlah profil/akun/sesi, waktu dan alasan sebelum menekan Tinjau dan terapkan."
+        },
+        {
+          "title": "Terapkan keputusan",
+          "body": "Pusat memberi alasan dan menekan Setujui dan terapkan. Sistem memeriksa ulang revisi dan masa bukti. Perpindahan selesai mengganti ikatan koneksi satu router sambil mempertahankan ID, pemetaan pelanggan serta pekerjaan/pengamatan lama. Tidak ada penulisan akun/sesi atau perubahan pembayaran."
+        },
+        {
+          "title": "Pulihkan dengan bukti baru",
+          "body": "Profil lama tetap disimpan dan tidak dinonaktifkan otomatis. Untuk kembali, pastikan profil lama masih aktif, perbarui sumber lalu ajukan perpindahan baru ke profil lama. Pemulihan gagal mempertahankan jalur kini; tidak ada pengalihan otomatis."
+        }
+      ],
+      "result": "Satu identitas router menggunakan jalur yang sudah dibuktikan setara; pilihan pemulihan dan riwayat tetap ada.",
+      "check": "Periksa status Perpindahan selesai dan jalur router. Tunggu hasil atau batalkan permintaan kedaluwarsa; jangan menganggap antrean sebagai keberhasilan.",
+      "problem": "Identitas/data berbeda: periksa target; jangan memilih pelanggan/router pengganti. Bukti kedaluwarsa: batalkan dan perbarui sumber. Pembacaan normal yang lebih baru membatalkan permintaan lama. Tugas lama tidak boleh mengganti keputusan terbaru.",
+      "image": "perpindahan-koneksi",
+      "notes": [
+        "Pengujian aplikasi/screenshot memakai data sintetis. Perpindahan melalui endpoint publik nyata masih belum diverifikasi. Pembayaran tidak otomatis memulihkan koneksi atau memindahkan jalur."
       ]
     },
     {
@@ -1476,7 +1558,21 @@
       "caption": "Akun PPPoE sintetis berstatus Dikelola setelah pencocokan dan persetujuan, dilihat Owner.",
       "actor": "Owner",
       "alt": "Pemetaan pelanggan dan akun PPPoE dengan kondisi Dikelola pada database testing."
+    },
+    "direct-api-ssl": {
+      "number": 14,
+      "file": "/guides/manual/14-direct-api-ssl.png",
+      "caption": "Popup penyiapan akses langsung dengan target sintetis yang tidak dapat dihubungi.",
+      "actor": "Super System",
+      "alt": "Popup penyiapan akses langsung dengan target sintetis yang tidak dapat dihubungi."
+    },
+    "perpindahan-koneksi": {
+      "number": 15,
+      "file": "/guides/manual/15-connection-switch.png",
+      "caption": "Popup pengajuan perpindahan satu router dari Owner pada database testing.",
+      "actor": "Owner",
+      "alt": "Popup pengajuan perpindahan satu router dari Owner pada database testing."
     }
   },
-  "availabilityNote": "VS-019 diterima dengan pengecualian pengujian sesi PPPoE nyata yang ditunda pengguna. VS-020 menyediakan pemetaan aplikasi. Integrasi Secure Tunnel VS-021 tersedia untuk lab RouterOS 7.25.3; RouterOS 6 melalui tunnel dan isolasi dua router hidup tetap DEFERRED_BY_USER/NOT_VERIFIED. Router tetap Terbatas; SSTP belum menjadi protokol final lintas versi. VS-022 sampai VS-024 belum dikerjakan. Aplikasi Android belum dibuat. Screenshot adalah data contoh dan bukan bukti perangkat produksi."
+  "availabilityNote": "VS-019 diterima dengan pengecualian dan VS-020 menyediakan pemetaan aplikasi. VS-021 diterima pada cakupan aplikasi/lab; LAB-004 telah memverifikasi dua CHR 6.49.24/7.25.3 beserta isolasi dan sesi PPPoE virtual. Sesi pelanggan fisik tetap NOT_VERIFIED; router Terbatas dan Ubuntu lama LAB_ONLY. VS-022 sedang dikerjakan: akses langsung dan perpindahan tersedia pada aplikasi, tetapi endpoint publik nyata belum diterima. VS-023 belum diimplementasikan; VS-024 belum dibuka. Aplikasi Android belum dibuat. Screenshot adalah data contoh, bukan bukti perangkat atau produksi."
 }
