@@ -1,0 +1,42 @@
+{
+  "status": "FAIL",
+  "production_reader_on_virtual_private_transport": [
+    {
+      "sessions": 1,
+      "code": "COMPLETED",
+      "accounts": 1,
+      "version": "6.49.24 (long-term)",
+      "fingerprint_match": true
+    },
+    {
+      "sessions": 1,
+      "code": "COMPLETED",
+      "accounts": 1,
+      "version": "7.25.3",
+      "fingerprint_match": true
+    }
+  ],
+  "public_endpoint_verified": false,
+  "adapter_checks": [],
+  "raw_output_withheld": true,
+  "configuration_unchanged": {
+    "6": {
+      "accounts": true,
+      "profiles": true,
+      "api": true,
+      "firewall": true,
+      "static_routes": true
+    },
+    "7": {
+      "accounts": true,
+      "profiles": true,
+      "api": true,
+      "firewall": true,
+      "static_routes": true
+    }
+  },
+  "production_reader_sha256": "98e10fd080d95aadc0165e792ecc087f9030fc92ffa78603f521085d32eaa5f6",
+  "test_binary_sha256": "ae416e4b55ff07afdb0f562ec5473bbeaaa62ef577768990442a9b3763d73c55",
+  "scope": "SHARED_ADAPTER_REAL_CHR_PRIVATE_LAB",
+  "at": "2026-12-26T10:20:36.064606+00:00"
+}

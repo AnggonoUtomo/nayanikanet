@@ -1,5 +1,13 @@
 # Kompatibilitas RouterOS 6/7
 
+## Penerimaan tambahan VS-022 - kesesuaian adapter, 26 Desember 2026
+
+VS-022 **COMPLETE/ACCEPTED_WITH_EXCEPTION**; [laporan](../../tasks/plans/TASK-NN-022/REPORT.md) dan check-report lulus. Kode adapter produksi dan binary Linux terbaru diuji pada CHR 6.49.24 long-term serta 7.25.3 melalui jaringan privat lab. Pemeriksaan sumber tepat, penolakan sumber/nama TLS/CA salah dan data yang setara lulus; masing-masing satu akun/sesi. Lima proyeksi konfigurasi per router tetap sama.
+
+Pengujian ini memperbaiki kolom nama sertifikat yang tidak dikembalikan CHR6 serta baris sambungan dinamis API RouterOS 7. TLS tetap diverifikasi sebelum pemeriksaan sumber; tidak menambah hak akun. [Matriks kesesuaian](DIRECT_API_SSL_COMPATIBILITY.md) memisahkan bukti adapter, fixture aplikasi dan syarat endpoint nyata.
+
+Endpoint publik **DEFERRED_BY_USER/NOT_VERIFIED** karena belum tersedia. Ini bukan pembuktian jalur publik lengkap, model fisik/MIPS, operasi VS-023 atau produksi. Router tetap LIMITED, gateway Ubuntu LAB_ONLY. Setelah reboot, konfigurasi gateway lab dipulihkan manual; persistensi boot belum lulus. Catatan berikut adalah riwayat sebelumnya.
+
 ## Bukti terbaru - dua CHR dan sesi PPPoE hidup, 26 Desember 2026
 
 [TASK-NN-LAB-004](../../tasks/plans/TASK-NN-LAB-004/REPORT.md) **PASS/VIRTUAL_LAB_VERIFIED**. Pengguna membuka kembali pengujian yang ditunda khusus pada dua CHR resmi VirtualBox. Ini menggantikan status ditunda/belum diverifikasi **untuk lab virtual berikut**, bukan bukti MIPS atau sesi pelanggan fisik.

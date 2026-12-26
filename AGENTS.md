@@ -40,6 +40,8 @@ Pengecualian 24 Desember 2026 melalui TASK-NN-021/CHANGE_REQUEST: pengguna menun
 
 ## Fondasi dan arsitektur
 
+Pengecualian penerimaan 26 Desember 2026 melalui TASK-NN-022/CHANGE_REQUEST: pengguna menyatakan endpoint API-SSL publik belum tersedia dan meminta pencatatan serta kesesuaian uji virtual dengan pemasangan nyata. Uji endpoint publik `DEFERRED_BY_USER` dengan hasil `NOT_VERIFIED`. Setelah bagian aplikasi dan pemeriksaan kompatibilitas virtual selesai, VS-022 boleh diterima COMPLETE/ACCEPTED_WITH_EXCEPTION; jangan mengklaim jalur publik sudah diuji atau menjamin seluruh instalasi nyata. Kebijakan alamat/TLS tetap ketat. Setelah check-report VS-022 lulus, rencana VS-023 boleh dibuka; implementasi dan penulisan PPP tetap memerlukan PLAN/persetujuan sendiri. Router LIMITED dan Ubuntu LAB_ONLY tetap berlaku.
+
 Tambahan persetujuan 26 Desember 2026 melalui TASK-NN-LAB-004: pengguna membuka kembali uji isolasi dua router hidup dan sesi PPPoE **khusus dua CHR resmi VirtualBox** beserta gateway salinan Ubuntu. Dua image baru diizinkan pada cakupan ini. Hasil PASS/VIRTUAL_LAB_VERIFIED dicatat terpisah dari sesi pelanggan fisik yang tetap NOT_VERIFIED. Jangan mengubah router fisik/VM asal, menaikkan LIMITED menjadi SUPPORTED, menganggap gateway Ubuntu lama siap produksi atau mengimplementasikan VS-022 tanpa persetujuan sendiri.
 
 - Gunakan kode sumber NusaCore aktual sebagai dasar.

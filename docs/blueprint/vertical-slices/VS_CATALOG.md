@@ -1,5 +1,9 @@
 # Katalog Bagian Fitur
 
+## Penerimaan VS-022, 26 Desember 2026
+
+VS-022 COMPLETE/ACCEPTED_WITH_EXCEPTION; [laporan](../../../tasks/plans/TASK-NN-022/REPORT.md) PASS/check-report lulus. Dua CHR lulus pemeriksaan kompatibilitas adapter produksi dan penolakan sumber/TLS salah tanpa perubahan konfigurasi router. Endpoint publik DEFERRED_BY_USER/NOT_VERIFIED karena belum tersedia, sesuai keputusan pengguna. Kemajuan diterima **23/25**; lanjut rencana dan persetujuan VS-023. VS-024 menunggu dependensi, router LIMITED dan Ubuntu LAB_ONLY. Bagian berikut merupakan riwayat sebelumnya.
+
 ## Integrasi aplikasi 26 Desember 2026
 
 VS-021 COMPLETE pada cakupan aplikasi dan satu RouterOS 7.25.3 lab, ACCEPTED_WITH_EXCEPTION; [laporan](../../../tasks/plans/TASK-NN-021/REPORT.md) PASS/check-report lulus. Kemajuan 22/25. Penyiapan, verifikasi, antrean database dan pembacaan tersedia. Router tetap LIMITED, gateway Ubuntu LAB_ONLY; ROS6 melalui tunnel dan isolasi dua router hidup DEFERRED_BY_USER/NOT_VERIFIED, sesi berisi data juga belum dibuktikan. SSTP belum final lintas versi. Paragraf sebelumnya di bawah dipertahankan sebagai riwayat.

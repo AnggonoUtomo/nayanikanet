@@ -7,11 +7,26 @@ import (
 )
 
 func sourceRestricted(rows []map[string]string, expected []string, port int) bool {
-	if len(rows) != 1 || len(expected) == 0 {
+	services := make([]map[string]string, 0, len(rows))
+	for _, row := range rows {
+		switch row["dynamic"] {
+		case "true", "yes": // RouterOS 7 juga melaporkan sambungan API aktif.
+			continue
+		case "", "false", "no":
+			services = append(services, row)
+		default:
+			return false
+		}
+	}
+	if len(services) != 1 || len(expected) == 0 {
 		return false
 	}
-	r := rows[0]
-	if r["name"] != "api-ssl" || (r["disabled"] != "false" && r["disabled"] != "no") || r["port"] != strconv.Itoa(port) || r["certificate"] == "" || r["certificate"] == "none" {
+	r := services[0]
+	certificate, certificateReported := r["certificate"]
+	// Nama sertifikat tidak selalu dikembalikan API akun baca. Inspect sudah
+	// memverifikasi sertifikat/CA/nama/waktu melalui TLS sebelum membaca layanan.
+	// Nilai eksplisit none tetap ditolak; kolom yang tidak tersedia bukan bukti TLS.
+	if r["name"] != "api-ssl" || (r["disabled"] != "false" && r["disabled"] != "no") || r["port"] != strconv.Itoa(port) || (certificateReported && (certificate == "" || certificate == "none")) {
 		return false
 	}
 	value := r["address"]

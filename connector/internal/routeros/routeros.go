@@ -390,7 +390,7 @@ func Inspect(ctx context.Context, s Credentials, discovery bool) (string, *Obser
 	}
 	o.Permissions = groups[0]["policy"]
 	if len(s.SourceCIDRs) > 0 {
-		services, err := a.print("/ip/service", []string{"name", "disabled", "port", "address", "available-from", "certificate"}, "?name=api-ssl")
+		services, err := a.print("/ip/service", []string{"name", "disabled", "port", "address", "available-from", "certificate", "dynamic"}, "?name=api-ssl")
 		if err != nil || !sourceRestricted(services, s.SourceCIDRs, s.ServicePort) {
 			return "SOURCE_RESTRICTION_FAILED", nil
 		}

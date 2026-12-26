@@ -1,0 +1,34 @@
+{
+  "status": "FAIL",
+  "adapter_only": true,
+  "production_reader_on_virtual_private_transport": [],
+  "public_endpoint_verified": false,
+  "raw_output_withheld": true,
+  "adapter_diagnostics": [
+    "live_lab_test.go:67: LAB_BASE version=6.49.24 (long-term) model=CHR fingerprint_match=true secrets=1 sessions=1",
+    "live_lab_test.go:67: LAB_BASE version=7.25.3 model=CHR innotek GmbH VirtualBox fingerprint_match=true secrets=1 sessions=1",
+    "live_lab_test.go:29: LAB_SOURCE [{\"available-from\":\"10.203.24.1/32\",\"certificate\":\"lab004-router\",\"disabled\":\"false\",\"dynamic\":\"false\",\"name\":\"api-ssl\",\"port\":\"8729\"},{\"disabled\":\"false\",\"dynamic\":\"true\",\"name\":\"api-ssl\",\"port\":\"8729\"}]",
+    "live_lab_test.go:79: Cabang pemeriksaan sumber tidak setara: SOURCE_RESTRICTION_FAILED"
+  ],
+  "adapter_checks": [
+    {
+      "read_only": true,
+      "source_restricted": true,
+      "version": "6.49.24 (long-term)",
+      "secrets": 1,
+      "invalid_ca_rejected": true,
+      "wrong_tls_name_rejected": true,
+      "wrong_source_rejected": true,
+      "same_data": true,
+      "client": "native-read/1",
+      "public_endpoint_verified": false,
+      "active": 1,
+      "router": "6",
+      "model": "CHR"
+    }
+  ],
+  "production_reader_sha256": "348ba4e297f222df5f95db99b0bc6137771d931ae3816f31b4582d20cb01a314",
+  "test_binary_sha256": "2367198d81b630bb6a6234726a8efb93b648971f9a1b83ec3a57b31294a7d003",
+  "scope": "SHARED_ADAPTER_REAL_CHR_PRIVATE_LAB",
+  "at": "2026-12-26T10:28:08.439238+00:00"
+}

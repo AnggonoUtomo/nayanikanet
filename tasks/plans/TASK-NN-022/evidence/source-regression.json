@@ -1,0 +1,19 @@
+{
+  "test_failures_before_fix": [
+    "TestLiveRouterOSServiceACLCanOmitCertificateProperty",
+    "TestRouterOS7DynamicSessionsAreNotServiceDefinitions"
+  ],
+  "after_fix_commands": [
+    "go test ./internal/routeros ./internal/routerreader",
+    "go vet ./internal/routeros ./internal/routerreader"
+  ],
+  "after_fix_result": "PASS",
+  "local_connector_regression": "PASS",
+  "scope": "GO_ADAPTER_AND_READER",
+  "php_browser_reused": true,
+  "production_code_changed": [
+    "connector/internal/routeros/source.go",
+    "connector/internal/routeros/routeros.go"
+  ],
+  "live_evidence": "virtual-compatibility.json"
+}

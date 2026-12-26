@@ -1,5 +1,25 @@
 # Catatan Serah Terima Sesi
 
+## Status terkini - VS-022 diterima dengan pengecualian, lanjut rencana VS-023
+
+26 Desember 2026: **VS-022 COMPLETE/ACCEPTED_WITH_EXCEPTION**, [REPORT](tasks/plans/TASK-NN-022/REPORT.md) PASS/check-report lulus. Pengguna menyatakan endpoint publik belum tersedia dan meminta pencatatan serta pengujian virtual yang sesuai pemasangan nyata. [CHANGE_REQUEST](tasks/plans/TASK-NN-022/CHANGE_REQUEST.md) disetujui; endpoint publik tetap **DEFERRED_BY_USER/NOT_VERIFIED**.
+
+Dua CHR RouterOS 6.49.24/7.25.3 lulus pemeriksaan adapter produksi, sumber/TLS dan data setara. Pembaca Linux terbaru COMPLETED pada kedua router, masing-masing satu akun/sesi; lima proyeksi konfigurasi tiap router tetap sama. Dua ketidakcocokan respons API nyata diperbaiki dengan tes regresi. [Matriks kesesuaian](docs/network/DIRECT_API_SSL_COMPATIBILITY.md) mencatat batas virtual/nyata. Gateway salinan dipulihkan manual setelah reboot; persistensi boot belum terverifikasi. Router tetap LIMITED, Ubuntu LAB_ONLY dan produksi belum siap.
+
+Kemajuan diterima **23/25**. Langkah berikutnya adalah rencana konkret/persetujuan VS-023, lalu implementasi penghentian/pemulihan per pelanggan. Belum ada penulisan PPP atau perubahan perangkat fisik. VS-024 tetap menunggu. Bukti PHP/browser/build yang tidak berubah dipakai kembali; pemeriksaan Go/adapter serta build privat diperbarui. Commit penutupan lokal setelah pemeriksaan, push berikutnya belum diotorisasi.
+
+Bagian berikut adalah riwayat sebelum penerimaan ini.
+
+## Prioritas terbaru - tuntaskan VS-022 lalu VS-023
+
+26 Desember 2026: pengguna meminta penerimaan VS-022 dan pekerjaan VS-023 diselesaikan terlebih dahulu. Usulan mendahulukan VS-024 tidak dijalankan. Commit/push kemajuan sebelumnya sudah selesai pada **4ada7e7**.
+
+Pemeriksaan konfigurasi lokal belum menemukan registry endpoint API-SSL publik nyata; konfigurasi yang tersedia hanya untuk browser sintetis. Rincian host/IP, port, sumber server dan referensi CA/kredensial privat telah ditanyakan. **Penerimaan VS-022 tetap IN_PROGRESS/NOT_VERIFIED sampai target yang sah tersedia dan diuji.** Tidak ada pelonggaran TLS/batas alamat, pembukaan port atau pengubahan lab menjadi bukti publik.
+
+[Panduan kelanjutan penerimaan](tasks/plans/TASK-NN-022/ACCEPTANCE_HANDOFF.md) mencatat kebutuhan target, urutan pengujian dan pemetaan awal pekerjaan VS-023. Setelah check-report VS-022 lulus, susun rencana konkret VS-023 dan catat persetujuannya sebelum implementasi sesuai AGENTS. Bukti lulus yang tidak berubah digunakan kembali; tidak ada migrasi atau operasi perangkat baru. Kemajuan tetap **22/25**, VS-023 NOT_STARTED, VS-024 belum diimplementasikan dan keputusan produksi TUNDA.
+
+Bagian berikut adalah riwayat sebelum arahan terbaru ini.
+
 ## Kemajuan terbaru - aplikasi VS-022 tersedia, endpoint publik belum terverifikasi
 
 26 Desember 2026: [TASK-NN-022](tasks/plans/TASK-NN-022/REPORT.md) **IN_PROGRESS**. Persetujuan sudah APPROVED/check-plan lulus. Penyiapan Direct API-SSL terenkripsi, pembacaan publik yang dibatasi, perpindahan/pemulihan satu router, popup, izin, audit dan riwayat tersedia. Tes domain 44/44 (414 assertion), pembaca Go/vet, 18 pemeriksaan browser serta TypeScript/build lulus. Tujuh PDF diperbarui menjadi 34 bab/15 gambar pada panduan lengkap; seluruh 276 halaman dirender.

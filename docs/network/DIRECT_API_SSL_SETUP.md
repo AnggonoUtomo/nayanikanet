@@ -4,7 +4,7 @@ Status: IMPLEMENTED_NOT_PUBLIC_ENDPOINT_VERIFIED
 Tugas: TASK-NN-022
 Tanggal: 26 Desember 2026
 
-Direct API-SSL berarti server pembaca menyambung langsung ke alamat internet MikroTik melalui koneksi yang memeriksa sertifikat TLS. Mode ini berbeda dari Local Connector dan Secure Tunnel. Aplikasi dan pengujian sintetis tersedia; endpoint publik nyata belum dikonfirmasi, sehingga VS-022 belum diterima dan mode ini belum dinyatakan siap produksi.
+Direct API-SSL berarti server pembaca menyambung langsung ke alamat internet MikroTik melalui koneksi yang memeriksa sertifikat TLS. Mode ini berbeda dari Local Connector dan Secure Tunnel. Aplikasi diterima dengan pengecualian pada VS-022. Adapter yang sama sudah diuji pada dua CHR nyata RouterOS 6/7; endpoint publik belum tersedia dan pengujiannya DEFERRED_BY_USER/NOT_VERIFIED. Mode ini belum dinyatakan siap produksi. Lihat [batas kesesuaian virtual dan pemasangan nyata](DIRECT_API_SSL_COMPATIBILITY.md).
 
 ## Sebelum mulai
 
@@ -99,6 +99,6 @@ Bila bukti kedaluwarsa, pembacaan berbeda atau pekerjaan sudah digantikan, janga
 
 ## Batas penerimaan
 
-Tes otomatis dan browser memakai data sintetis; tidak menghubungi IP contoh. Endpoint publik, aturan sumber aktual dan perpindahan melalui endpoint tersebut tetap **NOT_VERIFIED**. Hasil LAB-004 hanya membuktikan jalur CHR virtual yang dicatat pada laporannya. Router tetap LIMITED, Ubuntu lama LAB_ONLY dan VS-023 belum diimplementasikan sebelum penerimaan VS-022.
+Tes otomatis dan browser memakai data sintetis; tidak menghubungi IP contoh. Endpoint publik, aturan sumber aktual dan perpindahan melalui endpoint tersebut tetap **NOT_VERIFIED**. Hasil LAB-004 dan pengujian adapter tambahan VS-022 membuktikan cakupan virtual yang tercatat pada laporannya. VS-022 diterima ACCEPTED_WITH_EXCEPTION atas keputusan pengguna; hasil publik tetap NOT_VERIFIED. Router tetap LIMITED dan Ubuntu lama LAB_ONLY. VS-023 memerlukan rencana/persetujuan sendiri sebelum penulisan PPP.
 
 Acuan kebijakan alamat: [registry IPv4 khusus IANA](https://www.iana.org/assignments/iana-ipv4-special-registry/iana-ipv4-special-registry.xhtml), [registry IPv6 khusus IANA](https://www.iana.org/assignments/iana-ipv6-special-registry/iana-ipv6-special-registry.xhtml), [alokasi unicast IPv6 IANA](https://www.iana.org/assignments/ipv6-unicast-address-assignments/ipv6-unicast-address-assignments.xhtml), serta [alamat platform Azure](https://learn.microsoft.com/en-us/azure/virtual-network/what-is-ip-address-168-63-129-16). Daftar aplikasi sengaja dapat lebih ketat daripada daftar alamat global.

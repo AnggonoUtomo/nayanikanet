@@ -1,6 +1,6 @@
 # Pemeriksaan perubahan VS-022
 
-Status: APPLICATION_REVIEWED_PUBLIC_ENDPOINT_NOT_VERIFIED
+Status: ACCEPTED_WITH_EXCEPTION_REVIEWED
 Tanggal: 26 Desember 2026
 Label: NUSANET-DOMAIN
 
@@ -33,3 +33,11 @@ Migrasi aditif memakai cadangan terenkripsi; data lama dibandingkan. Pemulihan k
 ## Batas kesimpulan
 
 Pengujian aplikasi/browser adalah sintetis, tanpa sambungan endpoint publik atau penulisan router. LAB-004 tidak dipakai sebagai pengganti bukti publik. Penerimaan VS-022 tetap menunggu endpoint yang sah; tidak ada persetujuan otomatis atau pembukaan VS-023. Hasil ini belum menyatakan siap produksi.
+
+## Penerimaan tambahan setelah instruksi pengguna
+
+Pemeriksaan akhir mengonfirmasi adapter tetap memverifikasi TLS sebelum membaca sumber layanan; tidak menganggap kolom nama sertifikat yang hilang sebagai bukti TLS. Baris dinamis RouterOS 7 dipilah secara eksplisit dan layanan statis tetap harus tunggal. Tes regresi dibuat dari respons aktual, gagal sebelum perbaikan dan lulus sesudahnya. Dua CHR nyata membaca data yang setara, menolak sumber/nama/CA salah dan proyeksi konfigurasi tidak berubah.
+
+Helper uji dibatasi UUID/nama VM LAB-004, host privat tetap, akses baca dan program yang dibangun dari sumber yang sama. Rahasia hanya pada penyimpanan privat/stdin SSH; konfigurasi sementara dihapus. Pengujian langsung tidak menyentuh PHP/UI/database, sehingga bukti aplikasi yang masih berlaku dipakai kembali. Proses gateway dipulihkan ke konfigurasi lab terdahulu setelah reboot; tidak mengubah router fisik atau memperluas daftar tujuan.
+
+Pengecualian publik APPROVED pada CHANGE_REQUEST: hasil publik tetap NOT_VERIFIED/DEFERRED_BY_USER, bukan lulus. Penerimaan aplikasi/virtual dapat ditutup dengan pengecualian; klaim produksi tetap dilarang. Tidak ada temuan penghambat tersisa untuk batas penerimaan yang disesuaikan.

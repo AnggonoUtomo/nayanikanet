@@ -1,2 +1,2 @@
 PASS structural; human must verify approval, scope, dependencies, contracts, and risk.
-BLOCKED: REPORT status not PASS
+PASS structural; human must inspect evidence and actual source diff.

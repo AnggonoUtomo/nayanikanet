@@ -1,0 +1,75 @@
+{
+  "status": "PASS",
+  "adapter_only": false,
+  "production_reader_on_virtual_private_transport": [
+    {
+      "sessions": 1,
+      "code": "COMPLETED",
+      "accounts": 1,
+      "version": "6.49.24 (long-term)",
+      "fingerprint_match": true
+    },
+    {
+      "sessions": 1,
+      "code": "COMPLETED",
+      "accounts": 1,
+      "version": "7.25.3",
+      "fingerprint_match": true
+    }
+  ],
+  "public_endpoint_verified": false,
+  "raw_output_withheld": true,
+  "adapter_diagnostics": [],
+  "adapter_checks": [
+    {
+      "read_only": true,
+      "source_restricted": true,
+      "version": "6.49.24 (long-term)",
+      "secrets": 1,
+      "invalid_ca_rejected": true,
+      "wrong_tls_name_rejected": true,
+      "wrong_source_rejected": true,
+      "same_data": true,
+      "client": "native-read/1",
+      "public_endpoint_verified": false,
+      "active": 1,
+      "router": "6",
+      "model": "CHR"
+    },
+    {
+      "read_only": true,
+      "source_restricted": true,
+      "version": "7.25.3",
+      "secrets": 1,
+      "invalid_ca_rejected": true,
+      "wrong_tls_name_rejected": true,
+      "wrong_source_rejected": true,
+      "same_data": true,
+      "client": "native-read/1",
+      "public_endpoint_verified": false,
+      "active": 1,
+      "router": "7",
+      "model": "CHR innotek GmbH VirtualBox"
+    }
+  ],
+  "configuration_unchanged": {
+    "6": {
+      "accounts": true,
+      "profiles": true,
+      "api": true,
+      "firewall": true,
+      "static_routes": true
+    },
+    "7": {
+      "accounts": true,
+      "profiles": true,
+      "api": true,
+      "firewall": true,
+      "static_routes": true
+    }
+  },
+  "production_reader_sha256": "c996ea36158924947a8a07ef8b15cf5a3369dc15a7a3d9795bc023a2a7e771bb",
+  "test_binary_sha256": "a6e7c354e9dc4c05c87ba2ee928f5bfc68ecc841b71e43f337c1abe0a440aaee",
+  "scope": "SHARED_ADAPTER_REAL_CHR_PRIVATE_LAB",
+  "at": "2026-12-26T10:29:35.071492+00:00"
+}

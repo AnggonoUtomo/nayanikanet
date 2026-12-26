@@ -1,0 +1,34 @@
+{
+  "task": "TASK-NN-022",
+  "status": "PASS",
+  "acceptance": "ACCEPTED_WITH_EXCEPTION",
+  "vs_status": "COMPLETE",
+  "public_endpoint": "NOT_VERIFIED",
+  "public_endpoint_test": "DEFERRED_BY_USER",
+  "virtual_scope": "SHARED_ADAPTER_REAL_CHR_PRIVATE_LAB",
+  "virtual_evidence": "virtual-compatibility.json",
+  "php_browser_evidence": "REUSED_UNCHANGED_APPLICATION_SOURCE",
+  "physical_router_changed": false,
+  "router_ppp_writes": false,
+  "gateway_lab_configuration_resumed": true,
+  "gateway_boot_persistence_verified": false,
+  "router_support": "LIMITED",
+  "gateway_support": "LAB_ONLY",
+  "database_restore_tested": false,
+  "build": {
+    "artifacts": {
+      "linux-amd64": {
+        "bytes": 5869728,
+        "sha256": "c996ea36158924947a8a07ef8b15cf5a3369dc15a7a3d9795bc023a2a7e771bb"
+      },
+      "windows-amd64": {
+        "bytes": 6077440,
+        "sha256": "e2139de89eaf95d61435214b3abd727434fadaeb4cd4c9323089499ac96fa558"
+      }
+    },
+    "protocol": "server-read/1",
+    "runtimeVerified": [],
+    "tunnelVerified": false
+  },
+  "verified_at": "2026-12-26T10:30:31.475095+00:00"
+}

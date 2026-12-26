@@ -1,0 +1,49 @@
+{
+  "status": "FAIL",
+  "production_reader_on_virtual_private_transport": [
+    {
+      "sessions": 1,
+      "code": "COMPLETED",
+      "accounts": 1,
+      "version": "6.49.24 (long-term)",
+      "fingerprint_match": true
+    },
+    {
+      "sessions": 1,
+      "code": "COMPLETED",
+      "accounts": 1,
+      "version": "7.25.3",
+      "fingerprint_match": true
+    }
+  ],
+  "public_endpoint_verified": false,
+  "raw_output_withheld": true,
+  "adapter_diagnostics": [
+    "live_lab_test.go:50: LAB_BASE version=6.49.24 (long-term) model=CHR fingerprint_match=true secrets=1 sessions=1",
+    "live_lab_test.go:69: LAB_SOURCE [{\"address\":\"10.203.24.1/32\",\"disabled\":\"false\",\"name\":\"api-ssl\",\"port\":\"8729\"}]",
+    "live_lab_test.go:74: Cabang pemeriksaan sumber tidak setara: SOURCE_RESTRICTION_FAILED",
+    "live_lab_test.go:50: LAB_BASE version=7.25.3 model=CHR innotek GmbH VirtualBox fingerprint_match=true secrets=1 sessions=1",
+    "live_lab_test.go:53: Pembacaan dasar CHR tidak sesuai: COMPLETED"
+  ],
+  "adapter_checks": [],
+  "configuration_unchanged": {
+    "6": {
+      "accounts": true,
+      "profiles": true,
+      "api": true,
+      "firewall": true,
+      "static_routes": true
+    },
+    "7": {
+      "accounts": true,
+      "profiles": true,
+      "api": true,
+      "firewall": true,
+      "static_routes": true
+    }
+  },
+  "production_reader_sha256": "98e10fd080d95aadc0165e792ecc087f9030fc92ffa78603f521085d32eaa5f6",
+  "test_binary_sha256": "0e31d0679e592581f2e4273e432f56729b04b8030674cae12cc955bcf6e57e7f",
+  "scope": "SHARED_ADAPTER_REAL_CHR_PRIVATE_LAB",
+  "at": "2026-12-26T10:23:00.351360+00:00"
+}
