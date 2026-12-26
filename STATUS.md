@@ -1,5 +1,17 @@
 # Status - NusaNet Cloud
 
+## Penerimaan terbaru - VS-023 selesai dengan pengecualian
+
+26 Desember 2026: **VS-023 COMPLETE / ACCEPTED_WITH_EXCEPTION**, REPORT dan check-report PASS. Operasi manual satu pelanggan tersedia dari popup hingga hasil router, mencakup izin, audit, idempotensi, pembacaan ulang, penahanan pusat, data contoh dan panduan. Kemajuan diterima **24/25**.
+
+Pengujian akhir aplikasi/pemetaan **27/27, 292 pemeriksaan**; Go/vet, Linux native, 12 pemeriksaan browser, TypeScript/build klien/SSR dan rendering 371 halaman PDF lulus. Dua CHR 6.49.24/7.25.3 berhasil dihentikan/dipulihkan; akun/sesi router lain tetap normal dan proyeksi konfigurasi kembali sama. Akun tulis lab terpisah dirotasi melalui SFTP dan dibaca ulang tanpa perubahan PPP.
+
+Endpoint publik tetap **DEFERRED_BY_USER/NOT_VERIFIED**; perangkat/modem pelanggan fisik belum diuji pada alur tulis. Router LIMITED dan gateway Ubuntu LAB_ONLY. Reboot gateway masih memerlukan pemulihan konfigurasi manual. **Produksi TUNDA** sampai VS-024, pemulihan cadangan, beban, layanan operasional dan lingkungan tujuan diterima.
+
+[Laporan VS-023](tasks/plans/TASK-NN-023/REPORT.md), [matriks virtual-produksi](docs/network/PRODUCTION_COMPATIBILITY.md), [penyiapan fitur](docs/network/NETWORK_JOBS_SETUP.md) dan [panduan instalasi PDF](output/pdf/panduan-instalasi-lengkap-nusanet.pdf). Migrasi 39 dipasang setelah cadangan terenkripsi; 46 tabel lama tetap sama. Tiga salinan VM lab dibiarkan hidup; jangan mengulang penyiapan/uji tulis yang lulus hanya untuk membaca bukti.
+
+Langkah berikutnya: perbarui rencana VS-024 dan catat persetujuan rincian sebelum implementasi. Draf lama belum diterapkan. Hasil pekerjaan disimpan lokal; **push belum diotorisasi**. Bagian berikut merupakan riwayat, bukan status aktif.
+
 ## Status terkini - VS-022 diterima dengan pengecualian, lanjut rencana VS-023
 
 26 Desember 2026: **VS-022 COMPLETE/ACCEPTED_WITH_EXCEPTION**, [REPORT](tasks/plans/TASK-NN-022/REPORT.md) PASS/check-report lulus. Pengguna menyatakan endpoint publik belum tersedia dan meminta pencatatan serta pengujian virtual yang sesuai pemasangan nyata. [CHANGE_REQUEST](tasks/plans/TASK-NN-022/CHANGE_REQUEST.md) disetujui; endpoint publik tetap **DEFERRED_BY_USER/NOT_VERIFIED**.

@@ -9,6 +9,7 @@ use App\Modules\NusaNet\OperatorManagement\Infrastructure\Persistence\Models\Ope
 use App\Modules\NusaNet\RouterOperations\Application\Queries\NetworkAccountEvidence;
 use App\Modules\NusaNet\RouterOperations\Domain\RouterAccessGateway;
 use App\Modules\NusaNet\RouterOperations\Infrastructure\Persistence\Models\NetworkAccount;
+use App\Modules\NusaNet\RouterOperations\Infrastructure\Persistence\Models\NetworkJob;
 use App\Modules\NusaNet\RouterOperations\Infrastructure\Persistence\Models\Router;
 use App\Modules\System\AuditLog\Application\Actions\RecordAudit;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
@@ -109,6 +110,9 @@ class ManageNetworkAccounts
             $m = NetworkAccount::where('operator_id', $ctx->operatorId)->lockForUpdate()->findOrFail($id);
             if ($m->revision !== $d['revision']) {
                 $this->invalid('revision', 'Pemetaan berubah. Muat ulang sebelum melanjutkan.');
+            }
+            if ($d['action'] === 'release' && NetworkJob::where('network_account_id', $m->id)->whereIn('status', NetworkJob::OPEN)->exists()) {
+                $this->invalid('action', 'Tugas jaringan belum selesai. Batalkan sebelum menulis atau periksa hasilnya terlebih dahulu.');
             }
             $targetState = ['approve' => 'APPROVED', 'manage' => 'MANAGED', 'release' => 'RELEASED'][$d['action']];
             $allowed = ['MATCHED' => ['APPROVED', 'RELEASED'], 'APPROVED' => ['MANAGED', 'RELEASED'], 'MANAGED' => ['RELEASED'], 'RELEASED' => []];

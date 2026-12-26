@@ -26,7 +26,7 @@ import (
 	"time"
 )
 
-const version = "0.4.1"
+const version = "0.5.0"
 const protocol = 1
 
 type state struct {
@@ -285,7 +285,7 @@ func run(args []string, in io.Reader, out io.Writer) error {
 		return errors.New("parameter tidak sah; token hanya dibaca dari stdin")
 	}
 	switch args[0] {
-	case "secret-put":
+	case "secret-put", "writer-put":
 		return vaultCommand(args[0], *dir, *reference, in, out)
 	case "jobs":
 		ctx, cancel := interruptContext()

@@ -1,0 +1,17 @@
+{
+    "artifacts":  {
+                      "linux-amd64":  {
+                                          "bytes":  5857440,
+                                          "sha256":  "9feeebfc87c2d5155038007d2cff545923dbfd41fb253a304a637d0c67de6970"
+                                      },
+                      "windows-amd64":  {
+                                            "bytes":  6069248,
+                                            "sha256":  "a68fa01bd2f4bc66db962704d8da0831ba2b599e642eefb3b783214e67e9860e"
+                                        }
+                  },
+    "protocol":  "network-job/1",
+    "runtimeVerified":  [
+
+                        ],
+    "tunnelVerified":  false
+}

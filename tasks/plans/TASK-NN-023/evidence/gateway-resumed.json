@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "firewall_after": "80415578474fcf25caf07331da41b9ed19c43496d36e17e32d91ae9c5ede1104",
+  "boot_persistence_verified": false,
+  "scope": "EXISTING_LAB004_GATEWAY_ONLY",
+  "forwarding": false,
+  "firewall_before": "fa37f4f8f12fcb38697365dbbfbf6a94758e98d01094b791133b89e44eba2791",
+  "at": "2026-12-26T15:52:25.370446+00:00"
+}

@@ -12,7 +12,7 @@ use Illuminate\Support\Str;
 
 class PairInstallation
 {
-    public const VERSION = '0.4.1';
+    public const VERSION = '0.5.0';
 
     public const PROTOCOL = 1;
 

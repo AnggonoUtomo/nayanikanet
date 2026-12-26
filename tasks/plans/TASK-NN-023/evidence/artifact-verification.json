@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "candidate_files": 119,
+  "private_secret_matches": 0,
+  "pdf_user_pages": 289,
+  "pdf_installation_pages": 82,
+  "manifest_hashes_match": true
+}

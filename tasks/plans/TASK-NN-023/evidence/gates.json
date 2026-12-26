@@ -1,0 +1,17 @@
+[
+  {
+    "check": "plan-report",
+    "status": "PASS",
+    "output": "PASS structural; human must verify approval, scope, dependencies, contracts, and risk.\nPASS structural; human must inspect evidence and actual source diff."
+  },
+  {
+    "check": "blueprint",
+    "status": "PASS",
+    "output": "PASS: blueprint structure, counts, links, traceability, and scripts validated."
+  },
+  {
+    "check": "whitespace",
+    "status": "PASS",
+    "output": ""
+  }
+]

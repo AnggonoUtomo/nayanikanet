@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "test_groups": 3,
+  "subcases": 6,
+  "platform": "linux/amd64",
+  "scope": "LOCAL_VAULT_JOURNAL_RECOVERY_NO_ROUTER_WRITE",
+  "binary_sha256": "3f81a6574d5ec211b52e2f1347116988ba790b90dfee54a37cd978747562b62f",
+  "at": "2026-12-26T16:33:42.713650+00:00"
+}

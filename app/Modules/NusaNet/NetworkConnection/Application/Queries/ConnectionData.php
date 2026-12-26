@@ -9,6 +9,8 @@ use App\Modules\NusaNet\NetworkConnection\Infrastructure\Persistence\Models\Netw
 use App\Modules\NusaNet\NetworkConnection\Infrastructure\Persistence\Models\TunnelProvision;
 use App\Modules\NusaNet\NetworkConnection\Infrastructure\TunnelRegistry;
 use App\Modules\NusaNet\OperatorManagement\Domain\OperatorContext;
+use App\Modules\NusaNet\RouterOperations\Application\Actions\NetworkJobs;
+use App\Modules\NusaNet\RouterOperations\Infrastructure\NetworkWriterRegistry;
 use App\Modules\NusaNet\RouterOperations\Infrastructure\Persistence\Models\Router;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
 use Carbon\CarbonImmutable;
@@ -45,6 +47,14 @@ class ConnectionData
 
         $tunnel = null;
         $direct = null;
+        $writers = [];
+        if (! $ctx && Gate::forUser($actor)->allows('prepare', NetworkConnection::class)) {
+            foreach (Router::where('operator_id', $p->operator_id)->where('network_connection_id', $p->id)->whereIn('transport', ['secure_tunnel', 'direct_api_ssl'])->get() as $r) {
+                $writers[] = ['id' => $r->id, 'name' => $r->name, 'ready' => DB::table('network_write_access')->where('operator_id', $p->operator_id)->where('router_id', $r->id)->exists(), 'options' => app(NetworkWriterRegistry::class)->options($r)];
+            }
+        }
+        $result['writers'] = $writers;
+        $result['network_emergency'] = ! $ctx && Gate::forUser($actor)->allows('platform.network-emergency.manage') ? app(NetworkJobs::class)->emergencyEnabled() : null;
         $switches = ConnectionSwitch::where('operator_id', $p->operator_id)
             ->where(fn ($q) => $q->where('from_binding->network_connection_id', $p->id)->orWhere('to_binding->network_connection_id', $p->id))
             ->orderByDesc('id')->limit(30)->get();

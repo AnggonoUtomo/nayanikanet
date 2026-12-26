@@ -1,6 +1,6 @@
 $ErrorActionPreference = 'Stop'
 $taskRoot = Split-Path -Parent $PSScriptRoot
-$releaseRoot = Join-Path $taskRoot 'storage/app/private/connector-releases/0.4.1'
+$releaseRoot = Join-Path $taskRoot 'storage/app/private/connector-releases/0.5.0'
 New-Item -ItemType Directory -Force -Path $releaseRoot | Out-Null
 $taskOriginalGoOS = $env:GOOS
 $taskOriginalGoArch = $env:GOARCH
@@ -23,4 +23,4 @@ try {
     $env:GOARCH = $taskOriginalGoArch
     Pop-Location
 }
-Write-Output 'Program Windows/Linux 0.4.1 dan manifest privat tersedia.'
+Write-Output 'Program Windows/Linux 0.5.0 dan manifest privat tersedia.'

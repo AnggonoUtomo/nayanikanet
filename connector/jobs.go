@@ -19,20 +19,24 @@ import (
 )
 
 type connectorJob struct {
-	ID                string `json:"id"`
-	Type              string `json:"type"`
-	Operator          string `json:"operator_id"`
-	Profile           string `json:"network_connection_id"`
-	Connector         string `json:"connector_id"`
-	ProfileRevision   uint64 `json:"profile_revision"`
-	ConnectorRevision uint64 `json:"connector_revision"`
-	Lease             string `json:"lease_id"`
-	Until             string `json:"leased_until"`
-	Expires           string `json:"expires_at"`
-	Acknowledged      bool   `json:"acknowledged"`
-	Router            string `json:"router_id,omitempty"`
-	RouterRevision    uint64 `json:"router_revision,omitempty"`
-	Reference         string `json:"reference,omitempty"`
+	ID                string         `json:"id"`
+	Type              string         `json:"type"`
+	Operator          string         `json:"operator_id"`
+	Profile           string         `json:"network_connection_id"`
+	Connector         string         `json:"connector_id"`
+	ProfileRevision   uint64         `json:"profile_revision"`
+	ConnectorRevision uint64         `json:"connector_revision"`
+	Lease             string         `json:"lease_id"`
+	Until             string         `json:"leased_until"`
+	Expires           string         `json:"expires_at"`
+	Acknowledged      bool           `json:"acknowledged"`
+	Router            string         `json:"router_id,omitempty"`
+	RouterRevision    uint64         `json:"router_revision,omitempty"`
+	Reference         string         `json:"reference,omitempty"`
+	DecisionRevision  uint64         `json:"decision_revision,omitempty"`
+	Account           string         `json:"account_id,omitempty"`
+	Phase             string         `json:"phase,omitempty"`
+	Target            *networkTarget `json:"target,omitempty"`
 }
 type diagnosticObservation struct {
 	Version      string `json:"version"`
@@ -64,6 +68,7 @@ type jobResponse struct {
 	Accepted     bool          `json:"accepted"`
 	State        string        `json:"state"`
 	Code         string        `json:"code"`
+	PermitUntil  string        `json:"permit_until"`
 }
 type jobWire struct {
 	request
@@ -76,7 +81,8 @@ var leasePattern = regexp.MustCompile(`^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f
 
 func sendJob(ctx context.Context, c *http.Client, s state, operation string, payload []byte) (jobResponse, error) {
 	routerJob := strings.HasPrefix(operation, "router-")
-	if routerJob {
+	networkJob := strings.HasPrefix(operation, "network-")
+	if routerJob || networkJob {
 		var canonical any
 		if json.Unmarshal(payload, &canonical) != nil {
 			return jobResponse{}, errors.New("isi tugas tidak sah")
@@ -93,6 +99,7 @@ func sendJob(ctx context.Context, c *http.Client, s state, operation string, pay
 	signed := message("jobs/"+operation, r, s.Credential) + "\n" + digest(payload)
 	r.Signature = base64.StdEncoding.EncodeToString(ed25519.Sign(ed25519.PrivateKey(s.PrivateKey), []byte(signed)))
 	kind := strings.TrimPrefix(operation, "router-")
+	kind = strings.TrimPrefix(kind, "network-")
 	target := "lease"
 	if kind != "lease" {
 		var p jobAck
@@ -105,6 +112,9 @@ func sendJob(ctx context.Context, c *http.Client, s state, operation string, pay
 	path := "jobs/"
 	if routerJob {
 		path = "router-jobs/"
+	}
+	if networkJob {
+		path = "network-jobs/"
 	}
 	req, e := http.NewRequestWithContext(ctx, http.MethodPost, strings.TrimRight(s.Cloud, "/")+"/api/connector/v1/"+path+target, bytes.NewReader(b))
 	if e != nil {
@@ -377,5 +387,10 @@ func runJobs(ctx context.Context, dir string, out io.Writer) error {
 	if e = jobCycle(ctx, s, dir, func(ctx context.Context, op string, p []byte) (jobResponse, error) { return sendJob(ctx, c, s, op, p) }, diagnoseLocal, out); e != nil {
 		return e
 	}
-	return routerCycle(ctx, s, dir, c, out)
+	if e = routerCycle(ctx, s, dir, c, out); e != nil {
+		return e
+	}
+	return networkCycle(ctx, s, dir, func(ctx context.Context, op string, p []byte) (jobResponse, error) {
+		return sendJob(ctx, c, s, "network-"+op, p)
+	}, out, applyLocalPPP)
 }

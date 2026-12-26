@@ -61,7 +61,7 @@ class NetworkAccountsTable
             $e = $evidence[$r->id];
             $t = app(NetworkAccountEvidence::class)->target($e, $m->ppp_username);
             $s = $subscriptions[$m->subscription_id];
-            $ready = $t['ready'] && $t['hash'] === $m->evidence_hash && $s['eligible'] && $s['revision'] === $m->subscription_revision;
+            $ready = app(NetworkAccountEvidence::class)->matchesManaged($m, $e, $t) && $s['eligible'] && $s['revision'] === $m->subscription_revision;
             $status = $m->status === 'RELEASED' || $ready ? $m->status : ($t['ready'] ? 'CONFLICT' : $t['status']);
             $reason = $m->status === 'RELEASED' || $ready ? null : ($t['reason'] ?? 'Akun atau langganan berubah. Lepas dan cocokkan kembali.');
             if ($m->status !== 'RELEASED') {

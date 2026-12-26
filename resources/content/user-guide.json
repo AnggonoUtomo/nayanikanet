@@ -1,8 +1,8 @@
 {
   "title": "Panduan pengguna NusaNet Cloud",
   "edition": "26 Desember 2026",
-  "version": "1.3",
-  "sourceRevision": "TASK-NN-022",
+  "version": "1.4",
+  "sourceRevision": "TASK-NN-023",
   "description": "Siklus kerja dari awal sampai akhir, langkah per peran, screenshot dan pemeriksaan hasil.",
   "roles": [
     {
@@ -775,7 +775,7 @@
       ],
       "result": "Profil mempunyai status, revisi dan bukti kesiapan yang dapat diperiksa.",
       "check": "Periksa mode, revisi, waktu sinyal, hasil verifikasi dan aktivasi; jangan mengandalkan label persetujuan saja.",
-      "problem": "Pilihan gateway/target belum tersedia: hubungi pengelola server. Penyiapan ulang membatalkan bukti lama; lakukan verifikasi baru. VS-022 masih memerlukan penerimaan endpoint publik nyata. LAB-004 telah memverifikasi dua CHR virtual beserta PPPoE, tetapi sesi pelanggan fisik dan produksi belum terbukti.",
+      "problem": "Pilihan gateway/target belum tersedia: hubungi pengelola server. Penyiapan ulang membatalkan bukti lama; lakukan verifikasi baru. VS-022 diterima dengan pengecualian endpoint publik; jalur publik nyata belum terverifikasi. LAB-004 telah memverifikasi dua CHR virtual beserta PPPoE, tetapi sesi pelanggan fisik dan produksi belum terbukti.",
       "image": "koneksi",
       "notes": [
         "Akses penyiapan hanya untuk pusat yang berizin; Owner/Admin Jaringan mengajukan dan membaca hasil. Tombol tanpa izin disembunyikan.",
@@ -981,7 +981,7 @@
       "check": "Periksa waktu pengamatan, versi tepat, identitas dan catatan keterbatasan. Owner tidak memperoleh daftar akun/sesi PPP yang hanya diizinkan bagi petugas jaringan.",
       "problem": "Batas pembacaan, koneksi atau validasi gagal: hasil tidak dianggap daftar lengkap. Jangan menonaktifkan TLS, menjalankan perintah bebas atau menguji tulis pada router produksi.",
       "notes": [
-        "Penghentian/pemulihan router manual per pelanggan belum tersedia (VS-023 dan VS-024 belum dibuka). Mengubah status langganan atau menerima pembayaran tidak menggantikan operasi router."
+        "Penghentian/pemulihan manual per pelanggan tersedia melalui Operasi Pelanggan dan akses tulis terpisah. Status langganan atau pembayaran tidak menggantikan keputusan jaringan; penerimaan produksi VS-024 belum selesai."
       ],
       "image": "router"
     },
@@ -1358,7 +1358,7 @@
         },
         {
           "title": "Laporkan hasil yang pasti",
-          "body": "Sertakan versi/model/waktu/kode hasil yang aman. Tidak terjangkau berarti belum diketahui. Lepas pemetaan bila perlu; riwayat tetap. Penghentian/pemulihan router belum tersedia."
+          "body": "Sertakan versi/model/waktu/kode hasil yang aman. Tidak terjangkau berarti belum diketahui. Periksa hasil tugas aktif sebelum melepas pemetaan. Penghentian/pemulihan manual dilakukan melalui Operasi Pelanggan."
         }
       ],
       "result": "Pekerjaan peran selesai dengan hasil yang dapat diperiksa dan diserahkan ke peran berikutnya.",
@@ -1395,7 +1395,7 @@
         },
         {
           "title": "Lunas tetapi layanan belum pulih",
-          "body": "Lunas adalah kondisi tagihan. Periksa status langganan dan tugas jaringan secara terpisah. Fitur pemulihan router manual belum tersedia pada tahap ini; jangan menjanjikan pemulihan otomatis."
+          "body": "Lunas adalah kondisi tagihan. Periksa status langganan dan tugas jaringan secara terpisah. Admin Jaringan meminta pemulihan manual melalui Operasi Pelanggan setelah kelayakan serta target diperiksa; jangan menjanjikan pemulihan otomatis."
         },
         {
           "title": "Koneksi/hasil perangkat terlambat",
@@ -1461,10 +1461,84 @@
           ],
           [
             "MANAGED",
-            "Pemetaan perangkat yang kelak diadopsi secara sah; belum tersedia pada tahap ini."
+            "Pemetaan perangkat yang telah disetujui secara sah dan belum dilepas; riwayat tugas tetap dipertahankan."
           ]
         ]
       }
+    },
+    {
+      "id": "operasi-pelanggan",
+      "title": "Menghentikan, memulihkan dan memeriksa satu pelanggan",
+      "audiences": [
+        "super-system",
+        "owner",
+        "admin-jaringan"
+      ],
+      "intro": "Operasi jaringan merupakan keputusan manual pada satu pemetaan terkelola. Pembayaran dan status bisnis tidak otomatis mengubah router.",
+      "actor": "Admin Jaringan meminta operasi; Owner membaca riwayat. Super System memilih operator yang benar.",
+      "prerequisite": "Pelanggan aktif, pemetaan MANAGED, profil aktif, akun API tulis terpisah dan connector 0.5.x bila memakai jalur lokal.",
+      "menu": "Operator > Operasi Pelanggan; tersedia pula tautan dari pelanggan, langganan, tagihan dan akun PPPoE.",
+      "steps": [
+        {
+          "title": "Periksa target",
+          "body": "Pilih layanan. Periksa nama/nomor pelanggan, lokasi, router dan nama akun PPPoE persis. Nama sama pada router berbeda adalah target berbeda."
+        },
+        {
+          "title": "Hentikan satu layanan",
+          "body": "Pilih Hentikan layanan, isi alasan dan centang konfirmasi pada popup. Program membaca akun/profil/identitas, menonaktifkan akun tepat lalu mengakhiri sesi PPPoE yang cocok. Tunggu pembacaan hasil."
+        },
+        {
+          "title": "Pulihkan secara manual",
+          "body": "Pilih Pulihkan layanan jika penagihan mengizinkan, isi alasan dan konfirmasi. Sisa tagihan atau data tidak konsisten menahan pemulihan. Jika belum ada tagihan, alasan harus menjelaskan otorisasi manual. Akun aktif tidak berarti modem sudah tersambung."
+        },
+        {
+          "title": "Periksa hasil tidak pasti",
+          "body": "Menunggu koneksi atau Perlu pembacaan ulang belum berarti berhasil. Pilih Periksa hasil untuk keputusan baca baru. Jangan mengulang penulisan atau mengubah status database. Jika keadaan berbeda, tinjau dahulu sebelum keputusan manual berikutnya."
+        },
+        {
+          "title": "Baca jejak dan pembatalan",
+          "body": "Rincian hasil memuat kondisi sebelum/sesudah, alasan, waktu dan tahap. Tugas yang belum pernah mendapat izin pelaksanaan dapat dibatalkan; pembatalan tidak membalik perubahan fisik. Tugas aktif menahan pelepasan pemetaan/perpindahan koneksi."
+        }
+      ],
+      "result": "Hasil Terverifikasi hanya muncul setelah akun/sesi membuktikan keadaan yang diminta. Riwayat dan pembayaran tetap tersimpan.",
+      "check": "Pastikan router dan pelanggan lain tetap normal. Hasil baru tidak menggantikan keputusan yang lebih baru. Periksa waktu pengamatan.",
+      "problem": "Jika koneksi putus, sambungkan jalur dan periksa hasil dahulu. Tombol tanpa hak memang disembunyikan. Penahanan pusat dapat menolak penghentian baru; hubungi pusat dengan referensi tugas, tanpa kata sandi.",
+      "image": "operasi-pelanggan"
+    },
+    {
+      "id": "kesesuaian-produksi",
+      "title": "Memindahkan hasil lab ke pemasangan nyata",
+      "audiences": [
+        "super-system",
+        "super-admin",
+        "owner",
+        "admin-jaringan"
+      ],
+      "intro": "Uji virtual memakai RouterOS dan adapter aplikasi yang sama. Hasilnya terbatas pada versi, target dan keadaan yang benar-benar diuji; tidak menjamin semua pemasangan bebas kendala.",
+      "actor": "Pengelola server, pusat, Owner dan teknisi yang diberi otorisasi.",
+      "prerequisite": "Versi/commit yang diterima, mesin tujuan, cadangan, petugas dan satu target uji yang jelas.",
+      "menu": "Panduan instalasi; docs/network/PRODUCTION_COMPATIBILITY.md dan NETWORK_JOBS_SETUP.md.",
+      "steps": [
+        {
+          "title": "Samakan program dan aturan",
+          "body": "Gunakan commit, berkas lock, migrasi, manifest checksum dan paket Windows/Linux amd64 yang sesuai. Jangan menyalin akun, database, alamat atau sertifikat lab ke produksi."
+        },
+        {
+          "title": "Periksa jalur sebenarnya",
+          "body": "Buktikan TLS, jam, nama/IP sertifikat, sumber API, DNS, izin dan identitas pada server tujuan. Endpoint publik belum tersedia saat uji ini; jalur privat CHR tidak membuktikan koneksi publik."
+        },
+        {
+          "title": "Uji satu pelanggan nyata dengan izin",
+          "body": "Periksa VLAN/kabel/OLT/ONT, mode modem dan profil PPPoE. Setelah target disetujui, uji penghentian/pemulihan satu akun serta sambungan ulang modem dan pastikan pelanggan lain tidak terganggu."
+        },
+        {
+          "title": "Tutup penerimaan operasional",
+          "body": "Selesaikan pemulihan cadangan, layanan boot/reboot, beban, pemantauan, insiden dan keputusan VS-024 sebelum produksi. Ubuntu lab lama tetap hanya untuk lab."
+        }
+      ],
+      "result": "Tersedia catatan mana yang lulus, belum diuji dan perlu disesuaikan pada lokasi nyata.",
+      "check": "Dua CHR 6.49.24/7.25.3 lulus alur penulisan dan sesi virtual. MikroTik/modem pelanggan fisik serta endpoint publik belum dibuktikan oleh hasil ini.",
+      "problem": "Jangan melewati TLS atau memperluas firewall agar tes terlihat lulus. Hentikan penerapan jika target, versi, sertifikat atau hasil berbeda; catat dan selesaikan sebelum perluasan."
     }
   ],
   "images": {
@@ -1572,7 +1646,14 @@
       "caption": "Popup pengajuan perpindahan satu router dari Owner pada database testing.",
       "actor": "Owner",
       "alt": "Popup pengajuan perpindahan satu router dari Owner pada database testing."
+    },
+    "operasi-pelanggan": {
+      "number": 16,
+      "file": "/guides/manual/16-network-jobs.png",
+      "caption": "Popup penghentian satu pelanggan pada database testing dengan data sintetis; bukan bukti perangkat.",
+      "actor": "Admin Jaringan",
+      "alt": "Popup konfirmasi pelanggan, router, akun PPPoE, alasan dan pemeriksaan target."
     }
   },
-  "availabilityNote": "VS-019 diterima dengan pengecualian dan VS-020 menyediakan pemetaan aplikasi. VS-021 diterima pada cakupan aplikasi/lab; LAB-004 telah memverifikasi dua CHR 6.49.24/7.25.3 beserta isolasi dan sesi PPPoE virtual. Sesi pelanggan fisik tetap NOT_VERIFIED; router Terbatas dan Ubuntu lama LAB_ONLY. VS-022 sedang dikerjakan: akses langsung dan perpindahan tersedia pada aplikasi, tetapi endpoint publik nyata belum diterima. VS-023 belum diimplementasikan; VS-024 belum dibuka. Aplikasi Android belum dibuat. Screenshot adalah data contoh, bukan bukti perangkat atau produksi."
+  "availabilityNote": "VS-022 diterima dengan pengecualian endpoint publik yang tetap NOT_VERIFIED. VS-023 menyediakan operasi manual per pelanggan; adapter produksi telah diuji pada dua CHR RouterOS 6.49.24/7.25.3 dengan sesi PPPoE hidup dan keadaan awal dipulihkan. Penerimaan akhir mengikuti REPORT VS-023. Perangkat pelanggan fisik, endpoint publik dan penerimaan produksi VS-024 belum diverifikasi. Router LIMITED dan gateway Ubuntu lama LAB_ONLY. Screenshot adalah data sintetis; bukan bukti kesiapan produksi."
 }

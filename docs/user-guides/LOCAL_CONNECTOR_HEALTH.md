@@ -1,7 +1,10 @@
 # Sinyal berkala dan layanan Local Connector
 
+Pembaruan VS-023: paket terkini 0.5.0 menambah tugas tulis per pelanggan melalui akses terpisah. Bagian diagnostik/penemuan pada panduan ini tetap hanya membaca. Lihat [penyiapan operasi pelanggan](../network/NETWORK_JOBS_SETUP.md) dan [batas kesesuaian produksi](../network/PRODUCTION_COMPATIBILITY.md). Hasil lama yang disebutkan tetap bukti historis.
+
+
 Acuan VS-019: program terkini 0.4.0, pembacaan router terpisah tanpa penulisan. Lihat [protokol baca router](../connector/ROUTER_READ_PROTOCOL.md). Bagian VS-016/017/018 di bawah tetap menjelaskan cakupan tahapnya.
-Gunakan program terkini **0.4.0** pada Windows atau Linux amd64. Seri sinyal kompatibel **0.2.x/0.3.x/0.4.x, protokol 1**; diagnostik dan pembacaan router memiliki syarat versi tersendiri. Ikuti [pemasangan identitas](LOCAL_CONNECTOR_SETUP.md) dahulu. Program lama 0.1.0 tidak memenuhi versi minimum sinyal. Checksum unduhan bukan tanda tangan penerbit. Pengujian perangkat nyata dan penggunaan lapangan Linux belum dinyatakan lulus.
+Gunakan program terkini **0.4.0** pada Windows atau Linux amd64. Seri sinyal kompatibel **0.2.x/0.3.x/0.4.x/0.5.x, protokol 1**; diagnostik dan pembacaan router memiliki syarat versi tersendiri. Ikuti [pemasangan identitas](LOCAL_CONNECTOR_SETUP.md) dahulu. Program lama 0.1.0 tidak memenuhi versi minimum sinyal. Checksum unduhan bukan tanda tangan penerbit. Pengujian perangkat nyata dan penggunaan lapangan Linux belum dinyatakan lulus.
 
 ## Membaca kondisi
 

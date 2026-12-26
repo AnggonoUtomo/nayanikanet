@@ -1,6 +1,6 @@
 # Panduan instalasi lengkap NusaNet
 
-Edisi: 26 Desember 2026. Panduan untuk pembaca awam ini berisi **80 halaman dan 73 bab**, dengan **8 tangkapan layar aplikasi, 8 diagram alur dan 12 ilustrasi isian**. Revisi ini memperjelas satu/beberapa gateway, menambahkan enam bab pengaturan dan memperbarui status Secure Tunnel. Ada langkah bertahap, tanda berhasil, penanganan masalah serta lembar serah terima.
+Edisi: 26 Desember 2026. Panduan untuk pembaca awam ini berisi **82 halaman dan 75 bab**, dengan **8 tangkapan layar aplikasi, 8 diagram alur dan 12 ilustrasi isian**. Revisi ini memperjelas satu/beberapa gateway, menambahkan enam bab pengaturan dan memperbarui status Secure Tunnel. Ada langkah bertahap, tanda berhasil, penanganan masalah serta lembar serah terima.
 
 - [Baca HTML di browser](INSTALLATION_GUIDE.html). Buka berkas ini dengan Chrome/Edge; gambar sudah tertanam sehingga tidak memerlukan internet. Tautan sumber daring tetap memerlukan internet.
 - [Unduh/buka PDF siap cetak](../../output/pdf/panduan-instalasi-lengkap-nusanet.pdf).
@@ -20,8 +20,8 @@ Edisi: 26 Desember 2026. Panduan untuk pembaca awam ini berisi **80 halaman dan 
 | E | Cadangan dan port MikroTik, DHCP ISP, VLAN, PPPoE, NAT, firewall, sertifikat dan akun baca API | 42-52 |
 | F | OLT, tag VLAN, ONT/router pelanggan, mode bridge serta LAN/Wi-Fi | 53-58 |
 | G | Pemeriksaan satu pelanggan, data usaha, pemetaan PPPoE dan penagihan | 59-62 |
-| H | Status tunnel, daftar/kapasitas gateway, popup pusat, gateway lab, cadangan/pemulihan dan serah terima | 63-78 |
-| Acuan | Sumber resmi dan petunjuk pemeliharaan | 79-80 |
+| H | Status tunnel, daftar/kapasitas gateway, popup pusat, gateway lab, cadangan/pemulihan dan serah terima | 63-80 |
+| Acuan | Sumber resmi dan petunjuk pemeliharaan | 81-82 |
 
 Bab gateway khusus: halaman **64** membedakan jumlah server/peer/pelanggan; **65** contoh registry tiga gateway; **66** dua peer dalam satu gateway; **67** kapasitas tiap server; **68** pemilihan popup; **69** penambahan/pemindahan; **70** membedakan VM lab asal dan salinan. Bab server/jaringan lainnya tetap pada urutan sebelumnya.
 
@@ -46,3 +46,7 @@ Penyusunan panduan tidak menjalankan setup, migrasi, layanan baru, perubahan VM 
 5. Periksa `output/pdf/installation-guide-manifest.json`. Isinya hash naskah/HTML/PDF/aset dan hasil pemeriksaan halaman. Jumlah halaman pada tabel di atas harus disesuaikan bila urutan berubah.
 
 Dokumen ini terpisah dari [panduan pemakaian aplikasi per peran](../user-guides/README.md) dan [panduan lapangan jaringan 24 halaman](../network/README.md). Tidak mengubah sumber atau tujuh PDF panduan penggunaan sebelumnya.
+
+## Pemeriksaan kesesuaian terbaru
+
+Sebelum pemasangan nyata, baca [matriks kesesuaian virtual dan produksi](../network/PRODUCTION_COMPATIBILITY.md) serta [penyiapan operasi per pelanggan](../network/NETWORK_JOBS_SETUP.md). Gunakan paket connector 0.5.x untuk tugas tulis dan akun API terpisah. Dua CHR telah diuji, tetapi endpoint publik, modem pelanggan fisik dan penerimaan VS-024 tetap belum terbukti. Produksi belum dinyatakan siap.

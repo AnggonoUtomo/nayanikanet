@@ -1,0 +1,6 @@
+export type Operation = 'SUSPEND' | 'RESTORE' | 'VERIFY';
+export const operationLabels: Record<Operation, string> = { SUSPEND: 'Hentikan layanan', RESTORE: 'Pulihkan layanan', VERIFY: 'Periksa hasil' };
+export type NetworkState = { disabled: boolean; sessions: number; version: string; model: string };
+export type Account = { id: string; subscription_id: string; customer_id: string; customer_name: string; customer_number: string; location: string; router_name: string; ppp_username: string; is_example: boolean; managed: boolean; eligible: boolean; billing: { state: string; label: string }; observed: NetworkState | null; observed_at: string | null; desired_disabled: boolean | null };
+export type Job = { id: string; account_id: string; customer_name: string; ppp_username: string; router_name: string; operation: Operation; phase: string; transport: string; status: string; status_label: string; reason: string; code: string | null; before: NetworkState | null; after: NetworkState | null; created_at: string; verified_at: string | null; can_cancel: boolean; events: { event: string; status: string; details: { phase?: string; code?: string }; created_at: string }[] };
+export type Writer = { id: string; name: string; ready: boolean; options: { key: string; name: string }[] };

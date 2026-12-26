@@ -1,6 +1,6 @@
 # Panduan pengguna NusaNet Cloud
 
-Edisi: 26 Desember 2026. Versi: 1.3.
+Edisi: 26 Desember 2026. Versi: 1.4.
 
 > Naskah ini dibuat dari resources/content/user-guide.json. Ubah sumber tersebut lalu jalankan node scripts/docs/build-user-guide.mjs agar halaman, naskah dan PDF tetap sama.
 
@@ -42,6 +42,8 @@ Siklus kerja dari awal sampai akhir, langkah per peran, screenshot dan pemeriksa
 32. [Jalur kerja Kasir](#peran-kasir)
 33. [Jalur kerja Admin Jaringan](#peran-admin-jaringan)
 34. [Kendala umum dan istilah penting](#kendala)
+35. [Menghentikan, memulihkan dan memeriksa satu pelanggan](#operasi-pelanggan)
+36. [Memindahkan hasil lab ke pemasangan nyata](#kesesuaian-produksi)
 
 <a id="mulai"></a>
 
@@ -586,7 +588,7 @@ Profil koneksi mencatat cara operator terhubung. Persetujuan profil tidak sama d
 
 **Periksa hasil:** Periksa mode, revisi, waktu sinyal, hasil verifikasi dan aktivasi; jangan mengandalkan label persetujuan saja.
 
-**Jika ada kendala:** Pilihan gateway/target belum tersedia: hubungi pengelola server. Penyiapan ulang membatalkan bukti lama; lakukan verifikasi baru. VS-022 masih memerlukan penerimaan endpoint publik nyata. LAB-004 telah memverifikasi dua CHR virtual beserta PPPoE, tetapi sesi pelanggan fisik dan produksi belum terbukti.
+**Jika ada kendala:** Pilihan gateway/target belum tersedia: hubungi pengelola server. Penyiapan ulang membatalkan bukti lama; lakukan verifikasi baru. VS-022 diterima dengan pengecualian endpoint publik; jalur publik nyata belum terverifikasi. LAB-004 telah memverifikasi dua CHR virtual beserta PPPoE, tetapi sesi pelanggan fisik dan produksi belum terbukti.
 
 > Akses penyiapan hanya untuk pusat yang berizin; Owner/Admin Jaringan mengajukan dan membaca hasil. Tombol tanpa izin disembunyikan.
 
@@ -750,7 +752,7 @@ Pembacaan nyata RouterOS 6.49.24 dan 7.25.3 sudah diperiksa pada router lab. VS-
 
 **Jika ada kendala:** Batas pembacaan, koneksi atau validasi gagal: hasil tidak dianggap daftar lengkap. Jangan menonaktifkan TLS, menjalankan perintah bebas atau menguji tulis pada router produksi.
 
-> Penghentian/pemulihan router manual per pelanggan belum tersedia (VS-023 dan VS-024 belum dibuka). Mengubah status langganan atau menerima pembayaran tidak menggantikan operasi router.
+> Penghentian/pemulihan manual per pelanggan tersedia melalui Operasi Pelanggan dan akses tulis terpisah. Status langganan atau pembayaran tidak menggantikan keputusan jaringan; penerimaan produksi VS-024 belum selesai.
 
 ![Daftar router contoh dengan batas hasil yang belum diuji.](../../public/guides/manual/12-router.png)
 
@@ -1038,7 +1040,7 @@ Petugas jaringan menyiapkan jalur koneksi dan membaca perangkat sesuai tahap yan
 
 4. **Hormati batas pengujian.** Baca hasil router sesuai waktu pengamatan. Penerimaan lab memiliki pengecualian pengujian akun/sesi nyata berisi data. Cocokkan akun PPPoE dengan langganan melalui popup, minta persetujuan Owner, lalu tetapkan Dikelola.
 
-5. **Laporkan hasil yang pasti.** Sertakan versi/model/waktu/kode hasil yang aman. Tidak terjangkau berarti belum diketahui. Lepas pemetaan bila perlu; riwayat tetap. Penghentian/pemulihan router belum tersedia.
+5. **Laporkan hasil yang pasti.** Sertakan versi/model/waktu/kode hasil yang aman. Tidak terjangkau berarti belum diketahui. Periksa hasil tugas aktif sebelum melepas pemetaan. Penghentian/pemulihan manual dilakukan melalui Operasi Pelanggan.
 
 **Hasil yang diharapkan:** Pekerjaan peran selesai dengan hasil yang dapat diperiksa dan diserahkan ke peran berikutnya.
 
@@ -1072,7 +1074,7 @@ Gunakan pemeriksaan sederhana ini sebelum meminta bantuan. Jangan menyelesaikan 
 | TLS / API-SSL | Koneksi terenkripsi dengan pemeriksaan sertifikat. |
 | PPPoE / PPP | Layanan autentikasi koneksi pelanggan pada RouterOS yang dibaca pada cakupan ini. |
 | VS | Bagian fitur yang diselesaikan dari sisi server sampai antarmuka dan penerimaannya. |
-| MANAGED | Pemetaan perangkat yang kelak diadopsi secara sah; belum tersedia pada tahap ini. |
+| MANAGED | Pemetaan perangkat yang telah disetujui secara sah dan belum dilepas; riwayat tugas tetap dipertahankan. |
 
 1. **Menu/tombol hilang.** Periksa peran, izin, operator aktif dan penanda impersonasi. Tidak semua peran mengerjakan semua tahap. Tombol dapat tidak muncul karena tidak berhak; tindakan juga dapat tidak tersedia karena status datanya memang tidak memenuhi syarat.
 
@@ -1080,7 +1082,7 @@ Gunakan pemeriksaan sederhana ini sebelum meminta bantuan. Jangan menyelesaikan 
 
 3. **Simpan ditolak atau hasil tidak pasti.** Baca pesan validasi, sisa tagihan atau revisi terbaru. Cari hasil terdahulu terlebih dahulu. Jangan mengulang pembayaran/penulisan perangkat tanpa mengetahui hasil sebelumnya.
 
-4. **Lunas tetapi layanan belum pulih.** Lunas adalah kondisi tagihan. Periksa status langganan dan tugas jaringan secara terpisah. Fitur pemulihan router manual belum tersedia pada tahap ini; jangan menjanjikan pemulihan otomatis.
+4. **Lunas tetapi layanan belum pulih.** Lunas adalah kondisi tagihan. Periksa status langganan dan tugas jaringan secara terpisah. Admin Jaringan meminta pemulihan manual melalui Operasi Pelanggan setelah kelayakan serta target diperiksa; jangan menjanjikan pemulihan otomatis.
 
 5. **Koneksi/hasil perangkat terlambat.** Periksa sinyal, versi dan waktu pengamatan. UNKNOWN berarti belum diketahui; PENDING_CONNECTION berarti menunggu koneksi. Data contoh dan status ONLINE connector bukan bukti perangkat sehat.
 
@@ -1089,3 +1091,61 @@ Gunakan pemeriksaan sederhana ini sebelum meminta bantuan. Jangan menyelesaikan 
 **Periksa hasil:** Sebutkan apa yang diharapkan, apa yang terjadi, nomor terkait dan waktu; bersihkan rahasia pada screenshot.
 
 **Jika ada kendala:** Jika masih buntu, berhenti pada tindakan yang tidak pasti dan hubungi penanggung jawab. Riwayat keuangan harus tetap utuh.
+
+<a id="operasi-pelanggan"></a>
+
+## 35. Menghentikan, memulihkan dan memeriksa satu pelanggan
+
+Operasi jaringan merupakan keputusan manual pada satu pemetaan terkelola. Pembayaran dan status bisnis tidak otomatis mengubah router.
+
+**Pelaksana:** Admin Jaringan meminta operasi; Owner membaca riwayat. Super System memilih operator yang benar.
+
+**Sebelum mulai:** Pelanggan aktif, pemetaan MANAGED, profil aktif, akun API tulis terpisah dan connector 0.5.x bila memakai jalur lokal.
+
+**Letak menu:** Operator > Operasi Pelanggan; tersedia pula tautan dari pelanggan, langganan, tagihan dan akun PPPoE.
+
+1. **Periksa target.** Pilih layanan. Periksa nama/nomor pelanggan, lokasi, router dan nama akun PPPoE persis. Nama sama pada router berbeda adalah target berbeda.
+
+2. **Hentikan satu layanan.** Pilih Hentikan layanan, isi alasan dan centang konfirmasi pada popup. Program membaca akun/profil/identitas, menonaktifkan akun tepat lalu mengakhiri sesi PPPoE yang cocok. Tunggu pembacaan hasil.
+
+3. **Pulihkan secara manual.** Pilih Pulihkan layanan jika penagihan mengizinkan, isi alasan dan konfirmasi. Sisa tagihan atau data tidak konsisten menahan pemulihan. Jika belum ada tagihan, alasan harus menjelaskan otorisasi manual. Akun aktif tidak berarti modem sudah tersambung.
+
+4. **Periksa hasil tidak pasti.** Menunggu koneksi atau Perlu pembacaan ulang belum berarti berhasil. Pilih Periksa hasil untuk keputusan baca baru. Jangan mengulang penulisan atau mengubah status database. Jika keadaan berbeda, tinjau dahulu sebelum keputusan manual berikutnya.
+
+5. **Baca jejak dan pembatalan.** Rincian hasil memuat kondisi sebelum/sesudah, alasan, waktu dan tahap. Tugas yang belum pernah mendapat izin pelaksanaan dapat dibatalkan; pembatalan tidak membalik perubahan fisik. Tugas aktif menahan pelepasan pemetaan/perpindahan koneksi.
+
+**Hasil yang diharapkan:** Hasil Terverifikasi hanya muncul setelah akun/sesi membuktikan keadaan yang diminta. Riwayat dan pembayaran tetap tersimpan.
+
+**Periksa hasil:** Pastikan router dan pelanggan lain tetap normal. Hasil baru tidak menggantikan keputusan yang lebih baru. Periksa waktu pengamatan.
+
+**Jika ada kendala:** Jika koneksi putus, sambungkan jalur dan periksa hasil dahulu. Tombol tanpa hak memang disembunyikan. Penahanan pusat dapat menolak penghentian baru; hubungi pusat dengan referensi tugas, tanpa kata sandi.
+
+![Popup konfirmasi pelanggan, router, akun PPPoE, alasan dan pemeriksaan target.](../../public/guides/manual/16-network-jobs.png)
+
+Gambar 16. Popup penghentian satu pelanggan pada database testing dengan data sintetis; bukan bukti perangkat. Akun: Admin Jaringan. Data contoh; bukan bukti perangkat nyata.
+
+<a id="kesesuaian-produksi"></a>
+
+## 36. Memindahkan hasil lab ke pemasangan nyata
+
+Uji virtual memakai RouterOS dan adapter aplikasi yang sama. Hasilnya terbatas pada versi, target dan keadaan yang benar-benar diuji; tidak menjamin semua pemasangan bebas kendala.
+
+**Pelaksana:** Pengelola server, pusat, Owner dan teknisi yang diberi otorisasi.
+
+**Sebelum mulai:** Versi/commit yang diterima, mesin tujuan, cadangan, petugas dan satu target uji yang jelas.
+
+**Letak menu:** Panduan instalasi; docs/network/PRODUCTION_COMPATIBILITY.md dan NETWORK_JOBS_SETUP.md.
+
+1. **Samakan program dan aturan.** Gunakan commit, berkas lock, migrasi, manifest checksum dan paket Windows/Linux amd64 yang sesuai. Jangan menyalin akun, database, alamat atau sertifikat lab ke produksi.
+
+2. **Periksa jalur sebenarnya.** Buktikan TLS, jam, nama/IP sertifikat, sumber API, DNS, izin dan identitas pada server tujuan. Endpoint publik belum tersedia saat uji ini; jalur privat CHR tidak membuktikan koneksi publik.
+
+3. **Uji satu pelanggan nyata dengan izin.** Periksa VLAN/kabel/OLT/ONT, mode modem dan profil PPPoE. Setelah target disetujui, uji penghentian/pemulihan satu akun serta sambungan ulang modem dan pastikan pelanggan lain tidak terganggu.
+
+4. **Tutup penerimaan operasional.** Selesaikan pemulihan cadangan, layanan boot/reboot, beban, pemantauan, insiden dan keputusan VS-024 sebelum produksi. Ubuntu lab lama tetap hanya untuk lab.
+
+**Hasil yang diharapkan:** Tersedia catatan mana yang lulus, belum diuji dan perlu disesuaikan pada lokasi nyata.
+
+**Periksa hasil:** Dua CHR 6.49.24/7.25.3 lulus alur penulisan dan sesi virtual. MikroTik/modem pelanggan fisik serta endpoint publik belum dibuktikan oleh hasil ini.
+
+**Jika ada kendala:** Jangan melewati TLS atau memperluas firewall agar tes terlihat lulus. Hentikan penerapan jika target, versi, sertifikat atau hasil berbeda; catat dan selesaikan sebelum perluasan.

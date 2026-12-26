@@ -42,7 +42,7 @@ class RouterTransport implements RouterAccessGateway
         abort_unless($id !== null, 422);
         $p = app(PairingProfiles::class)->lock($operator, $profile);
         $c = Connector::where('operator_id', $operator)->where('network_connection_id', $profile)->lockForUpdate()->findOrFail($id);
-        abort_unless($p->status === 'ACTIVE' && ! $c->revoked_at && preg_match('/^0[.]4[.](0|[1-9][0-9]*)$/D', $c->version), 409);
+        abort_unless($p->status === 'ACTIVE' && ! $c->revoked_at && preg_match('/^0[.][45][.](0|[1-9][0-9]*)$/D', $c->version), 409);
 
         return [$p, $c, null];
     }
@@ -61,7 +61,7 @@ class RouterTransport implements RouterAccessGateway
 
     public function options(string $operator): array
     {
-        $local = Connector::join('network_connections as p', 'p.id', '=', 'connectors.network_connection_id')->where('connectors.operator_id', $operator)->where('p.operator_id', $operator)->where('p.status', 'ACTIVE')->where('p.mode', 'local_connector')->whereNull('connectors.revoked_at')->whereRaw("connectors.version ~ '^0[.]4[.](0|[1-9][0-9]*)$'")->get(['connectors.id', 'connectors.name', 'connectors.network_connection_id'])->map(fn ($c) => [...$c->toArray(), 'connector_id' => $c->id, 'transport' => 'local_connector'])->all();
+        $local = Connector::join('network_connections as p', 'p.id', '=', 'connectors.network_connection_id')->where('connectors.operator_id', $operator)->where('p.operator_id', $operator)->where('p.status', 'ACTIVE')->where('p.mode', 'local_connector')->whereNull('connectors.revoked_at')->whereRaw("connectors.version ~ '^0[.][45][.](0|[1-9][0-9]*)$'")->get(['connectors.id', 'connectors.name', 'connectors.network_connection_id'])->map(fn ($c) => [...$c->toArray(), 'connector_id' => $c->id, 'transport' => 'local_connector'])->all();
         $tunnel = [];
         foreach (NetworkConnection::where('operator_id', $operator)->where('mode', 'secure_tunnel')->where('status', 'ACTIVE')->get() as $p) {
             $t = TunnelProvision::where('operator_id', $operator)->where('network_connection_id', $p->id)->first();

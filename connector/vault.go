@@ -95,7 +95,7 @@ func vaultCommand(command, dir, reference string, in io.Reader, out io.Writer) e
 		return e
 	}
 	defer lock.Close()
-	if command != "secret-put" {
+	if command != "secret-put" && command != "writer-put" {
 		return errors.New("perintah penyimpanan tidak tersedia")
 	}
 	var s routerSecret
@@ -117,11 +117,15 @@ func vaultCommand(command, dir, reference string, in io.Reader, out io.Writer) e
 	if e != nil {
 		return errors.New("isian lokal tidak sah")
 	}
-	sealed, e := sealLocal(dir, "router:"+reference, plain)
+	purpose, folder := "router:", "router-secrets"
+	if command == "writer-put" {
+		purpose, folder = "writer:", "router-writers"
+	}
+	sealed, e := sealLocal(dir, purpose+reference, plain)
 	if e != nil {
 		return e
 	}
-	target := filepath.Join(dir, "router-secrets")
+	target := filepath.Join(dir, folder)
 	if e = writePrivate(target, reference+".dat", sealed); e != nil {
 		return e
 	}

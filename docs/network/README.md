@@ -33,3 +33,7 @@ Panduan utama aplikasi beserta tujuh PDF peran tetap memakai sumber terpisah `re
 [Panduan Direct API-SSL dan perpindahan](DIRECT_API_SSL_SETUP.md) menjelaskan registry privat, akun baca terenkripsi, verifikasi DNS/TLS/sumber, antrean dan popup perpindahan satu router. Endpoint publik nyata masih NOT_VERIFIED; ketersediaan aplikasi bukan penerimaan produksi. Panduan utama dan tujuh PDF diperbarui melalui TASK-NN-022 dengan dua bab/screenshot tambahan; buku instalasi 80 halaman dan buku lapangan 24 halaman tidak ditulis ulang pada tugas ini.
 
 Lihat [kesesuaian uji virtual dengan pemasangan Direct API-SSL nyata](DIRECT_API_SSL_COMPATIBILITY.md) untuk bukti adapter dua CHR serta pemeriksaan publik/produksi yang masih wajib.
+
+## Pemeriksaan kesesuaian terbaru
+
+Sebelum pemasangan nyata, baca [matriks kesesuaian virtual dan produksi](PRODUCTION_COMPATIBILITY.md) serta [penyiapan operasi per pelanggan](NETWORK_JOBS_SETUP.md). Gunakan paket connector 0.5.x untuk tugas tulis dan akun API terpisah. Dua CHR telah diuji, tetapi endpoint publik, modem pelanggan fisik dan penerimaan VS-024 tetap belum terbukti. Produksi belum dinyatakan siap.

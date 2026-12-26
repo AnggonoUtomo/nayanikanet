@@ -2,14 +2,14 @@
     "title":  "Panduan instalasi lengkap NusaNet",
     "edition":  "26 Desember 2026",
     "source":  "resources/content/installation-guide.mjs",
-    "sourceSha256":  "1253919adf5401e3b0d9b93661177273c78b5c661238cea0785b6c4972829050",
+    "sourceSha256":  "52aa8ff50f6ae762109679c5863bf33d34e59028ded154aefc5b3a6e9f8bb76f",
     "html":  "docs/installation/INSTALLATION_GUIDE.html",
-    "htmlSha256":  "1044bba3109a1ec70f4e3f44e9c366002373645affd08cb106cd7c1fb92cc3b2",
+    "htmlSha256":  "5183c213a1920e4cda962ebf18fe857e9bd9391a424f380f46bc7d379c6ceec2",
     "file":  "output/pdf/panduan-instalasi-lengkap-nusanet.pdf",
-    "sha256":  "bcc1d54b262ebf2e9b17adfde4f040da260cb73fb42bece06599cf0382156d53",
-    "bytes":  1611788,
-    "expectedPages":  80,
-    "chapters":  73,
+    "sha256":  "afaa553b707731f35cd3cd7522f0111bfd07758d72720a1ce512750808ab3148",
+    "bytes":  1631046,
+    "expectedPages":  82,
+    "chapters":  75,
     "screenshots":  8,
     "diagrams":  8,
     "illustratedForms":  12,
@@ -92,6 +92,8 @@
                     "kendala-pelanggan",
                     "daftar-terima",
                     "lembar-serah",
+                    "operasi-pelanggan",
+                    "kesesuaian-produksi",
                     "sumber-1",
                     "sumber-2"
                 ],
@@ -146,8 +148,8 @@
                    }
                ],
     "layout":  {
-                   "pageCount":  80,
-                   "expectedPages":  80,
+                   "pageCount":  82,
+                   "expectedPages":  82,
                    "pages":  [
                                  {
                                      "page":  1,
@@ -338,7 +340,7 @@
                                  {
                                      "page":  32,
                                      "id":  "profil-lokal",
-                                     "heightMm":  250.63,
+                                     "heightMm":  255.67,
                                      "overflowX":  false
                                  },
                                  {
@@ -512,7 +514,7 @@
                                  {
                                      "page":  61,
                                      "id":  "pemetaan-akun",
-                                     "heightMm":  255.86,
+                                     "heightMm":  260.9,
                                      "overflowX":  false
                                  },
                                  {
@@ -619,12 +621,24 @@
                                  },
                                  {
                                      "page":  79,
-                                     "id":  "sumber-1",
+                                     "id":  "operasi-pelanggan",
                                      "heightMm":  245,
                                      "overflowX":  false
                                  },
                                  {
                                      "page":  80,
+                                     "id":  "kesesuaian-produksi",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  81,
+                                     "id":  "sumber-1",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  82,
                                      "id":  "sumber-2",
                                      "heightMm":  245,
                                      "overflowX":  false
@@ -686,6 +700,6 @@
                                   "sha256":  "7bfb12227ab34044bd52f93fb8c5820aeb1a7369669974372e7383310c2e6851"
                               }
                           ],
-    "pageCount":  80,
-    "nonblankPages":  80
+    "pageCount":  82,
+    "nonblankPages":  82
 }

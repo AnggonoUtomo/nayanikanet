@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "acceptance": "ACCEPTED_WITH_EXCEPTION",
+  "vertical_slice": "VS-023",
+  "progress": "24/25",
+  "application_tests": {
+    "passed": 27,
+    "assertions": 292
+  },
+  "browser_checks": 12,
+  "browser_console_errors": 0,
+  "go_test": "PASS",
+  "go_vet": "PASS",
+  "linux_runtime": {
+    "groups": 3,
+    "subcases": 6,
+    "router_write": false
+  },
+  "virtual_chrs": [
+    "6.49.24",
+    "7.25.3"
+  ],
+  "ppp_configuration_restored": true,
+  "writer_credentials_rotated_and_verified": true,
+  "schema_old_tables_unchanged": 46,
+  "pdf_rendered_pages": 371,
+  "public_endpoint": "DEFERRED_BY_USER/NOT_VERIFIED",
+  "physical_customer_write": "NOT_VERIFIED",
+  "router_status": "LIMITED",
+  "gateway_status": "LAB_ONLY",
+  "production": "TUNDA",
+  "push_authorized": false
+}

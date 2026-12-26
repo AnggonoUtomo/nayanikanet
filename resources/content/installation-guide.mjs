@@ -512,13 +512,13 @@ list('Masuk sebagai Owner/Admin Jaringan pada operator yang benar. Buka <b>Konek
  'Setelah profil disetujui dan tidak dinonaktifkan, pasangkan connector. Setelah sinyal serta diagnostik baru tersedia, pusat melakukan verifikasi dan aktivasi terpisah.',
  'Jangan menunggu profil ACTIVE untuk meminta token jika profil yang disetujui memang masih tahap pemasangan. Sebaliknya, router baru didaftarkan setelah profil benar-benar aktif.') +
 image('koneksi','Tangkapan layar dokumentasi halaman Koneksi jaringan. Kartu alternatif tidak berarti seluruh jalur sudah selesai diterapkan.') +
-box('Jalur bagian ini', 'Bagian D menjelaskan Local Connector. Secure Tunnel sudah memiliki alur aplikasi dan bukti lab terbatas; lihat bagian H untuk gateway serta penyiapannya. Direct API-SSL belum diimplementasikan; jangan membuka API router ke internet untuk melewati proses ini.'),
+box('Jalur bagian ini', 'Bagian D menjelaskan Local Connector. Secure Tunnel sudah memiliki alur aplikasi dan bukti lab terbatas; lihat bagian H untuk gateway serta penyiapannya. Direct API-SSL tersedia pada aplikasi dengan TLS dan sumber ketat; endpoint publik nyata belum terverifikasi. Jangan membuka API router ke internet untuk melewati proses persetujuan.'),
 'Profil sudah disetujui pusat dan dapat dipilih pada permintaan token pemasangan.', ['repo']),
 
 page('paket-connector','D / Aplikasi dan connector','Sediakan paket connector di server',
 'Bagian ini untuk pemilik aplikasi/teknisi server. Operator biasa cukup mengunduh melalui aplikasi.',
 p('Repo tidak menyertakan executable atau storage privat. Setelah clone baru, halaman unduhan dapat kosong. Rilis aplikasi saat ini membaca paket pada lokasi berikut:') +
-pre('Susunan folder pada server Laravel', String.raw`storage/app/private/connector-releases/0.4.1/
+pre('Susunan folder pada server Laravel', String.raw`storage/app/private/connector-releases/0.5.0/
   nusanet-connector-windows-amd64.exe
   nusanet-connector-linux-amd64
   manifest.json`) +
@@ -529,12 +529,12 @@ list('Gunakan paket rilis yang disetujui beserta manifest asli. Jangan mengambil
 pre('PowerShell - teknisi build, bukan komputer router', String.raw`powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\connector\build.ps1`) +
 p('Manifest memiliki kunci <code>windows-amd64</code> dan <code>linux-amd64</code>, masing-masing menyimpan sha256 serta bytes. Jangan mengarang hash. Versi baru harus mengikuti metadata server dan kompatibilitas protokol, bukan sekadar mengganti nama folder.') +
 box('Bukti rilis berbeda dari layanan OS', 'Build Linux tersedia. Pemasangan otomatis systemd/SCM tetap harus diperiksa di komputer tujuan; contoh unit bukan bukti layanan sudah diuji di semua OS.'),
-'Halaman Pemasangan Connector menawarkan rilis 0.4.1 dan SHA-256 yang sesuai.', ['repo']),
+'Halaman Pemasangan Connector menawarkan rilis 0.5.0 dan SHA-256 yang sesuai.', ['repo']),
 
 page('connector-windows-awal','D / Aplikasi dan connector','Siapkan komputer connector Windows',
 'Komputer ini berada pada jaringan yang dapat menjangkau IP manajemen MikroTik dan HTTPS aplikasi.',
 list('Gunakan Windows amd64, jam otomatis dan akun Windows khusus yang akan menjalankan connector. Sisihkan IP tetap/reservasi DHCP untuk komputer ini.',
- 'Dari aplikasi, unduh program Windows 0.4.1 ke folder yang tidak dapat diubah pengguna biasa, misalnya <code>C:\\Program Files\\NusaNetConnector</code>. Untuk latihan interaktif boleh menggunakan folder privat milik akun Anda.',
+ 'Dari aplikasi, unduh program Windows 0.5.0 ke folder yang tidak dapat diubah pengguna biasa, misalnya <code>C:\\Program Files\\NusaNetConnector</code>. Untuk latihan interaktif boleh menggunakan folder privat milik akun Anda.',
  'Buat folder identitas privat, misalnya <code>C:\\ProgramData\\NusaNetConnector</code>. Batasi ACL melalui Properties → Security untuk akun connector, SYSTEM dan administrator yang dipercaya.',
  'Jangan membuat identitas sebagai akun A lalu menjalankan layanan sebagai akun B. Proteksi DPAPI Windows mengikat rahasia pada akun pemilik.',
  'Periksa hash program dan akses HTTPS. Jika SmartScreen/antivirus memberi peringatan, cocokkan asal/hash serta prosedur organisasi; jangan menonaktifkan antivirus.') +
@@ -543,7 +543,7 @@ pre('PowerShell 7 - akun connector, dari folder program', String.raw`Get-FileHas
 Test-NetConnection billing.example.net -Port 443
 Test-NetConnection 192.168.88.1 -Port 8729`) +
 box('Port terbuka belum membuktikan TLS', 'Test-NetConnection hanya memeriksa sambungan TCP. Sertifikat, nama, waktu serta akun tetap diperiksa saat connector membaca router. Untuk web lokal, gunakan nama lokal dan CA yang benar.'),
-'Hash sesuai aplikasi, versi 0.4.1, akun OS dan lokasi identitas sudah pasti.', ['repo']),
+'Hash sesuai aplikasi, versi 0.5.0, akun OS dan lokasi identitas sudah pasti.', ['repo']),
 
 page('connector-windows-pair','D / Aplikasi dan connector','Pasangkan identitas connector Windows',
 'Token pemasangan berlaku sepuluh menit dan sekali pakai. Jangan memasukkannya ke URL atau argumen proses.',
@@ -602,7 +602,7 @@ page('connector-linux','D / Aplikasi dan connector','Pasang connector pada Linux
 pre('Linux - administrator komputer connector', String.raw`sudo useradd --system --user-group --create-home --home-dir /var/lib/nusanet-connector --shell /bin/bash nusanet-connector
 sudo install -d -o root -g root -m 755 /opt/nusanet-connector
 sudo install -d -o nusanet-connector -g nusanet-connector -m 700 /var/lib/nusanet-connector`) +
-p('Unduh binary Linux 0.4.1 dari aplikasi. Dari folder unduhan, cocokkan <code>sha256sum nusanet-connector-linux-amd64</code> dengan nilai web. Setelah cocok, administrator menjalankan <code>sudo install -o root -g root -m 755 ./nusanet-connector-linux-amd64 /opt/nusanet-connector/nusanet-connector-linux-amd64</code>. Identitas tidak ikut disalin.') +
+p('Unduh binary Linux 0.5.0 dari aplikasi. Dari folder unduhan, cocokkan <code>sha256sum nusanet-connector-linux-amd64</code> dengan nilai web. Setelah cocok, administrator menjalankan <code>sudo install -o root -g root -m 755 ./nusanet-connector-linux-amd64 /opt/nusanet-connector/nusanet-connector-linux-amd64</code>. Identitas tidak ikut disalin.') +
 pre('Linux - jalankan sebagai akun connector', String.raw`sudo -iu nusanet-connector
 /opt/nusanet-connector/nusanet-connector-linux-amd64 init --cloud https://billing.example.net --operator OPERATOR_ID --profile PROFILE_ID --state-dir /var/lib/nusanet-connector
 read -r -s -p 'Token pemasangan: ' token_pemasangan
@@ -918,7 +918,7 @@ list('Admin Jaringan membuka <b>Akun PPPoE</b> setelah pengamatan router terbaru
  'Ikuti permintaan persetujuan Owner sebelum menetapkan pemetaan Dikelola/MANAGED. Data/revisi usang harus dimuat ulang.',
  'Jika dilepas, riwayat tetap tercatat. Pelepasan pemetaan pada aplikasi tidak menghapus akun PPPoE di router.') +
 image('pemetaan','Tangkapan layar alur pemetaan dari database testing. Bukan bukti akun PPPoE berisi data pada router fisik.') +
-box('Batas fungsi saat ini', 'Pemetaan VS-020 hanya mengubah data aplikasi. Penghentian/pemulihan router manual VS-023 belum tersedia; pembayaran tidak otomatis menyalakan atau mematikan internet.'),
+box('Batas fungsi saat ini', 'Pemetaan VS-020 hanya mengubah data aplikasi. Operasi manual per pelanggan tersedia melalui Operasi Pelanggan dan akun tulis terpisah. Pembayaran tidak otomatis menyalakan atau mematikan internet. Baca tambahan penyiapan serta batas produksi.'),
 'Langganan menunjuk akun dan router yang tepat, dengan persetujuan serta jejak audit yang diperlukan.', ['repo']),
 
 page('billing-awal','G / Sambungkan dengan data usaha','Mulai penagihan tanpa salah asumsi',
@@ -939,7 +939,7 @@ table(['Status','Makna untuk pemasang'],[
  ['VS-021 COMPLETE','Integrasi diterima dengan pengecualian. Jumlah gateway tidak dibatasi satu/dua oleh aplikasi; contoh pengelolaan ada pada bab berikut.'],
  ['VIRTUAL_LAB_VERIFIED','Dua router virtual lulus pada satu gateway. Bukan bukti tiga gateway hidup, MIPS, beban atau pemulihan produksi.'],
  ['LIMITED','Bukti satu versi/model tidak membuktikan seluruh perangkat, operasi tulis atau kesiapan produksi.'],
- ['Direct API-SSL','Rencana VS-022 DRAFT/PENDING; belum diimplementasikan. Jangan membuka API router ke publik.'],
+ ['Direct API-SSL','VS-022 diterima dengan pengecualian; endpoint publik tetap belum diuji. TLS/sumber akses tetap wajib dan tidak boleh dilonggarkan.'],
 ]) +
 box('VM lama tetap lab', 'Tidak ada petunjuk memindahkan Ubuntu 12.04 ke produksi. File/sumber startup lab bergantung konfigurasi privat dan hanya boleh dipakai pada target yang sudah cocok, bukan disalin ke VPS baru tanpa rancangan.'),
 'Anda memahami jalur yang sudah tersedia dan tidak mencoba melewati verifier/aktivasi aplikasi.', ['repo']),
@@ -1038,7 +1038,7 @@ table(['Gejala','Kemungkinan dan langkah'],[
  ['API login/izin gagal','Username/password referensi lokal, grup tepat read,api dan user source address. Jangan memberi sensitive/write atau memakai admin penuh.'],
  ['ONLINE tetapi profil tidak aktif','Minta diagnostik baru, pusat melakukan verifikasi lalu aktivasi terpisah. Sinyal saja tidak cukup.'],
  ['OFFLINE/STALE','Proses/layanan berhenti, komputer tidur, internet/DNS keluar putus, jam atau CA bermasalah. Lihat keadaan layanan dan pesan aman.'],
- ['Unduhan program kosong','Paket privat 0.4.1/manifest hilang atau hash tidak cocok setelah clone. Sediakan rilis sah, bukan bypass unduhan.'],
+ ['Unduhan program kosong','Paket privat 0.5.0/manifest hilang atau hash tidak cocok setelah clone. Sediakan rilis sah, bukan bypass unduhan.'],
  ['Router konflik identitas','Sidik sudah diikat atau target berbeda. Periksa operator/router, jangan memindahkan kepemilikan otomatis.'],
  ['EXECUTION_UNKNOWN','Pelaksanaan sebelumnya belum pasti. Periksa hasil/keadaan sebelum meminta baru; jangan hapus jurnal agar dijalankan ulang.'],
 ]) +
@@ -1104,4 +1104,20 @@ table(['Informasi','Isian'],[
 ]) +
 p('Simpan catatan identitas instalasi dengan akses terbatas. Bila perangkat dipindah atau operator berubah, tinjau kembali konteks/izin dan jangan memakai identitas lama tanpa proses penggantian yang sah.'),
 'Dokumen serah terima siap dipakai untuk pemeliharaan berikutnya.', ['repo']),
+);
+
+// Tambahan hasil pemeriksaan VS-023, memakai sumber naskah yang sama.
+pages.push(
+page('operasi-pelanggan','H / Operasi dan kesiapan','Operasi jaringan satu pelanggan',
+'Gunakan akun API tulis terpisah dan paket connector 0.5.x bila memakai jalur lokal. Akun baca tidak dinaikkan haknya.',
+list('Pastikan pemetaan disetujui Owner dan berstatus MANAGED, pelanggan aktif, profil aktif dan target persis.','Local Connector: simpan akun tulis lewat writer-put dengan referensi router yang sama. JSON rahasia melalui stdin; tetap terenkripsi lokal.','Jalur server: pengelola menetapkan NETWORK_JOB_REGISTRY privat dan program network-job yang tepercaya. Pusat membuka rincian koneksi lalu Akses tulis terpisah.','Admin Jaringan membuka Operasi Pelanggan, memeriksa target, memilih Hentikan/Pulihkan layanan, lalu mengisi alasan dan konfirmasi pada popup.','Tunggu hasil akun/sesi yang dibaca ulang. Jika belum pasti, pilih Periksa hasil; jangan mengulang penulisan atau mengubah status database.')+
+box('Pembayaran dan akun aktif','Pembayaran tidak memulihkan jaringan otomatis. Akun aktif juga belum tentu berarti modem pelanggan telah tersambung.')+
+p('Petunjuk registry, akun, pekerja antrean dan masalah: docs/network/NETWORK_JOBS_SETUP.md.'),
+'Target dan akses terpisah jelas, riwayat diperiksa dan hasil belum pasti tidak dipaksa berhasil.', ['repo']),
+page('kesesuaian-produksi','H / Operasi dan kesiapan','Pemeriksaan lab sebelum produksi',
+'Dua CHR 6.49.24/7.25.3 telah diuji memakai binary pelaksana aplikasi dan sesi PPPoE hidup. Ini bukan jaminan semua pemasangan nyata bebas kendala.',
+list('Samakan commit, berkas lock, migrasi, checksum dan platform Windows/Linux amd64. Jangan menyalin kredensial atau sertifikat lab ke produksi.','Periksa PHP ^8.4 sesuai composer.json, PostgreSQL, HTTPS, jam, direktori privat, antrean, penjadwal, SSR dan email pada mesin tujuan.','Periksa TLS, nama/IP sertifikat, sumber API, identitas router dan jalur publik sebenarnya. Endpoint publik saat ini tetap NOT_VERIFIED.','Dengan otorisasi, uji satu akun pelanggan serta modem/ONT nyata pada VLAN dan jalur tujuan. Pastikan pelanggan lain tetap hidup.','Selesaikan pemulihan cadangan penuh, beban, layanan boot/reboot, pemantauan dan penerimaan VS-024 sebelum produksi.')+
+box('Temuan nyata reboot','Gateway salinan Ubuntu kembali memuat konfigurasi lab lama setelah reboot dan dipulihkan manual. Ubuntu tersebut LAB_ONLY; jangan menjadikannya layanan produksi siap pakai.','warning')+
+p('Matriks bukti, perbedaan lingkungan dan langkah penerimaan: docs/network/PRODUCTION_COMPATIBILITY.md.'),
+'Keputusan produksi tetap TUNDA sampai pekerjaan operasional dan lingkungan tujuan diterima.', ['repo'])
 );

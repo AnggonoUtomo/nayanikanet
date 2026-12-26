@@ -1,5 +1,10 @@
 # Katalog Bagian Fitur
 
+## Posisi terbaru 26 Desember 2026
+
+**24/25 VS diterima.** VS-022 dan VS-023 COMPLETE/ACCEPTED_WITH_EXCEPTION; endpoint publik tetap NOT_VERIFIED. Dua CHR ROS6/ROS7 dan sesi virtual telah diuji. [REPORT VS-023](../../../tasks/plans/TASK-NN-023/REPORT.md) memisahkan bukti aplikasi/perangkat. VS-024 belum selesai; produksi TUNDA, router LIMITED dan gateway LAB_ONLY. Bagian berikut adalah riwayat.
+
+
 ## Penerimaan VS-022, 26 Desember 2026
 
 VS-022 COMPLETE/ACCEPTED_WITH_EXCEPTION; [laporan](../../../tasks/plans/TASK-NN-022/REPORT.md) PASS/check-report lulus. Dua CHR lulus pemeriksaan kompatibilitas adapter produksi dan penolakan sumber/TLS salah tanpa perubahan konfigurasi router. Endpoint publik DEFERRED_BY_USER/NOT_VERIFIED karena belum tersedia, sesuai keputusan pengguna. Kemajuan diterima **23/25**; lanjut rencana dan persetujuan VS-023. VS-024 menunggu dependensi, router LIMITED dan Ubuntu LAB_ONLY. Bagian berikut merupakan riwayat sebelumnya.

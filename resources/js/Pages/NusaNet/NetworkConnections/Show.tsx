@@ -1,3 +1,4 @@
+import NetworkWritePanel from '../NetworkJobs/NetworkWritePanel';
 import { formatDateTime } from '../../../Support/DisplayFormat';
 import NusaPermissionLink from '../../../Components/NusaPermissionLink';
 import { Head, router, usePage } from '@inertiajs/react';
@@ -36,6 +37,7 @@ export default function Show({ profile: p, platform }: { profile: Profile; platf
             {platform && !p.actions.includes('activate') && p.status !== 'ACTIVE' && <p className="field-description">Aktivasi memerlukan hasil hanya baca yang sesuai profil dan belum kedaluwarsa. Daftar periksa saja tidak cukup.</p>}
         </section>
         <section className="shell-card settings-editor"><h2>Riwayat profil</h2><p>Tiga puluh peristiwa terbaru; riwayat tetap disimpan.</p><ol className="connection-events">{p.events.map(e => <li key={e.id}><strong>{actions[e.action as Action] ?? (e.action === 'direct_prepared' ? 'Akses langsung disiapkan' : e.action === 'tunnel_prepared' ? 'Akses tunnel disiapkan' : e.action === 'created' ? 'Draf dibuat' : e.action === 'verification_finished' ? 'Hasil verifikasi dicatat' : e.action)}</strong><p>{statuses[e.to_status] ?? e.to_status} · {formatDateTime(e.created_at)}</p>{e.reason && <p className="customer-notes">{e.reason}</p>}</li>)}</ol></section>
+        {platform && <NetworkWritePanel connection={p.id} writers={p.writers ?? []} emergency={p.network_emergency ?? null} />}
         <ConnectionSwitchHistory items={p.switches ?? []} />
         {provisioning && p.direct?.can_prepare && <NusaPermissionGuard permission="platform.network-connections.prepare"><DirectProvisionDialog profile={p} onClose={() => setProvisioning(false)} /></NusaPermissionGuard>}
         {provisioning && p.tunnel?.can_prepare && <NusaPermissionGuard permission="platform.network-connections.prepare"><TunnelProvisionDialog profile={p} onClose={() => setProvisioning(false)} /></NusaPermissionGuard>}

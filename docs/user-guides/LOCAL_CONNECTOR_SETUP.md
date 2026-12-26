@@ -1,11 +1,14 @@
 # Pemasangan Local Connector
 
-Acuan VS-019: program terkini 0.4.1, pembacaan router terpisah tanpa penulisan. Lihat [protokol baca router](../connector/ROUTER_READ_PROTOCOL.md). Bagian VS-016/017/018 di bawah tetap menjelaskan cakupan tahapnya.
+Pembaruan VS-023: paket terkini 0.5.0 menambah tugas tulis per pelanggan melalui akses terpisah. Bagian diagnostik/penemuan pada panduan ini tetap hanya membaca. Lihat [penyiapan operasi pelanggan](../network/NETWORK_JOBS_SETUP.md) dan [batas kesesuaian produksi](../network/PRODUCTION_COMPATIBILITY.md). Hasil lama yang disebutkan tetap bukti historis.
+
+
+Acuan VS-019: program terkini 0.5.0, pembacaan router terpisah tanpa penulisan. Lihat [protokol baca router](../connector/ROUTER_READ_PROTOCOL.md). Bagian VS-016/017/018 di bawah tetap menjelaskan cakupan tahapnya.
 Buka **Pemasangan Connector** sebagai Owner atau Admin Jaringan. Admin hanya membaca, Kasir tidak mendapat menu. Pusat membuka **Connector** untuk seluruh operator. Dukungan hanya membaca sesuai target. Profil Local Connector harus lebih dahulu disetujui pusat dan tidak dinonaktifkan.
 
 ## Menyiapkan perangkat
 
-Gunakan Windows atau Linux amd64 yang stabil dan dapat mengakses cloud melalui HTTPS keluar. Unduh program resmi lewat halaman, kemudian cocokkan SHA-256, yaitu sidik isi berkas, dengan nilai di halaman. Rilis terkini 0.4.1 menyediakan pemasangan, sinyal, diagnostik lokal dan jalur pembacaan router terbatas. Uji perangkat nyata VS-019 telah dilanjutkan, tetapi TLS dan akses privat belum siap; tidak ada penulisan router atau pembaruan otomatis. Ikuti [panduan tugas](CONNECTOR_JOBS.md), [layanan](LOCAL_CONNECTOR_HEALTH.md) dan [panduan lengkap](USER_GUIDE.md#connector).
+Gunakan Windows atau Linux amd64 yang stabil dan dapat mengakses cloud melalui HTTPS keluar. Unduh program resmi lewat halaman, kemudian cocokkan SHA-256, yaitu sidik isi berkas, dengan nilai di halaman. Rilis terkini 0.5.0 menyediakan pemasangan, sinyal, diagnostik lokal dan jalur pembacaan router terbatas. Uji perangkat nyata VS-019 telah dilanjutkan, tetapi TLS dan akses privat belum siap; tidak ada penulisan router atau pembaruan otomatis. Ikuti [panduan tugas](CONNECTOR_JOBS.md), [layanan](LOCAL_CONNECTOR_HEALTH.md) dan [panduan lengkap](USER_GUIDE.md#connector).
 
 Pilih **Minta token pemasangan**, profil yang telah disetujui, nama perangkat, dan alasan. Token berlaku sepuluh menit serta hanya dapat dipakai sekali. Token baru mencabut token sebelumnya yang belum dipakai. Instalasi lama wajib dicabut sebelum memasang pengganti.
 

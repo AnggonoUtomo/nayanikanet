@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "scope": "TWO_APPROVED_CHR_ONLY",
+  "accounts": "SEPARATE_READ_WRITE_API",
+  "original_read_accounts_unchanged": true,
+  "ppp_changed": false,
+  "credentials_rotated": true,
+  "secret_transport": "PRIVATE_FILE_SFTP",
+  "at": "2026-12-26T16:33:30.065934+00:00"
+}

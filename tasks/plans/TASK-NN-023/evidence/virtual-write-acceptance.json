@@ -1,0 +1,150 @@
+{
+  "status": "PASS",
+  "environment": "VIRTUAL_CHR_REAL_ROUTEROS_AND_PPPOE",
+  "binary_sha256": "9feeebfc87c2d5155038007d2cff545923dbfd41fb253a304a637d0c67de6970",
+  "checks": [
+    {
+      "router": 6,
+      "phase": "PREPARE",
+      "code": "COMPLETED",
+      "after": {
+        "disabled": false,
+        "model": "CHR",
+        "version": "6.49.24 (long-term)",
+        "sessions": 1
+      }
+    },
+    {
+      "router": 6,
+      "phase": "WRONG_TARGET",
+      "code": "TARGET_CONFLICT",
+      "write_attempted": false
+    },
+    {
+      "router": 6,
+      "phase": "DISABLE",
+      "code": "COMPLETED",
+      "before": {
+        "disabled": false,
+        "model": "CHR",
+        "version": "6.49.24 (long-term)",
+        "sessions": 1
+      },
+      "after": {
+        "disabled": true,
+        "model": "CHR",
+        "version": "6.49.24 (long-term)",
+        "sessions": 1
+      }
+    },
+    {
+      "router": 6,
+      "phase": "DISCONNECT",
+      "code": "COMPLETED",
+      "before": {
+        "disabled": true,
+        "model": "CHR",
+        "version": "6.49.24 (long-term)",
+        "sessions": 1
+      },
+      "after": {
+        "disabled": true,
+        "model": "CHR",
+        "version": "6.49.24 (long-term)",
+        "sessions": 0
+      }
+    },
+    {
+      "router": 6,
+      "phase": "ENABLE",
+      "code": "COMPLETED",
+      "after": {
+        "disabled": false,
+        "model": "CHR",
+        "version": "6.49.24 (long-term)",
+        "sessions": 0
+      }
+    },
+    {
+      "router": 6,
+      "phase": "CUSTOMER_RECONNECTED",
+      "sessions": 1,
+      "other_router_sessions_unchanged": true
+    },
+    {
+      "router": 7,
+      "phase": "PREPARE",
+      "code": "COMPLETED",
+      "after": {
+        "disabled": false,
+        "model": "CHR innotek GmbH VirtualBox",
+        "version": "7.25.3",
+        "sessions": 1
+      }
+    },
+    {
+      "router": 7,
+      "phase": "WRONG_TARGET",
+      "code": "TARGET_CONFLICT",
+      "write_attempted": false
+    },
+    {
+      "router": 7,
+      "phase": "DISABLE",
+      "code": "COMPLETED",
+      "before": {
+        "disabled": false,
+        "model": "CHR innotek GmbH VirtualBox",
+        "version": "7.25.3",
+        "sessions": 1
+      },
+      "after": {
+        "disabled": true,
+        "model": "CHR innotek GmbH VirtualBox",
+        "version": "7.25.3",
+        "sessions": 1
+      }
+    },
+    {
+      "router": 7,
+      "phase": "DISCONNECT",
+      "code": "COMPLETED",
+      "before": {
+        "disabled": true,
+        "model": "CHR innotek GmbH VirtualBox",
+        "version": "7.25.3",
+        "sessions": 1
+      },
+      "after": {
+        "disabled": true,
+        "model": "CHR innotek GmbH VirtualBox",
+        "version": "7.25.3",
+        "sessions": 0
+      }
+    },
+    {
+      "router": 7,
+      "phase": "ENABLE",
+      "code": "COMPLETED",
+      "after": {
+        "disabled": false,
+        "model": "CHR innotek GmbH VirtualBox",
+        "version": "7.25.3",
+        "sessions": 0
+      }
+    },
+    {
+      "router": 7,
+      "phase": "CUSTOMER_RECONNECTED",
+      "sessions": 1,
+      "other_router_sessions_unchanged": true
+    }
+  ],
+  "configuration_restored": true,
+  "other_router_unchanged": true,
+  "physical_router_tested": false,
+  "public_endpoint_verified": false,
+  "router_status": "LIMITED",
+  "gateway_status": "LAB_ONLY",
+  "at": "2026-12-26T15:54:24.076365+00:00"
+}

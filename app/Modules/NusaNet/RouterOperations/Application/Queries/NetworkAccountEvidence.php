@@ -6,12 +6,35 @@ use App\Modules\NusaNet\NetworkConnection\Infrastructure\Persistence\Models\Dire
 use App\Modules\NusaNet\NetworkConnection\Infrastructure\Persistence\Models\NetworkConnection;
 use App\Modules\NusaNet\NetworkConnection\Infrastructure\Persistence\Models\TunnelProvision;
 use App\Modules\NusaNet\RouterOperations\Domain\RouterAccessGateway;
+use App\Modules\NusaNet\RouterOperations\Infrastructure\Persistence\Models\NetworkAccount;
+use App\Modules\NusaNet\RouterOperations\Infrastructure\Persistence\Models\NetworkDecision;
+use App\Modules\NusaNet\RouterOperations\Infrastructure\Persistence\Models\NetworkJob;
 use App\Modules\NusaNet\RouterOperations\Infrastructure\Persistence\Models\Router;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
 
 class NetworkAccountEvidence
 {
+    /** disabled boleh berubah oleh tugas sah; persetujuan profil/identitas tetap utuh. */
+    public function matchesManaged(NetworkAccount $m, array $e, array $target): bool
+    {
+        if (! $target['ready']) {
+            return false;
+        }
+        if (hash_equals($m->evidence_hash, $target['hash'])) {
+            return true;
+        }
+        if ($m->status !== 'MANAGED') {
+            return false;
+        }
+        $d = NetworkDecision::where('operator_id', $m->operator_id)->where('network_account_id', $m->id)->first();
+        $j = $d?->last_job_id ? NetworkJob::where('operator_id', $m->operator_id)->find($d->last_job_id) : null;
+
+        return $j && $j->status === 'SUCCEEDED' && $j->decision_revision === $d->revision && ($j->snapshot['mapping_revision'] ?? null) === $m->revision
+            && ($j->snapshot['target']['fingerprint'] ?? null) === $e['fingerprint'] && ($j->snapshot['target']['ppp_profile'] ?? null) === $target['profile']
+            && ($j->after['disabled'] ?? null) === ($target['disabled'] === 'true');
+    }
+
     public function read(Router $router): array
     {
         return $this->forRouters(collect([$router]))[$router->id];
@@ -46,7 +69,7 @@ class NetworkAccountEvidence
         $data = $o?->data ? json_decode($o->data, true) : [];
         $ready = $o && $o->router_id === $router->id && $o->operator_id === $router->operator_id
             && $o->profile_status === 'ACTIVE'
-            && (($o->mode === 'local_connector' && $o->transport === 'local_connector' && ! $o->revoked_at && preg_match('/^0[.]4[.](0|[1-9][0-9]*)$/D', $o->connector_version)
+            && (($o->mode === 'local_connector' && $o->transport === 'local_connector' && ! $o->revoked_at && preg_match('/^0[.][45][.](0|[1-9][0-9]*)$/D', $o->connector_version)
                 && (int) $o->connector_revision === (int) $o->current_connector_revision && $o->last_seen_at && CarbonImmutable::parse($o->last_seen_at)->gte(now()->subMinutes(5)))
                 || ($o->mode === 'secure_tunnel' && $o->transport === 'secure_tunnel' && $tunnelReady && $o->tunnel_provision_id === $router->tunnel_provision_id && (int) $o->tunnel_revision === $tunnelRevision)
                 || ($o->mode === 'direct_api_ssl' && $o->transport === 'direct_api_ssl' && $directReady && $o->direct_provision_id === $router->direct_provision_id && (int) $o->direct_revision === $directRevision))

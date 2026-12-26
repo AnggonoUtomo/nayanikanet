@@ -12,12 +12,19 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync/atomic"
 	"testing"
 )
 
 // Server ini hanya meniru protokol. Bukan bukti perangkat RouterOS nyata.
 func routerFixture(t *testing.T, ros, failure string) Credentials {
+	return routerFixtureWrites(t, ros, failure, nil)
+}
+
+func routerFixtureWrites(t *testing.T, ros, failure string, writes *atomic.Int32) Credentials {
 	t.Helper()
+	var disabled atomic.Bool
+	var disconnected atomic.Bool
 	certServer := httptest.NewTLSServer(nil)
 	cfg := certServer.TLS.Clone()
 	ca := pem.EncodeToMemory(&pem.Block{Type: "CERTIFICATE", Bytes: certServer.Certificate().Raw})
@@ -53,7 +60,7 @@ func routerFixture(t *testing.T, ros, failure string) Credentials {
 						t.Error("Pembacaan dimulai sebelum autentikasi selesai")
 						return
 					}
-					if cmd != "/login" && (!strings.HasSuffix(cmd, "/print") || strings.Contains(cmd, "/set")) {
+					if !strings.HasPrefix(failure, "writer") && cmd != "/login" && (!strings.HasSuffix(cmd, "/print") || strings.Contains(cmd, "/set")) {
 						t.Error("Perintah di luar daftar baca", cmd)
 						return
 					}
@@ -166,15 +173,49 @@ func routerFixture(t *testing.T, ros, failure string) Credentials {
 						api.write([]string{"!re", "=name=integration", "=group=readonly"})
 						api.write([]string{"!done"})
 					case "/user/group/print":
-						api.write([]string{"!re", "=name=readonly", "=policy=read,api"})
+						policy := "read,api"
+						if strings.HasPrefix(failure, "writer") {
+							policy = "read,write,api"
+						}
+						api.write([]string{"!re", "=name=readonly", "=policy=" + policy})
 						api.write([]string{"!done"})
 					case "/ppp/profile/print":
 						api.write([]string{"!re", "=.id=*1", "=name=paket", "=password=JANGAN-KIRIM"})
 						api.write([]string{"!done"})
 					case "/ppp/secret/print":
-						api.write([]string{"!re", "=.id=*2", "=name=pelanggan", "=profile=paket", "=service=pppoe", "=disabled=no", "=password=JANGAN-KIRIM"})
+						value := "no"
+						if disabled.Load() {
+							value = "yes"
+						}
+						api.write([]string{"!re", "=.id=*2", "=name=pelanggan", "=profile=paket", "=service=pppoe", "=disabled=" + value, "=password=JANGAN-KIRIM"})
+						api.write([]string{"!done"})
+					case "/ppp/secret/set":
+						if !strings.HasPrefix(failure, "writer") || len(words) != 3 || words[1] != "=.id=*2" || (words[2] != "=disabled=yes" && words[2] != "=disabled=no") {
+							t.Error("Mutasi akun tidak tepat")
+							return
+						}
+						disabled.Store(words[2] == "=disabled=yes")
+						if writes != nil {
+							writes.Add(1)
+						}
+						if failure == "writer-timeout" {
+							return
+						}
+						api.write([]string{"!done"})
+					case "/ppp/active/remove":
+						if !strings.HasPrefix(failure, "writer") || len(words) != 2 || words[1] != "=.id=*SESSION" || !disabled.Load() {
+							t.Error("Mutasi sesi tidak tepat")
+							return
+						}
+						disconnected.Store(true)
+						if writes != nil {
+							writes.Add(1)
+						}
 						api.write([]string{"!done"})
 					case "/ppp/active/print":
+						if strings.HasPrefix(failure, "writer") && !disconnected.Load() {
+							api.write([]string{"!re", "=.id=*SESSION", "=name=pelanggan", "=service=pppoe", "=uptime=1m"})
+						}
 						api.write([]string{"!empty"})
 						api.write([]string{"!done"})
 					default:

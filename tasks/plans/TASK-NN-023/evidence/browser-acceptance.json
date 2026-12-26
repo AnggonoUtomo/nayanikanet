@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "source": "SYNTHETIC_BROWSER_FIXTURE",
+  "checks": {
+    "page_and_sidebar": true,
+    "target_selected": true,
+    "popup_and_focus": true,
+    "confirm_required": true,
+    "mobile_dialog": true,
+    "confirmed_input": true,
+    "pending_not_success": true,
+    "history_and_unknown": true,
+    "cancelled": true,
+    "owner_read_only": true,
+    "admin_hidden": true,
+    "cashier_hidden": true
+  },
+  "errors": [],
+  "reused_checks_from_unchanged_ui": true
+}

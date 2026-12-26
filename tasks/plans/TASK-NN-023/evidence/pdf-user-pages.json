@@ -1,0 +1,1200 @@
+[
+    {
+        "edition":  "lengkap",
+        "pages":  [
+                      {
+                          "page":  1,
+                          "inkSamples":  3983
+                      },
+                      {
+                          "page":  2,
+                          "inkSamples":  296
+                      },
+                      {
+                          "page":  3,
+                          "inkSamples":  297
+                      },
+                      {
+                          "page":  4,
+                          "inkSamples":  74
+                      },
+                      {
+                          "page":  5,
+                          "inkSamples":  291
+                      },
+                      {
+                          "page":  6,
+                          "inkSamples":  99
+                      },
+                      {
+                          "page":  7,
+                          "inkSamples":  282
+                      },
+                      {
+                          "page":  8,
+                          "inkSamples":  110
+                      },
+                      {
+                          "page":  9,
+                          "inkSamples":  322
+                      },
+                      {
+                          "page":  10,
+                          "inkSamples":  285
+                      },
+                      {
+                          "page":  11,
+                          "inkSamples":  273
+                      },
+                      {
+                          "page":  12,
+                          "inkSamples":  278
+                      },
+                      {
+                          "page":  13,
+                          "inkSamples":  272
+                      },
+                      {
+                          "page":  14,
+                          "inkSamples":  220
+                      },
+                      {
+                          "page":  15,
+                          "inkSamples":  147
+                      },
+                      {
+                          "page":  16,
+                          "inkSamples":  249
+                      },
+                      {
+                          "page":  17,
+                          "inkSamples":  73
+                      },
+                      {
+                          "page":  18,
+                          "inkSamples":  255
+                      },
+                      {
+                          "page":  19,
+                          "inkSamples":  201
+                      },
+                      {
+                          "page":  20,
+                          "inkSamples":  292
+                      },
+                      {
+                          "page":  21,
+                          "inkSamples":  237
+                      },
+                      {
+                          "page":  22,
+                          "inkSamples":  290
+                      },
+                      {
+                          "page":  23,
+                          "inkSamples":  146
+                      },
+                      {
+                          "page":  24,
+                          "inkSamples":  260
+                      },
+                      {
+                          "page":  25,
+                          "inkSamples":  373
+                      },
+                      {
+                          "page":  26,
+                          "inkSamples":  184
+                      },
+                      {
+                          "page":  27,
+                          "inkSamples":  338
+                      },
+                      {
+                          "page":  28,
+                          "inkSamples":  165
+                      },
+                      {
+                          "page":  29,
+                          "inkSamples":  379
+                      },
+                      {
+                          "page":  30,
+                          "inkSamples":  142
+                      },
+                      {
+                          "page":  31,
+                          "inkSamples":  351
+                      },
+                      {
+                          "page":  32,
+                          "inkSamples":  272
+                      },
+                      {
+                          "page":  33,
+                          "inkSamples":  345
+                      },
+                      {
+                          "page":  34,
+                          "inkSamples":  1466
+                      },
+                      {
+                          "page":  35,
+                          "inkSamples":  279
+                      },
+                      {
+                          "page":  36,
+                          "inkSamples":  1655
+                      },
+                      {
+                          "page":  37,
+                          "inkSamples":  339
+                      },
+                      {
+                          "page":  38,
+                          "inkSamples":  76
+                      },
+                      {
+                          "page":  39,
+                          "inkSamples":  350
+                      },
+                      {
+                          "page":  40,
+                          "inkSamples":  201
+                      },
+                      {
+                          "page":  41,
+                          "inkSamples":  279
+                      },
+                      {
+                          "page":  42,
+                          "inkSamples":  208
+                      },
+                      {
+                          "page":  43,
+                          "inkSamples":  333
+                      },
+                      {
+                          "page":  44,
+                          "inkSamples":  265
+                      },
+                      {
+                          "page":  45,
+                          "inkSamples":  290
+                      },
+                      {
+                          "page":  46,
+                          "inkSamples":  382
+                      },
+                      {
+                          "page":  47,
+                          "inkSamples":  291
+                      },
+                      {
+                          "page":  48,
+                          "inkSamples":  66
+                      },
+                      {
+                          "page":  49,
+                          "inkSamples":  304
+                      },
+                      {
+                          "page":  50,
+                          "inkSamples":  295
+                      },
+                      {
+                          "page":  51,
+                          "inkSamples":  332
+                      },
+                      {
+                          "page":  52,
+                          "inkSamples":  301
+                      },
+                      {
+                          "page":  53,
+                          "inkSamples":  297
+                      },
+                      {
+                          "page":  54,
+                          "inkSamples":  254
+                      },
+                      {
+                          "page":  55,
+                          "inkSamples":  401
+                      },
+                      {
+                          "page":  56,
+                          "inkSamples":  222
+                      },
+                      {
+                          "page":  57,
+                          "inkSamples":  336
+                      },
+                      {
+                          "page":  58,
+                          "inkSamples":  1351
+                      },
+                      {
+                          "page":  59,
+                          "inkSamples":  258
+                      }
+                  ],
+        "pageCount":  59
+    },
+    {
+        "edition":  "super-system",
+        "pages":  [
+                      {
+                          "page":  1,
+                          "inkSamples":  3983
+                      },
+                      {
+                          "page":  2,
+                          "inkSamples":  266
+                      },
+                      {
+                          "page":  3,
+                          "inkSamples":  297
+                      },
+                      {
+                          "page":  4,
+                          "inkSamples":  74
+                      },
+                      {
+                          "page":  5,
+                          "inkSamples":  291
+                      },
+                      {
+                          "page":  6,
+                          "inkSamples":  99
+                      },
+                      {
+                          "page":  7,
+                          "inkSamples":  282
+                      },
+                      {
+                          "page":  8,
+                          "inkSamples":  110
+                      },
+                      {
+                          "page":  9,
+                          "inkSamples":  322
+                      },
+                      {
+                          "page":  10,
+                          "inkSamples":  285
+                      },
+                      {
+                          "page":  11,
+                          "inkSamples":  273
+                      },
+                      {
+                          "page":  12,
+                          "inkSamples":  278
+                      },
+                      {
+                          "page":  13,
+                          "inkSamples":  272
+                      },
+                      {
+                          "page":  14,
+                          "inkSamples":  220
+                      },
+                      {
+                          "page":  15,
+                          "inkSamples":  147
+                      },
+                      {
+                          "page":  16,
+                          "inkSamples":  249
+                      },
+                      {
+                          "page":  17,
+                          "inkSamples":  73
+                      },
+                      {
+                          "page":  18,
+                          "inkSamples":  255
+                      },
+                      {
+                          "page":  19,
+                          "inkSamples":  201
+                      },
+                      {
+                          "page":  20,
+                          "inkSamples":  292
+                      },
+                      {
+                          "page":  21,
+                          "inkSamples":  237
+                      },
+                      {
+                          "page":  22,
+                          "inkSamples":  290
+                      },
+                      {
+                          "page":  23,
+                          "inkSamples":  146
+                      },
+                      {
+                          "page":  24,
+                          "inkSamples":  260
+                      },
+                      {
+                          "page":  25,
+                          "inkSamples":  373
+                      },
+                      {
+                          "page":  26,
+                          "inkSamples":  184
+                      },
+                      {
+                          "page":  27,
+                          "inkSamples":  338
+                      },
+                      {
+                          "page":  28,
+                          "inkSamples":  165
+                      },
+                      {
+                          "page":  29,
+                          "inkSamples":  379
+                      },
+                      {
+                          "page":  30,
+                          "inkSamples":  142
+                      },
+                      {
+                          "page":  31,
+                          "inkSamples":  351
+                      },
+                      {
+                          "page":  32,
+                          "inkSamples":  272
+                      },
+                      {
+                          "page":  33,
+                          "inkSamples":  345
+                      },
+                      {
+                          "page":  34,
+                          "inkSamples":  1466
+                      },
+                      {
+                          "page":  35,
+                          "inkSamples":  279
+                      },
+                      {
+                          "page":  36,
+                          "inkSamples":  1655
+                      },
+                      {
+                          "page":  37,
+                          "inkSamples":  339
+                      },
+                      {
+                          "page":  38,
+                          "inkSamples":  76
+                      },
+                      {
+                          "page":  39,
+                          "inkSamples":  350
+                      },
+                      {
+                          "page":  40,
+                          "inkSamples":  201
+                      },
+                      {
+                          "page":  41,
+                          "inkSamples":  279
+                      },
+                      {
+                          "page":  42,
+                          "inkSamples":  208
+                      },
+                      {
+                          "page":  43,
+                          "inkSamples":  333
+                      },
+                      {
+                          "page":  44,
+                          "inkSamples":  265
+                      },
+                      {
+                          "page":  45,
+                          "inkSamples":  290
+                      },
+                      {
+                          "page":  46,
+                          "inkSamples":  382
+                      },
+                      {
+                          "page":  47,
+                          "inkSamples":  291
+                      },
+                      {
+                          "page":  48,
+                          "inkSamples":  66
+                      },
+                      {
+                          "page":  49,
+                          "inkSamples":  304
+                      },
+                      {
+                          "page":  50,
+                          "inkSamples":  401
+                      },
+                      {
+                          "page":  51,
+                          "inkSamples":  222
+                      },
+                      {
+                          "page":  52,
+                          "inkSamples":  336
+                      },
+                      {
+                          "page":  53,
+                          "inkSamples":  1351
+                      },
+                      {
+                          "page":  54,
+                          "inkSamples":  258
+                      }
+                  ],
+        "pageCount":  54
+    },
+    {
+        "edition":  "super-admin",
+        "pages":  [
+                      {
+                          "page":  1,
+                          "inkSamples":  3983
+                      },
+                      {
+                          "page":  2,
+                          "inkSamples":  171
+                      },
+                      {
+                          "page":  3,
+                          "inkSamples":  297
+                      },
+                      {
+                          "page":  4,
+                          "inkSamples":  74
+                      },
+                      {
+                          "page":  5,
+                          "inkSamples":  291
+                      },
+                      {
+                          "page":  6,
+                          "inkSamples":  99
+                      },
+                      {
+                          "page":  7,
+                          "inkSamples":  282
+                      },
+                      {
+                          "page":  8,
+                          "inkSamples":  110
+                      },
+                      {
+                          "page":  9,
+                          "inkSamples":  322
+                      },
+                      {
+                          "page":  10,
+                          "inkSamples":  285
+                      },
+                      {
+                          "page":  11,
+                          "inkSamples":  273
+                      },
+                      {
+                          "page":  12,
+                          "inkSamples":  351
+                      },
+                      {
+                          "page":  13,
+                          "inkSamples":  272
+                      },
+                      {
+                          "page":  14,
+                          "inkSamples":  345
+                      },
+                      {
+                          "page":  15,
+                          "inkSamples":  1466
+                      },
+                      {
+                          "page":  16,
+                          "inkSamples":  279
+                      },
+                      {
+                          "page":  17,
+                          "inkSamples":  1655
+                      },
+                      {
+                          "page":  18,
+                          "inkSamples":  339
+                      },
+                      {
+                          "page":  19,
+                          "inkSamples":  76
+                      },
+                      {
+                          "page":  20,
+                          "inkSamples":  350
+                      },
+                      {
+                          "page":  21,
+                          "inkSamples":  201
+                      },
+                      {
+                          "page":  22,
+                          "inkSamples":  291
+                      },
+                      {
+                          "page":  23,
+                          "inkSamples":  66
+                      },
+                      {
+                          "page":  24,
+                          "inkSamples":  295
+                      },
+                      {
+                          "page":  25,
+                          "inkSamples":  401
+                      },
+                      {
+                          "page":  26,
+                          "inkSamples":  222
+                      },
+                      {
+                          "page":  27,
+                          "inkSamples":  258
+                      }
+                  ],
+        "pageCount":  27
+    },
+    {
+        "edition":  "owner",
+        "pages":  [
+                      {
+                          "page":  1,
+                          "inkSamples":  3983
+                      },
+                      {
+                          "page":  2,
+                          "inkSamples":  274
+                      },
+                      {
+                          "page":  3,
+                          "inkSamples":  297
+                      },
+                      {
+                          "page":  4,
+                          "inkSamples":  74
+                      },
+                      {
+                          "page":  5,
+                          "inkSamples":  291
+                      },
+                      {
+                          "page":  6,
+                          "inkSamples":  99
+                      },
+                      {
+                          "page":  7,
+                          "inkSamples":  282
+                      },
+                      {
+                          "page":  8,
+                          "inkSamples":  110
+                      },
+                      {
+                          "page":  9,
+                          "inkSamples":  322
+                      },
+                      {
+                          "page":  10,
+                          "inkSamples":  285
+                      },
+                      {
+                          "page":  11,
+                          "inkSamples":  278
+                      },
+                      {
+                          "page":  12,
+                          "inkSamples":  272
+                      },
+                      {
+                          "page":  13,
+                          "inkSamples":  220
+                      },
+                      {
+                          "page":  14,
+                          "inkSamples":  147
+                      },
+                      {
+                          "page":  15,
+                          "inkSamples":  249
+                      },
+                      {
+                          "page":  16,
+                          "inkSamples":  73
+                      },
+                      {
+                          "page":  17,
+                          "inkSamples":  255
+                      },
+                      {
+                          "page":  18,
+                          "inkSamples":  201
+                      },
+                      {
+                          "page":  19,
+                          "inkSamples":  292
+                      },
+                      {
+                          "page":  20,
+                          "inkSamples":  237
+                      },
+                      {
+                          "page":  21,
+                          "inkSamples":  290
+                      },
+                      {
+                          "page":  22,
+                          "inkSamples":  146
+                      },
+                      {
+                          "page":  23,
+                          "inkSamples":  260
+                      },
+                      {
+                          "page":  24,
+                          "inkSamples":  373
+                      },
+                      {
+                          "page":  25,
+                          "inkSamples":  184
+                      },
+                      {
+                          "page":  26,
+                          "inkSamples":  338
+                      },
+                      {
+                          "page":  27,
+                          "inkSamples":  165
+                      },
+                      {
+                          "page":  28,
+                          "inkSamples":  379
+                      },
+                      {
+                          "page":  29,
+                          "inkSamples":  142
+                      },
+                      {
+                          "page":  30,
+                          "inkSamples":  351
+                      },
+                      {
+                          "page":  31,
+                          "inkSamples":  272
+                      },
+                      {
+                          "page":  32,
+                          "inkSamples":  345
+                      },
+                      {
+                          "page":  33,
+                          "inkSamples":  1466
+                      },
+                      {
+                          "page":  34,
+                          "inkSamples":  279
+                      },
+                      {
+                          "page":  35,
+                          "inkSamples":  1655
+                      },
+                      {
+                          "page":  36,
+                          "inkSamples":  339
+                      },
+                      {
+                          "page":  37,
+                          "inkSamples":  76
+                      },
+                      {
+                          "page":  38,
+                          "inkSamples":  350
+                      },
+                      {
+                          "page":  39,
+                          "inkSamples":  201
+                      },
+                      {
+                          "page":  40,
+                          "inkSamples":  279
+                      },
+                      {
+                          "page":  41,
+                          "inkSamples":  206
+                      },
+                      {
+                          "page":  42,
+                          "inkSamples":  333
+                      },
+                      {
+                          "page":  43,
+                          "inkSamples":  265
+                      },
+                      {
+                          "page":  44,
+                          "inkSamples":  290
+                      },
+                      {
+                          "page":  45,
+                          "inkSamples":  382
+                      },
+                      {
+                          "page":  46,
+                          "inkSamples":  291
+                      },
+                      {
+                          "page":  47,
+                          "inkSamples":  66
+                      },
+                      {
+                          "page":  48,
+                          "inkSamples":  332
+                      },
+                      {
+                          "page":  49,
+                          "inkSamples":  401
+                      },
+                      {
+                          "page":  50,
+                          "inkSamples":  222
+                      },
+                      {
+                          "page":  51,
+                          "inkSamples":  336
+                      },
+                      {
+                          "page":  52,
+                          "inkSamples":  1351
+                      },
+                      {
+                          "page":  53,
+                          "inkSamples":  258
+                      }
+                  ],
+        "pageCount":  53
+    },
+    {
+        "edition":  "admin",
+        "pages":  [
+                      {
+                          "page":  1,
+                          "inkSamples":  3983
+                      },
+                      {
+                          "page":  2,
+                          "inkSamples":  228
+                      },
+                      {
+                          "page":  3,
+                          "inkSamples":  297
+                      },
+                      {
+                          "page":  4,
+                          "inkSamples":  74
+                      },
+                      {
+                          "page":  5,
+                          "inkSamples":  291
+                      },
+                      {
+                          "page":  6,
+                          "inkSamples":  99
+                      },
+                      {
+                          "page":  7,
+                          "inkSamples":  282
+                      },
+                      {
+                          "page":  8,
+                          "inkSamples":  110
+                      },
+                      {
+                          "page":  9,
+                          "inkSamples":  322
+                      },
+                      {
+                          "page":  10,
+                          "inkSamples":  285
+                      },
+                      {
+                          "page":  11,
+                          "inkSamples":  278
+                      },
+                      {
+                          "page":  12,
+                          "inkSamples":  272
+                      },
+                      {
+                          "page":  13,
+                          "inkSamples":  220
+                      },
+                      {
+                          "page":  14,
+                          "inkSamples":  147
+                      },
+                      {
+                          "page":  15,
+                          "inkSamples":  249
+                      },
+                      {
+                          "page":  16,
+                          "inkSamples":  73
+                      },
+                      {
+                          "page":  17,
+                          "inkSamples":  255
+                      },
+                      {
+                          "page":  18,
+                          "inkSamples":  201
+                      },
+                      {
+                          "page":  19,
+                          "inkSamples":  292
+                      },
+                      {
+                          "page":  20,
+                          "inkSamples":  237
+                      },
+                      {
+                          "page":  21,
+                          "inkSamples":  290
+                      },
+                      {
+                          "page":  22,
+                          "inkSamples":  146
+                      },
+                      {
+                          "page":  23,
+                          "inkSamples":  260
+                      },
+                      {
+                          "page":  24,
+                          "inkSamples":  373
+                      },
+                      {
+                          "page":  25,
+                          "inkSamples":  184
+                      },
+                      {
+                          "page":  26,
+                          "inkSamples":  338
+                      },
+                      {
+                          "page":  27,
+                          "inkSamples":  165
+                      },
+                      {
+                          "page":  28,
+                          "inkSamples":  379
+                      },
+                      {
+                          "page":  29,
+                          "inkSamples":  142
+                      },
+                      {
+                          "page":  30,
+                          "inkSamples":  351
+                      },
+                      {
+                          "page":  31,
+                          "inkSamples":  272
+                      },
+                      {
+                          "page":  32,
+                          "inkSamples":  290
+                      },
+                      {
+                          "page":  33,
+                          "inkSamples":  382
+                      },
+                      {
+                          "page":  34,
+                          "inkSamples":  291
+                      },
+                      {
+                          "page":  35,
+                          "inkSamples":  66
+                      },
+                      {
+                          "page":  36,
+                          "inkSamples":  301
+                      },
+                      {
+                          "page":  37,
+                          "inkSamples":  401
+                      },
+                      {
+                          "page":  38,
+                          "inkSamples":  222
+                      }
+                  ],
+        "pageCount":  38
+    },
+    {
+        "edition":  "kasir",
+        "pages":  [
+                      {
+                          "page":  1,
+                          "inkSamples":  3983
+                      },
+                      {
+                          "page":  2,
+                          "inkSamples":  173
+                      },
+                      {
+                          "page":  3,
+                          "inkSamples":  297
+                      },
+                      {
+                          "page":  4,
+                          "inkSamples":  74
+                      },
+                      {
+                          "page":  5,
+                          "inkSamples":  291
+                      },
+                      {
+                          "page":  6,
+                          "inkSamples":  99
+                      },
+                      {
+                          "page":  7,
+                          "inkSamples":  282
+                      },
+                      {
+                          "page":  8,
+                          "inkSamples":  110
+                      },
+                      {
+                          "page":  9,
+                          "inkSamples":  322
+                      },
+                      {
+                          "page":  10,
+                          "inkSamples":  285
+                      },
+                      {
+                          "page":  11,
+                          "inkSamples":  290
+                      },
+                      {
+                          "page":  12,
+                          "inkSamples":  146
+                      },
+                      {
+                          "page":  13,
+                          "inkSamples":  260
+                      },
+                      {
+                          "page":  14,
+                          "inkSamples":  373
+                      },
+                      {
+                          "page":  15,
+                          "inkSamples":  184
+                      },
+                      {
+                          "page":  16,
+                          "inkSamples":  338
+                      },
+                      {
+                          "page":  17,
+                          "inkSamples":  165
+                      },
+                      {
+                          "page":  18,
+                          "inkSamples":  379
+                      },
+                      {
+                          "page":  19,
+                          "inkSamples":  142
+                      },
+                      {
+                          "page":  20,
+                          "inkSamples":  291
+                      },
+                      {
+                          "page":  21,
+                          "inkSamples":  66
+                      },
+                      {
+                          "page":  22,
+                          "inkSamples":  297
+                      },
+                      {
+                          "page":  23,
+                          "inkSamples":  401
+                      },
+                      {
+                          "page":  24,
+                          "inkSamples":  222
+                      }
+                  ],
+        "pageCount":  24
+    },
+    {
+        "edition":  "admin-jaringan",
+        "pages":  [
+                      {
+                          "page":  1,
+                          "inkSamples":  3983
+                      },
+                      {
+                          "page":  2,
+                          "inkSamples":  199
+                      },
+                      {
+                          "page":  3,
+                          "inkSamples":  297
+                      },
+                      {
+                          "page":  4,
+                          "inkSamples":  74
+                      },
+                      {
+                          "page":  5,
+                          "inkSamples":  291
+                      },
+                      {
+                          "page":  6,
+                          "inkSamples":  99
+                      },
+                      {
+                          "page":  7,
+                          "inkSamples":  282
+                      },
+                      {
+                          "page":  8,
+                          "inkSamples":  110
+                      },
+                      {
+                          "page":  9,
+                          "inkSamples":  322
+                      },
+                      {
+                          "page":  10,
+                          "inkSamples":  285
+                      },
+                      {
+                          "page":  11,
+                          "inkSamples":  292
+                      },
+                      {
+                          "page":  12,
+                          "inkSamples":  237
+                      },
+                      {
+                          "page":  13,
+                          "inkSamples":  351
+                      },
+                      {
+                          "page":  14,
+                          "inkSamples":  272
+                      },
+                      {
+                          "page":  15,
+                          "inkSamples":  345
+                      },
+                      {
+                          "page":  16,
+                          "inkSamples":  1466
+                      },
+                      {
+                          "page":  17,
+                          "inkSamples":  279
+                      },
+                      {
+                          "page":  18,
+                          "inkSamples":  1655
+                      },
+                      {
+                          "page":  19,
+                          "inkSamples":  339
+                      },
+                      {
+                          "page":  20,
+                          "inkSamples":  76
+                      },
+                      {
+                          "page":  21,
+                          "inkSamples":  350
+                      },
+                      {
+                          "page":  22,
+                          "inkSamples":  201
+                      },
+                      {
+                          "page":  23,
+                          "inkSamples":  279
+                      },
+                      {
+                          "page":  24,
+                          "inkSamples":  206
+                      },
+                      {
+                          "page":  25,
+                          "inkSamples":  333
+                      },
+                      {
+                          "page":  26,
+                          "inkSamples":  265
+                      },
+                      {
+                          "page":  27,
+                          "inkSamples":  291
+                      },
+                      {
+                          "page":  28,
+                          "inkSamples":  66
+                      },
+                      {
+                          "page":  29,
+                          "inkSamples":  254
+                      },
+                      {
+                          "page":  30,
+                          "inkSamples":  401
+                      },
+                      {
+                          "page":  31,
+                          "inkSamples":  222
+                      },
+                      {
+                          "page":  32,
+                          "inkSamples":  336
+                      },
+                      {
+                          "page":  33,
+                          "inkSamples":  1351
+                      },
+                      {
+                          "page":  34,
+                          "inkSamples":  258
+                      }
+                  ],
+        "pageCount":  34
+    }
+]

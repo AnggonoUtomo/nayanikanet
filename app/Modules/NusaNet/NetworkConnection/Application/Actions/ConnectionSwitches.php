@@ -16,6 +16,7 @@ use App\Modules\NusaNet\RouterOperations\Application\Queries\NetworkAccountEvide
 use App\Modules\NusaNet\RouterOperations\Domain\RouterAccessGateway;
 use App\Modules\NusaNet\RouterOperations\Infrastructure\Jobs\ReadDirectRouter;
 use App\Modules\NusaNet\RouterOperations\Infrastructure\Jobs\ReadTunnelRouter;
+use App\Modules\NusaNet\RouterOperations\Infrastructure\Persistence\Models\NetworkJob;
 use App\Modules\NusaNet\RouterOperations\Infrastructure\Persistence\Models\Router;
 use App\Modules\NusaNet\RouterOperations\Infrastructure\Persistence\Models\RouterReadJob;
 use App\Modules\System\AuditLog\Application\Actions\RecordAudit;
@@ -64,6 +65,7 @@ class ConnectionSwitches
 
         return DB::transaction(function () use ($actor, $ctx, $router, $d, $hash) {
             Operator::whereKey($ctx->operatorId)->lockForUpdate()->firstOrFail();
+            abort_if(NetworkJob::where('operator_id', $ctx->operatorId)->where('router_id', $router)->whereIn('status', NetworkJob::OPEN)->exists(), 409, 'Selesaikan atau periksa tugas jaringan sebelum memindahkan koneksi.');
             Gate::forUser($actor)->authorize('tenantCreate', [NetworkConnection::class, $ctx]);
             if ($old = ConnectionSwitch::where('operator_id', $ctx->operatorId)->where('request_key', $d['request_key'])->first()) {
                 abort_unless(hash_equals($old->request_hash, $hash), 409);

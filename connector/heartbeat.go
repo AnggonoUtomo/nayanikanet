@@ -119,6 +119,11 @@ func runHeartbeat(ctx context.Context, dir string, out io.Writer) error {
 		if e = jobCycle(ctx, s, dir, func(ctx context.Context, op string, p []byte) (jobResponse, error) { return sendJob(ctx, c, s, op, p) }, diagnoseLocal, out); e != nil {
 			return e
 		}
-		return routerCycle(ctx, s, dir, c, out)
+		if e = routerCycle(ctx, s, dir, c, out); e != nil {
+			return e
+		}
+		return networkCycle(ctx, s, dir, func(ctx context.Context, op string, p []byte) (jobResponse, error) {
+			return sendJob(ctx, c, s, "network-"+op, p)
+		}, out, applyLocalPPP)
 	}, waitContext, jitter, out)
 }

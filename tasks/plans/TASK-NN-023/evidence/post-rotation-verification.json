@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "router": 6,
+      "code": "COMPLETED",
+      "after": {
+        "disabled": false,
+        "model": "CHR",
+        "version": "6.49.24 (long-term)",
+        "sessions": 1
+      },
+      "write_attempted": false
+    },
+    {
+      "router": 7,
+      "code": "COMPLETED",
+      "after": {
+        "disabled": false,
+        "model": "CHR innotek GmbH VirtualBox",
+        "version": "7.25.3",
+        "sessions": 1
+      },
+      "write_attempted": false
+    }
+  ],
+  "credentials_verified": true,
+  "ppp_changed": false,
+  "at": "2026-12-26T16:34:03.010885+00:00"
+}

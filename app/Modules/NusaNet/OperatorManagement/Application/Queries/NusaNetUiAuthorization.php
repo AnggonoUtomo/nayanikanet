@@ -18,6 +18,7 @@ use App\Modules\NusaNet\OperatorManagement\Policies\OperatorMembershipPolicy;
 use App\Modules\NusaNet\OperatorManagement\Policies\OperatorPolicy;
 use App\Modules\NusaNet\OperatorManagement\Policies\OperatorSettingsPolicy;
 use App\Modules\NusaNet\RouterOperations\Policies\NetworkAccountPolicy;
+use App\Modules\NusaNet\RouterOperations\Policies\NetworkJobPolicy;
 use App\Modules\NusaNet\RouterOperations\Policies\RouterPolicy;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
 use Illuminate\Support\Str;
@@ -38,7 +39,7 @@ class NusaNetUiAuthorization
                 $this->rules[$permission] = [$policy, $ability];
             }
         }
-        foreach ([ConnectionPolicy::class, ConnectorPolicy::class, ConnectorJobPolicy::class, RouterPolicy::class, NetworkAccountPolicy::class] as $policy) {
+        foreach ([ConnectionPolicy::class, ConnectorPolicy::class, ConnectorJobPolicy::class, RouterPolicy::class, NetworkAccountPolicy::class, NetworkJobPolicy::class] as $policy) {
             foreach ($policy::ABILITIES as $permission => $ability) {
                 $this->rules[$permission] = [$policy, $ability];
             }

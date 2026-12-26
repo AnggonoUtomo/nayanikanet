@@ -1,5 +1,8 @@
 # Tugas dan diagnostik connector
 
+Pembaruan VS-023: paket terkini 0.5.0 menambah tugas tulis per pelanggan melalui akses terpisah. Bagian diagnostik/penemuan pada panduan ini tetap hanya membaca. Lihat [penyiapan operasi pelanggan](../network/NETWORK_JOBS_SETUP.md) dan [batas kesesuaian produksi](../network/PRODUCTION_COMPATIBILITY.md). Hasil lama yang disebutkan tetap bukti historis.
+
+
 Acuan VS-019: program terkini 0.4.0, pembacaan router terpisah tanpa penulisan. Lihat [protokol baca router](../connector/ROUTER_READ_PROTOCOL.md). Bagian VS-016/017/018 di bawah tetap menjelaskan cakupan tahapnya.
 Menu **Tugas Jaringan** saat ini menyediakan diagnostik program Local Connector, yaitu pemeriksaan program lokal tanpa menghubungi router. Ini bukan perintah penghentian/pemulihan PPPoE. Pendaftaran dan penemuan router mengikuti VS-019; operasi pelanggan mengikuti VS-023.
 
@@ -9,7 +12,7 @@ Admin Jaringan meminta, membaca, membatalkan tugas tertunda dan mengunduh diagno
 
 ## Meminta dan membaca hasil
 
-1. Pasangkan program terkini **0.4.0** pada profil Local Connector yang sudah disetujui pusat. Tugas diagnostik menerima seri **0.3.x/0.4.x, protokol 1**; pembacaan router memerlukan 0.4.x. Ikuti [pemasangan](LOCAL_CONNECTOR_SETUP.md) dan [layanan](LOCAL_CONNECTOR_HEALTH.md).
+1. Pasangkan program terkini **0.4.0** pada profil Local Connector yang sudah disetujui pusat. Tugas diagnostik menerima seri **0.3.x/0.4.x/0.5.x, protokol 1**; pembacaan router memerlukan 0.4.x. Ikuti [pemasangan](LOCAL_CONNECTOR_SETUP.md) dan [layanan](LOCAL_CONNECTOR_HEALTH.md).
 2. Buka Tugas Jaringan, tekan Minta diagnostik, pilih instalasi dan isi alasan. Bila belum ada instalasi yang sah, pasangkan dahulu. Jangan memasukkan kredensial ke alasan.
 3. Jalankan run pada perangkat. Program mengirim sinyal, meminjam tugas, mengonfirmasi lalu mengirim hasil yang aman. Perintah jobs menjalankan satu putaran yang sama. Jangan menjalankan beberapa proses pada identitas yang sama.
 4. Tekan Muat ulang tugas. Klik nama tugas untuk membaca kode, batas waktu, alasan dan percobaan. Tabel menyediakan pencarian, penyaring, paginasi dan tampilan pribadi. Waktu diamati menunjukkan kapan halaman dibaca.

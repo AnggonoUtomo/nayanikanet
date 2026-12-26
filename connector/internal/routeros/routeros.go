@@ -270,7 +270,7 @@ func (a *rosAPI) login(s Credentials) error {
 }
 
 // Inspect menjalankan daftar operasi baca tetap melalui API-SSL yang terverifikasi.
-func Inspect(ctx context.Context, s Credentials, discovery bool) (string, *Observation) {
+func withAPI(ctx context.Context, s Credentials, read func(*rosAPI) (string, *Observation)) (string, *Observation) {
 	roots, e := x509.SystemCertPool()
 	if e != nil || len(s.CAPEM) > 0 || s.CA != "" {
 		roots = x509.NewCertPool()
@@ -314,6 +314,14 @@ func Inspect(ctx context.Context, s Credentials, discovery bool) (string, *Obser
 		}
 		return "AUTH_FAILED", nil
 	}
+	return read(&a)
+}
+
+func Inspect(ctx context.Context, s Credentials, discovery bool) (string, *Observation) {
+	return withAPI(ctx, s, func(a *rosAPI) (string, *Observation) { return inspectAPI(a, s, discovery) })
+}
+
+func inspectAPI(a *rosAPI, s Credentials, discovery bool) (string, *Observation) {
 	fail := func(e error) (string, *Observation) {
 		var r rosError
 		if errors.As(e, &r) {

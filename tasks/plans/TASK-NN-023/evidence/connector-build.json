@@ -1,0 +1,10 @@
+{
+    "linux-amd64":  {
+                        "bytes":  7209120,
+                        "sha256":  "b0199070be0c39c378642982b1ca146a3d9f81d8d7f3dcd783b3bd2ec91fdffb"
+                    },
+    "windows-amd64":  {
+                          "bytes":  7408128,
+                          "sha256":  "195fd5c374094b8ff75b990a79d90e745369468f3296cc65f865319efa4b2574"
+                      }
+}
