@@ -1,5 +1,9 @@
 # Katalog Bagian Fitur
 
+## Integrasi aplikasi 26 Desember 2026
+
+VS-021 COMPLETE pada cakupan aplikasi dan satu RouterOS 7.25.3 lab, ACCEPTED_WITH_EXCEPTION; [laporan](../../../tasks/plans/TASK-NN-021/REPORT.md) PASS/check-report lulus. Kemajuan 22/25. Penyiapan, verifikasi, antrean database dan pembacaan tersedia. Router tetap LIMITED, gateway Ubuntu LAB_ONLY; ROS6 melalui tunnel dan isolasi dua router hidup DEFERRED_BY_USER/NOT_VERIFIED, sesi berisi data juga belum dibuktikan. SSTP belum final lintas versi. Paragraf sebelumnya di bawah dipertahankan sebagai riwayat.
+
 ## Keputusan pengujian 24 Desember 2026
 
 Pengguna menunda uji Secure Tunnel RouterOS 6 dan isolasi dua router hidup melalui [CHANGE_REQUEST VS-021](../../../tasks/plans/TASK-NN-021/CHANGE_REQUEST.md): DEFERRED_BY_USER, hasil perangkat NOT_VERIFIED. Fokus pada satu RouterOS 7.25.3 dan gateway Ubuntu; lanjutkan penyiapan/verifier pusat, jalur baca serta UI tanpa menunggu perangkat kedua. VS-021 tetap IN_PROGRESS, kemajuan 21/25 dan router LIMITED. Commit gateway 34ae0d5 sudah dipush; VS-022 belum dibuka.

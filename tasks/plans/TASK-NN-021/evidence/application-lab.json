@@ -1,0 +1,19 @@
+{
+    "status": "PASS",
+    "database": "nayanikanet_testing",
+    "business_transaction_rolled_back": true,
+    "profile_active": true,
+    "connector_id_null": true,
+    "router_status": "LIMITED",
+    "version": "7.25.3",
+    "model": "RB951Ui-2HnD",
+    "permissions": "read,api,!local,!telnet,!ssh,!ftp,!reboot,!write,!policy,!test,!winbox,!password,!web,!sniff,!sensitive,!romon,!rest-api",
+    "profile_count": 3,
+    "secret_count": 0,
+    "active_count": 0,
+    "device_operations": "READ_ONLY",
+    "gateway_proof": "LIVE",
+    "routeros6": "DEFERRED_BY_USER",
+    "two_live_routers": "DEFERRED_BY_USER",
+    "at": "2026-12-25T12:00:42+00:00"
+}

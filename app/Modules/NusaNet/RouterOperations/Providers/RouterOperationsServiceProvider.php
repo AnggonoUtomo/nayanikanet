@@ -2,6 +2,8 @@
 
 namespace App\Modules\NusaNet\RouterOperations\Providers;
 
+use App\Modules\NusaNet\RouterOperations\Application\Queries\RouterTransport;
+use App\Modules\NusaNet\RouterOperations\Domain\RouterAccessGateway;
 use App\Modules\NusaNet\RouterOperations\Infrastructure\Persistence\Models\NetworkAccount;
 use App\Modules\NusaNet\RouterOperations\Infrastructure\Persistence\Models\Router;
 use App\Modules\NusaNet\RouterOperations\Policies\NetworkAccountPolicy;
@@ -11,6 +13,11 @@ use Illuminate\Support\ServiceProvider;
 
 class RouterOperationsServiceProvider extends ServiceProvider
 {
+    public function register(): void
+    {
+        $this->app->bind(RouterAccessGateway::class, RouterTransport::class);
+    }
+
     public function boot(): void
     {
         Gate::policy(Router::class, RouterPolicy::class);

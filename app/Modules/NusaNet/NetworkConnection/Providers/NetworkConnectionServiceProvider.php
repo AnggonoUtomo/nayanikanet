@@ -4,7 +4,7 @@ namespace App\Modules\NusaNet\NetworkConnection\Providers;
 
 use App\Modules\NusaNet\NetworkConnection\Domain\ConnectionVerifier;
 use App\Modules\NusaNet\NetworkConnection\Infrastructure\Persistence\Models\NetworkConnection;
-use App\Modules\NusaNet\NetworkConnection\Infrastructure\UnavailableConnectionVerifier;
+use App\Modules\NusaNet\NetworkConnection\Infrastructure\SecureTunnelConnectionVerifier;
 use App\Modules\NusaNet\NetworkConnection\Policies\ConnectionPolicy;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
 use Illuminate\Support\Facades\Gate;
@@ -14,7 +14,7 @@ class NetworkConnectionServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        $this->app->bind(ConnectionVerifier::class, UnavailableConnectionVerifier::class);
+        $this->app->bind(ConnectionVerifier::class, SecureTunnelConnectionVerifier::class);
     }
 
     public function boot(): void

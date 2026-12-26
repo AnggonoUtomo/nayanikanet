@@ -38,6 +38,8 @@ class NetworkConnection extends Model
         ksort($requirements);
         ksort($checklist);
 
-        return hash('sha256', json_encode([$this->operator_id, $this->id, $this->mode, $requirements, $checklist], JSON_THROW_ON_ERROR));
+        $binding = $this->mode === 'secure_tunnel' ? TunnelProvision::where('operator_id', $this->operator_id)->where('network_connection_id', $this->id)->first()?->only('id', 'target_hash', 'binding_revision') : null;
+
+        return hash('sha256', json_encode([$this->operator_id, $this->id, $this->mode, $requirements, $checklist, ...($this->mode === 'secure_tunnel' ? [$binding] : [])], JSON_THROW_ON_ERROR));
     }
 }

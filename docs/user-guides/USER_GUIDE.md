@@ -1,6 +1,6 @@
 # Panduan pengguna NusaNet Cloud
 
-Edisi: 23 Desember 2026. Versi: 1.1.
+Edisi: 26 Desember 2026. Versi: 1.2.
 
 > Naskah ini dibuat dari resources/content/user-guide.json. Ubah sumber tersebut lalu jalankan node scripts/docs/build-user-guide.mjs agar halaman, naskah dan PDF tetap sama.
 
@@ -566,7 +566,7 @@ Profil koneksi mencatat cara operator terhubung. Persetujuan profil tidak sama d
 
 **Pelaksana:** Owner/Admin Jaringan mengajukan; pusat meninjau/menyiapkan/mengaktifkan sesuai izin. Admin membaca.
 
-**Sebelum mulai:** Topologi, mode koneksi dan penanggung jawab lokal diketahui; tidak memasukkan rahasia ke cloud.
+**Sebelum mulai:** Topologi, mode koneksi dan penanggung jawab diketahui. Kredensial Local Connector tetap lokal; akses Secure Tunnel hanya diisi pusat melalui popup khusus.
 
 **Letak menu:** Operator > Koneksi jaringan; Platform > Koneksi jaringan.
 
@@ -574,9 +574,9 @@ Profil koneksi mencatat cara operator terhubung. Persetujuan profil tidak sama d
 
 2. **Ajukan dan tinjau.** Simpan draf, lengkapi lalu ajukan. Pusat meninjau dan menyetujui penyiapan atau menolak dengan alasan. Perbaiki penolakan lalu ajukan ulang; perubahan revisi membuat bukti lama tidak otomatis sah.
 
-3. **Siapkan sesuai mode.** Daftar periksa penyiapan adalah catatan kesiapan. Local Connector berlanjut ke pemasangan; mode lain memerlukan jalur implementasi tersendiri. Dilarang memakai allowlist terbuka, melewati TLS atau menulis kata sandi/token di metadata.
+3. **Siapkan sesuai mode.** Untuk Local Connector, siapkan program lokal. Untuk Secure Tunnel, pengelola server menetapkan gateway, peer, target dan sertifikat; pusat membuka Siapkan akses tunnel dan memasukkan akun baca khusus. Kata sandi disimpan terenkripsi dan tidak ditampilkan kembali. Setelah itu tinjau daftar periksa. Jangan menaruh rahasia pada metadata atau alasan.
 
-4. **Verifikasi bukti terbaru.** Untuk Local Connector, diagnostik bertanda identitas dan sinyal segar menjadi bukti server. Bukti terikat operator/profil/revisi dan berlaku segar lima menit; gagal, tidak diketahui atau kedaluwarsa tidak boleh dianggap berhasil.
+4. **Verifikasi bukti terbaru.** Local Connector memakai diagnostik bertanda identitas dan sinyal segar. Secure Tunnel membaca sesi gateway, pembatas jaringan, sertifikat API-SSL dan identitas router. Bukti terikat operator/profil/peer/revisi dan berlaku lima menit untuk aktivasi. Daftar periksa saja tidak cukup; kegagalan tetap belum diketahui. Tekan Verifikasi tanpa perubahan; proses masuk antrean. Setelah selesai, tekan Perbarui hasil. Jika belum berjalan setelah dua menit, minta pengelola memeriksa pekerja antrean sebelum mencoba lagi.
 
 5. **Aktifkan secara terpisah.** Pusat mengaktifkan hanya setelah syarat lolos. Menonaktifkan profil membatasi jalur aplikasi; tidak menulis router, memutus pelanggan atau membatalkan pembayaran.
 
@@ -584,7 +584,11 @@ Profil koneksi mencatat cara operator terhubung. Persetujuan profil tidak sama d
 
 **Periksa hasil:** Periksa mode, revisi, waktu sinyal, hasil verifikasi dan aktivasi; jangan mengandalkan label persetujuan saja.
 
-**Jika ada kendala:** Secure Tunnel dan Direct API-SSL belum mempunyai jalur transportasi siap pakai pada tahap ini (VS-021/022 belum dibuka). Metadata dapat dicatat, tetapi jangan menjanjikan koneksi berfungsi. Contoh profil pada screenshot belum aktif.
+**Jika ada kendala:** Gateway belum ditetapkan: hubungi pengelola server. Penyiapan ulang membatalkan bukti lama; lakukan verifikasi baru. Direct API-SSL masih menunggu VS-022. Uji tunnel RouterOS 6 dan dua router nyata ditunda pengguna; keberhasilan satu RouterOS 7 tidak membuktikan keduanya.
+
+> Akses penyiapan hanya untuk pusat yang berizin; Owner/Admin Jaringan mengajukan dan membaca hasil. Tombol tanpa izin disembunyikan.
+
+> Gateway Ubuntu lama adalah lab. Gunakan infrastruktur yang diterima untuk produksi; panduan ini bukan persetujuan produksi.
 
 ![Profil koneksi contoh; tidak ada klaim koneksi perangkat aktif.](../../public/guides/manual/10-koneksi.png)
 
@@ -658,17 +662,17 @@ Pembacaan nyata RouterOS 6.49.24 dan 7.25.3 sudah diperiksa pada router lab. VS-
 
 **Pelaksana:** Admin Jaringan mendaftarkan/memeriksa/menemukan PPP; Owner hanya membaca ringkasan. Super System mempunyai izin yang tersedia.
 
-**Sebelum mulai:** Untuk penggunaan yang kelak diuji: connector 0.4.x, profil aktif, diagnostik/sinyal sah, akun RouterOS baca saja dan API-SSL tepercaya. Kondisi demo saat ini belum memenuhi kesiapan produksi.
+**Sebelum mulai:** Profil aktif: Local Connector 0.4.x dengan sinyal sah, atau Secure Tunnel dengan peer dan akses pusat terverifikasi. API-SSL wajib dipercaya. Router lab tetap Terbatas.
 
 **Letak menu:** Router; rincian router; tugas pembacaan.
 
-1. **Siapkan kredensial secara lokal.** Administrator perangkat menyimpan rahasia menggunakan secret-put sesuai petunjuk paket pada komputer connector. Masukkan nilai lewat masukan standar dan simpan referensinya. Cloud hanya menerima referensi, bukan alamat/kata sandi.
+1. **Siapkan akses sesuai jalur.** Pada Local Connector, administrator menyimpan kredensial lokal melalui secret-put; cloud hanya menerima referensi. Pada Secure Tunnel, pusat mengisi akun baca pada popup penyiapan terenkripsi; operator tidak mengisi alamat bebas atau memasang connector palsu.
 
-2. **Daftarkan metadata.** Pemegang izin membuka popup pendaftaran, memilih connector dan referensi rahasia yang tepat, serta nama router. Pendaftaran belum memeriksa kemampuan perangkat.
+2. **Daftarkan metadata.** Admin Jaringan membuka popup pendaftaran, memilih jalur aktif, memberi nama dan referensi router. Local Connector memakai referensi secret-put. Tunnel mengikuti satu peer yang ditetapkan pusat; satu peer hanya untuk satu router. Pendaftaran belum berarti pembacaan berhasil.
 
 3. **Pahami pemeriksaan baca.** Pemeriksaan hanya membaca identitas, versi tepat, model, waktu hidup, sidik perangkat dan kemampuan PPP. Penemuan dapat membaca profil, akun PPP lokal dan sesi aktif PPPoE; kata sandi tidak dibaca.
 
-4. **Baca hasil secara terbatas.** Hasil dapat Belum diuji, Terbatas, Tidak terjangkau, Tidak didukung, Konflik identitas atau Perlu pemeriksaan. Data lama/tidak terjangkau tidak boleh disimpulkan pelanggan sedang terputus.
+4. **Baca hasil secara terbatas.** Baca hasil beserta waktu pengamatan. Putus koneksi tetap Tidak terjangkau/Belum diketahui. Hasil usang atau tugas yang digantikan tidak boleh menimpa keputusan terbaru. Muat ulang halaman setelah antrean selesai; tidak perlu menekan kirim berulang.
 
 5. **Pahami batas penerimaan.** Router lab tetap Terbatas. Pengujian perangkat dengan akun/sesi PPPoE nyata berisi data belum diverifikasi. Penemuan tidak otomatis memberi kepemilikan; buka Akun PPPoE untuk mencocokkan, menyetujui dan menetapkan pemetaan pada aplikasi.
 
@@ -692,7 +696,7 @@ Pemetaan menghubungkan satu akun pada satu router dengan satu langganan. Semua k
 
 **Pelaksana:** Admin Jaringan mencocokkan dan menetapkan pengelolaan; Owner menyetujui. Keduanya dapat melepas. Super System memiliki seluruh izin dengan operator yang benar.
 
-**Sebelum mulai:** Operator dan pelanggan aktif, langganan belum diakhiri, profil koneksi aktif, connector sah dengan sinyal terbaru, serta hasil penemuan PPPoE terbaru kurang dari lima menit.
+**Sebelum mulai:** Operator dan pelanggan aktif, langganan belum diakhiri, profil koneksi aktif, jalur Local Connector atau Secure Tunnel yang sah, serta hasil penemuan PPPoE terbaru kurang dari lima menit.
 
 **Letak menu:** Operator > Akun PPPoE. Gunakan Router untuk meminta pembacaan baru.
 

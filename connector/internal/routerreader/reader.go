@@ -23,7 +23,9 @@ import (
 const maxRequestBytes = 4096
 const maxPolicyBytes = 131072
 
-var ulidPattern = regexp.MustCompile(`^[0-7][0-9A-HJKMNP-TV-Z]{25}$`)
+// Laravel menyimpan ULID dalam huruf kecil. Bentuk ULID tidak peka huruf,
+// tetapi pencocokan operator/profil/pekerjaan tetap persis sesuai kebijakan.
+var ulidPattern = regexp.MustCompile(`(?i)^[0-7][0-9A-HJKMNP-TV-Z]{25}$`)
 var peerPattern = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$`)
 var fingerprintPattern = regexp.MustCompile(`^[a-f0-9]{64}$`)
 var dnsLabelPattern = regexp.MustCompile(`^[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?$`)

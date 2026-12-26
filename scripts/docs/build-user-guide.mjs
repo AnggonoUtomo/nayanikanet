@@ -1,4 +1,4 @@
-import { readFile, writeFile, mkdir, stat } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, mkdtemp, stat } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { spawn } from 'node:child_process';
 import path from 'node:path';
@@ -51,8 +51,9 @@ for (const role of guide.roles) {
     const htmlFile = path.join(scratch, `panduan-${role.id}.html`);
     const pdfFile = path.join(output, `panduan-${role.id}.pdf`);
     await writeFile(htmlFile, html);
+    const chromeProfile = await mkdtemp(path.join(scratch, `chrome-${role.id}-`));
     await new Promise((resolve, reject) => {
-        const child = spawn(browser, ['--headless', '--disable-gpu', '--disable-background-networking', '--disable-sync', '--no-first-run', '--no-pdf-header-footer', '--allow-file-access-from-files', `--user-data-dir=${path.join(scratch, 'chrome-profile')}`, `--print-to-pdf=${pdfFile}`, pathToFileURL(htmlFile).href], { cwd: root, windowsHide: true, stdio: ['ignore', 'ignore', 'pipe'] });
+        const child = spawn(browser, ['--headless', '--disable-gpu', '--disable-background-networking', '--disable-sync', '--no-first-run', '--no-pdf-header-footer', '--allow-file-access-from-files', `--user-data-dir=${chromeProfile}`, `--print-to-pdf=${pdfFile}`, pathToFileURL(htmlFile).href], { cwd: root, windowsHide: true, stdio: ['ignore', 'ignore', 'pipe'] });
         let error = ''; child.stderr.on('data', data => { error = (error + data).slice(-4000); });
         const timer = setTimeout(() => { child.kill(); reject(new Error('Pembuatan PDF melewati 90 detik.')); }, 90000);
         child.on('error', cause => { clearTimeout(timer); reject(cause); });

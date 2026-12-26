@@ -21,4 +21,6 @@ Panduan utama aplikasi beserta tujuh PDF peran tetap memakai sumber terpisah `re
 
 ## Gateway SSTP lab
 
+[Penyiapan Secure Tunnel pada aplikasi](SECURE_TUNNEL_SETUP.md) menjelaskan registry pusat, target yang ditetapkan, pekerja antrean, popup akses terenkripsi, verifikasi dan pemulihan alur baca. Batas lab dan pengujian yang ditunda dicantumkan secara terpisah.
+
 [Catatan pemeliharaan gateway Ubuntu](SSTP_LAB_GATEWAY.md) menjelaskan keadaan Accel-PPP yang sudah diuji, alamat privat, startup dan batas pemulihannya. Ini dokumentasi lab TASK-NN-021; bukan perluasan fitur OLT/ONT atau klaim penerimaan seluruh Secure Tunnel.

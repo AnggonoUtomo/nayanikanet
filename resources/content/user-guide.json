@@ -1,8 +1,8 @@
 {
   "title": "Panduan pengguna NusaNet Cloud",
-  "edition": "23 Desember 2026",
-  "version": "1.1",
-  "sourceRevision": "TASK-NN-020",
+  "edition": "26 Desember 2026",
+  "version": "1.2",
+  "sourceRevision": "TASK-NN-021",
   "description": "Siklus kerja dari awal sampai akhir, langkah per peran, screenshot dan pemeriksaan hasil.",
   "roles": [
     {
@@ -749,7 +749,7 @@
       ],
       "intro": "Profil koneksi mencatat cara operator terhubung. Persetujuan profil tidak sama dengan koneksi aktif atau router sehat.",
       "actor": "Owner/Admin Jaringan mengajukan; pusat meninjau/menyiapkan/mengaktifkan sesuai izin. Admin membaca.",
-      "prerequisite": "Topologi, mode koneksi dan penanggung jawab lokal diketahui; tidak memasukkan rahasia ke cloud.",
+      "prerequisite": "Topologi, mode koneksi dan penanggung jawab diketahui. Kredensial Local Connector tetap lokal; akses Secure Tunnel hanya diisi pusat melalui popup khusus.",
       "menu": "Operator > Koneksi jaringan; Platform > Koneksi jaringan.",
       "steps": [
         {
@@ -762,11 +762,11 @@
         },
         {
           "title": "Siapkan sesuai mode",
-          "body": "Daftar periksa penyiapan adalah catatan kesiapan. Local Connector berlanjut ke pemasangan; mode lain memerlukan jalur implementasi tersendiri. Dilarang memakai allowlist terbuka, melewati TLS atau menulis kata sandi/token di metadata."
+          "body": "Untuk Local Connector, siapkan program lokal. Untuk Secure Tunnel, pengelola server menetapkan gateway, peer, target dan sertifikat; pusat membuka Siapkan akses tunnel dan memasukkan akun baca khusus. Kata sandi disimpan terenkripsi dan tidak ditampilkan kembali. Setelah itu tinjau daftar periksa. Jangan menaruh rahasia pada metadata atau alasan."
         },
         {
           "title": "Verifikasi bukti terbaru",
-          "body": "Untuk Local Connector, diagnostik bertanda identitas dan sinyal segar menjadi bukti server. Bukti terikat operator/profil/revisi dan berlaku segar lima menit; gagal, tidak diketahui atau kedaluwarsa tidak boleh dianggap berhasil."
+          "body": "Local Connector memakai diagnostik bertanda identitas dan sinyal segar. Secure Tunnel membaca sesi gateway, pembatas jaringan, sertifikat API-SSL dan identitas router. Bukti terikat operator/profil/peer/revisi dan berlaku lima menit untuk aktivasi. Daftar periksa saja tidak cukup; kegagalan tetap belum diketahui. Tekan Verifikasi tanpa perubahan; proses masuk antrean. Setelah selesai, tekan Perbarui hasil. Jika belum berjalan setelah dua menit, minta pengelola memeriksa pekerja antrean sebelum mencoba lagi."
         },
         {
           "title": "Aktifkan secara terpisah",
@@ -775,8 +775,12 @@
       ],
       "result": "Profil mempunyai status, revisi dan bukti kesiapan yang dapat diperiksa.",
       "check": "Periksa mode, revisi, waktu sinyal, hasil verifikasi dan aktivasi; jangan mengandalkan label persetujuan saja.",
-      "problem": "Secure Tunnel dan Direct API-SSL belum mempunyai jalur transportasi siap pakai pada tahap ini (VS-021/022 belum dibuka). Metadata dapat dicatat, tetapi jangan menjanjikan koneksi berfungsi. Contoh profil pada screenshot belum aktif.",
-      "image": "koneksi"
+      "problem": "Gateway belum ditetapkan: hubungi pengelola server. Penyiapan ulang membatalkan bukti lama; lakukan verifikasi baru. Direct API-SSL masih menunggu VS-022. Uji tunnel RouterOS 6 dan dua router nyata ditunda pengguna; keberhasilan satu RouterOS 7 tidak membuktikan keduanya.",
+      "image": "koneksi",
+      "notes": [
+        "Akses penyiapan hanya untuk pusat yang berizin; Owner/Admin Jaringan mengajukan dan membaca hasil. Tombol tanpa izin disembunyikan.",
+        "Gateway Ubuntu lama adalah lab. Gunakan infrastruktur yang diterima untuk produksi; panduan ini bukan persetujuan produksi."
+      ]
     },
     {
       "id": "connector",
@@ -867,16 +871,16 @@
       ],
       "intro": "Pembacaan nyata RouterOS 6.49.24 dan 7.25.3 sudah diperiksa pada router lab. VS-019 diterima dengan pengecualian: pengujian akun/sesi nyata berisi data ditunda pengguna. Seluruh penemuan tetap hanya membaca; contoh panduan bukan bukti perangkat produksi.",
       "actor": "Admin Jaringan mendaftarkan/memeriksa/menemukan PPP; Owner hanya membaca ringkasan. Super System mempunyai izin yang tersedia.",
-      "prerequisite": "Untuk penggunaan yang kelak diuji: connector 0.4.x, profil aktif, diagnostik/sinyal sah, akun RouterOS baca saja dan API-SSL tepercaya. Kondisi demo saat ini belum memenuhi kesiapan produksi.",
+      "prerequisite": "Profil aktif: Local Connector 0.4.x dengan sinyal sah, atau Secure Tunnel dengan peer dan akses pusat terverifikasi. API-SSL wajib dipercaya. Router lab tetap Terbatas.",
       "menu": "Router; rincian router; tugas pembacaan.",
       "steps": [
         {
-          "title": "Siapkan kredensial secara lokal",
-          "body": "Administrator perangkat menyimpan rahasia menggunakan secret-put sesuai petunjuk paket pada komputer connector. Masukkan nilai lewat masukan standar dan simpan referensinya. Cloud hanya menerima referensi, bukan alamat/kata sandi."
+          "title": "Siapkan akses sesuai jalur",
+          "body": "Pada Local Connector, administrator menyimpan kredensial lokal melalui secret-put; cloud hanya menerima referensi. Pada Secure Tunnel, pusat mengisi akun baca pada popup penyiapan terenkripsi; operator tidak mengisi alamat bebas atau memasang connector palsu."
         },
         {
           "title": "Daftarkan metadata",
-          "body": "Pemegang izin membuka popup pendaftaran, memilih connector dan referensi rahasia yang tepat, serta nama router. Pendaftaran belum memeriksa kemampuan perangkat."
+          "body": "Admin Jaringan membuka popup pendaftaran, memilih jalur aktif, memberi nama dan referensi router. Local Connector memakai referensi secret-put. Tunnel mengikuti satu peer yang ditetapkan pusat; satu peer hanya untuk satu router. Pendaftaran belum berarti pembacaan berhasil."
         },
         {
           "title": "Pahami pemeriksaan baca",
@@ -884,7 +888,7 @@
         },
         {
           "title": "Baca hasil secara terbatas",
-          "body": "Hasil dapat Belum diuji, Terbatas, Tidak terjangkau, Tidak didukung, Konflik identitas atau Perlu pemeriksaan. Data lama/tidak terjangkau tidak boleh disimpulkan pelanggan sedang terputus."
+          "body": "Baca hasil beserta waktu pengamatan. Putus koneksi tetap Tidak terjangkau/Belum diketahui. Hasil usang atau tugas yang digantikan tidak boleh menimpa keputusan terbaru. Muat ulang halaman setelah antrean selesai; tidak perlu menekan kirim berulang."
         },
         {
           "title": "Pahami batas penerimaan",
@@ -909,7 +913,7 @@
       ],
       "intro": "Pemetaan menghubungkan satu akun pada satu router dengan satu langganan. Semua keputusan pada tahap ini tersimpan di aplikasi, tanpa mengubah akun atau sesi router.",
       "actor": "Admin Jaringan mencocokkan dan menetapkan pengelolaan; Owner menyetujui. Keduanya dapat melepas. Super System memiliki seluruh izin dengan operator yang benar.",
-      "prerequisite": "Operator dan pelanggan aktif, langganan belum diakhiri, profil koneksi aktif, connector sah dengan sinyal terbaru, serta hasil penemuan PPPoE terbaru kurang dari lima menit.",
+      "prerequisite": "Operator dan pelanggan aktif, langganan belum diakhiri, profil koneksi aktif, jalur Local Connector atau Secure Tunnel yang sah, serta hasil penemuan PPPoE terbaru kurang dari lima menit.",
       "menu": "Operator > Akun PPPoE. Gunakan Router untuk meminta pembacaan baru.",
       "steps": [
         {
@@ -1474,5 +1478,5 @@
       "alt": "Pemetaan pelanggan dan akun PPPoE dengan kondisi Dikelola pada database testing."
     }
   },
-  "availabilityNote": "VS-019 diterima dengan pengecualian pengujian sesi PPPoE nyata yang ditunda pengguna. VS-020 menyediakan pemetaan pada aplikasi; VS-021 sampai VS-024 belum dibuka. Aplikasi Android belum dibuat. Screenshot memakai data sintetis dan tidak membuktikan kesiapan perangkat produksi."
+  "availabilityNote": "VS-019 diterima dengan pengecualian pengujian sesi PPPoE nyata yang ditunda pengguna. VS-020 menyediakan pemetaan aplikasi. Integrasi Secure Tunnel VS-021 tersedia untuk lab RouterOS 7.25.3; RouterOS 6 melalui tunnel dan isolasi dua router hidup tetap DEFERRED_BY_USER/NOT_VERIFIED. Router tetap Terbatas; SSTP belum menjadi protokol final lintas versi. VS-022 sampai VS-024 belum dikerjakan. Aplikasi Android belum dibuat. Screenshot adalah data contoh dan bukan bukti perangkat produksi."
 }

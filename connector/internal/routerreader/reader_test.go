@@ -18,6 +18,23 @@ import (
 const fixturePolicy = `{"version":1,"peers":[{"operator_id":"01ARZ3NDEKTSV4RRFFQ69G5FAV","connection_id":"01ARZ3NDEKTSV4RRFFQ69G5FAW","peer_id":"peer-lab","address":"10.231.0.2","port":8729,"server_name":"router-lab.example.invalid","ca_pem":"","fingerprint":""}]}`
 const fixtureRequest = `{"version":1,"operator_id":"01ARZ3NDEKTSV4RRFFQ69G5FAV","connection_id":"01ARZ3NDEKTSV4RRFFQ69G5FAW","router_id":"01ARZ3NDEKTSV4RRFFQ69G5FAX","job_id":"01ARZ3NDEKTSV4RRFFQ69G5FAY","peer_id":"peer-lab","router_revision":1,"profile_revision":2,"operation":"PPP_DISCOVER","username":"pembaca-uji","password":"RAHASIA-SINTETIS-021"}`
 
+func TestLaravelLowercaseULIDKeepsExactBinding(t *testing.T) {
+	lowerIDs := func(value string) string {
+		for _, id := range []string{"01ARZ3NDEKTSV4RRFFQ69G5FAV", "01ARZ3NDEKTSV4RRFFQ69G5FAW", "01ARZ3NDEKTSV4RRFFQ69G5FAX", "01ARZ3NDEKTSV4RRFFQ69G5FAY"} {
+			value = strings.ReplaceAll(value, id, strings.ToLower(id))
+		}
+		return value
+	}
+	var out bytes.Buffer
+	status := run(context.Background(), []string{"--policy", policyFile(t, lowerIDs(fixturePolicy))}, strings.NewReader(lowerIDs(fixtureRequest)), &out, func(context.Context, routeros.Credentials, bool) (string, *routeros.Observation) {
+		return "COMPLETED", &routeros.Observation{Fingerprint: strings.Repeat("a", 64)}
+	})
+	var result Result
+	if status != 0 || json.Unmarshal(out.Bytes(), &result) != nil || result.OperatorID != strings.ToLower("01ARZ3NDEKTSV4RRFFQ69G5FAV") {
+		t.Fatal("ULID Laravel ditolak atau binding identitas diubah")
+	}
+}
+
 func policyFile(t *testing.T, data string) string {
 	t.Helper()
 	p := filepath.Join(t.TempDir(), "peer-policy.json")

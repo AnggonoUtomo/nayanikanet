@@ -1,5 +1,9 @@
 # Kompatibilitas RouterOS 6/7
 
+## Integrasi aplikasi 26 Desember 2026
+
+VS-021 COMPLETE pada cakupan aplikasi dan satu RouterOS 7.25.3 lab, ACCEPTED_WITH_EXCEPTION; [laporan](../../tasks/plans/TASK-NN-021/REPORT.md) PASS/check-report lulus. Kemajuan 22/25. Penyiapan, verifikasi, antrean database dan pembacaan tersedia. Router tetap LIMITED, gateway Ubuntu LAB_ONLY; ROS6 melalui tunnel dan isolasi dua router hidup DEFERRED_BY_USER/NOT_VERIFIED, sesi berisi data juga belum dibuktikan. SSTP belum final lintas versi. Paragraf sebelumnya di bawah dipertahankan sebagai riwayat.
+
 Dukungan ditentukan berdasarkan bukti untuk versi tertentu, bukan seluruh keluarga versi.
 
 Catat pada setiap baris pengujian: model/arsitektur, versi RouterOS yang tepat, mode koneksi, versi klien API asli, autentikasi/TLS, pembacaan profil/secret/aktif, pengaktifan/penonaktifan akun uji, pengakhiran sesi dengan target tepat, pembacaan ulang, hasil, dan keterbatasan.

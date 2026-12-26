@@ -2,8 +2,8 @@
 
 namespace App\Modules\NusaNet\RouterOperations\Infrastructure\Seeders;
 
-use App\Modules\NusaNet\LocalConnector\Application\Queries\RouterTransport;
 use App\Modules\NusaNet\RouterOperations\Application\Actions\ManageRouters;
+use App\Modules\NusaNet\RouterOperations\Application\Queries\RouterTransport;
 use Illuminate\Database\Seeder;
 
 class RouterDemoSeeder extends Seeder

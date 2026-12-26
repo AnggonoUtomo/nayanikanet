@@ -5,7 +5,9 @@ namespace App\Modules\NusaNet\NetworkConnection\Application\Actions;
 use App\Modules\NusaNet\NetworkConnection\Application\Queries\ConnectionEvidence;
 use App\Modules\NusaNet\NetworkConnection\Domain\ConnectionTarget;
 use App\Modules\NusaNet\NetworkConnection\Domain\ConnectionVerifier;
+use App\Modules\NusaNet\NetworkConnection\Infrastructure\Jobs\VerifyTunnelConnection;
 use App\Modules\NusaNet\NetworkConnection\Infrastructure\Persistence\Models\NetworkConnection;
+use App\Modules\NusaNet\NetworkConnection\Infrastructure\Persistence\Models\TunnelProvision;
 use App\Modules\NusaNet\OperatorManagement\Domain\OperatorContext;
 use App\Modules\NusaNet\OperatorManagement\Infrastructure\Persistence\Models\Operator;
 use App\Modules\System\AuditLog\Application\Actions\RecordAudit;
@@ -206,11 +208,16 @@ class ManageConnections
         if ($action !== 'verify' || ! $started) {
             return $p;
         }
+        if ($p->mode === 'secure_tunnel' && TunnelProvision::where('operator_id', $p->operator_id)->where('network_connection_id', $p->id)->exists()) {
+            VerifyTunnelConnection::dispatch($actor->id, $p->id, $p->revision, $p->attempt_id)->onConnection('database')->afterCommit();
+
+            return $p;
+        }
 
         return $this->finishVerification($actor, $p);
     }
 
-    private function finishVerification(User $actor, NetworkConnection $start): NetworkConnection
+    public function finishVerification(User $actor, NetworkConnection $start): NetworkConnection
     {
         $target = new ConnectionTarget($start->operator_id, $start->id, $start->mode, $start->fingerprint(), $start->requirements, $start->revision);
         $outcome = 'UNKNOWN';

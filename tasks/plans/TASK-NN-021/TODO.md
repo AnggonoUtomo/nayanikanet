@@ -1,6 +1,6 @@
 # Daftar kerja - Secure Tunnel
 
-Status: IN_PROGRESS
+Status: COMPLETE
 Task-ID: TASK-NN-021
 VS: VS-021
 
@@ -19,10 +19,10 @@ PLAN telah disetujui; [APPROVAL](APPROVAL.md) dan check-plan cocok dengan hash y
 - [x] Persetujuan rencana tercatat; check-plan lulus.
 - [x] Adapter bersama, pembaca stdin, kontrak dan build Windows/Linux; regresi terdampak lulus. Kredensial stdin tidak masuk hasil dan kredensial connector tetap lokal.
 - [x] Gateway pada VM Ubuntu yang sudah ada, SSH berkunci, sertifikat dan endpoint SSTP; uji negatif nama/CA serta proses pembaca Linux nyata. Ini bukan penerimaan tunnel ROS6/7.
-- [ ] Profil aktif hanya sesudah verifikasi nyata, pembacaan router tunnel sampai aplikasi bekerja.
+- [x] Profil aktif hanya sesudah verifikasi nyata, pembacaan router tunnel sampai aplikasi bekerja; bukti aplikasi-lab 25 Desember tersedia.
 - [x] Bukti gateway/RouterOS 7, penolakan tujuan dan koneksi ulang tersedia pada laporan komponen.
 - [ ] DEFERRED_BY_USER: Secure Tunnel RouterOS 6 dan isolasi dua router hidup; hasil perangkat NOT_VERIFIED, tidak menghalangi pekerjaan aplikasi.
-- [ ] Laporan aplikasi diterima dengan mencantumkan pengecualian VS-021 secara eksplisit.
+- [x] Laporan aplikasi PASS/check-report lulus dengan pengecualian VS-021 tercantum secara eksplisit.
 
 Saat sesi terputus, lanjutkan butir pertama yang belum selesai. Jangan mengulang bukti lulus yang masih berlaku; jangan menggantikan bukti jaringan dengan data contoh.
 
@@ -37,4 +37,8 @@ Butir 1 dan 3 selesai pada tingkat komponen. Butir 2 berjalan: gateway Ubuntu se
 - [x] Rute publik lawan semu diganti alamat PPP privat, startup baru dan satu boot Ubuntu lulus.
 - [x] Pembaca Linux sesudah pergantian/boot dan isolasi tujuan lulus, sumber produk tidak berubah.
 - [ ] DEFERRED_BY_USER: uji RouterOS 6 dan dua peer hidup ditunda pengguna melalui CHANGE_REQUEST; hasil perangkat tetap NOT_VERIFIED.
-- [ ] Butir 4-7: penyiapan/verifier pusat, integrasi jalur baca, UI dan penerimaan akhir. Bagian aplikasi yang mandiri boleh dilanjutkan sesuai PLAN tanpa memalsukan hasil lab.
+- [x] Butir 4-7 selesai 26 Desember pada cakupan aplikasi dan lab yang tersedia, ACCEPTED_WITH_EXCEPTION. Uji perangkat yang ditunda di atas tetap belum lulus.
+
+## Penyelesaian 26 Desember 2026
+
+Penyiapan, verifier nyata, kontrak RouterAccessGateway, antrean database, UI/popup/izin/audit, panduan dan tujuh PDF selesai. [REPORT](REPORT.md) PASS dan check-report lulus. Kemajuan 22/25; status pengujian ROS6/dua router tidak dinaikkan, router LIMITED dan gateway LAB_ONLY. Keadaan 24 Desember di atas dipertahankan sebagai riwayat, bukan pekerjaan aplikasi yang masih tertunda.

@@ -3,7 +3,10 @@
 namespace App\Modules\NusaNet\NetworkConnection\Application\Queries;
 
 use App\Modules\NusaNet\NetworkConnection\Infrastructure\Persistence\Models\NetworkConnection;
+use App\Modules\NusaNet\NetworkConnection\Infrastructure\Persistence\Models\TunnelProvision;
+use App\Modules\NusaNet\NetworkConnection\Infrastructure\TunnelRegistry;
 use App\Modules\NusaNet\OperatorManagement\Domain\OperatorContext;
+use App\Modules\NusaNet\RouterOperations\Infrastructure\Persistence\Models\Router;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
@@ -27,7 +30,7 @@ class ConnectionData
             $ability = match ($action) {
                 'update' => 'tenantUpdate','submit' => 'tenantSubmit','approve','reject' => 'review',default => $action
             };
-            if (in_array($p->status, $allowed, true) && Gate::forUser($actor)->allows($ability, $ctx ? [NetworkConnection::class, $ctx] : NetworkConnection::class) && ($action !== 'activate' || app(ConnectionEvidence::class)->ready($p))) {
+            if (($action !== 'verify' || ! $p->attempt_id || $p->updated_at->lt(now()->subMinutes(2))) && in_array($p->status, $allowed, true) && Gate::forUser($actor)->allows($ability, $ctx ? [NetworkConnection::class, $ctx] : NetworkConnection::class) && ($action !== 'activate' || app(ConnectionEvidence::class)->ready($p))) {
                 $actions[] = $action;
             }
         }
@@ -36,7 +39,14 @@ class ConnectionData
             return $result;
         }
 
-        return [...$result, 'requirements' => $p->requirements, 'checklist' => $p->checklist, 'verification' => $v ? ['outcome' => $v->outcome, 'code' => $v->code, 'checks' => $v->checks, 'observed_at' => $v->observed_at->toIso8601String(), 'expires_at' => $v->expires_at?->toIso8601String()] : null,
+        $tunnel = null;
+        if ($p->mode === 'secure_tunnel') {
+            $t = TunnelProvision::where('operator_id', $p->operator_id)->where('network_connection_id', $p->id)->first();
+            $can = ! $ctx && Gate::forUser($actor)->allows('prepare', NetworkConnection::class) && in_array($p->status, ['PROVISIONING', 'VERIFYING', 'DEGRADED', 'OFFLINE', 'DISABLED'], true);
+            $tunnel = ['prepared' => (bool) $t, 'peer_id' => $t?->peer_id ?? $p->requirements['peer_identity'], 'gateway_key' => $t?->gateway_key, 'binding_revision' => $t?->binding_revision, 'can_prepare' => $can, 'options' => $can ? app(TunnelRegistry::class)->options($p->operator_id, $p->id, $p->requirements['peer_identity']) : []];
+        }
+
+        return [...$result, 'verification_pending' => $p->attempt_id !== null && $p->updated_at->gte(now()->subMinutes(2)), 'tunnel' => $tunnel, 'router_count' => Router::where('operator_id', $p->operator_id)->where('network_connection_id', $p->id)->count(), 'requirements' => $p->requirements, 'checklist' => $p->checklist, 'verification' => $v ? ['outcome' => $v->outcome, 'code' => $v->code, 'checks' => $v->checks, 'observed_at' => $v->observed_at->toIso8601String(), 'expires_at' => $v->expires_at?->toIso8601String()] : null,
             'events' => DB::table('connection_events')->where('operator_id', $p->operator_id)->where('connection_id', $p->id)->orderByDesc('revision')->limit(30)->get(['id', 'action', 'from_status', 'to_status', 'revision', 'reason', 'created_at'])->all(),
             'request_keys' => collect([...array_keys($states), 'create'])->mapWithKeys(fn ($key) => [$key => (string) Str::uuid()])->all()];
     }

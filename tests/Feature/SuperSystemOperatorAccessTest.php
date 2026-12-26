@@ -74,7 +74,8 @@ class SuperSystemOperatorAccessTest extends TestCase
         Operator::factory()->create(['status' => 'SUSPENDED']);
         $this->actingAs($actor)->get('/tenant/subscriptions')->assertRedirect(route('tenant.select'));
         $this->get('/tenant/select')->assertInertia(fn (Assert $page) => $page
-            ->where('systemAccess', true)->has('memberships', 1)->where('memberships.0.operator_id', $operator->id));
+            ->where('systemAccess', true)->has('memberships', Operator::where('status', 'ACTIVE')->count())
+            ->where('memberships', fn ($items) => collect($items)->pluck('operator_id')->contains($operator->id)));
         $this->post('/tenant/context', ['operator_id' => $operator->id])->assertRedirect(route('tenant.subscriptions.index'));
         $this->get('/tenant/subscriptions')->assertOk();
         $this->assertSame(0, OperatorMembership::where('user_id', $actor->id)->count());

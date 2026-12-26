@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "source": "SYNTHETIC_BROWSER_FIXTURE",
+  "checks": {
+    "popup_dialog": true,
+    "focus_inside": true,
+    "mobile": {
+      "document": 320,
+      "viewport": 320,
+      "left": 8,
+      "right": 312
+    },
+    "saved_encrypted_notice": true,
+    "no_secret_in_dom_or_history": true,
+    "activation_hidden": true,
+    "verification_queued": true,
+    "synthetic_target_stays_unknown": true,
+    "owner_readonly": true
+  },
+  "errors": []
+}

@@ -1,0 +1,18 @@
+check-plan VS-021: exit=0
+PASS structural; human must verify approval, scope, dependencies, contracts, and risk.
+
+
+check-report VS-021: exit=0
+PASS structural; human must verify approval, scope, dependencies, contracts, and risk.
+PASS structural; human must inspect evidence and actual source diff.
+
+
+cetak biru: exit=0
+PASS: blueprint structure, counts, links, traceability, and scripts validated.
+
+
+rencana VS-022 menunggu persetujuan: exit=1
+
+BLOCKED: approval not recorded
+
+diff: exit=0

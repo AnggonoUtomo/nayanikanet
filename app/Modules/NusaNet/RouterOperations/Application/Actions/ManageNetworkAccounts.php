@@ -4,10 +4,10 @@ namespace App\Modules\NusaNet\RouterOperations\Application\Actions;
 
 use App\Modules\NusaNet\CustomerService\Application\Queries\SubscriptionData;
 use App\Modules\NusaNet\LocalConnector\Application\Actions\ManageInstallations;
-use App\Modules\NusaNet\LocalConnector\Application\Queries\RouterTransport;
 use App\Modules\NusaNet\OperatorManagement\Domain\OperatorContext;
 use App\Modules\NusaNet\OperatorManagement\Infrastructure\Persistence\Models\Operator;
 use App\Modules\NusaNet\RouterOperations\Application\Queries\NetworkAccountEvidence;
+use App\Modules\NusaNet\RouterOperations\Domain\RouterAccessGateway;
 use App\Modules\NusaNet\RouterOperations\Infrastructure\Persistence\Models\NetworkAccount;
 use App\Modules\NusaNet\RouterOperations\Infrastructure\Persistence\Models\Router;
 use App\Modules\System\AuditLog\Application\Actions\RecordAudit;
@@ -67,7 +67,7 @@ class ManageNetworkAccounts
                 return $old;
             }
             $r = Router::where('operator_id', $ctx->operatorId)->findOrFail($d['router_id']);
-            app(RouterTransport::class)->lock($ctx->operatorId, $r->network_connection_id, $r->connector_id);
+            app(RouterAccessGateway::class)->lock($ctx->operatorId, $r->network_connection_id, $r->connector_id);
             $r = Router::where('operator_id', $ctx->operatorId)->lockForUpdate()->findOrFail($r->id);
             $s = app(SubscriptionData::class)->networkTarget($actor, $ctx, $d['subscription_id'], true);
             if (! $s['eligible'] || NetworkAccount::where('subscription_id', $s['id'])->where('status', '<>', 'RELEASED')->exists()) {
@@ -103,7 +103,7 @@ class ManageNetworkAccounts
             $m = NetworkAccount::where('operator_id', $ctx->operatorId)->findOrFail($id);
             $r = Router::where('operator_id', $ctx->operatorId)->findOrFail($m->router_id);
             if ($d['action'] !== 'release') {
-                app(RouterTransport::class)->lock($ctx->operatorId, $r->network_connection_id, $r->connector_id);
+                app(RouterAccessGateway::class)->lock($ctx->operatorId, $r->network_connection_id, $r->connector_id);
             }
             $r = Router::where('operator_id', $ctx->operatorId)->lockForUpdate()->findOrFail($r->id);
             $m = NetworkAccount::where('operator_id', $ctx->operatorId)->lockForUpdate()->findOrFail($id);

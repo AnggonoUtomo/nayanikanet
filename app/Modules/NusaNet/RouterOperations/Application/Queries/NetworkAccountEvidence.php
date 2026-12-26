@@ -2,6 +2,9 @@
 
 namespace App\Modules\NusaNet\RouterOperations\Application\Queries;
 
+use App\Modules\NusaNet\NetworkConnection\Infrastructure\Persistence\Models\NetworkConnection;
+use App\Modules\NusaNet\NetworkConnection\Infrastructure\Persistence\Models\TunnelProvision;
+use App\Modules\NusaNet\RouterOperations\Domain\RouterAccessGateway;
 use App\Modules\NusaNet\RouterOperations\Infrastructure\Persistence\Models\Router;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
@@ -16,26 +19,37 @@ class NetworkAccountEvidence
     public function forRouters($routers): array
     {
         $observations = DB::table('router_observations as o')->join('router_read_jobs as j', fn ($q) => $q->on('j.id', '=', 'o.job_id')->on('j.operator_id', '=', 'o.operator_id')->on('j.router_id', '=', 'o.router_id'))
-            ->join('connectors as c', fn ($q) => $q->on('c.id', '=', 'j.connector_id')->on('c.operator_id', '=', 'o.operator_id')->on('c.network_connection_id', '=', 'j.network_connection_id'))
+            ->leftJoin('connectors as c', fn ($q) => $q->on('c.id', '=', 'j.connector_id')->on('c.operator_id', '=', 'o.operator_id')->on('c.network_connection_id', '=', 'j.network_connection_id'))
             ->join('network_connections as p', fn ($q) => $q->on('p.id', '=', 'j.network_connection_id')->on('p.operator_id', '=', 'o.operator_id'))
             ->whereIn('o.operator_id', $routers->pluck('operator_id')->unique())->whereIn('o.id', $routers->pluck('observation_id')->filter())
-            ->select('o.*', 'j.type', 'j.status as job_status', 'j.router_revision', 'j.profile_revision', 'j.connector_revision', 'j.connector_id', 'j.network_connection_id', 'p.mode', 'p.status as profile_status', 'p.revision as current_profile_revision', 'c.revision as current_connector_revision', 'c.version as connector_version', 'c.revoked_at', 'c.last_seen_at')->get()->keyBy('id');
+            ->select('o.*', 'j.transport', 'j.tunnel_provision_id', 'j.tunnel_revision', 'j.type', 'j.status as job_status', 'j.router_revision', 'j.profile_revision', 'j.connector_revision', 'j.connector_id', 'j.network_connection_id', 'p.mode', 'p.status as profile_status', 'p.revision as current_profile_revision', 'c.revision as current_connector_revision', 'c.version as connector_version', 'c.revoked_at', 'c.last_seen_at')->get()->keyBy('id');
 
-        return $routers->mapWithKeys(fn ($r) => [$r->id => $this->evaluate($r, $observations[$r->observation_id] ?? null)])->all();
+        $profiles = NetworkConnection::whereIn('id', $routers->pluck('network_connection_id'))->get()->keyBy('id');
+        $provisions = TunnelProvision::whereIn('id', $routers->pluck('tunnel_provision_id')->filter())->get()->keyBy('id');
+
+        return $routers->mapWithKeys(function ($r) use ($observations, $profiles, $provisions) {
+            $p = $profiles[$r->network_connection_id] ?? null;
+            $t = $provisions[$r->tunnel_provision_id] ?? null;
+            $tunnelReady = $p && $t && app(RouterAccessGateway::class)->tunnelReady($p, $t);
+
+            return [$r->id => $this->evaluate($r, $observations[$r->observation_id] ?? null, $tunnelReady, $t?->binding_revision)];
+        })->all();
     }
 
-    private function evaluate(Router $router, ?object $o): array
+    private function evaluate(Router $router, ?object $o, bool $tunnelReady, ?int $tunnelRevision): array
     {
         $data = $o?->data ? json_decode($o->data, true) : [];
         $ready = $o && $o->router_id === $router->id && $o->operator_id === $router->operator_id
-            && $o->mode === 'local_connector' && $o->profile_status === 'ACTIVE' && ! $o->revoked_at && preg_match('/^0[.]4[.](0|[1-9][0-9]*)$/D', $o->connector_version)
+            && $o->profile_status === 'ACTIVE'
+            && (($o->mode === 'local_connector' && $o->transport === 'local_connector' && ! $o->revoked_at && preg_match('/^0[.]4[.](0|[1-9][0-9]*)$/D', $o->connector_version)
+                && (int) $o->connector_revision === (int) $o->current_connector_revision && $o->last_seen_at && CarbonImmutable::parse($o->last_seen_at)->gte(now()->subMinutes(5)))
+                || ($o->mode === 'secure_tunnel' && $o->transport === 'secure_tunnel' && $tunnelReady && $o->tunnel_provision_id === $router->tunnel_provision_id && (int) $o->tunnel_revision === $tunnelRevision))
             && $o->code === 'COMPLETED' && $o->type === 'PPP_DISCOVER' && $o->job_status === 'SUCCEEDED'
             && $o->job_id === $router->latest_job_id && in_array($router->status, ['LIMITED', 'SUPPORTED'], true)
             && $router->fingerprint && ($data['fingerprint'] ?? null) === $router->fingerprint
             && $o->connector_id === $router->connector_id && $o->network_connection_id === $router->network_connection_id
-            && (int) $o->router_revision === $router->revision && (int) $o->profile_revision === (int) $o->current_profile_revision && (int) $o->connector_revision === (int) $o->current_connector_revision
+            && (int) $o->router_revision === $router->revision && (int) $o->profile_revision === (int) $o->current_profile_revision
             && CarbonImmutable::parse($o->observed_at)->between(now()->subMinutes(5), now()->addSeconds(30))
-            && $o->last_seen_at && CarbonImmutable::parse($o->last_seen_at)->gte(now()->subMinutes(5))
             && ($data['capabilities']['secret'] ?? false);
         $rows = [];
         foreach ($data['secrets'] ?? [] as $secret) {

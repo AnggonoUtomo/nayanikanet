@@ -80,7 +80,7 @@ class ConnectionPolicy
     {
         $fresh = User::find($actor->id);
 
-        return $fresh?->is_active && ! $fresh->needsEmailVerification() && $fresh->hasAnyRole(['super-system', 'super-admin']) && ! app(ImpersonationContext::class)->session && app(ModuleAvailability::class)->active('nusanet.network-connection') && $fresh->can('platform.network-connections.'.$ability);
+        return $fresh?->is_active && ! $fresh->needsEmailVerification() && $fresh->hasAnyRole(['super-system', 'super-admin']) && ! app(ImpersonationContext::class)->session && app(ModuleAvailability::class)->active('nusanet.network-connection') && ($fresh->hasRole('super-system') || $fresh->hasPermissionTo('platform.network-connections.'.$ability));
     }
 
     public function viewAny(User $actor): bool

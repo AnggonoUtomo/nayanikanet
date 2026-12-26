@@ -8,11 +8,12 @@ use App\Core\Tables\TableDefinition;
 use App\Core\Tables\TableSettings;
 use App\Core\Tables\TableState;
 use App\Core\Tables\TableValidation;
-use App\Modules\NusaNet\LocalConnector\Application\Queries\RouterTransport;
 use App\Modules\NusaNet\OperatorManagement\Domain\RequestOperatorContext;
+use App\Modules\NusaNet\RouterOperations\Domain\RouterAccessGateway;
 use App\Modules\NusaNet\RouterOperations\Infrastructure\Persistence\Models\Router;
 use App\Modules\NusaNet\RouterOperations\Infrastructure\Persistence\Models\RouterReadJob;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 
 class RoutersTable
@@ -23,7 +24,7 @@ class RoutersTable
         Gate::forUser($actor)->authorize('viewAny', [Router::class, $ctx]);
         abort_unless($id === 'tenant.routers.'.$ctx->operatorId, 403);
 
-        return new TableDefinition($id, [['key' => 'name', 'label' => 'Router', 'sortable' => true, 'required' => true], ['key' => 'connector_name', 'label' => 'Connector', 'sortable' => true], ['key' => 'status', 'label' => 'Kondisi', 'sortable' => true], ['key' => 'observed_at', 'label' => 'Diamati', 'sortable' => true]], [['key' => 'status', 'label' => 'Kondisi', 'options' => ['all' => 'Semua kondisi', ...Router::LABELS]]], 'name');
+        return new TableDefinition($id, [['key' => 'name', 'label' => 'Router', 'sortable' => true, 'required' => true], ['key' => 'connector_name', 'label' => 'Jalur koneksi', 'sortable' => true], ['key' => 'status', 'label' => 'Kondisi', 'sortable' => true], ['key' => 'observed_at', 'label' => 'Diamati', 'sortable' => true]], [['key' => 'status', 'label' => 'Kondisi', 'options' => ['all' => 'Semua kondisi', ...Router::LABELS]]], 'name');
     }
 
     public function for(Request $request): array
@@ -42,21 +43,21 @@ class RoutersTable
         }
         $restored = $saved ? app(TableState::class)->restore($saved->definition, $definition, $settings, $actor) : null;
         $state = app(TableState::class)->parse(array_replace($restored['state'] ?? [], $request->all()), $definition, $settings, $actor);
-        $q = Router::join('connectors', 'connectors.id', '=', 'routers.connector_id')->leftJoin('router_observations as o', 'o.id', '=', 'routers.observation_id')->where('routers.operator_id', $ctx->operatorId)->select('routers.*', 'connectors.name as connector_name', 'connectors.revoked_at as connector_revoked_at', 'o.code as observation_code', 'o.data as observation_data', 'o.job_id as observed_job_id');
+        $q = Router::leftJoin('connectors', 'connectors.id', '=', 'routers.connector_id')->join('network_connections as p', 'p.id', '=', 'routers.network_connection_id')->leftJoin('router_observations as o', 'o.id', '=', 'routers.observation_id')->where('routers.operator_id', $ctx->operatorId)->select('routers.*', 'connectors.name as connector_name', 'p.name as profile_name', 'p.status as profile_status', 'p.revision as current_profile_revision', 'connectors.revoked_at as connector_revoked_at', 'o.code as observation_code', 'o.data as observation_data', 'o.job_id as observed_job_id');
         if ($state['search'] !== '') {
             $pattern = '%'.str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $state['search']).'%';
-            $q->where(fn ($q) => $q->whereRaw('routers.name ILIKE ?', [$pattern])->orWhereRaw('connectors.name ILIKE ?', [$pattern]));
+            $q->where(fn ($q) => $q->whereRaw('routers.name ILIKE ?', [$pattern])->orWhereRaw('COALESCE(connectors.name, p.name) ILIKE ?', [$pattern]));
         }
         if ($state['filters']['status'] !== 'all') {
             $q->where('routers.status', $state['filters']['status']);
-        }$column = $state['sort'] === 'connector_name' ? 'connectors.name' : 'routers.'.$state['sort'];
+        }$column = $state['sort'] === 'connector_name' ? DB::raw('COALESCE(connectors.name, p.name)') : 'routers.'.$state['sort'];
         $q->orderBy($column, $state['direction'])->orderBy('routers.id');
         $total = (clone $q)->count();
         $last = max(1, (int) ceil($total / $state['per_page']));
         $state['page'] = min($state['page'], $last);
         $rows = $q->forPage($state['page'], $state['per_page'])->get();
         $jobs = RouterReadJob::whereIn('id', $rows->pluck('latest_job_id')->filter())->get()->keyBy('id');
-        $eligible = array_column(app(RouterTransport::class)->options($ctx->operatorId), 'id');
+        $eligible = array_column(app(RouterAccessGateway::class)->options($ctx->operatorId), 'network_connection_id');
         $data = $rows->map(function ($r) use ($actor, $ctx, $jobs, $eligible) {
             $j = $jobs[$r->latest_job_id] ?? null;
             $expired = $j && in_array($j->status, ['PENDING', 'VALIDATING', 'RUNNING'], true) && ($j->expires_at->isPast() || $j->leased_until?->isPast());
@@ -68,7 +69,7 @@ class RoutersTable
                 }
             }
 
-            return ['id' => $r->id, 'name' => $r->name, 'connector_name' => $r->connector_name, 'reference' => $r->reference, 'revision' => $r->revision, 'status' => $r->status, 'state_label' => Router::LABELS[$r->status], 'observed_at' => $r->observed_at?->toIso8601String(), 'stale' => ($j && $j->id !== $r->observed_job_id) || $r->connector_revoked_at !== null || ! $r->observed_at || $r->observed_at->lt(now()->subMinutes(5)), 'code' => $r->observation_code, 'observation' => $observation, 'job' => $j ? ['id' => $j->id, 'type' => $j->type, 'status' => $state, 'code' => $expired ? ($j->acknowledged_at ? 'EXECUTION_UNKNOWN' : 'JOB_EXPIRED') : $j->code, 'attempts' => $j->attempts, 'reason' => $j->reason, 'expires_at' => $j->expires_at->toIso8601String()] : null, 'can_inspect' => in_array($r->connector_id, $eligible, true) && Gate::forUser($actor)->allows('inspect', [Router::class, $ctx]), 'can_discover' => in_array($r->connector_id, $eligible, true) && Gate::forUser($actor)->allows('discover', [Router::class, $ctx])];
+            return ['id' => $r->id, 'name' => $r->name, 'transport' => $r->transport, 'connector_name' => $r->connector_name ?? $r->profile_name.' (Secure Tunnel)', 'reference' => $r->reference, 'revision' => $r->revision, 'status' => $r->status, 'state_label' => Router::LABELS[$r->status], 'observed_at' => $r->observed_at?->toIso8601String(), 'stale' => ! in_array($r->network_connection_id, $eligible, true) || ($j && $j->profile_revision !== (int) $r->current_profile_revision) || $r->profile_status !== 'ACTIVE' || ($j && $j->id !== $r->observed_job_id) || $r->connector_revoked_at !== null || ! $r->observed_at || $r->observed_at->lt(now()->subMinutes(5)), 'code' => $r->observation_code, 'observation' => $observation, 'job' => $j ? ['id' => $j->id, 'type' => $j->type, 'status' => $state, 'code' => $expired ? ($j->acknowledged_at ? 'EXECUTION_UNKNOWN' : 'JOB_EXPIRED') : $j->code, 'attempts' => $j->attempts, 'reason' => $j->reason, 'expires_at' => $j->expires_at->toIso8601String()] : null, 'can_inspect' => in_array($r->network_connection_id, $eligible, true) && Gate::forUser($actor)->allows('inspect', [Router::class, $ctx]), 'can_discover' => in_array($r->network_connection_id, $eligible, true) && Gate::forUser($actor)->allows('discover', [Router::class, $ctx])];
         })->all();
         $views = SavedTableView::where('owner_user_id', $actor->id)->where('table_id', $id)->orderBy('name')->get()->map(fn ($v) => ['id' => $v->id, 'name' => $v->name, 'is_default' => $v->is_default, 'url' => route('table-views.update', ['table' => $id, 'view' => $v->id])])->all();
 

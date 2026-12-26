@@ -10,6 +10,8 @@ foreach (['tenant', 'platform'] as $scope) {
         Route::get('/', [ConnectionController::class, 'index'])->name('index');
         if ($scope === 'tenant') {
             Route::post('/', [ConnectionController::class, 'store'])->name('store');
+        } else {
+            Route::post('/{connection}/tunnel', [ConnectionController::class, 'provision'])->whereUlid('connection')->name('tunnel');
         }
         Route::get('/{connection}', [ConnectionController::class, 'show'])->whereUlid('connection')->name('show');
         Route::post('/{connection}/transition', [ConnectionController::class, 'transition'])->whereUlid('connection')->name('transition');

@@ -10,7 +10,6 @@ use App\Modules\NusaNet\RouterOperations\Infrastructure\Persistence\Models\Route
 use App\Modules\NusaNet\RouterOperations\Infrastructure\Persistence\Models\RouterReadJob;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
 use Illuminate\Auth\Access\AuthorizationException;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Str;
 
@@ -122,35 +121,7 @@ class RouterJobProtocol
                 }
             } else {
                 abort_unless($j->status === 'RUNNING' && $j->acknowledged_at, 409);
-                $code = $d['code'];
-                $obs = $d['observation'];
-                if ($obs && $j->type === 'ROUTER_INSPECT') {
-                    abort_unless($obs['profiles'] === [] && $obs['secrets'] === [] && $obs['active'] === [], 422);
-                }
-                if ($obs && $obs['fingerprint'] !== '') {
-                    DB::select('SELECT pg_advisory_xact_lock(hashtextextended(?,0))', [$obs['fingerprint']]);
-                    if (($r->fingerprint && ! hash_equals($r->fingerprint, $obs['fingerprint'])) || Router::where('fingerprint', $obs['fingerprint'])->whereKeyNot($r->id)->exists()) {
-                        $code = 'IDENTITY_CONFLICT';
-                        $obs = null;
-                    } else {
-                        $r->fingerprint = $obs['fingerprint'];
-                    }
-                }
-                // Matriks perangkat belum tervalidasi; pembacaan berhasil tetap LIMITED.
-                $r->status = match ($code) {
-                    'COMPLETED','IDENTITY_UNAVAILABLE' => 'LIMITED','IDENTITY_CONFLICT' => 'CONFLICT','UNSUPPORTED_VERSION','UNSUPPORTED_AUTH' => 'UNSUPPORTED',default => 'UNREACHABLE'
-                };
-                $oid = (string) Str::ulid();
-                DB::table('router_observations')->insert(['id' => $oid, 'operator_id' => $r->operator_id, 'router_id' => $r->id, 'job_id' => $j->id, 'code' => $code, 'data' => $obs ? json_encode($obs) : null, 'observed_at' => now()->toIso8601String()]);
-                $r->observation_id = $oid;
-                $r->observed_at = now();
-                $r->save();
-                $j->status = $code === 'COMPLETED' ? 'SUCCEEDED' : ($code === 'EXECUTION_UNKNOWN' ? 'VERIFYING' : 'FAILED');
-                $j->code = $code;
-                $j->result_hash = $hash;
-                $j->finished_at = now();
-                $j->save();
-                app(ManageRouters::class)->event($r, 'observed', null, $j->id);
+                app(RouterReadResults::class)->accept($r, $j, $d['code'], $d['observation'], $hash);
             }
 
             return ['accepted' => true, 'job_id' => $j->id, 'state' => $j->status, 'code' => $j->code];

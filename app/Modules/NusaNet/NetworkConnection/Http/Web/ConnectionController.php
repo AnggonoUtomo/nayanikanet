@@ -3,15 +3,18 @@
 namespace App\Modules\NusaNet\NetworkConnection\Http\Web;
 
 use App\Modules\NusaNet\NetworkConnection\Application\Actions\ManageConnections;
+use App\Modules\NusaNet\NetworkConnection\Application\Actions\TunnelProvisioning;
 use App\Modules\NusaNet\NetworkConnection\Application\Queries\ConnectionData;
 use App\Modules\NusaNet\NetworkConnection\Application\Queries\ConnectionsTable;
 use App\Modules\NusaNet\NetworkConnection\Infrastructure\Persistence\Models\NetworkConnection;
 use App\Modules\NusaNet\OperatorManagement\Domain\RequestOperatorContext;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
+use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 
 class ConnectionController
 {
@@ -63,5 +66,22 @@ class ConnectionController
         }
 
         return to_route($this->routePrefix($request).'show', $p->id, 303);
+    }
+
+    public function provision(Request $request, string $connection, TunnelProvisioning $action)
+    {
+        try {
+            $action->save($request->user(), $connection, $request->except('_token'));
+        } catch (ValidationException|\Illuminate\Auth\Access\AuthorizationException|HttpExceptionInterface $e) {
+            throw $e;
+        } catch (\Throwable $e) {
+            Log::error('Penyiapan akses tunnel gagal.', ['exception_type' => get_class($e)]);
+            throw ValidationException::withMessages(['form' => 'Penyiapan belum dapat disimpan. Periksa konfigurasi server dan coba kembali.']);
+        } finally {
+            // Semua jalur, termasuk kegagalan tak terduga, membersihkan old input.
+            $request->replace([]);
+        }
+
+        return to_route('platform.network-connections.show', $connection, 303)->withHeaders(['Cache-Control' => 'private, no-store']);
     }
 }

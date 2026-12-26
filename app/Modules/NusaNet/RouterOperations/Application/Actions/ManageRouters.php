@@ -3,9 +3,10 @@
 namespace App\Modules\NusaNet\RouterOperations\Application\Actions;
 
 use App\Modules\NusaNet\LocalConnector\Application\Actions\ManageInstallations;
-use App\Modules\NusaNet\LocalConnector\Application\Queries\RouterTransport;
 use App\Modules\NusaNet\OperatorManagement\Domain\OperatorContext;
 use App\Modules\NusaNet\OperatorManagement\Infrastructure\Persistence\Models\Operator;
+use App\Modules\NusaNet\RouterOperations\Domain\RouterAccessGateway;
+use App\Modules\NusaNet\RouterOperations\Infrastructure\Jobs\ReadTunnelRouter;
 use App\Modules\NusaNet\RouterOperations\Infrastructure\Persistence\Models\Router;
 use App\Modules\NusaNet\RouterOperations\Infrastructure\Persistence\Models\RouterReadJob;
 use App\Modules\System\AuditLog\Application\Actions\RecordAudit;
@@ -50,7 +51,7 @@ class ManageRouters
     public function create(User $actor, OperatorContext $ctx, array $input): Router
     {
         $this->authorize($actor, $ctx, 'create');
-        $d = app(ManageInstallations::class)->validate($input, ['name', 'connector_id', 'network_connection_id', 'reference', 'request_key'], ['name' => 'required|string|max:100', 'connector_id' => 'required|ulid', 'network_connection_id' => 'required|ulid', 'reference' => 'required|regex:/^[a-z0-9][a-z0-9_-]{0,63}$/D', 'request_key' => 'required|uuid']);
+        $d = app(ManageInstallations::class)->validate($input, ['name', 'connector_id', 'network_connection_id', 'reference', 'request_key'], ['name' => 'required|string|max:100', 'connector_id' => 'present|nullable|ulid', 'network_connection_id' => 'required|ulid', 'reference' => 'required|regex:/^[a-z0-9][a-z0-9_-]{0,63}$/D', 'request_key' => 'required|uuid']);
         $d['name'] = trim($d['name']);
         if ($d['name'] === '') {
             throw ValidationException::withMessages(['name' => 'Nama wajib diisi.']);
@@ -58,7 +59,7 @@ class ManageRouters
         $hash = $this->hash($actor, $ctx, $d);
 
         return DB::transaction(function () use ($actor, $ctx, $d, $hash) {
-            app(RouterTransport::class)->lock($ctx->operatorId, $d['network_connection_id'], $d['connector_id']);
+            [$p, $c, $t] = app(RouterAccessGateway::class)->lock($ctx->operatorId, $d['network_connection_id'], $d['connector_id']);
             $this->authorize($actor, $ctx, 'create');
             $old = Router::where('operator_id', $ctx->operatorId)->where('request_key', $d['request_key'])->first();
             if ($old) {
@@ -66,10 +67,13 @@ class ManageRouters
 
                 return $old;
             }
-            if (Router::where('connector_id', $d['connector_id'])->where('reference', $d['reference'])->exists()) {
+            if ($t && Router::where('tunnel_provision_id', $t->id)->exists()) {
+                throw ValidationException::withMessages(['network_connection_id' => 'Peer tunnel ini sudah memiliki router terdaftar.']);
+            }
+            if ($c && Router::where('connector_id', $c->id)->where('reference', $d['reference'])->exists()) {
                 throw ValidationException::withMessages(['reference' => 'Referensi sudah terdaftar pada connector ini.']);
             }
-            $r = Router::create(['operator_id' => $ctx->operatorId, 'name' => $d['name'], 'network_connection_id' => $d['network_connection_id'], 'connector_id' => $d['connector_id'], 'reference' => $d['reference'], 'request_key' => $d['request_key'], 'request_hash' => $hash]);
+            $r = Router::create(['operator_id' => $ctx->operatorId, 'name' => $d['name'], 'network_connection_id' => $d['network_connection_id'], 'connector_id' => $d['connector_id'], 'reference' => $d['reference'], 'request_key' => $d['request_key'], 'request_hash' => $hash, 'transport' => $p->mode, 'tunnel_provision_id' => $t?->id, 'tunnel_revision' => $t?->binding_revision]);
             $this->event($r, 'registered', $actor);
 
             return $r;
@@ -88,7 +92,7 @@ class ManageRouters
         $hash = $this->hash($actor, $ctx, [$id, $d]);
 
         return DB::transaction(function () use ($actor, $ctx, $r, $d, $hash) {
-            [$p,$c] = app(RouterTransport::class)->lock($ctx->operatorId, $r->network_connection_id, $r->connector_id);
+            [$p,$c,$t] = app(RouterAccessGateway::class)->lock($ctx->operatorId, $r->network_connection_id, $r->connector_id);
             $this->authorize($actor, $ctx, $d['type'] === 'PPP_DISCOVER' ? 'discover' : 'inspect');
             $r = Router::lockForUpdate()->findOrFail($r->id);
             $old = RouterReadJob::where('operator_id', $ctx->operatorId)->where('request_key', $d['request_key'])->first();
@@ -101,10 +105,13 @@ class ManageRouters
             RouterReadJob::where('router_id', $r->id)->whereIn('status', ['PENDING', 'VALIDATING', 'RUNNING'])->update(['status' => 'SUPERSEDED', 'code' => 'NEWER_REQUEST', 'finished_at' => now()]);
             $r->revision++;
             $r->save();
-            $j = RouterReadJob::create(['operator_id' => $ctx->operatorId, 'router_id' => $r->id, 'connector_id' => $c->id, 'network_connection_id' => $p->id, 'type' => $d['type'], 'requested_by' => $actor->id, 'reason' => $d['reason'], 'request_key' => $d['request_key'], 'request_hash' => $hash, 'router_revision' => $r->revision, 'profile_revision' => $p->revision, 'connector_revision' => $c->revision, 'expires_at' => now()->addMinutes(10)]);
+            $j = RouterReadJob::create(['operator_id' => $ctx->operatorId, 'router_id' => $r->id, 'connector_id' => $c?->id, 'network_connection_id' => $p->id, 'type' => $d['type'], 'requested_by' => $actor->id, 'reason' => $d['reason'], 'request_key' => $d['request_key'], 'request_hash' => $hash, 'router_revision' => $r->revision, 'profile_revision' => $p->revision, 'connector_revision' => $c?->revision, 'expires_at' => now()->addMinutes(10), 'transport' => $p->mode, 'tunnel_provision_id' => $t?->id, 'tunnel_revision' => $t?->binding_revision]);
             $r->latest_job_id = $j->id;
             $r->save();
             $this->event($r, 'requested', $actor, $j->id);
+            if ($t) {
+                ReadTunnelRouter::dispatch($j->id)->onConnection('database')->afterCommit();
+            }
 
             return $j;
         });

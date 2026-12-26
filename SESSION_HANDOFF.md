@@ -1,5 +1,15 @@
 # Catatan Serah Terima Sesi
 
+## Penyelesaian terbaru - integrasi Secure Tunnel
+
+26 Desember 2026: [TASK-NN-021](tasks/plans/TASK-NN-021/REPORT.md) PASS/check-report lulus. VS-021 COMPLETE pada cakupan aplikasi dan satu lab RouterOS 7.25.3, **ACCEPTED_WITH_EXCEPTION**; kemajuan **22/25**. Penyiapan terenkripsi melalui popup, verifikasi gateway/TLS nyata, antrean database, pendaftaran tanpa connector palsu serta pembacaan/pemetaan tersedia. Tes terarah, browser desktop/320 piksel, build dan tujuh PDF diperiksa. Migrasi aditif 32-34 didahului cadangan; data lama tetap sama.
+
+Uji tunnel RouterOS 6 dan isolasi dua router hidup tetap **DEFERRED_BY_USER/NOT_VERIFIED**; sesi PPPoE nyata berisi data tetap ditunda terpisah. Router **LIMITED**, Ubuntu 12.04 **LAB_ONLY**, SSTP belum menjadi protokol final lintas versi. Bukti jaringan 25 Desember dipakai kembali secara eksplisit; tidak ada klaim uji perangkat baru 26 Desember atau kesiapan produksi penuh.
+
+[Panduan penyiapan aplikasi](docs/network/SECURE_TUNNEL_SETUP.md) menjelaskan registry privat dan pekerja `queue:work database --tries=1 --timeout=85`. Registry bawaan kosong; penerimaan nyata memakai transaksi testing yang dibatalkan, bukan mengaktifkan profil produksi pengguna. [Rencana VS-022](tasks/plans/TASK-NN-022/PLAN.md) DRAFT dan [persetujuan](tasks/plans/TASK-NN-022/APPROVAL.md) PENDING; implementasi belum dimulai; VS-023 operasi manual dan VS-024 penerimaan produksi belum selesai. Hasil disimpan lokal; belum ada otorisasi push baru.
+
+Bagian di bawah adalah riwayat sebelum penyelesaian ini. Angka 21/25 dan keterangan integrasi belum tersedia tidak lagi menjadi status terkini.
+
 ## Dokumentasi terbaru - panduan instalasi lengkap
 
 24 Desember 2026: [TASK-NN-DOC-004](tasks/plans/TASK-NN-DOC-004/REPORT.md) menyediakan panduan instalasi 74 halaman/67 bab dalam Bahasa Indonesia sederhana, berupa HTML dan PDF, dengan 7 tangkapan layar data contoh, 7 diagram serta 12 ilustrasi isian. Cakupan server lokal/VPS, Laravel, connector, MikroTik, OLT dan modem pelanggan; tanda selesai, masalah dan serah terima disertakan. Penyusunan tidak menerapkan perintah pada server/VM/router atau mengubah aplikasi/database. VS-021 tetap IN_PROGRESS, kemajuan 21/25, router LIMITED; uji tunnel ROS6/dua router tetap DEFERRED_BY_USER.
