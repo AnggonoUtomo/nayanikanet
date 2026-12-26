@@ -78,6 +78,8 @@ Hasil memuat `protocol`, `code`, `observed_at`, `observation` dan metadata opera
 
 Pengamatan mengikuti `native-read/1`; kata sandi PPP tidak diminta/diteruskan. Jika sidik berbeda dari kebijakan, hasil `IDENTITY_CONFLICT` dan pengamatan dibuang. Tidak terjangkau tetap `UNREACHABLE`, bukan kesimpulan pelanggan terputus.
 
+Tambahan TASK-NN-LAB-004: RouterBOARD tetap memakai SHA-256 atas `routeros:` dan nomor seri. Khusus model `CHR` atau `CHR ...`, pembaca meminta hanya `system-id` melalui `/system/license/print`, lalu membentuk SHA-256 atas `routeros-chr:` dan System ID tersebut. System ID adalah pengenal instalasi CHR dari RouterOS; bentuk aslinya dan kunci lisensi tidak diteruskan. Nilai wajib tunggal, panjang 6-64 karakter, hanya huruf ASCII, angka, `+`, `/`, `=`, `_`, `-`. Nilai hilang/ganda/tidak sah menghasilkan `IDENTITY_UNAVAILABLE`; tidak menebak dari IP/nama. Jika instalasi berubah dan sidik berganti, pengikatan lama tetap ditolak. Bukti nyata dua CHR tercatat pada [laporan lab](../../tasks/plans/TASK-NN-LAB-004/REPORT.md). Bentuk JSON/protokol tetap sama; paket connector publik 0.4.1 belum diganti.
+
 | Kode keluar | Arti |
 |---|---|
 | 0 | `COMPLETED` dengan pengamatan |

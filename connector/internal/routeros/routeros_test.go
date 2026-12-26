@@ -3,7 +3,9 @@ package routeros
 import (
 	"bytes"
 	"context"
+	"crypto/sha256"
 	"crypto/tls"
+	"encoding/hex"
 	"encoding/pem"
 	"net"
 	"net/http/httptest"
@@ -129,9 +131,35 @@ func routerFixture(t *testing.T, ros, failure string) Credentials {
 						api.write([]string{"!re", "=name=Lab sintetis"})
 						api.write([]string{"!done"})
 					case "/system/resource/print":
-						api.write([]string{"!re", "=version=" + ros, "=board-name=CHR", "=architecture-name=x86_64", "=uptime=1d"})
+						model := "RB-Lab"
+						if strings.HasPrefix(failure, "chr") {
+							model = "CHR innotek GmbH VirtualBox"
+						}
+						api.write([]string{"!re", "=version=" + ros, "=board-name=" + model, "=architecture-name=x86_64", "=uptime=1d"})
+						api.write([]string{"!done"})
+					case "/system/license/print":
+						id := "LAB/004+CHR6"
+						if failure == "chr-missing" {
+							id = ""
+						}
+						if failure == "chr-invalid" {
+							id = "tidak sah!"
+						}
+						if failure == "chr-short" {
+							id = "abc"
+						}
+						api.write([]string{"!re", "=system-id=" + id, "=license-key=JANGAN-KIRIM"})
+						if failure == "chr-duplicate" {
+							api.write([]string{"!re", "=system-id=" + id})
+						}
 						api.write([]string{"!done"})
 					case "/system/routerboard/print":
+						if strings.HasPrefix(failure, "chr") {
+							t.Error("CHR tidak boleh menggunakan nomor seri RouterBOARD")
+							api.write([]string{"!trap", "=message=tidak tersedia"})
+							api.write([]string{"!done"})
+							continue
+						}
 						api.write([]string{"!re", "=serial-number=LAB-SYNTHETIC-019"})
 						api.write([]string{"!done"})
 					case "/user/print":
@@ -163,6 +191,27 @@ func routerFixture(t *testing.T, ros, failure string) Credentials {
 		port = port*10 + int(v-'0')
 	}
 	return Credentials{Host: h, Port: port, Username: "integration", Password: "rahasia-uji", CA: caFile}
+}
+
+func TestCHRUsesStableSystemIDWithoutInventingSerialNumber(t *testing.T) {
+	for _, version := range []string{"6.49.24 (long-term)", "7.25.3"} {
+		for _, mode := range []string{"chr", "chr-missing", "chr-duplicate", "chr-invalid", "chr-short"} {
+			t.Run(version+"/"+mode, func(t *testing.T) {
+				code, o := Inspect(context.Background(), routerFixture(t, version, mode), true)
+				if mode == "chr" {
+					want := sha256.Sum256([]byte("routeros-chr:LAB/004+CHR6"))
+					if code != "COMPLETED" || o == nil || o.Fingerprint != hex.EncodeToString(want[:]) {
+						t.Fatalf("Identitas CHR tidak sesuai: %s", code)
+					}
+					if bytes.Contains(routerJSON(o), []byte("LAB/004+CHR6")) || bytes.Contains(routerJSON(o), []byte("JANGAN-KIRIM")) {
+						t.Fatal("Identitas mentah atau rahasia masuk hasil")
+					}
+				} else if code != "IDENTITY_UNAVAILABLE" || o == nil || o.Fingerprint != "" || len(o.Secrets) != 0 {
+					t.Fatalf("Identitas CHR tidak sah diterima: %s", code)
+				}
+			})
+		}
+	}
 }
 
 func TestRouterAPIReadOnlyStrictMaskingAndVersions(t *testing.T) {

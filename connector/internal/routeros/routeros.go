@@ -339,15 +339,35 @@ func Inspect(ctx context.Context, s Credentials, discovery bool) (string, *Obser
 	if major != 6 && major != 7 {
 		return "UNSUPPORTED_VERSION", o
 	}
-	boards, e := a.print("/system/routerboard", []string{"serial-number"})
-	if e != nil {
-		return fail(e)
+	if o.Model == "CHR" || strings.HasPrefix(o.Model, "CHR ") {
+		licenses, err := a.print("/system/license", []string{"system-id"})
+		if err != nil {
+			return fail(err)
+		}
+		if len(licenses) == 1 {
+			id := licenses[0]["system-id"]
+			valid := len(id) >= 6 && len(id) <= 64
+			for _, ch := range id {
+				if !(ch >= 'A' && ch <= 'Z' || ch >= 'a' && ch <= 'z' || ch >= '0' && ch <= '9' || strings.ContainsRune("+/=_-", ch)) {
+					valid = false
+				}
+			}
+			if valid {
+				h := sha256.Sum256([]byte("routeros-chr:" + id))
+				o.Fingerprint = hex.EncodeToString(h[:])
+			}
+		}
+	} else {
+		boards, err := a.print("/system/routerboard", []string{"serial-number"})
+		if err != nil {
+			return fail(err)
+		}
+		if len(boards) == 1 && boards[0]["serial-number"] != "" {
+			h := sha256.Sum256([]byte("routeros:" + boards[0]["serial-number"]))
+			o.Fingerprint = hex.EncodeToString(h[:])
+		}
 	}
-	if len(boards) == 1 && boards[0]["serial-number"] != "" {
-		h := sha256.Sum256([]byte("routeros:" + boards[0]["serial-number"]))
-		o.Fingerprint = hex.EncodeToString(h[:])
-	}
-	// Identitas CHR/perangkat tanpa nomor seri tidak ditebak dari nama/alamat.
+	// Nomor seri/System ID wajib berasal dari perangkat; nama/alamat bukan identitas.
 	if o.Fingerprint == "" {
 		return "IDENTITY_UNAVAILABLE", o
 	}
