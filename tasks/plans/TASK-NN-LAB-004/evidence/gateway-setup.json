@@ -1,0 +1,7 @@
+{
+  "status": "READY",
+  "firewall_sha256": "80415578474fcf25caf07331da41b9ed19c43496d36e17e32d91ae9c5ede1104",
+  "forwarding": false,
+  "expected_peers": 2,
+  "scope": "CLONED_GATEWAY_ONLY"
+}

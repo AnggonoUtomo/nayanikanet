@@ -1,0 +1,9 @@
+{
+  "client_source": [
+    "10.0.2.2/32"
+  ],
+  "forwarding": "0",
+  "sessions": " ifname |   username   |     ip      | type | state  \r\n--------+--------------+-------------+------+--------\r\n nnstp0 | lab004-peer7 | 10.203.24.7 | sstp | active \r\n nnstp1 | lab004-peer6 | 10.203.24.6 | sstp | active \r\n",
+  "max_sessions": "2",
+  "clock": "2026-12-26T03:36:30Z"
+}

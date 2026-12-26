@@ -1,5 +1,18 @@
 # Kompatibilitas RouterOS 6/7
 
+## Bukti terbaru - dua CHR dan sesi PPPoE hidup, 26 Desember 2026
+
+[TASK-NN-LAB-004](../../tasks/plans/TASK-NN-LAB-004/REPORT.md) **PASS/VIRTUAL_LAB_VERIFIED**. Pengguna membuka kembali pengujian yang ditunda khusus pada dua CHR resmi VirtualBox. Ini menggantikan status ditunda/belum diverifikasi **untuk lab virtual berikut**, bukan bukti MIPS atau sesi pelanggan fisik.
+
+| Sasaran virtual | Jalur dan versi pembaca | Hasil aktual |
+|---|---|---|
+| CHR/x86_64, 6.49.24 long-term | SSTP + API-SSL, native-read/1, build privat dengan System ID CHR | TLS/akun read,api COMPLETED; empat profil, satu akun dan satu sesi aktif; Laravel mengamati 1→0→1 setelah klien uji putus/sambung. |
+| CHR VirtualBox/x86_64, 7.25.3 | SSTP + API-SSL, build privat yang sama | COMPLETED; empat profil, satu akun dan satu sesi aktif; sesi tetap aktif saat sesi operator lain diputus. |
+
+Kedua tunnel hidup bersamaan melalui salinan gateway Ubuntu. API antarpeer ditolak dua arah pada target yang terbukti hidup; paket SYN teramati di gateway. Dua belas penolakan operator/profil/peer/CA/nama/sidik salah tanpa data. Lima proyeksi konfigurasi per CHR tetap sama pada batch pembacaan/probe. Tangkapan layar konsol asli ada pada laporan.
+
+Status dukungan tetap **LIMITED**. Sesi PPPoE fisik tetap NOT_VERIFIED; pengaktifan/penonaktifan akun server serta pengakhiran sesi oleh aplikasi belum diuji, mengikuti VS-023. Local Connector publik 0.4.1 tidak diganti; hasil CHR memakai pembaca server privat. Ubuntu 12.04 tetap LAB_ONLY; belum ada uji beban, boot daemon salinan baru, MIPS, kabel/OLT/ONT atau penerimaan produksi. VS-022 belum disetujui. Bagian berikut adalah riwayat sebelum uji virtual ini.
+
 ## Integrasi aplikasi 26 Desember 2026
 
 VS-021 COMPLETE pada cakupan aplikasi dan satu RouterOS 7.25.3 lab, ACCEPTED_WITH_EXCEPTION; [laporan](../../tasks/plans/TASK-NN-021/REPORT.md) PASS/check-report lulus. Kemajuan 22/25. Penyiapan, verifikasi, antrean database dan pembacaan tersedia. Router tetap LIMITED, gateway Ubuntu LAB_ONLY; ROS6 melalui tunnel dan isolasi dua router hidup DEFERRED_BY_USER/NOT_VERIFIED, sesi berisi data juga belum dibuktikan. SSTP belum final lintas versi. Paragraf sebelumnya di bawah dipertahankan sebagai riwayat.

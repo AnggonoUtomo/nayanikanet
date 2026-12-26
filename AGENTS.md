@@ -40,6 +40,8 @@ Pengecualian 24 Desember 2026 melalui TASK-NN-021/CHANGE_REQUEST: pengguna menun
 
 ## Fondasi dan arsitektur
 
+Tambahan persetujuan 26 Desember 2026 melalui TASK-NN-LAB-004: pengguna membuka kembali uji isolasi dua router hidup dan sesi PPPoE **khusus dua CHR resmi VirtualBox** beserta gateway salinan Ubuntu. Dua image baru diizinkan pada cakupan ini. Hasil PASS/VIRTUAL_LAB_VERIFIED dicatat terpisah dari sesi pelanggan fisik yang tetap NOT_VERIFIED. Jangan mengubah router fisik/VM asal, menaikkan LIMITED menjadi SUPPORTED, menganggap gateway Ubuntu lama siap produksi atau mengimplementasikan VS-022 tanpa persetujuan sendiri.
+
 - Gunakan kode sumber NusaCore aktual sebagai dasar.
 - Laravel 13, Inertia React TypeScript SSR, PostgreSQL, ULID, Ziggy konvensional.
 - Tanpa Wayfinder, Laravel Boost, atau kewajiban Docker.

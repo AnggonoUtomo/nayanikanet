@@ -1,0 +1,18 @@
+                   uptime: 1m30s                      
+                  version: 7.25.3                     
+               build-time: 2026-12-07 12:09:26        
+          minimum-version: 7.1                        
+              free-memory: 300.8MiB                   
+             total-memory: 512.0MiB                   
+                      cpu: Intel(R)                   
+                cpu-count: 1                          
+            cpu-frequency: 0MHz                       
+                 cpu-load: 0%                         
+           free-hdd-space: 69.1MiB                    
+          total-hdd-space: 89.2MiB                    
+  write-sect-since-reboot: 288                        
+         write-sect-total: 288                        
+        architecture-name: x86_64                     
+               board-name: CHR innotek GmbH VirtualBox
+                 platform: MikroTik                   
+

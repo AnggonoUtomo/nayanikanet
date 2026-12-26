@@ -1,0 +1,5 @@
+{
+  "status": "PASS",
+  "version": "TLSv1.2",
+  "cipher": "ECDHE-RSA-AES256-GCM-SHA384"
+}

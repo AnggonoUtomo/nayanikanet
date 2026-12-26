@@ -1,0 +1,91 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "router": 6,
+      "scenario": "operator",
+      "expected": "TARGET_NOT_ALLOWED",
+      "observation_present": false,
+      "code": "TARGET_NOT_ALLOWED"
+    },
+    {
+      "router": 6,
+      "scenario": "connection",
+      "expected": "TARGET_NOT_ALLOWED",
+      "observation_present": false,
+      "code": "TARGET_NOT_ALLOWED"
+    },
+    {
+      "router": 6,
+      "scenario": "peer",
+      "expected": "TARGET_NOT_ALLOWED",
+      "observation_present": false,
+      "code": "TARGET_NOT_ALLOWED"
+    },
+    {
+      "router": 6,
+      "scenario": "ca",
+      "expected": "TLS_FAILED",
+      "observation_present": false,
+      "code": "TLS_FAILED"
+    },
+    {
+      "router": 6,
+      "scenario": "server_name",
+      "expected": "TLS_FAILED",
+      "observation_present": false,
+      "code": "TLS_FAILED"
+    },
+    {
+      "router": 6,
+      "scenario": "fingerprint",
+      "expected": "IDENTITY_CONFLICT",
+      "observation_present": false,
+      "code": "IDENTITY_CONFLICT"
+    },
+    {
+      "router": 7,
+      "scenario": "operator",
+      "expected": "TARGET_NOT_ALLOWED",
+      "observation_present": false,
+      "code": "TARGET_NOT_ALLOWED"
+    },
+    {
+      "router": 7,
+      "scenario": "connection",
+      "expected": "TARGET_NOT_ALLOWED",
+      "observation_present": false,
+      "code": "TARGET_NOT_ALLOWED"
+    },
+    {
+      "router": 7,
+      "scenario": "peer",
+      "expected": "TARGET_NOT_ALLOWED",
+      "observation_present": false,
+      "code": "TARGET_NOT_ALLOWED"
+    },
+    {
+      "router": 7,
+      "scenario": "ca",
+      "expected": "TLS_FAILED",
+      "observation_present": false,
+      "code": "TLS_FAILED"
+    },
+    {
+      "router": 7,
+      "scenario": "server_name",
+      "expected": "TLS_FAILED",
+      "observation_present": false,
+      "code": "TLS_FAILED"
+    },
+    {
+      "router": 7,
+      "scenario": "fingerprint",
+      "expected": "IDENTITY_CONFLICT",
+      "observation_present": false,
+      "code": "IDENTITY_CONFLICT"
+    }
+  ],
+  "at": "2026-12-26T03:28:05.067973Z",
+  "expectation_correction": "Nama kode harapan sidik diperbaiki mengikuti kontrak aktual IDENTITY_CONFLICT; hasil perangkat tidak diubah dan panggilan tidak diulang."
+}

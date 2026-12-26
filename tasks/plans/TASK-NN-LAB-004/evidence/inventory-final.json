@@ -1,0 +1,59 @@
+{
+  "vms": [
+    {
+      "name": "NN-LAB004-ROS6",
+      "UUID": "fe3a4109-33d6-468e-b796-172c92e83dfa",
+      "memory": "512",
+      "cpus": "1",
+      "VMState": "running",
+      "nic1": "nat",
+      "Forwarding(0)": "nn-lab004-ssh,tcp,127.0.0.1,22236,,22",
+      "intnet2": "NN-LAB004-A",
+      "nic2": "intnet",
+      "intnet3": "NN-LAB004-B",
+      "nic3": "intnet"
+    },
+    {
+      "name": "NN-LAB004-ROS7",
+      "UUID": "5ec2a5b7-4d9d-4ee6-bd86-98e861a06f7a",
+      "memory": "512",
+      "cpus": "1",
+      "VMState": "running",
+      "nic1": "nat",
+      "Forwarding(0)": "nn-lab004-ssh,tcp,127.0.0.1,22237,,22",
+      "intnet2": "NN-LAB004-B",
+      "nic2": "intnet",
+      "intnet3": "NN-LAB004-A",
+      "nic3": "intnet"
+    },
+    {
+      "name": "NN-LAB004-GATEWAY",
+      "UUID": "e79a7d15-5965-4f41-b83c-7b0bf3da179a",
+      "memory": "768",
+      "cpus": "1",
+      "VMState": "running",
+      "nic1": "nat",
+      "Forwarding(0)": "nn-lab004-ssh,tcp,127.0.0.1,22224,,22",
+      "Forwarding(1)": "nn-lab004-sstp,tcp,127.0.0.1,25443,,443",
+      "Forwarding(2)": "nn-lab004-sstp6,tcp,127.0.0.1,443,,443",
+      "nic2": "none",
+      "nic3": "none"
+    },
+    {
+      "name": "DFIR-RTR2-01",
+      "UUID": "52eddbe9-81a1-4f84-9171-b33edc51f25c",
+      "memory": "2048",
+      "cpus": "1",
+      "VMState": "poweroff",
+      "nic1": "nat",
+      "Forwarding(0)": "nn-lab-ssh,tcp,127.0.0.1,22221,,22",
+      "Forwarding(1)": "nn-lab-sstp,tcp,127.0.0.1,24443,,443",
+      "Forwarding(2)": "nn-vs021-sstp-router7,tcp,192.168.88.254,24443,,443",
+      "nic2": "none",
+      "nic3": "none"
+    }
+  ],
+  "original_vm_operations": "READ_ONLY_INVENTORY",
+  "physical_router_operations": "NONE",
+  "virtualbox_version": "7.2.14r174565"
+}

@@ -1,0 +1,103 @@
+{
+  "at": "2026-12-26T03:38:52.317226Z",
+  "checks": [
+    {
+      "command": [
+        "python",
+        "agent/scripts/check-report",
+        "tasks/plans/TASK-NN-LAB-004"
+      ],
+      "exit_code": 0,
+      "stdout": "PASS structural; human must verify approval, scope, dependencies, contracts, and risk.\nPASS structural; human must inspect evidence and actual source diff.",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "agent/scripts/check-report",
+        "tasks/plans/TASK-NN-021"
+      ],
+      "exit_code": 0,
+      "stdout": "PASS structural; human must verify approval, scope, dependencies, contracts, and risk.\nPASS structural; human must inspect evidence and actual source diff.",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "php",
+        "-l",
+        "agent/scripts/lab/virtual-router-acceptance.php"
+      ],
+      "exit_code": 0,
+      "stdout": "No syntax errors detected in agent/scripts/lab/virtual-router-acceptance.php",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "php",
+        "vendor/bin/pint",
+        "--test",
+        "agent/scripts/lab/virtual-router-acceptance.php"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"tool\":\"pint\",\"result\":\"passed\"}",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "py_compile",
+        "agent/scripts/lab/virtual-router-lab.py",
+        "agent/scripts/lab/virtual-router-proof.py",
+        "agent/scripts/lab/virtual-router-gateway.py",
+        "agent/scripts/lab/virtual-router-tls-check.py"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "gofmt",
+        "-l",
+        "connector/internal/routeros/routeros.go",
+        "connector/internal/routeros/routeros_test.go",
+        "agent/scripts/lab/virtual-router-askpass.go"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--cached",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "screenshots_visually_checked": [
+    "router6-console.png",
+    "router7-console.png"
+  ],
+  "secret_scan": {
+    "status": "PASS",
+    "credential_values_checked": 9
+  },
+  "push_authorized": false,
+  "raw_console_whitespace": "Dipertahankan persis; pengecualian hanya untuk dua keluaran router-resource.txt."
+}

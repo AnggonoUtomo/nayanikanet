@@ -1,5 +1,15 @@
 # Tugas berikutnya - rencana Direct API-SSL dan perpindahan mode
 
+## Penyelesaian terbaru - dua router virtual dan sesi PPPoE
+
+26 Desember 2026: [TASK-NN-LAB-004](tasks/plans/TASK-NN-LAB-004/REPORT.md) **PASS/VIRTUAL_LAB_VERIFIED**. Dua CHR resmi 6.49.24 dan 7.25.3 beserta gateway salinan Ubuntu sudah diuji bersamaan. API-SSL terverifikasi, satu akun/sesi PPPoE per router, isolasi API dua arah, 12 penolakan akses/TLS/identitas dan pembacaan Laravel lulus. Sesi teramati 1?0?1; sesi operator lain tetap aktif. Seluruh transaksi penerimaan testing dibatalkan. Screenshot konsol asli dan panduan lab tersedia pada laporan.
+
+Status ditunda sebelumnya telah diselesaikan **pada jalur virtual**; sesi pelanggan fisik tetap NOT_VERIFIED. MikroTik fisik, VM asal dan database produksi tidak diubah. Router tetap LIMITED, Ubuntu LAB_ONLY. Produk tetap **22/25**; **VS-022 DRAFT/PENDING**, VS-023 dan VS-024 belum selesai. Tidak ada klaim siap produksi penuh atau otorisasi push baru. Perubahan disimpan dalam commit lokal setelah pemeriksaan laporan.
+
+Ketiga VM baru `NN-LAB004-ROS6`, `NN-LAB004-ROS7`, `NN-LAB004-GATEWAY` dibiarkan hidup untuk ditinjau; [panduan lab](tasks/plans/TASK-NN-LAB-004/README.md) memuat port dan batas pemeliharaan. Daemon gateway salinan belum diuji boot, sertifikat uji 14 hari. Jangan menyalakan ulang penyiapan awal atau menjalankan askpass secara langsung.
+
+Bagian di bawah merupakan riwayat sebelum pengujian virtual ini.
+
 ## Penyelesaian terbaru - integrasi Secure Tunnel
 
 26 Desember 2026: [TASK-NN-021](tasks/plans/TASK-NN-021/REPORT.md) PASS/check-report lulus. VS-021 COMPLETE pada cakupan aplikasi dan satu lab RouterOS 7.25.3, **ACCEPTED_WITH_EXCEPTION**; kemajuan **22/25**. Penyiapan terenkripsi melalui popup, verifikasi gateway/TLS nyata, antrean database, pendaftaran tanpa connector palsu serta pembacaan/pemetaan tersedia. Tes terarah, browser desktop/320 piksel, build dan tujuh PDF diperiksa. Migrasi aditif 32-34 didahului cadangan; data lama tetap sama.

@@ -7,6 +7,8 @@ Label: NUSANET-DOMAIN
 Tanggal: 26 Desember 2026
 Penerimaan: ACCEPTED_WITH_EXCEPTION
 
+Tambahan 26 Desember 2026 setelah laporan ini: pengguna membuka kembali uji virtual melalui [TASK-NN-LAB-004](../TASK-NN-LAB-004/REPORT.md), yang lulus dengan dua CHR 6.49.24/7.25.3, dua tunnel bersamaan, PPPoE berisi data, isolasi dua arah serta pembacaan Laravel dan perubahan sesi 1→0→1. Penundaan di bawah dipertahankan sebagai riwayat; hasil terbaru tersebut menyelesaikan jalur **virtual**, sementara sesi fisik tetap NOT_VERIFIED, router LIMITED dan Ubuntu LAB_ONLY. Tidak ada promosi produksi, penulisan PPP fisik atau pembukaan VS-022.
+
 ## Hasil <!-- Result -->
 
 Alur yang disetujui sudah tersedia: Owner/Admin Jaringan mengajukan profil, pusat meninjau dan menyiapkan akses lewat popup, pekerja memverifikasi jalur nyata, pusat mengaktifkan profil, lalu Admin Jaringan mendaftarkan router dan meminta pembacaan. Secure Tunnel tidak membutuhkan connector palsu. Local Connector tetap memakai protokol sewa dan penyimpanan kredensial lokalnya.

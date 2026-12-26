@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "probes": [
+    {
+      "router": 6,
+      "destination": "10.203.24.7",
+      "ping": "SEQ HOST                                     SIZE TTL TIME  STATUS           \r\n    0 10.203.24.7                                             timeout          \r\n    1 10.203.24.7                                             timeout          \r\n    sent=2 received=0 packet-loss=100%",
+      "api_probe": "status: connecting\r\n\r\n  status: connecting\r\n\r\n  status: connecting\r\n\r\n  status: connecting\r\n\r\n  status: connecting\r\n\r\n  status: connecting\r\n\r\n  status: connecting\r\n\r\n  status: connecting\r\n\r\n  status: connecting\r\n\r\n  status: connecting\r\n\r\n  status: failed\r\n\r\nfailure: connection timeout",
+      "ping_denied": true,
+      "api_denied": true,
+      "syn_seen_on_gateway": true
+    },
+    {
+      "router": 7,
+      "destination": "10.203.24.6",
+      "ping": "SEQ HOST                                     SIZE TTL TIME       STATUS      \r\n    0 10.203.24.6                                                  timeout     \r\n    1 10.203.24.6                                                  timeout     \r\n    sent=2 received=0 packet-loss=100%",
+      "api_probe": "status: connecting\r\n\r\n  status: connecting\r\n\r\n  status: connecting\r\n\r\n      status: failed\r\n  downloaded: 0KiB  \r\n\r\nfailure: timeout connecting (/tool/fetch; line 1)",
+      "ping_denied": true,
+      "api_denied": true,
+      "syn_seen_on_gateway": true
+    }
+  ],
+  "gateway": {
+    "forwarding": "0",
+    "packets": [
+      "10:28:03.427626 IP 10.203.24.7 > 10.203.24.6: ICMP echo request, id 20993, seq 0, length 36",
+      "10:28:03.586706 IP 10.203.24.6 > 10.203.24.7: ICMP echo request, id 4097, seq 0, length 36",
+      "10:28:04.433295 IP 10.203.24.7 > 10.203.24.6: ICMP echo request, id 20993, seq 256, length 36",
+      "10:28:04.591218 IP 10.203.24.6 > 10.203.24.7: ICMP echo request, id 4097, seq 256, length 36",
+      "10:28:05.503140 IP 10.203.24.7.44696 > 10.203.24.6.8729: Flags [S], seq 3417084428, win 65280, options [mss 1360,sackOK,TS val 526550431 ecr 0,nop,wscale 6], length 0",
+      "10:28:05.757447 IP 10.203.24.6.49226 > 10.203.24.7.8729: Flags [S], seq 1355553880, win 13600, options [mss 1360,sackOK,TS val 159474 ecr 0,nop,wscale 6], length 0",
+      "10:28:06.580098 IP 10.203.24.7.44696 > 10.203.24.6.8729: Flags [S], seq 3417084428, win 65280, options [mss 1360,sackOK,TS val 526551507 ecr 0,nop,wscale 6], length 0",
+      "10:28:06.751911 IP 10.203.24.6.49226 > 10.203.24.7.8729: Flags [S], seq 1355553880, win 13600, options [mss 1360,sackOK,TS val 159574 ecr 0,nop,wscale 6], length 0",
+      "10:28:08.752536 IP 10.203.24.6.49226 > 10.203.24.7.8729: Flags [S], seq 1355553880, win 13600, options [mss 1360,sackOK,TS val 159774 ecr 0,nop,wscale 6], length 0",
+      "10:28:12.763519 IP 10.203.24.6.49226 > 10.203.24.7.8729: Flags [S], seq 1355553880, win 13600, options [mss 1360,sackOK,TS val 160175 ecr 0,nop,wscale 6], length 0",
+      ""
+    ],
+    "firewall_sha256": "80415578474fcf25caf07331da41b9ed19c43496d36e17e32d91ae9c5ede1104",
+    "forward_drops_both_ways": true
+  },
+  "temporary_routes_removed": true,
+  "at": "2026-12-26T03:28:31.400277Z"
+}

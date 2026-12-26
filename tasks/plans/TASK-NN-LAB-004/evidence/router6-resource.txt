@@ -1,0 +1,17 @@
+                   uptime: 2m40s
+                  version: 6.49.24 (long-term)
+               build-time: Dec/08/2026 09:29:58
+              free-memory: 449.1MiB
+             total-memory: 480.0MiB
+                      cpu: Intel(R)
+                cpu-count: 1
+            cpu-frequency: 0MHz
+                 cpu-load: 1%
+           free-hdd-space: 31.6MiB
+          total-hdd-space: 63.5MiB
+  write-sect-since-reboot: 688
+         write-sect-total: 689
+        architecture-name: x86_64
+               board-name: CHR
+                 platform: MikroTik
+

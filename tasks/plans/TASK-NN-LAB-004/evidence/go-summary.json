@@ -1,0 +1,24 @@
+{
+  "go-tests.jsonl": {
+    "packages": [
+      "nayanikanet/local-connector/internal/routeros",
+      "nayanikanet/local-connector/internal/routerreader",
+      "nayanikanet/local-connector"
+    ],
+    "top_level_passed": 28,
+    "cases_passed": 72,
+    "failures": 0,
+    "original_sha256": "c847e47247af7f28afb83be4a6f00e1f7c4c01ddc9526016b14ef11cfbdd8ae3",
+    "utf8_sha256": "06612ccc4f9f6bffc5bf25a0705b7fe28ea125bf33a5509e8d8f571fc0bc9b0e"
+  },
+  "chr-tests-final.jsonl": {
+    "packages": [
+      "nayanikanet/local-connector/internal/routeros"
+    ],
+    "top_level_passed": 1,
+    "cases_passed": 11,
+    "failures": 0,
+    "original_sha256": "46192bb82658ff6e9b4ffb8196226903ec7024b48a8a2142a5685fe8355e0970",
+    "utf8_sha256": "55d01915b8d367d4a911d35187282581f7a6edd3f5638ed055c9f1164f8c88b8"
+  }
+}

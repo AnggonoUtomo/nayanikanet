@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "comparisons": {
+    "6": {
+      "accounts": true,
+      "profiles": true,
+      "api": true,
+      "firewall": true,
+      "static_routes": true
+    },
+    "7": {
+      "accounts": true,
+      "profiles": true,
+      "api": true,
+      "firewall": true,
+      "static_routes": true
+    }
+  },
+  "passwords_read": false,
+  "physical_router_changed": false,
+  "at": "2026-12-26T03:33:39.328957Z"
+}

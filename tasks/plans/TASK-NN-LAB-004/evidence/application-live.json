@@ -1,0 +1,75 @@
+{
+    "status": "PASS",
+    "environment": "VIRTUAL_CHR_REAL_SESSIONS",
+    "database": "nayanikanet_testing",
+    "initial": {
+        "6": {
+            "job_id": "01mar64ynd3dg3hwjxr4jx138n",
+            "fingerprint": "c7b0ce385c5c909c9066ee06075f900a3c0ed3fe16ebda6a9bad52b1b2da2ddc",
+            "version": "6.49.24 (long-term)",
+            "secret_names": [
+                "lab004-customer-6"
+            ],
+            "active_names": [
+                "lab004-customer-6"
+            ],
+            "active_count": 1,
+            "router_status": "LIMITED"
+        },
+        "7": {
+            "job_id": "01mar6518sha1exgfqbd866nhz",
+            "fingerprint": "cc51cc5db76abf842ef7d239ced05fafd8163c7d25df2969047db67370b9b2e3",
+            "version": "7.25.3",
+            "secret_names": [
+                "lab004-customer-7"
+            ],
+            "active_names": [
+                "lab004-customer-7"
+            ],
+            "active_count": 1,
+            "router_status": "LIMITED"
+        }
+    },
+    "cross_operator_denied": true,
+    "disconnected": {
+        "job_id": "01mar652zwv12q6rre8sn7wh60",
+        "fingerprint": "c7b0ce385c5c909c9066ee06075f900a3c0ed3fe16ebda6a9bad52b1b2da2ddc",
+        "version": "6.49.24 (long-term)",
+        "secret_names": [
+            "lab004-customer-6"
+        ],
+        "active_names": [],
+        "active_count": 0,
+        "router_status": "LIMITED"
+    },
+    "other_operator_during_disconnect": {
+        "job_id": "01mar653v67pxeac2ybx58nd05",
+        "fingerprint": "cc51cc5db76abf842ef7d239ced05fafd8163c7d25df2969047db67370b9b2e3",
+        "version": "7.25.3",
+        "secret_names": [
+            "lab004-customer-7"
+        ],
+        "active_names": [
+            "lab004-customer-7"
+        ],
+        "active_count": 1,
+        "router_status": "LIMITED"
+    },
+    "reconnected": {
+        "job_id": "01mar655yf4x75ygbzewp83k3m",
+        "fingerprint": "c7b0ce385c5c909c9066ee06075f900a3c0ed3fe16ebda6a9bad52b1b2da2ddc",
+        "version": "6.49.24 (long-term)",
+        "secret_names": [
+            "lab004-customer-6"
+        ],
+        "active_names": [
+            "lab004-customer-6"
+        ],
+        "active_count": 1,
+        "router_status": "LIMITED"
+    },
+    "physical_router_changed": false,
+    "api_operations": "READ_ONLY",
+    "testing_transaction_rolled_back": true,
+    "at": "2026-12-26T03:26:22+00:00"
+}

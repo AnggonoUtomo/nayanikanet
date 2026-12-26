@@ -1,0 +1,92 @@
+[
+  {
+    "router": 6,
+    "code": "COMPLETED",
+    "version": "6.49.24 (long-term)",
+    "model": "CHR",
+    "fingerprint": "c7b0ce385c5c909c9066ee06075f900a3c0ed3fe16ebda6a9bad52b1b2da2ddc",
+    "secret_count": 1,
+    "active_count": 1,
+    "permissions": "read,api,!local,!telnet,!ssh,!ftp,!reboot,!write,!policy,!test,!winbox,!password,!web,!sniff,!sensitive,!romon,!dude,!tikapp",
+    "profiles": [
+      {
+        ".id": "*0",
+        "name": "default"
+      },
+      {
+        ".id": "*1",
+        "name": "lab004-sstp"
+      },
+      {
+        ".id": "*2",
+        "name": "lab004-pppoe"
+      },
+      {
+        ".id": "*FFFFFFFE",
+        "name": "default-encryption"
+      }
+    ],
+    "secrets": [
+      {
+        ".id": "*1",
+        "disabled": "false",
+        "name": "lab004-customer-6",
+        "profile": "lab004-pppoe",
+        "service": "pppoe"
+      }
+    ],
+    "active": [
+      {
+        ".id": "*80000001",
+        "name": "lab004-customer-6",
+        "service": "pppoe",
+        "uptime": "7m17s"
+      }
+    ]
+  },
+  {
+    "router": 7,
+    "code": "COMPLETED",
+    "version": "7.25.3",
+    "model": "CHR innotek GmbH VirtualBox",
+    "fingerprint": "cc51cc5db76abf842ef7d239ced05fafd8163c7d25df2969047db67370b9b2e3",
+    "secret_count": 1,
+    "active_count": 1,
+    "permissions": "read,api,!local,!telnet,!ssh,!ftp,!reboot,!write,!policy,!test,!winbox,!password,!web,!sniff,!sensitive,!romon,!rest-api",
+    "profiles": [
+      {
+        ".id": "*0",
+        "name": "default"
+      },
+      {
+        ".id": "*1",
+        "name": "lab004-sstp"
+      },
+      {
+        ".id": "*2",
+        "name": "lab004-pppoe"
+      },
+      {
+        ".id": "*FFFFFFFE",
+        "name": "default-encryption"
+      }
+    ],
+    "secrets": [
+      {
+        ".id": "*1",
+        "disabled": "false",
+        "name": "lab004-customer-7",
+        "profile": "lab004-pppoe",
+        "service": "pppoe"
+      }
+    ],
+    "active": [
+      {
+        ".id": "*80000000",
+        "name": "lab004-customer-7",
+        "service": "pppoe",
+        "uptime": "26m9s"
+      }
+    ]
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "router": 6,
+    "section": "sstp",
+    "result": "status: connected\r\n          uptime: 16m54s\r\n        encoding: AES256-CBC\r\n             mtu: 1400\r\n   local-address: 10.203.24.6\r\n  remote-address: 10.203.24.1"
+  },
+  {
+    "router": 6,
+    "section": "pppoe",
+    "result": "Flags: R - radius \r\n #   NAME         SERVICE CALLER-ID         ADDRESS         UPTIME   ENCODING  \r\n 0   lab004-cu... pppoe   08:00:27:BE:1A:64 10.226.6.2      6m47s"
+  },
+  {
+    "router": 6,
+    "section": "ping",
+    "result": "SEQ HOST                                     SIZE TTL TIME  STATUS           \r\n    0 10.226.7.1                                 56  64 0ms  \r\n    1 10.226.7.1                                 56  64 6ms  \r\n    sent=2 received=2 packet-loss=0% min-rtt=0ms avg-rtt=3ms max-rtt=6ms"
+  },
+  {
+    "router": 7,
+    "section": "sstp",
+    "result": "status: connected  \r\n          uptime: 17m2s      \r\n        encoding: AES256-CBC \r\n             mtu: 1400       \r\n   local-address: 10.203.24.7\r\n  remote-address: 10.203.24.1"
+  },
+  {
+    "router": 7,
+    "section": "pppoe",
+    "result": "Columns: NAME, SERVICE, CALLER-ID, ADDRESS, UPTIME\r\n# NAME               SERVICE  CALLER-ID          ADDRESS     UPTIME\r\n0 lab004-customer-7  pppoe    08:00:27:0D:5B:30  10.226.7.2  25m40s"
+  },
+  {
+    "router": 7,
+    "section": "ping",
+    "result": "SEQ HOST                                     SIZE TTL TIME       STATUS      \r\n    0 10.226.6.1                                 56  64 964us     \r\n    1 10.226.6.1                                 56  64 1ms12us   \r\n    sent=2 received=2 packet-loss=0% min-rtt=964us avg-rtt=988us \r\n   max-rtt=1ms12us"
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "version": "6.49.24",
+    "url": "https://download.mikrotik.com/routeros/6.49.24/chr-6.49.24.vdi.zip",
+    "bytes": 34231133,
+    "sha256": "fb68322546c2a63bb2aff3bef890576b6cdb237456fb72d3583f0ab226f61170",
+    "disk": "chr-6.49.24.vdi",
+    "disk_sha256": "8734610d6f1acac7a63c05f032da4f58abc4927a8d753845f1bf550afe2442b0",
+    "publisher_checksum_verified": true,
+    "checksum_url": "https://download.mikrotik.com/routeros/6.49.24/chr-6.49.24.vdi.zip.sha256"
+  },
+  {
+    "version": "7.25.3",
+    "url": "https://download.mikrotik.com/routeros/7.25.3/chr-7.25.3.vdi.zip",
+    "bytes": 45347746,
+    "sha256": "aa13e8edd7d6f3d0b3688f920dced84e0f0b6bca2d58c9167870f5c9093692f8",
+    "disk": "chr-7.25.3.vdi",
+    "disk_sha256": "f8f24efc3a30d981f5498cc1ce19e75115a7e4a95a49c4070733a88f0ce73c76",
+    "publisher_checksum_verified": true,
+    "checksum_url": "https://download.mikrotik.com/routeros/7.25.3/chr-7.25.3.vdi.zip.sha256"
+  }
+]

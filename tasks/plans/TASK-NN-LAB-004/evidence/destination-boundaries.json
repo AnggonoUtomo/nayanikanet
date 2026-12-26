@@ -1,0 +1,30 @@
+{
+  "routes": [
+    "default via 10.0.2.2 dev eth0  metric 100 ",
+    "10.0.2.0/24 dev eth0  proto kernel  scope link  src 10.0.2.15 ",
+    "10.203.24.6 dev nnstp1  proto kernel  scope link  src 10.203.24.1 ",
+    "10.203.24.7 dev nnstp0  proto kernel  scope link  src 10.203.24.1 ",
+    "169.254.0.0/16 dev eth0  scope link  metric 1000 "
+  ],
+  "forwarding": "0",
+  "probes": [
+    {
+      "router": 6,
+      "result": "TIMEOUT",
+      "port": 8291
+    },
+    {
+      "router": 7,
+      "result": "TIMEOUT",
+      "port": 8291
+    }
+  ],
+  "router_default_routes": {
+    "6": "Flags: X - disabled, A - active, D - dynamic, \r\nC - connect, S - static, r - rip, b - bgp, o - ospf, m - mme, \r\nB - blackhole, U - unreachable, P - prohibit \r\n 0 ADS  dst-address=0.0.0.0/0 gateway=10.0.2.2 \r\n        gateway-status=10.0.2.2 reachable via  ether1 distance=1 scope=30 \r\n        target-scope=10 vrf-interface=ether1",
+    "7": "Flags: D - DYNAMIC; A - ACTIVE; d - DHCP\r\nDAd dst-address=0.0.0.0/0 routing-table=main gateway=10.0.2.2\r\n    immediate-gw=10.0.2.2%ether1 distance=1 scope=30 target-scope=10\r\n    vrf-interface=ether1"
+  },
+  "tunnel_default_route_absent": true,
+  "status": "PASS",
+  "lan_scope": "Tidak mengirim probe ke LAN fisik; penerusan IP mati dan rantai FWD menolak seluruh trafik tunnel dua arah.",
+  "at": "2026-12-26T03:34:12.706738Z"
+}
