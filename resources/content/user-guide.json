@@ -1,8 +1,8 @@
 {
   "title": "Panduan pengguna NusaNet Cloud",
-  "edition": "26 Desember 2026",
-  "version": "1.4",
-  "sourceRevision": "TASK-NN-023",
+  "edition": "27 Desember 2026",
+  "version": "1.5",
+  "sourceRevision": "TASK-NN-024",
   "description": "Siklus kerja dari awal sampai akhir, langkah per peran, screenshot dan pemeriksaan hasil.",
   "roles": [
     {
@@ -1539,6 +1539,145 @@
       "result": "Tersedia catatan mana yang lulus, belum diuji dan perlu disesuaikan pada lokasi nyata.",
       "check": "Dua CHR 6.49.24/7.25.3 lulus alur penulisan dan sesi virtual. MikroTik/modem pelanggan fisik serta endpoint publik belum dibuktikan oleh hasil ini.",
       "problem": "Jangan melewati TLS atau memperluas firewall agar tes terlihat lulus. Hentikan penerapan jika target, versi, sertifikat atau hasil berbeda; catat dan selesaikan sebelum perluasan."
+    },
+    {
+      "id": "ringkasan-operasi",
+      "title": "Membaca ringkasan operasi",
+      "audiences": [
+        "super-system",
+        "super-admin",
+        "owner",
+        "admin",
+        "kasir",
+        "admin-jaringan"
+      ],
+      "intro": "Ringkasan membantu menentukan pekerjaan berikutnya. Waktu halaman dibaca berbeda dari waktu terakhir perangkat diamati.",
+      "actor": "Staf operator sesuai haknya; pengelola platform membaca cakupan pusat.",
+      "prerequisite": "Akun aktif, operator dipilih untuk halaman operator dan hak membaca data terkait.",
+      "menu": "Operator > Ringkasan operasi; pusat > Kesiapan operasi.",
+      "steps": [
+        {
+          "title": "Periksa cakupan dan waktu",
+          "body": "Pastikan operator benar. Setelah lima menit, muat ulang angka ringkasan sebelum mengambil keputusan."
+        },
+        {
+          "title": "Baca keuangan sesuai hak",
+          "body": "Jumlah pelanggan, tagihan terbit, sisa tagihan dan pembayaran terkonfirmasi berasal dari domain masing-masing. Admin Jaringan tidak melihat angka keuangan."
+        },
+        {
+          "title": "Pisahkan setiap kondisi",
+          "body": "Connector baru memberi kabar bukan berarti router sehat. Perhatikan waktu pengamatan router. Belum diketahui berarti belum ada bukti yang cukup; bukan berarti pelanggan pasti terputus."
+        },
+        {
+          "title": "Tindak lanjuti melalui menu terkait",
+          "body": "Gunakan halaman pelanggan, tagihan atau jaringan sesuai kewenangan. Memuat ringkasan tidak menjalankan perintah router."
+        }
+      ],
+      "result": "Prioritas diketahui tanpa mengubah transaksi atau perangkat.",
+      "check": "Rupiah dan tanggal terbaca. Data usang atau tidak diketahui diberi keterangan.",
+      "problem": "Jika akses tidak sesuai, periksa peran dan operator. Jangan menyimpulkan router sehat hanya dari connector.",
+      "image": "operasi"
+    },
+    {
+      "id": "ekspor-operasional",
+      "title": "Mengunduh pelanggan, tagihan dan pembayaran",
+      "audiences": [
+        "super-system",
+        "owner",
+        "admin"
+      ],
+      "intro": "Ekspor adalah salinan data yang boleh dibaca dalam cakupan operator saat ini. Simpan hasilnya di tempat yang aman.",
+      "actor": "Owner, Admin atau Super System pada konteks operator yang sah.",
+      "prerequisite": "Pilih operator dan buka daftar yang hendak diunduh.",
+      "menu": "Pelanggan / Tagihan / Pembayaran > Ekspor.",
+      "steps": [
+        {
+          "title": "Tentukan isi",
+          "body": "Atur pencarian, penyaring dan kolom yang terlihat. Ekspor mengikuti hasil yang diizinkan, bukan seluruh database."
+        },
+        {
+          "title": "Minta ekspor",
+          "body": "Pilih format yang tersedia. Hasil kecil disiapkan langsung; hasil besar dikerjakan oleh pekerja antrean table-exports."
+        },
+        {
+          "title": "Tunggu dan unduh",
+          "body": "Tunggu status siap, lalu unduh. Maksimal 10.000 baris dan tautan berlaku satu jam. Jika kedaluwarsa, buat permintaan baru."
+        },
+        {
+          "title": "Periksa hasil",
+          "body": "Cocokkan operator dan penyaring. Nominal memakai rupiah utuh, tanggal memakai format manusiawi. Isi yang menyerupai rumus spreadsheet diamankan."
+        }
+      ],
+      "result": "Berkas privat hanya memuat kolom dan baris yang diizinkan.",
+      "check": "Kasir tidak melihat tombol ekspor ini. Pergantian operator atau pencabutan hak membuat akses lama ditolak.",
+      "problem": "Jika proses lama menunggu, minta pengelola memeriksa pekerja table-exports. Jangan mengirim tautan atau berkas ke pihak yang tidak berhak."
+    },
+    {
+      "id": "pemulihan-aman",
+      "title": "Setelah memulihkan cadangan",
+      "audiences": [
+        "super-system"
+      ],
+      "intro": "Pemulihan data tidak menghidupkan kembali kepercayaan jaringan dari cadangan lama. Penanda generasi disimpan di luar arsip untuk menahan pekerjaan lama.",
+      "actor": "Super System dan pengelola server yang memahami prosedur pemulihan.",
+      "prerequisite": "Cadangan terenkripsi, kunci yang benar, versi kode dan skema cocok, lokasi uji terpisah serta izin pemulihan yang jelas.",
+      "menu": "Pengaturan Global > Cadangan. Prosedur teknis: docs/operations/PILOT_READINESS.md.",
+      "steps": [
+        {
+          "title": "Latih dahulu di lingkungan terpisah",
+          "body": "Jangan menimpa database aktif untuk latihan. Simpan kunci dan penanda pemulihan di lokasi privat di luar isi cadangan; jangan membagikannya."
+        },
+        {
+          "title": "Tunggu hasil pemulihan",
+          "body": "Aplikasi mengunci perubahan, membuat cadangan pengaman dan memulihkan data serta media. Bila gagal, pemulihan pengaman dicoba; kondisi tidak pasti mempertahankan pemeliharaan."
+        },
+        {
+          "title": "Masuk ulang dan cocokkan transaksi",
+          "body": "Sesi, token API dan token pemulihan kata sandi lama dicabut. Periksa pelanggan, tagihan, pembayaran dan media. Pembayaran terkonfirmasi tetap menjadi fakta keuangan."
+        },
+        {
+          "title": "Verifikasi jaringan dari awal",
+          "body": "Pasangkan ulang connector, periksa profil tunnel atau Direct API-SSL, identitas target dan kemampuan router. Tugas lama dihentikan; bukti baru diperlukan sebelum tindakan jaringan berikutnya."
+        }
+      ],
+      "result": "Data kembali dan jaringan menunggu verifikasi baru.",
+      "check": "Penanda pemulihan siap, jumlah/nominal cocok, token lama ditolak dan riwayat tetap tersedia.",
+      "problem": "Jika pengaman hilang, rusak atau tidak cocok, hentikan operasi. Jangan menghapus penanda, mengedit generasi atau memaksa aplikasi hidup. Libatkan pengelola server."
+    },
+    {
+      "id": "penerimaan-uji-coba",
+      "title": "Mencatat keputusan uji coba yang sebenarnya",
+      "audiences": [
+        "super-system",
+        "super-admin",
+        "owner"
+      ],
+      "intro": "Persetujuan rencana pengembangan berbeda dari penerimaan produksi. Setiap keputusan dicatat atas akun pihak yang benar-benar meninjau bukti.",
+      "actor": "Owner operator dan pengelola platform yang berwenang, menggunakan akun terpisah tanpa impersonasi.",
+      "prerequisite": "Commit versi lengkap, bukti G01 sampai G15, operator yang benar dan hasil pengujian yang masih berlaku.",
+      "menu": "Ringkasan operasi / Kesiapan operasi > Catat keputusan uji coba.",
+      "steps": [
+        {
+          "title": "Periksa bukti",
+          "body": "Isi 15 pemeriksaan dengan hasil sebenarnya serta rujukan bukti yang dapat diperiksa. Belum diuji tetap Belum diverifikasi. Jangan menempelkan kata sandi, token atau data privat."
+        },
+        {
+          "title": "Catat Tunda atau Bersyarat",
+          "body": "Tulis alasan dan kekurangan. Pengelola platform memilih operator bila keputusan untuk satu operator. Popup meminta konfirmasi sebelum menyimpan."
+        },
+        {
+          "title": "Minta pihak pasangan meninjau",
+          "body": "Owner meninjau operatornya. Pengelola platform meninjau commit dan bukti yang sama. Akun developer tidak menggantikan tanda tangan Owner."
+        },
+        {
+          "title": "Gunakan Lanjut hanya jika syarat terpenuhi",
+          "body": "Lanjut memerlukan semua hasil lulus, bukti cocok dan catatan pihak pasangan yang berwenang dalam 24 jam pada generasi pemulihan yang sama. Keputusan terbaru tetap harus dibaca bersama batas lingkungan nyata."
+        }
+      ],
+      "result": "Riwayat keputusan tersimpan dan dapat diaudit tanpa persetujuan yang direkayasa.",
+      "check": "Nama pelaku, operator, commit, alasan dan waktu sesuai. Produksi proyek ini tetap TUNDA sampai penerimaan nyata tersedia.",
+      "problem": "Jika Lanjut ditolak, cocokkan bukti, operator, commit, waktu dan akun pasangan. Jangan mengubah hasil menjadi lulus untuk melewati pemeriksaan.",
+      "image": "penerimaan-operasi"
     }
   ],
   "images": {
@@ -1653,7 +1792,21 @@
       "caption": "Popup penghentian satu pelanggan pada database testing dengan data sintetis; bukan bukti perangkat.",
       "actor": "Admin Jaringan",
       "alt": "Popup konfirmasi pelanggan, router, akun PPPoE, alasan dan pemeriksaan target."
+    },
+    "operasi": {
+      "number": 17,
+      "file": "/guides/manual/17-operasi.png",
+      "caption": "Ringkasan operasi dengan waktu data dan batas kesiapan.",
+      "actor": "Owner",
+      "alt": "Ringkasan operasi pada data sintetis."
+    },
+    "penerimaan-operasi": {
+      "number": 18,
+      "file": "/guides/manual/18-penerimaan.png",
+      "caption": "Popup pencatatan keputusan dan pemeriksaan G01 sampai G15.",
+      "actor": "Owner",
+      "alt": "Popup penerimaan uji coba menggunakan data sintetis; belum disimpan."
     }
   },
-  "availabilityNote": "VS-022 diterima dengan pengecualian endpoint publik yang tetap NOT_VERIFIED. VS-023 menyediakan operasi manual per pelanggan; adapter produksi telah diuji pada dua CHR RouterOS 6.49.24/7.25.3 dengan sesi PPPoE hidup dan keadaan awal dipulihkan. Penerimaan akhir mengikuti REPORT VS-023. Perangkat pelanggan fisik, endpoint publik dan penerimaan produksi VS-024 belum diverifikasi. Router LIMITED dan gateway Ubuntu lama LAB_ONLY. Screenshot adalah data sintetis; bukan bukti kesiapan produksi."
+  "availabilityNote": "VS-024 menambahkan ringkasan operasi, ekspor privat, keputusan uji coba dan pengaman pemulihan. Hasil lab tidak menggantikan penerimaan Owner, pengujian server tujuan, endpoint publik atau modem pelanggan nyata. Produksi tetap TUNDA. Router LIMITED dan gateway Ubuntu lama LAB_ONLY. Gambar memakai data sintetis."
 }

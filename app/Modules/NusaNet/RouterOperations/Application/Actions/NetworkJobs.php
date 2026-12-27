@@ -2,6 +2,8 @@
 
 namespace App\Modules\NusaNet\RouterOperations\Application\Actions;
 
+use App\Core\Support\ApplicationDataLock;
+use App\Core\Support\RecoveryState;
 use App\Modules\NusaNet\Billing\Application\Queries\BillingEligibility;
 use App\Modules\NusaNet\CustomerService\Application\Queries\SubscriptionData;
 use App\Modules\NusaNet\OperatorManagement\Application\Queries\ResolveOperatorContext;
@@ -36,6 +38,7 @@ class NetworkJobs
 
     public function request(User $actor, OperatorContext $ctx, string $account, array $input): NetworkJob
     {
+        app(RecoveryState::class)->generation();
         abort_unless(array_diff(array_keys($input), ['operation', 'reason', 'confirmed', 'request_key']) === [], 422);
         $d = Validator::make($input, ['operation' => 'required|in:SUSPEND,RESTORE,VERIFY', 'reason' => 'required|string|min:5|max:500|not_regex:/[\x00-\x1f\x7f]/', 'confirmed' => 'required|accepted', 'request_key' => 'required|uuid'])->validate();
         $ability = ['SUSPEND' => 'suspend', 'RESTORE' => 'restore', 'VERIFY' => 'reconcile'][$d['operation']];
@@ -128,7 +131,7 @@ class NetworkJobs
         $targets = array_values(array_filter($data['secrets'] ?? [], fn ($v) => ($v['name'] ?? null) === $m->ppp_username));
         $target = count($targets) === 1 ? $targets[0] : null;
         $expected = $target ? hash('sha256', json_encode([$r->fingerprint, $m->ppp_username, $target['profile'] ?? '', $target['service'] ?? '', $target['disabled'] ?? ''])) : '';
-        if (! $target || ($target['service'] ?? '') !== 'pppoe' || ($data['fingerprint'] ?? null) !== $r->fingerprint || ! hash_equals($m->evidence_hash, $expected)) {
+        if (! app(RecoveryState::class)->freshEvidence($obs?->observed_at) || ! $target || ($target['service'] ?? '') !== 'pppoe' || ($data['fingerprint'] ?? null) !== $r->fingerprint || ! hash_equals($m->evidence_hash, $expected)) {
             $this->invalid('Bukti identitas pemetaan tidak cocok. Jangan memilih akun pengganti.');
         }
         $writer = null;
@@ -148,7 +151,7 @@ class NetworkJobs
             $writer = ['id' => $a->id, 'revision' => $a->revision, 'hash' => $a->target_hash];
         }
 
-        return ['mapping_revision' => $m->revision, 'subscription_revision' => $s['revision'], 'router_revision' => $r->revision, 'profile_revision' => $p->revision, 'connector_revision' => $c?->revision, 'binding_id' => $t?->id, 'binding_revision' => $t?->binding_revision, 'writer' => $writer, 'billing' => app(BillingEligibility::class)->networkDecision($u, $ctx, $m->subscription_id), 'target' => ['ppp_username' => $m->ppp_username, 'ppp_profile' => $target['profile'], 'fingerprint' => $r->fingerprint, 'disabled' => $target['disabled']]];
+        return ['recovery_generation' => app(RecoveryState::class)->generation(), 'mapping_revision' => $m->revision, 'subscription_revision' => $s['revision'], 'router_revision' => $r->revision, 'profile_revision' => $p->revision, 'connector_revision' => $c?->revision, 'binding_id' => $t?->id, 'binding_revision' => $t?->binding_revision, 'writer' => $writer, 'billing' => app(BillingEligibility::class)->networkDecision($u, $ctx, $m->subscription_id), 'target' => ['ppp_username' => $m->ppp_username, 'ppp_profile' => $target['profile'], 'fingerprint' => $r->fingerprint, 'disabled' => $target['disabled']]];
     }
 
     private function current(NetworkJob $j, $p, $c, $t): bool
@@ -221,6 +224,7 @@ class NetworkJobs
 
     public function accept(NetworkJob $j, NetworkJobAttempt $a, array $result, $p, $c, $t): void
     {
+        abort_unless(($j->snapshot['recovery_generation'] ?? null) === app(RecoveryState::class)->generation(), 409);
         $hash = hash('sha256', json_encode($result, JSON_THROW_ON_ERROR));
         if ($a->finished_at) {
             abort_unless($a->result_hash && hash_equals($a->result_hash, $hash), 409);
@@ -300,6 +304,17 @@ class NetworkJobs
     }
 
     public function execute(string $id, bool $testLocal = false): void
+    {
+        $lock = app(ApplicationDataLock::class);
+        $handle = $lock->acquire();
+        try {
+            $this->executeLocked($id, $testLocal);
+        } finally {
+            $lock->release($handle);
+        }
+    }
+
+    private function executeLocked(string $id, bool $testLocal): void
     {
         abort_if($testLocal && ! app()->environment('testing'), 403);
         for ($step = 0; $step < 4; $step++) {

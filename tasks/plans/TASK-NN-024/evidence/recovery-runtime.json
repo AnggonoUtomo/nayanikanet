@@ -1,0 +1,19 @@
+{
+    "task": "TASK-NN-024",
+    "database": "nusanet_vs024_restore_20261226_180946_d349371c",
+    "active_database_untouched": true,
+    "encrypted_backup": true,
+    "business_invariants_restored": true,
+    "media_restored": true,
+    "old_tokens_rejected": true,
+    "corrupt_archive_rejected": true,
+    "incompatible_schema_rejected": true,
+    "stale_network_job_and_lease_rejected": true,
+    "observations_preserved": true,
+    "controlled_failure_rolled_back": true,
+    "generation_rotated_on_rollback": true,
+    "backup_seconds": 1.513,
+    "restore_seconds": 14.552,
+    "network_hardware_used": false,
+    "production_verified": false
+}

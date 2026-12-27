@@ -9,6 +9,8 @@ use App\Core\Console\Commands\SetupCommand;
 use App\Core\Features\ModuleAvailability;
 use App\Core\Modules\ModuleCatalog;
 use App\Core\Support\ApplicationDataLock;
+use App\Core\Support\DataRestored;
+use App\Core\Support\DataRestorePreparing;
 use App\Core\Support\MigrationPaths;
 use App\Modules\System\AuditLog\Console\BlockActivitylogCleanupCommand;
 use App\Modules\System\SystemHealth\Console\DoctorCommand;
@@ -32,6 +34,13 @@ class FoundationServiceProvider extends ServiceProvider
     {
         $this->app->scoped(ModuleCatalog::class);
         foreach (app(ModuleCatalog::class)->all() as $key => $manifest) {
+            // NUSACORE-DELTA: pengaman tetap berjalan meskipun modul sedang nonaktif.
+            foreach ($manifest['restore_handlers'] ?? [] as $handler) {
+                Event::listen(DataRestored::class, fn () => app($handler)->execute());
+                if (method_exists($handler, 'quiesce')) {
+                    Event::listen(DataRestorePreparing::class, fn () => app($handler)->quiesce());
+                }
+            }
             if (! app(ModuleAvailability::class)->active($key)) {
                 continue;
             }

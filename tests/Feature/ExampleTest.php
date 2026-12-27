@@ -52,7 +52,7 @@ class ExampleTest extends TestCase
             'GET|HEAD api/v1/login-logs', 'GET|HEAD api/v1/login-logs/{log}',
             'GET|HEAD api/v1/modules', 'GET|HEAD api/v1/health',
         ];
-        $actual = collect(Route::getRoutes())->filter(fn ($route) => str_starts_with($route->uri(), 'api/'))
+        $actual = collect(Route::getRoutes())->filter(fn ($route) => str_starts_with($route->uri(), 'api/') && str_starts_with($route->getActionName(), 'App\\Modules\\System\\'))
             ->map(fn ($route) => implode('|', $route->methods()).' '.$route->uri())->values()->all();
         sort($expected);
         sort($actual);

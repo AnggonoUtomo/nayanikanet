@@ -24,6 +24,32 @@ class UiAuthorization
     /** @return list<string> */
     public function for(?User $actor): array
     {
+        $state = app(RequestOperatorContext::class);
+        $ctx = $state->current;
+        $request = request();
+        // NUSACORE-DELTA: hanya petunjuk UI pada satu GET yang telah divalidasi.
+        if (! $actor || ! $ctx || ! $request->isMethod('GET') || $request->attributes->get('validated_operator_context') !== $ctx || app(ImpersonationContext::class)->session) {
+            return $this->calculate($actor);
+        }
+        $key = 'nusanet.ui-permissions:'.$actor->id.':'.$ctx->operatorId.':'.$ctx->roleKey;
+        if ($request->attributes->has($key)) {
+            return $request->attributes->get($key);
+        }
+        app(ResolveOperatorContext::class)->authorize($actor, $ctx);
+        $previous = $state->uiReadContext;
+        try {
+            $state->uiReadContext = $ctx;
+            $result = $this->calculate($actor);
+            $request->attributes->set($key, $result);
+
+            return $result;
+        } finally {
+            $state->uiReadContext = $previous;
+        }
+    }
+
+    private function calculate(?User $actor): array
+    {
         if (! $actor || ! $actor->is_active || $actor->trashed()) {
             return [];
         }

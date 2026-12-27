@@ -72,12 +72,21 @@ class TenantSupportTest extends TestCase
 
     public function test_operator_is_required_and_real_membership_targets_are_listed(): void
     {
+        $existingSessions = ImpersonationSession::count();
         $a = $this->actor();
         [$op,$target] = $this->target();
-        User::factory()->create();
-        $this->actingAs($a)->get('/system/impersonation')->assertInertia(fn (Assert $p) => $p->has('targets', 1)->where('targets.0.operator_id', $op->id)->where('targets.0.role_key', 'owner'));
+        $outsider = User::factory()->create();
+        $this->actingAs($a)->get('/system/impersonation')->assertInertia(fn (Assert $p) => $p->where('targets', function ($rows) use ($op, $target, $outsider) {
+            $matches = collect($rows)->where('operator_id', $op->id)->values();
+            $this->assertCount(1, $matches);
+            $this->assertSame($target->id, $matches[0]['id']);
+            $this->assertSame('owner', $matches[0]['role_key']);
+            $this->assertFalse(collect($rows)->contains('id', $outsider->id));
+
+            return true;
+        }));
         $this->postJson('/system/impersonation', ['target_user_id' => $target->id, 'mode' => 'read_only', 'duration' => 15, 'reason' => 'Membantu pemeriksaan operator lokal'])->assertUnprocessable();
-        $this->assertSame(0, ImpersonationSession::count());
+        $this->assertSame($existingSessions, ImpersonationSession::count());
     }
 
     public function test_read_only_support_has_visible_scope_and_cannot_write_or_switch_then_stop_clears_context(): void

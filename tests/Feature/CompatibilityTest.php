@@ -28,7 +28,7 @@ class CompatibilityTest extends TestCase
     {
         $root = storage_path('framework/testing/task021-'.Str::ulid());
         File::ensureDirectoryExists($root);
-        foreach (['composer.json', 'composer.lock', 'package.json', 'package-lock.json', 'nusacore.json'] as $file) {
+        foreach (['composer.json', 'composer.lock', 'package.json', 'package-lock.json', 'nusacore.json', 'nusanet.json'] as $file) {
             File::copy(base_path($file), $root.'/'.$file);
         }
         foreach (app(MigrationPaths::class)->files() as $file) {
@@ -109,6 +109,14 @@ class CompatibilityTest extends TestCase
         File::move($directory.'/2026_12_12_000012_create_impersonation_sessions.php', $directory.'/2099_01_01_000012_pending.php');
         $this->assertSame('critical', $this->checks($root)['compatibility.schema']['status']);
         $this->assertFalse(DB::table('migrations')->where('migration', '2099_01_01_000012_pending')->exists());
+    }
+
+    public function test_domain_schema_manifest_rejects_changed_migration_contents(): void
+    {
+        $root = $this->fixture();
+        $files = app(MigrationPaths::class)->files($root);
+        File::append(reset($files), "\n// Perubahan sintetis yang belum diterima.\n");
+        $this->assertSame('critical', $this->checks($root)['compatibility.schema']['status']);
     }
 
     public function test_doctor_returns_failure_for_compatibility_and_about_hides_raw_errors(): void

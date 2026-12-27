@@ -1,0 +1,8 @@
+{
+    "database": "nayanikanet",
+    "old_tables_unchanged": 52,
+    "migration_exit": 0,
+    "encrypted_backup_sha256": "d725e91bc26f6b32eef3115d277a78adf9649026447f9162b7b6f3342347e8e1",
+    "restore_tested": false,
+    "at": "2026-12-26T17:50:37+00:00"
+}

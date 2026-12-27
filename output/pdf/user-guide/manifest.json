@@ -1,8 +1,8 @@
 {
     "title":  "Panduan pengguna NusaNet Cloud",
-    "edition":  "26 Desember 2026",
-    "sourceRevision":  "TASK-NN-023",
-    "sourceSha256":  "ff74b9035c15bd374fe822e9e0f5d7486592d374b11e71c4d1208b324898de9d",
+    "edition":  "27 Desember 2026",
+    "sourceRevision":  "TASK-NN-024",
+    "sourceSha256":  "a638bf76b6cb91bbb6423ba9376d12f51347fc923c840ca616b56af8d5a3a4b0",
     "images":  [
                    {
                        "id":  "panduan",
@@ -99,6 +99,18 @@
                        "file":  "/guides/manual/16-network-jobs.png",
                        "sha256":  "9ea6be632b852dab0e961239b378a35b45c610f4ff6f4e449274509e227bb99e",
                        "bytes":  159598
+                   },
+                   {
+                       "id":  "operasi",
+                       "file":  "/guides/manual/17-operasi.png",
+                       "sha256":  "e53a0e04adbe34c630a95fe711a9b8bf7d469e862532aa6b1d1f71befab36f50",
+                       "bytes":  52955
+                   },
+                   {
+                       "id":  "penerimaan-operasi",
+                       "file":  "/guides/manual/18-penerimaan.png",
+                       "sha256":  "178964e8f122ad4ae486cf59a13029cb489c20d6988db12f3eaf1fca7e25c715",
+                       "bytes":  155348
                    }
                ],
     "publications":  [
@@ -141,7 +153,11 @@
                                               "peran-admin-jaringan",
                                               "kendala",
                                               "operasi-pelanggan",
-                                              "kesesuaian-produksi"
+                                              "kesesuaian-produksi",
+                                              "ringkasan-operasi",
+                                              "ekspor-operasional",
+                                              "pemulihan-aman",
+                                              "penerimaan-uji-coba"
                                           ],
                              "images":  [
                                             "panduan",
@@ -159,12 +175,14 @@
                                             "diagnostik",
                                             "router",
                                             "pemetaan",
-                                            "operasi-pelanggan"
+                                            "operasi-pelanggan",
+                                            "operasi",
+                                            "penerimaan-operasi"
                                         ],
-                             "bytes":  1720228,
-                             "sha256":  "74f97bf53fcc90f630b4fb634e11e1857e1ea2820587236fb5d3a7279f15e050",
-                             "pageCount":  59,
-                             "nonblankPages":  59
+                             "bytes":  2028374,
+                             "sha256":  "4952df0778418b67b655786efefe929e667f980a0d50e71da7a6b1fbe37a1a11",
+                             "pageCount":  65,
+                             "nonblankPages":  65
                          },
                          {
                              "edition":  "super-system",
@@ -200,7 +218,11 @@
                                               "peran-super-system",
                                               "kendala",
                                               "operasi-pelanggan",
-                                              "kesesuaian-produksi"
+                                              "kesesuaian-produksi",
+                                              "ringkasan-operasi",
+                                              "ekspor-operasional",
+                                              "pemulihan-aman",
+                                              "penerimaan-uji-coba"
                                           ],
                              "images":  [
                                             "panduan",
@@ -218,12 +240,14 @@
                                             "diagnostik",
                                             "router",
                                             "pemetaan",
-                                            "operasi-pelanggan"
+                                            "operasi-pelanggan",
+                                            "operasi",
+                                            "penerimaan-operasi"
                                         ],
-                             "bytes":  1663635,
-                             "sha256":  "2c57b7a4e6a4e455befb3b5946d2f4e8a277a15c4dc96b1f139e541293aaca21",
-                             "pageCount":  54,
-                             "nonblankPages":  54
+                             "bytes":  1971766,
+                             "sha256":  "5e4ed2e00a0b44f6ca4a9334aeacb592e7a38054dcc1787dadec51f8f69839ed",
+                             "pageCount":  60,
+                             "nonblankPages":  60
                          },
                          {
                              "edition":  "super-admin",
@@ -242,7 +266,9 @@
                                               "pemeliharaan",
                                               "peran-super-admin",
                                               "kendala",
-                                              "kesesuaian-produksi"
+                                              "kesesuaian-produksi",
+                                              "ringkasan-operasi",
+                                              "penerimaan-uji-coba"
                                           ],
                              "images":  [
                                             "panduan",
@@ -250,12 +276,14 @@
                                             "koneksi",
                                             "direct-api-ssl",
                                             "perpindahan-koneksi",
-                                            "diagnostik"
+                                            "diagnostik",
+                                            "operasi",
+                                            "penerimaan-operasi"
                                         ],
-                             "bytes":  878986,
-                             "sha256":  "4d3a6c3d6a40547f90eec73b9907ae5487c85fe495023c6ffc64ea69132100b3",
-                             "pageCount":  27,
-                             "nonblankPages":  27
+                             "bytes":  1166245,
+                             "sha256":  "1c75fcdb5ba455bdad0e2caa001d26f1239f8fc11c98e36e4dee1f1e76e05896",
+                             "pageCount":  31,
+                             "nonblankPages":  31
                          },
                          {
                              "edition":  "owner",
@@ -290,7 +318,10 @@
                                               "peran-owner",
                                               "kendala",
                                               "operasi-pelanggan",
-                                              "kesesuaian-produksi"
+                                              "kesesuaian-produksi",
+                                              "ringkasan-operasi",
+                                              "ekspor-operasional",
+                                              "penerimaan-uji-coba"
                                           ],
                              "images":  [
                                             "panduan",
@@ -308,12 +339,14 @@
                                             "diagnostik",
                                             "router",
                                             "pemetaan",
-                                            "operasi-pelanggan"
+                                            "operasi-pelanggan",
+                                            "operasi",
+                                            "penerimaan-operasi"
                                         ],
-                             "bytes":  1653373,
-                             "sha256":  "d4a01ad436f921054d4e4847bfe9896128fa659c15ad5c264f37c2e703c7fdff",
-                             "pageCount":  53,
-                             "nonblankPages":  53
+                             "bytes":  1950962,
+                             "sha256":  "e466c15fc4779c595c1d281c4dd425ec0b9cc360c6fa5e275d4792b59b298ba5",
+                             "pageCount":  58,
+                             "nonblankPages":  58
                          },
                          {
                              "edition":  "admin",
@@ -340,7 +373,9 @@
                                               "penutupan",
                                               "pemeliharaan",
                                               "peran-admin",
-                                              "kendala"
+                                              "kendala",
+                                              "ringkasan-operasi",
+                                              "ekspor-operasional"
                                           ],
                              "images":  [
                                             "panduan",
@@ -352,12 +387,13 @@
                                             "pembayaran",
                                             "kuitansi",
                                             "laporan",
-                                            "koneksi"
+                                            "koneksi",
+                                            "operasi"
                                         ],
-                             "bytes":  754168,
-                             "sha256":  "296ffa9df2ab0694a1e230ebd6fd37f276d4f78a08511d97bf64738eb106daf9",
-                             "pageCount":  38,
-                             "nonblankPages":  38
+                             "bytes":  829439,
+                             "sha256":  "f94a0dcc39cc03a212e6a284a7e4046725f3b19a7753b15a9697180eb3df05df",
+                             "pageCount":  41,
+                             "nonblankPages":  41
                          },
                          {
                              "edition":  "kasir",
@@ -374,7 +410,8 @@
                                               "laporan",
                                               "pemeliharaan",
                                               "peran-kasir",
-                                              "kendala"
+                                              "kendala",
+                                              "ringkasan-operasi"
                                           ],
                              "images":  [
                                             "panduan",
@@ -382,12 +419,13 @@
                                             "tagihan",
                                             "pembayaran",
                                             "kuitansi",
-                                            "laporan"
+                                            "laporan",
+                                            "operasi"
                                         ],
-                             "bytes":  490711,
-                             "sha256":  "7c980676429e9712dc709aae3719630d00e4ba1af0ad32c105d9e65df26ea389",
-                             "pageCount":  24,
-                             "nonblankPages":  24
+                             "bytes":  555439,
+                             "sha256":  "c99d49acec1dfa25c7161e5254ad576956e3c9bbfd41bcc08ab6090df515d4ad",
+                             "pageCount":  26,
+                             "nonblankPages":  26
                          },
                          {
                              "edition":  "admin-jaringan",
@@ -409,7 +447,8 @@
                                               "peran-admin-jaringan",
                                               "kendala",
                                               "operasi-pelanggan",
-                                              "kesesuaian-produksi"
+                                              "kesesuaian-produksi",
+                                              "ringkasan-operasi"
                                           ],
                              "images":  [
                                             "panduan",
@@ -421,12 +460,13 @@
                                             "diagnostik",
                                             "router",
                                             "pemetaan",
-                                            "operasi-pelanggan"
+                                            "operasi-pelanggan",
+                                            "operasi"
                                         ],
-                             "bytes":  1279229,
-                             "sha256":  "4658eca2be0ddf9be412386bc98cf8809f1e796308be98a3589b7fceb770040b",
-                             "pageCount":  34,
-                             "nonblankPages":  34
+                             "bytes":  1343873,
+                             "sha256":  "54cee335b197fb84ed5e65e551f64ee8c27d8f1ef4512d28c19674c4f7a19bac",
+                             "pageCount":  36,
+                             "nonblankPages":  36
                          }
                      ]
 }

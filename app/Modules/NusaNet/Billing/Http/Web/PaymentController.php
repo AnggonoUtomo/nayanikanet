@@ -2,6 +2,7 @@
 
 namespace App\Modules\NusaNet\Billing\Http\Web;
 
+use App\Core\Tables\TableExports;
 use App\Modules\NusaNet\Billing\Application\Actions\ManagePayments;
 use App\Modules\NusaNet\Billing\Application\Queries\PaymentData;
 use App\Modules\NusaNet\Billing\Application\Queries\PaymentsTable;
@@ -31,7 +32,7 @@ class PaymentController
     {
         Gate::authorize('viewAny', [Payment::class, $this->ctx()]);
 
-        return Inertia::render('NusaNet/Payments/Index', ['table' => $table->for($request)]);
+        return Inertia::render('NusaNet/Payments/Index', ['tableExport' => $request->filled('export') ? app(TableExports::class)->status($request->user(), $request->input('export'), 'tenant.payments.'.app(RequestOperatorContext::class)->current->operatorId) : null, 'table' => $table->for($request)]);
     }
 
     public function show(Request $request, string $payment, PaymentData $data)

@@ -90,7 +90,10 @@ const {default:ReportIndex} = await import(await load('resources/js/Pages/NusaNe
 const {default:TenantDashboard} = await import(await load('resources/js/Pages/NusaNet/OperatorManagement/Dashboard.tsx', {...reportCommon, '../Reports/SnapshotNotice':snapshotNotice, '../Reports/EligibilityNotice':eligibilityNotice, '../Subscriptions/SubscriptionTypes':subscriptionTypes}));
 
 const connectionTypes=await load('resources/js/Pages/NusaNet/NetworkConnections/ConnectionTypes.ts');
-const connectionCommon={...common,'./ConnectionTypes':connectionTypes,'./ConnectionEditor':hidden,'./ConnectionActionDialog':hidden,'../../../Components/NusaDataTable':dataTable};
+const writerDialogModule=await file('export const WriterDialog=()=>null;');
+const networkWritePanel=await load('resources/js/Pages/NusaNet/NetworkJobs/NetworkWritePanel.tsx',{...catalogCommon,'./Index':writerDialogModule});
+const connectionSwitchHistory=await load('resources/js/Pages/NusaNet/NetworkConnections/ConnectionSwitchHistory.tsx',{...catalogCommon,'./ConnectionTypes':connectionTypes});
+const connectionCommon={...common,'./ConnectionTypes':connectionTypes,'./ConnectionEditor':hidden,'./ConnectionActionDialog':hidden,'./TunnelProvisionDialog':hidden,'./DirectProvisionDialog':hidden,'./ConnectionSwitchHistory':connectionSwitchHistory,'../../../Components/NusaDataTable':dataTable,'../NetworkJobs/NetworkWritePanel':networkWritePanel};
 const {default:ConnectionIndex}=await import(await load('resources/js/Pages/NusaNet/NetworkConnections/Index.tsx',connectionCommon));
 const {default:ConnectionShow}=await import(await load('resources/js/Pages/NusaNet/NetworkConnections/Show.tsx',connectionCommon));
 const {default:RealConnectionEditor}=await import(await load('resources/js/Pages/NusaNet/NetworkConnections/ConnectionEditor.tsx',{...catalogCommon,'./ConnectionTypes':connectionTypes,'../../../Components/NusaFormField':reportField,'../../../Components/NusaFormSheet':invoiceSheet}));
@@ -291,8 +294,9 @@ test('tugas connector menyembunyikan permintaan tanpa izin dan panduan mengikuti
 
 
 test('router menyembunyikan pendaftaran tanpa izin dan panduan mengikuti peran', async()=>{
+ actor(['tenant.routers.view']);
  const connectorTypes019=await load('resources/js/Pages/NusaNet/Connectors/Types.ts');
- const {default:Routers019,ReadRequest}=await import(await load('resources/js/Pages/NusaNet/Routers/Index.tsx',{...catalogCommon,'../../../Components/NusaDataTable':dataTable,'../../../Components/NusaPagination':hidden,'../Connectors/Types':connectorTypes019}));
+ const {default:Routers019,ReadRequest}=await import(await load('resources/js/Pages/NusaNet/Routers/Index.tsx',{...catalogCommon,'../../../Components/NusaDataTable':dataTable,'../../../Components/NusaPagination':hidden,'../NetworkConnections/ConnectionSwitchDialog':hidden,'../Connectors/Types':connectorTypes019}));
  const props019={table:{},options:[],canCreate:true,requestKey:'contoh'};
  renderToStaticMarkup(createElement(ReadRequest,{device:{id:'router',name:'Uji',revision:1},type:'ROUTER_INSPECT',requestKey:'server-uuid',close(){}}));
  actor(['tenant.routers.view']);let html=renderToStaticMarkup(createElement(Routers019,props019));assert.doesNotMatch(html,/Daftarkan router/);assert.match(html,/Pemeriksaan tanpa perubahan/);

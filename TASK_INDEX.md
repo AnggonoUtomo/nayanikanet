@@ -1,5 +1,17 @@
 # Indeks Tugas
 
+## Kelanjutan terbaru - 27 Desember 2026
+
+Pengguna sudah meminta melanjutkan setelah jeda. **Bagian aplikasi/dokumen VS-024 selesai diverifikasi; penerimaan operasional tetap IN_PROGRESS.** Kemajuan diterima **24/25**, produksi **TUNDA**. PLAN tetap APPROVED dengan hash e2971ec387ea411a39160001fe72ac92ccc2b2c9ae4d11a61a0c3c1d32e4e46f; tidak memerlukan persetujuan ulang.
+
+Ringkasan operasi, ekspor privat pelanggan/tagihan/pembayaran, popup keputusan dua pihak dan pengaman pemulihan tersedia. Regresi gabungan **526/526 kasus PHP dan 86/86 tes JavaScript** lulus; ini cakupan lintas putaran setelah interupsi, bukan satu proses penuh tanpa jeda. Bukti pemulihan PostgreSQL/media, kapasitas 100/400/800 pelanggan, 11 pemeriksaan browser, TypeScript/build, Go/vet dan delapan PDF/402 halaman tetap berlaku. Delapan PDF dirakit/dirender ulang setelah penyamaan akhir baris LF; acuan kode instalasi diperbarui ke dasar 8300bcf dan TASK-NN-024. Izin keputusan platform yang dicabut juga dibuktikan langsung.
+
+Penghalang penerimaan: audit Composer 39 catatan pada 11 paket belum dinilai/diperbaiki; server/gateway tujuan yang dipelihara dan tahan reboot, SSR/dua antrean/penjadwal, cadangan di luar server/retensi/pemulihan tujuan, endpoint publik, satu pelanggan/modem fisik yang diotorisasi dan keputusan Owner/pengelola platform sebenarnya belum lengkap. Router LIMITED, Ubuntu lama LAB_ONLY. Tidak ada klaim bebas kendala saat pemasangan nyata.
+
+[REPORT VS-024](tasks/plans/TASK-NN-024/REPORT.md), [bukti regresi](tasks/plans/TASK-NN-024/evidence/regression-summary.json) dan [serah terima](tasks/plans/TASK-NN-024/RESUME.md). check-plan PASS; check-report BLOCKED karena REPORT IN_PROGRESS. Bagian yang selesai disimpan sebagai commit lokal; **push hasil VS-024 belum diotorisasi**. Commit remote terakhir sebelum pekerjaan ini adalah 8300bcf. Jangan membuka VS berikutnya atau mengulang bukti sah tanpa perubahan terkait.
+
+Bagian berikut merupakan riwayat; gunakan catatan di atas sebagai status terbaru.
+
 ## Penerimaan terbaru - VS-023 selesai dengan pengecualian
 
 26 Desember 2026: **VS-023 COMPLETE / ACCEPTED_WITH_EXCEPTION**, REPORT dan check-report PASS. Operasi manual satu pelanggan tersedia dari popup hingga hasil router, mencakup izin, audit, idempotensi, pembacaan ulang, penahanan pusat, data contoh dan panduan. Kemajuan diterima **24/25**.
@@ -212,6 +224,6 @@ Perbaikan penerimaan VS-008: [TASK-NN-UI-001](tasks/plans/TASK-NN-UI-001/REPORT.
 | 20 | VS-020 | Pencocokan PPPoE dan kepemilikan yang dikelola | Selesai (`COMPLETE`), penerimaan lokal | [PLAN](tasks/plans/TASK-NN-020/PLAN.md), [APPROVAL](tasks/plans/TASK-NN-020/APPROVAL.md), [REPORT](tasks/plans/TASK-NN-020/REPORT.md) |
 | 21 | VS-021 | Jalur koneksi alternatif Secure Tunnel | Selesai (`COMPLETE`), `ACCEPTED_WITH_EXCEPTION`; ROS6/dua router ditunda | [PLAN](tasks/plans/TASK-NN-021/PLAN.md), [APPROVAL](tasks/plans/TASK-NN-021/APPROVAL.md), [REPORT](tasks/plans/TASK-NN-021/REPORT.md), [CHANGE_REQUEST](tasks/plans/TASK-NN-021/CHANGE_REQUEST.md) |
 | 22 | VS-022 | Alternatif Direct API-SSL dan perpindahan mode | Selesai dengan pengecualian publik (`COMPLETE/ACCEPTED_WITH_EXCEPTION`) | [REPORT](tasks/plans/TASK-NN-022/REPORT.md), [keputusan](tasks/plans/TASK-NN-022/CHANGE_REQUEST.md) |
-| 23 | VS-023 | Penghentian dan pemulihan layanan manual di seluruh jalur koneksi | Rencana siap; persetujuan PENDING (`NOT_STARTED`) | [PLAN](tasks/plans/TASK-NN-023/PLAN.md), [APPROVAL](tasks/plans/TASK-NN-023/APPROVAL.md) |
-| 24 | VS-024 | Laporan, pemulihan cadangan, penguatan keamanan, dan uji coba | Menunggu VS-023 (`NOT_STARTED`) | Rancangan lokal belum disetujui |
+| 23 | VS-023 | Penghentian dan pemulihan layanan manual di seluruh jalur koneksi | Selesai dengan pengecualian publik (`COMPLETE/ACCEPTED_WITH_EXCEPTION`) | [REPORT](tasks/plans/TASK-NN-023/REPORT.md), [persetujuan](tasks/plans/TASK-NN-023/APPROVAL.md) |
+| 24 | VS-024 | Laporan, pemulihan cadangan, penguatan keamanan, dan uji coba | Aplikasi/lab terverifikasi; penerimaan nyata terbuka (`IN_PROGRESS`) | [PLAN](tasks/plans/TASK-NN-024/PLAN.md), [APPROVAL](tasks/plans/TASK-NN-024/APPROVAL.md), [REPORT](tasks/plans/TASK-NN-024/REPORT.md) |
 | 25 | VS-025 | REST API Android pelanggan dan popup pengelolaan akses | Selesai (`COMPLETE`), penerimaan lokal | [Rencana](tasks/plans/TASK-NN-API-001/PLAN.md); [persetujuan](tasks/plans/TASK-NN-API-001/APPROVAL.md); [perubahan](tasks/plans/TASK-NN-API-001/CHANGE_REQUEST.md); [laporan](tasks/plans/TASK-NN-API-001/REPORT.md) |

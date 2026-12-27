@@ -1,6 +1,6 @@
 // Satu sumber naskah. HTML dan PDF dibuat melalui scripts/docs/build-installation-guide.mjs.
 import { gatewayPages, gatewayExampleFiles } from './gateway-guide.mjs';
-export const edition = '26 Desember 2026';
+export const edition = '27 Desember 2026';
 export const supportingSources = ['resources/content/gateway-guide.mjs', ...gatewayExampleFiles];
 const e = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const p = text => `<p>${text}</p>`;
@@ -16,6 +16,7 @@ const form = (title, rows) => `<figure><div class="form-example"><div class="for
 const page = (id, part, title, intro, body, done, sources = []) => ({id, part, title, intro, body, done, sources});
 
 export const images = {
+ operasi: {file:'public/guides/manual/17-operasi.png',alt:'Ringkasan operasi pada data sintetis'},
  operator: {file:'public/guides/manual/02-operator.png',alt:'Tangkapan layar pilihan operator dengan data contoh'},
  koneksi: {file:'public/guides/manual/10-koneksi.png',alt:'Tangkapan layar halaman Koneksi jaringan'},
  diagnostik: {file:'public/guides/manual/11-diagnostik.png',alt:'Tangkapan layar Tugas dan diagnostik connector'},
@@ -482,6 +483,7 @@ table(['Pemeriksaan','Hasil yang diperlukan'],[
 box('Paket connector tidak ikut clone', 'Aplikasi bisa berhasil login tetapi tombol unduhan connector belum tersedia. Sediakan paket resmi beserta manifest sesuai bagian D; jangan menyebarkan paket tanpa memeriksa checksum.'),
 'Web VPS dapat dipakai staf dan semua peringatan pemasangan memiliki tindak lanjut.', ['repo','laravel']),
 );
+
 
 pages.push(
 page('pengaturan-awal','D / Aplikasi dan connector','Atur email, identitas dan cadangan',
@@ -1120,4 +1122,24 @@ list('Samakan commit, berkas lock, migrasi, checksum dan platform Windows/Linux 
 box('Temuan nyata reboot','Gateway salinan Ubuntu kembali memuat konfigurasi lab lama setelah reboot dan dipulihkan manual. Ubuntu tersebut LAB_ONLY; jangan menjadikannya layanan produksi siap pakai.','warning')+
 p('Matriks bukti, perbedaan lingkungan dan langkah penerimaan: docs/network/PRODUCTION_COMPATIBILITY.md.'),
 'Keputusan produksi tetap TUNDA sampai pekerjaan operasional dan lingkungan tujuan diterima.', ['repo'])
+);
+
+pages.push(
+page('operasi-vs024','H / Operasi dan kesiapan','Membaca kondisi setiap lapisan',
+'Kondisi halaman, program lokal dan router harus dibaca terpisah. Status satu lapisan tidak membuktikan lapisan lain sehat.',
+image('operasi','Ringkasan operasi menggunakan data sintetis; bukan penerimaan produksi.')+
+list('Buka Ringkasan operasi pada operator yang benar. Pengelola pusat membuka Kesiapan operasi.','Cocokkan waktu data; muat ulang ringkasan yang lebih dari lima menit. Bukti perangkat tetap mengikuti waktu pengamatan aslinya.','Periksa antrean default untuk tugas jaringan dan table-exports untuk ekspor. Pekerja yang hidup pada satu antrean tidak membuktikan antrean lainnya hidup.','Owner/Admin dapat mengekspor daftar pelanggan, tagihan dan pembayaran sesuai penyaring. Hasil besar menunggu pekerja table-exports; tautan privat berlaku satu jam.')+
+box('Jangan menebak kondisi pelanggan','Connector yang memberi kabar tidak membuktikan router dapat dijangkau. Belum diketahui harus ditindaklanjuti dengan pembacaan yang berwenang.'),
+'Setiap lapisan dibaca bersama waktu dan keterbatasannya.', ['repo']),
+page('restore-vs024','H / Operasi dan kesiapan','Pemulihan yang tidak menghidupkan izin lama',
+'Latih pemulihan hanya pada database dan media khusus uji. Pemulihan aplikasi aktif memerlukan jendela pemeliharaan serta otorisasi tersendiri.',
+list('Simpan arsip terenkripsi beserta kunci yang dikelola terpisah. Pertahankan APP_KEY yang benar untuk data terenkripsi. Jangan menaruh rahasia dalam laporan.','Pastikan daftar migrasi pada arsip cocok dengan kode. nusanet.json memeriksa tambahan skema aplikasi turunan; nomor skema fondasi NusaCore tidak diganti.','Penanda RECOVERY_ROOT harus privat, tahan kehilangan saat rilis ulang dan berada di luar isi cadangan. Jangan mengembalikan penanda lama bersama database.','Gunakan alur Cadangan yang mengunci aplikasi, menyiapkan arsip pengaman dan memulihkan database/media. Kegagalan yang belum pasti mempertahankan pemeliharaan.','Setelah berhasil, masuk ulang; sesi, token dan connector lama dicabut. Periksa transaksi, lalu pasangkan dan verifikasi ulang setiap jalur jaringan serta router.','Bila penanda hilang atau tidak cocok, hentikan operasi. Jangan menghapus penanda atau memaksa aplikasi hidup untuk melewati pengaman.')+
+box('Usulan sasaran pemulihan','RPO 24 jam berarti paling banyak satu hari perubahan data yang dapat hilang; RTO 60 menit berarti sasaran waktu layanan pulih. Ini masih usulan yang harus disetujui pemilik operasi.')+
+p('Prosedur dan batas bukti: docs/operations/PILOT_READINESS.md. Arsip lama tanpa daftar migrasi ditolak oleh versi ini; pertahankan arsip dan pulihkan pada kode yang sesuai di lingkungan terpisah.'),
+'Transaksi cocok, token lama ditolak dan jaringan menunggu bukti baru.', ['repo']),
+page('penerimaan-vs024','H / Operasi dan kesiapan','Menentukan lanjut atau tunda uji coba',
+'Pemasangan aplikasi tidak otomatis berarti produksi diterima. Keputusan harus dibuat oleh pemilik operator dan pengelola platform yang sebenarnya.',
+list('Tetapkan commit yang akan diuji dan kumpulkan bukti G01 sampai G15. Gunakan hasil sebenarnya; pengujian yang belum dilakukan tetap Belum diverifikasi.','Owner dan pengelola platform memakai akun berbeda, tanpa impersonasi. Buka Catat keputusan uji coba dan pilih operator yang sama.','Isi rujukan bukti serta alasan. Catat Bersyarat terlebih dahulu bila menunggu pasangan. Lanjut memerlukan semua pemeriksaan lulus dan catatan pasangan yang cocok dalam 24 jam.','Pada mesin tujuan, uji HTTPS, TLS API-SSL, antrean, penjadwal, SSR, email, cadangan/pemulihan serta layanan setelah reboot. Jalankan satu pelanggan uji yang mendapat izin.','Catat kekurangan endpoint publik, modem/ONT nyata, kapasitas VPS dan gateway yang belum terpelihara. Hasil lab virtual tidak menggantikan bukti ini.')+
+box('Keadaan proyek saat panduan dibuat','Audit Composer menemukan peringatan dependensi yang perlu dinilai dan ditangani; jangan melewati pemeriksaan keamanan. Produksi tetap TUNDA. Dua CHR dan pemulihan terisolasi memberi bukti lab; endpoint publik, server tujuan serta penerimaan operator nyata belum tersedia. Router LIMITED dan Ubuntu lama LAB_ONLY.','warning'),
+'Keputusan dapat ditelusuri, batas lingkungan nyata tetap terlihat dan tidak ada persetujuan yang dibuat atas nama pengguna.', ['repo'])
 );

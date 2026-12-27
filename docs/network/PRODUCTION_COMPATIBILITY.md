@@ -57,3 +57,8 @@ Protokol API yang dipakai memang mengikuti antarmuka RouterOS, termasuk query pe
 8. Selesaikan pemulihan cadangan, beban, pemantauan, prosedur insiden dan keputusan penerimaan VS-024. Catat kekurangan yang tersisa sebelum menetapkan lanjut uji coba terbatas.
 
 Dokumen ini tidak mengotorisasi penulisan perangkat produksi. Tujuannya memastikan perbedaan lingkungan terlihat sebelum pelaksanaan dan tidak ditutupi oleh hasil lab yang lulus.
+# Tambahan VS-024 - 27 Desember 2026
+
+Pengaman pemulihan dan pelaporan telah diuji pada aplikasi lokal dengan PostgreSQL terisolasi. Token, tugas serta izin jaringan dari cadangan lama ditolak; kegagalan pemulihan mengembalikan cadangan pengaman tanpa menimpa aplikasi aktif. Kapasitas diuji melalui HTTP Kernel Laravel dengan SSR dimatikan: lima pengguna, dua operator, 100/400/800 pelanggan sintetis. Hasil tersebut tidak membuktikan Nginx/Apache, TLS publik, SSR berjalan, kapasitas VPS atau modem pelanggan fisik.
+
+Keputusan produksi tetap TUNDA. Selain penerimaan lingkungan nyata sebelumnya, audit Composer 27 Desember melaporkan peringatan dependensi yang perlu dinilai dan ditangani. Hasil rinci: [laporan VS-024](../../tasks/plans/TASK-NN-024/REPORT.md), [bukti beban](../../tasks/plans/TASK-NN-024/evidence/capacity-runtime.json), [bukti pemulihan](../../tasks/plans/TASK-NN-024/evidence/recovery-runtime.json), dan [audit dependensi](../../tasks/plans/TASK-NN-024/evidence/dependency-audit.json).

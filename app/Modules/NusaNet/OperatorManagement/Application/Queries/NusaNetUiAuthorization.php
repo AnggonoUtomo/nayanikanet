@@ -17,6 +17,7 @@ use App\Modules\NusaNet\OperatorManagement\Domain\OperatorContext;
 use App\Modules\NusaNet\OperatorManagement\Policies\OperatorMembershipPolicy;
 use App\Modules\NusaNet\OperatorManagement\Policies\OperatorPolicy;
 use App\Modules\NusaNet\OperatorManagement\Policies\OperatorSettingsPolicy;
+use App\Modules\NusaNet\ReportingOperations\Policies\OperationsPolicy;
 use App\Modules\NusaNet\RouterOperations\Policies\NetworkAccountPolicy;
 use App\Modules\NusaNet\RouterOperations\Policies\NetworkJobPolicy;
 use App\Modules\NusaNet\RouterOperations\Policies\RouterPolicy;
@@ -39,7 +40,7 @@ class NusaNetUiAuthorization
                 $this->rules[$permission] = [$policy, $ability];
             }
         }
-        foreach ([ConnectionPolicy::class, ConnectorPolicy::class, ConnectorJobPolicy::class, RouterPolicy::class, NetworkAccountPolicy::class, NetworkJobPolicy::class] as $policy) {
+        foreach ([OperationsPolicy::class, ConnectionPolicy::class, ConnectorPolicy::class, ConnectorJobPolicy::class, RouterPolicy::class, NetworkAccountPolicy::class, NetworkJobPolicy::class] as $policy) {
             foreach ($policy::ABILITIES as $permission => $ability) {
                 $this->rules[$permission] = [$policy, $ability];
             }

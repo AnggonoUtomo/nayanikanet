@@ -27,6 +27,7 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
+use Tests\Support\IsolatedTaskDatabase;
 use Tests\TestCase;
 
 class NetworkAccountMappingTest extends TestCase
@@ -42,7 +43,7 @@ class NetworkAccountMappingTest extends TestCase
 
     private function fixture(): array
     {
-        $this->assertSame('nayanikanet_testing', DB::selectOne('select current_database() as name')->name);
+        $this->assertTrue(IsolatedTaskDatabase::allowed(), 'Fixture hanya untuk database testing atau target VS-024 dengan penanda yang cocok.');
         $f = $this->callFixture('fixture');
         $f['router'] = $this->callFixture('register', [$f]);
         $this->observe($f);

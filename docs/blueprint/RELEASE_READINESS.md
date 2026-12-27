@@ -21,3 +21,13 @@ Belum dijalankan. Memerlukan matriks RouterOS 6/7, pemulihan connector, validasi
 **24/25 VS diterima**, setelah VS-022 dan VS-023 diterima dengan pengecualian endpoint publik yang belum tersedia. Penulisan/pemulihan satu akun tepat berhasil pada dua CHR, termasuk sesi PPPoE dan isolasi. Pengujian Linux, aplikasi, UI serta PDF tersedia pada [REPORT VS-023](../../tasks/plans/TASK-NN-023/REPORT.md). Status sebelumnya di atas adalah riwayat.
 
 Pemeriksaan B belum lulus menyeluruh karena VS-024 belum selesai. Pemeriksaan C/produksi tetap **TUNDA**: restore penuh, beban, pemantauan, layanan boot/reboot, server/alamat tujuan, endpoint publik dan satu pelanggan fisik yang diotorisasi masih perlu penerimaan. Ubuntu lab bukan gateway produksi. [Matriks kesesuaian dan temuan](../network/PRODUCTION_COMPATIBILITY.md) menjadi acuan pemindahan virtual ke nyata; tidak ada jaminan seluruh pemasangan bebas kendala.
+
+## Bukti aplikasi VS-024 - 27 Desember 2026
+
+Ringkasan operasi, ekspor privat, keputusan dua pihak dan pengaman pemulihan telah diterapkan. Pemulihan PostgreSQL/media pada target khusus lulus, termasuk arsip rusak/skema tidak cocok, pencabutan token, tugas/izin lama dan pemulihan pengaman saat gagal. Beban lima pengguna pada dua operator dengan 100/400/800 pelanggan sintetis lulus target p95 halaman Laravel di bawah dua detik; ini HTTP Kernel lokal tanpa SSR/server Web/VPS, bukan kapasitas produksi.
+
+Audit npm tidak menemukan peringatan. Audit Composer menemukan peringatan pada dependensi yang terkunci serta peringatan keamanan alat Composer; jangan menyatakan pemeriksaan keamanan lulus. Penilaian dan perbaikannya memerlukan pekerjaan dependensi tersendiri. Rincian dan hasil pengujian lain mengikuti [REPORT VS-024](../../tasks/plans/TASK-NN-024/REPORT.md).
+
+Setelah kelanjutan 27 Desember, seluruh **526 kasus PHP dan 86 tes JavaScript** memiliki bukti lulus dalam cakupan gabungan, termasuk perbaikan kegagalan setelah interupsi. Ini bukan satu proses penuh tanpa jeda. Pemeriksaan B/C tetap belum diterima; hasil perangkat lunak dan lab tidak menggantikan kesiapan lingkungan serta keputusan Owner/pengelola platform sebenarnya. check-report VS-024 tetap BLOCKED dengan REPORT IN_PROGRESS.
+
+Kemajuan diterima tetap **24/25**. VS-024 IN_PROGRESS dan produksi TUNDA sampai kekurangan keamanan, lingkungan tujuan, endpoint publik, modem pelanggan fisik serta penerimaan Owner/pengelola platform yang sebenarnya dituntaskan. Tidak ada keputusan lanjut yang dibuat atas nama mereka.

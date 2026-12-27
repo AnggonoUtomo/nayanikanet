@@ -2,6 +2,7 @@
 
 namespace App\Modules\NusaNet\Billing\Http\Web;
 
+use App\Core\Tables\TableExports;
 use App\Modules\NusaNet\Billing\Application\Actions\ManageInvoices;
 use App\Modules\NusaNet\Billing\Application\Queries\BillingEligibility;
 use App\Modules\NusaNet\Billing\Application\Queries\InvoiceData;
@@ -28,7 +29,7 @@ class InvoiceController
     {
         Gate::authorize('viewAny', [Invoice::class, $this->ctx()]);
 
-        return Inertia::render('NusaNet/Invoices/Index', ['operator' => Operator::findOrFail($this->ctx()->operatorId)->only('id', 'name', 'code'), 'table' => $table->for($request), 'generation' => session('invoice_generation')]);
+        return Inertia::render('NusaNet/Invoices/Index', ['operator' => Operator::findOrFail($this->ctx()->operatorId)->only('id', 'name', 'code'), 'tableExport' => $request->filled('export') ? app(TableExports::class)->status($request->user(), $request->input('export'), 'tenant.invoices.'.app(RequestOperatorContext::class)->current->operatorId) : null, 'table' => $table->for($request), 'generation' => session('invoice_generation')]);
     }
 
     public function show(Request $request, string $invoice, InvoiceData $data)

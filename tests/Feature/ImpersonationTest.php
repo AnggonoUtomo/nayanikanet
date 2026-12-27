@@ -320,7 +320,7 @@ class ImpersonationTest extends TestCase
         $o->givePermissionTo('system.tokens.view');
         $t->givePermissionTo('system.tokens.view');
         $this->start($o, $t);
-        $this->get('/tenant')->assertInertia(fn (Assert $p) => $p->where('auth.canManageTokens', false)->missing('summary')->where('auth.permissions', ['tenant.workspace.view']));
+        $this->get('/tenant')->assertInertia(fn (Assert $p) => $p->where('auth.canManageTokens', false)->missing('summary')->where('auth.permissions', ['tenant.invoices.view', 'tenant.operations.view', 'tenant.payments.view', 'tenant.workspace.view']));
         $this->get('/account/tokens')->assertForbidden();
     }
 }

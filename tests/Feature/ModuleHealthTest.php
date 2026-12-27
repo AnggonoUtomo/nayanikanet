@@ -87,7 +87,8 @@ class ModuleHealthTest extends TestCase
     public function test_registry_is_filtered_paginated_and_omits_internal_metadata(): void
     {
         $u = $this->actor();
-        $this->actingAs($u)->get('/system/modules')->assertInertia(fn (Assert $p) => $p->component('System/Modules/Index')->where('summary.modules', 16)->where('table.meta.total', 16)->has('table.data', 10)->where('table.can.export', false)->missing('table.data.0.providers')->missing('table.data.0.routes'));
+        $declared = count(app(ModuleCatalog::class)->all());
+        $this->actingAs($u)->get('/system/modules')->assertInertia(fn (Assert $p) => $p->component('System/Modules/Index')->where('summary.modules', $declared)->where('table.meta.total', $declared)->has('table.data', 10)->where('table.can.export', false)->missing('table.data.0.providers')->missing('table.data.0.routes'));
         $this->get('/system/modules?search=Pengguna')->assertInertia(fn (Assert $p) => $p->where('table.meta.total', 1)->where('table.data.0.key', 'system.user-management'));
         $this->get('/system/modules?filters[namespace]=Core')->assertInertia(fn (Assert $p) => $p->where('table.meta.total', 2));
         $this->getJson('/system/modules?search=aa')->assertUnprocessable();
@@ -130,6 +131,7 @@ class ModuleHealthTest extends TestCase
 
     public function test_diagnostics_report_real_evidence_and_reject_missing_stale_future_or_wrong_worker(): void
     {
+        config(['inertia.ssr.enabled' => true]);
         $e = $this->evidence();
         $probe = app(SystemDiagnostics::class);
         $rows = collect($probe->inspect()['checks'])->keyBy('key');
@@ -155,6 +157,14 @@ class ModuleHealthTest extends TestCase
         $rows = collect($probe->inspect()['checks'])->keyBy('key');
         $this->assertSame('warning', $rows['queue']['status']);
         $this->assertSame('warning', $rows['backup']['status']);
+    }
+
+    public function test_ssr_health_requires_enabled_service_even_when_endpoint_responds(): void
+    {
+        config(['inertia.ssr.enabled' => false]);
+        $this->assertSame('warning', collect(app(SystemDiagnostics::class)->inspect()['checks'])->keyBy('key')['ssr']['status']);
+        config(['inertia.ssr.enabled' => true]);
+        $this->assertSame('healthy', collect(app(SystemDiagnostics::class)->inspect()['checks'])->keyBy('key')['ssr']['status']);
     }
 
     public function test_probe_errors_are_safe_and_do_not_leak_raw_configuration(): void
@@ -193,6 +203,7 @@ class ModuleHealthTest extends TestCase
         $e->records['queue-heartbeat'] = ['connection' => 'database', 'queue' => 'table-exports', 'observed_at' => time()];
         $rows = collect(app(SystemDiagnostics::class)->inspect()['checks'])->keyBy('key');
         $this->assertSame('healthy', $rows['queue']['status']);
+        $this->assertSame('warning', $rows['network_queue']['status']);
     }
 
     public function test_snapshot_reuses_only_short_lived_cache_and_recovers_from_cache_failure(): void
@@ -223,7 +234,7 @@ class ModuleHealthTest extends TestCase
         $this->evidence();
         $u = $this->actor();
         $before = array_map(fn ($table) => DB::table($table)->count(), ['audit_logs', 'global_settings', 'users', 'jobs', 'personal_access_tokens']);
-        $this->actingAs($u)->get('/system/health')->assertInertia(fn (Assert $p) => $p->component('System/SystemHealth/Index')->has('diagnostics.checks', 9)->where('diagnostics.cache_seconds', 15)->missing('diagnostics.connection'));
+        $this->actingAs($u)->get('/system/health')->assertInertia(fn (Assert $p) => $p->component('System/SystemHealth/Index')->has('diagnostics.checks', 10)->where('diagnostics.cache_seconds', 15)->missing('diagnostics.connection'));
         $u->revokePermissionTo('system.health.view');
         $this->withHeaders(['X-Inertia' => 'true', 'X-Inertia-Version' => app(HandleInertiaRequests::class)->version(request()), 'X-Inertia-Partial-Component' => 'System/SystemHealth/Index', 'X-Inertia-Partial-Data' => 'diagnostics'])->get('/system/health')->assertForbidden();
         $this->flushHeaders();

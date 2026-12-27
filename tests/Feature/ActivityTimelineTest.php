@@ -50,6 +50,7 @@ class ActivityTimelineTest extends TestCase
 
     public function test_real_two_actor_events_are_scoped_and_sensitive_values_are_not_serialized(): void
     {
+        $existingAuditCount = DB::table('audit_logs')->count();
         $owner = User::factory()->create(['name' => 'Pemilik']);
         $operator = User::factory()->create(['name' => 'Operator']);
         $other = User::factory()->create();
@@ -67,7 +68,7 @@ class ActivityTimelineTest extends TestCase
         $this->assertTrue($row['actors_differ']);
         $this->assertStringNotContainsString('PRIVATE_', json_encode($result));
         $this->assertStringNotContainsString('impersonation_session_id', json_encode($result));
-        $this->assertSame(3, DB::table('audit_logs')->count());
+        $this->assertSame($existingAuditCount + 3, DB::table('audit_logs')->count());
     }
 
     public function test_limit_order_invalid_changes_and_inactive_accounts_are_safe(): void
@@ -94,6 +95,7 @@ class ActivityTimelineTest extends TestCase
 
     public function test_demo_permission_seed_is_idempotent_protected_and_never_runs_in_production(): void
     {
+        $existingAuditCount = DB::table('audit_logs')->count();
         $demo = User::factory()->create(['email' => 'demo@nusacore.test']);
         $demo->assignRole(Role::firstOrCreate(['name' => 'pengguna-demo', 'guard_name' => 'web']));
         $ordinary = User::factory()->create();
@@ -104,7 +106,7 @@ class ActivityTimelineTest extends TestCase
         $this->assertTrue($demo->fresh()->can('system.audit.view'));
         $this->assertFalse($ordinary->fresh()->can('system.audit.view'));
         $this->assertSame($hash, $demo->fresh()->password);
-        $this->assertSame(0, DB::table('audit_logs')->count());
+        $this->assertSame($existingAuditCount, DB::table('audit_logs')->count());
         $this->app->detectEnvironment(fn () => 'production');
         try {
             $this->expectException(\LogicException::class);

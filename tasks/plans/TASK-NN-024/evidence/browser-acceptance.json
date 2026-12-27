@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "source": "SYNTHETIC_BROWSER_FIXTURE",
+  "checks": {
+    "owner_page": true,
+    "popup_focus": true,
+    "fifteen_gates": true,
+    "popup_320": true,
+    "page_320": true,
+    "owner_export": true,
+    "cashier_no_review": true,
+    "cashier_customers_link_hidden": true,
+    "cashier_no_export": true,
+    "network_no_finance": true,
+    "platform_layers": true
+  },
+  "errors": []
+}

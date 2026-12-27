@@ -1,0 +1,164 @@
+{
+  "task": "TASK-NN-024",
+  "date": "27 Desember 2026",
+  "status": "PASS",
+  "checked_files": [
+    {
+      "file": "resources/content/user-guide.json",
+      "sha256": "a638bf76b6cb91bbb6423ba9376d12f51347fc923c840ca616b56af8d5a3a4b0",
+      "working_copy_matches": true,
+      "staged_git_matches": true
+    },
+    {
+      "file": "resources/content/installation-guide.mjs",
+      "sha256": "b24bf78d13039bb8460f03e7864135a4ccbfe1130494696909978ef6b0998475",
+      "working_copy_matches": true,
+      "staged_git_matches": true
+    },
+    {
+      "file": "docs/installation/INSTALLATION_GUIDE.html",
+      "sha256": "eb04568c5612826149fe2feccc8ae49ba1b35ab299a894988258a519bb8e572a",
+      "working_copy_matches": true,
+      "staged_git_matches": true
+    },
+    {
+      "file": "resources/content/gateway-guide.mjs",
+      "sha256": "d7c7611144f1b1a3cb92d65ddb7f2bd1c2c0c8c0cf54c4bd55ac9c7788f3db89",
+      "working_copy_matches": true,
+      "staged_git_matches": true
+    },
+    {
+      "file": "docs/network/examples/tunnel-registry.example.json",
+      "sha256": "2a56f1c351d1e4e53fcd1854bd0926a4893584374fae994a825c28f6390ce0a2",
+      "working_copy_matches": true,
+      "staged_git_matches": true
+    },
+    {
+      "file": "docs/network/examples/peer-policy-pusat.example.json",
+      "sha256": "9a3af69eed7b66c59646cafe72183d8a0a5a4062799eb0f96a8a956b6da5bde8",
+      "working_copy_matches": true,
+      "staged_git_matches": true
+    },
+    {
+      "file": "docs/network/examples/probe-config-pusat.example.json",
+      "sha256": "7bfb12227ab34044bd52f93fb8c5820aeb1a7369669974372e7383310c2e6851",
+      "working_copy_matches": true,
+      "staged_git_matches": true
+    },
+    {
+      "file": "output/pdf/user-guide/panduan-lengkap.pdf",
+      "sha256": "4952df0778418b67b655786efefe929e667f980a0d50e71da7a6b1fbe37a1a11",
+      "working_copy_matches": true,
+      "staged_git_matches": true
+    },
+    {
+      "file": "output/pdf/user-guide/panduan-super-system.pdf",
+      "sha256": "5e4ed2e00a0b44f6ca4a9334aeacb592e7a38054dcc1787dadec51f8f69839ed",
+      "working_copy_matches": true,
+      "staged_git_matches": true
+    },
+    {
+      "file": "output/pdf/user-guide/panduan-super-admin.pdf",
+      "sha256": "1c75fcdb5ba455bdad0e2caa001d26f1239f8fc11c98e36e4dee1f1e76e05896",
+      "working_copy_matches": true,
+      "staged_git_matches": true
+    },
+    {
+      "file": "output/pdf/user-guide/panduan-owner.pdf",
+      "sha256": "e466c15fc4779c595c1d281c4dd425ec0b9cc360c6fa5e275d4792b59b298ba5",
+      "working_copy_matches": true,
+      "staged_git_matches": true
+    },
+    {
+      "file": "output/pdf/user-guide/panduan-admin.pdf",
+      "sha256": "f94a0dcc39cc03a212e6a284a7e4046725f3b19a7753b15a9697180eb3df05df",
+      "working_copy_matches": true,
+      "staged_git_matches": true
+    },
+    {
+      "file": "output/pdf/user-guide/panduan-kasir.pdf",
+      "sha256": "c99d49acec1dfa25c7161e5254ad576956e3c9bbfd41bcc08ab6090df515d4ad",
+      "working_copy_matches": true,
+      "staged_git_matches": true
+    },
+    {
+      "file": "output/pdf/user-guide/panduan-admin-jaringan.pdf",
+      "sha256": "54cee335b197fb84ed5e65e551f64ee8c27d8f1ef4512d28c19674c4f7a19bac",
+      "working_copy_matches": true,
+      "staged_git_matches": true
+    },
+    {
+      "file": "output/pdf/panduan-instalasi-lengkap-nusanet.pdf",
+      "sha256": "a7a80299b1a69b8773ea0e2fc624c471e79cc4fb77efc3d3c11ca70f359304a5",
+      "working_copy_matches": true,
+      "staged_git_matches": true
+    }
+  ],
+  "pdf_count": 8,
+  "rendered_pages": 402,
+  "rendered_pages_identical_to_previous": 343,
+  "changed_page_images": [
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-009.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-013.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-014.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-015.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-017.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-018.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-019.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-020.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-024.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-025.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-028.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-029.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-030.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-031.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-032.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-033.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-034.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-035.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-036.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-037.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-038.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-039.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-040.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-041.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-042.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-043.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-045.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-046.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-048.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-052.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-053.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-054.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-057.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-059.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-060.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-061.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-062.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-063.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-064.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-065.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-066.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-067.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-068.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-069.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-070.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-071.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-072.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-073.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-074.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-075.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-076.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-077.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-078.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-079.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-080.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-081.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-082.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-083.png",
+    "storage\\framework\\testing\\installation-guide\\27 Desember 2026\\page-084.png"
+  ],
+  "unexpected_changed_pages": [],
+  "page_images_sha256": "746e7b84b43f22757c02e86d2c1f8c6e7a8d7748d704663f665e9d613293e6f5",
+  "note": "Sumber LF, HTML dan PDF cocok dengan bita Git yang akan di-commit. Tujuh PDF pengguna dibandingkan dengan gambar halaman sebelumnya. Acuan kaki halaman instalasi diperbarui menjadi dasar 8300bcf dan TASK-NN-024 sehingga gambar instalasi diperiksa visual kembali. Hanya halaman dalam rentang manifest final dihitung; gambar lama di luar rentang tidak dijadikan bukti."
+}

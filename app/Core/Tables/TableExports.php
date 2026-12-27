@@ -4,6 +4,7 @@ namespace App\Core\Tables;
 
 use App\Core\ApplicationShell\Application\Queries\NotificationData;
 use App\Core\ApplicationShell\Application\Queries\NotificationTable;
+use App\Modules\NusaNet\ReportingOperations\Application\Queries\TenantExportSource;
 use App\Modules\System\AuditLog\Application\Queries\AuditLogData;
 use App\Modules\System\AuditLog\Application\Queries\AuditLogsTable;
 use App\Modules\System\GlobalSettings\Application\Queries\SettingsValues;
@@ -34,7 +35,8 @@ class TableExports
 
     public function start(User $actor, string $tableId, array $input): string
     {
-        abort_unless(in_array($tableId, [TableRegistry::USERS, TableRegistry::NOTIFICATIONS, TableRegistry::LOGIN_LOGS, TableRegistry::AUDIT_LOGS], true), 404);
+        abort_unless(app(TenantExportSource::class)->supports($tableId) || in_array($tableId, [TableRegistry::USERS, TableRegistry::NOTIFICATIONS, TableRegistry::LOGIN_LOGS, TableRegistry::AUDIT_LOGS], true), 404);
+        $this->authorize($actor, $tableId);
         $definition = app(TableRegistry::class)->definition($tableId, $actor);
         $this->authorize($actor, $tableId);
         validator($input, ['format' => 'required|in:csv'], TableValidation::MESSAGES, TableValidation::ATTRIBUTES)->validate();
@@ -70,6 +72,7 @@ class TableExports
         try {
             $this->safePath($owner, $id);
             $actor = User::findOrFail($owner);
+            $this->authorize($actor, $tableId);
             $definition = app(TableRegistry::class)->definition($tableId, $actor);
             $this->authorize($actor, $tableId);
             $state = app(TableState::class)->parse($state, $definition, app(TableSettings::class)->for($actor, $tableId), $actor);
@@ -97,7 +100,9 @@ class TableExports
                     $actor->refresh()->unsetRelation('roles')->unsetRelation('permissions');
                     $this->authorize($actor, $tableId);
                 }
-                if ($tableId === TableRegistry::USERS) {
+                if (app(TenantExportSource::class)->supports($tableId)) {
+                    $data = app(TenantExportSource::class)->row($tableId, $notification);
+                } elseif ($tableId === TableRegistry::USERS) {
                     $data = $notification->only('name', 'email', 'created_at');
                     $data['created_at'] = $notification->created_at?->utc()->toIso8601String();
                     $data['is_active'] = $notification->trashed() ? 'Terhapus' : ($notification->is_active ? 'Aktif' : 'Nonaktif');
@@ -166,6 +171,11 @@ class TableExports
     {
         // Pekerja yang panjang membaca ulang nilai fitur ketika memeriksa izin.
         app(SettingsValues::class)->forget();
+        if (app(TenantExportSource::class)->supports($tableId)) {
+            app(TenantExportSource::class)->authorize($actor, $tableId);
+
+            return;
+        }
         $registry = app(TableRegistry::class);
         $registry->definition($tableId, $actor);
         Gate::forUser($actor)->authorize('export', $registry->subject($tableId));
@@ -173,6 +183,9 @@ class TableExports
 
     private function query(User $actor, string $tableId, array $state)
     {
+        if (app(TenantExportSource::class)->supports($tableId)) {
+            return app(TenantExportSource::class)->source($tableId)->query($actor, $state);
+        }
         $query = match ($tableId) {
             TableRegistry::AUDIT_LOGS => app(AuditLogsTable::class),
             TableRegistry::LOGIN_LOGS => app(LoginLogsTable::class),

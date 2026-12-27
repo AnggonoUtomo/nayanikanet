@@ -3,6 +3,8 @@
 namespace App\Modules\NusaNet\LocalConnector\Application\Actions;
 
 use App\Core\Features\ModuleAvailability;
+use App\Core\Support\ApplicationDataLock;
+use App\Core\Support\RecoveryState;
 use App\Modules\NusaNet\LocalConnector\Infrastructure\Persistence\Models\Connector;
 use App\Modules\NusaNet\NetworkConnection\Application\Queries\PairingProfiles;
 use Carbon\CarbonImmutable;
@@ -40,7 +42,7 @@ class ConnectorRequests
             }
         }
 
-return $d;
+        return $d;
     }
 
     private function payload(string $op, array $raw): array
@@ -81,6 +83,18 @@ return $d;
 
     public function execute(string $op, array $input, string $credential, \Closure $handle, ?\Closure $normalize = null): array
     {
+        $lock = app(ApplicationDataLock::class);
+        $dataLock = $lock->acquire();
+        try {
+            return $this->executeLocked($op, $input, $credential, $handle, $normalize);
+        } finally {
+            $lock->release($dataLock);
+        }
+    }
+
+    private function executeLocked(string $op, array $input, string $credential, \Closure $handle, ?\Closure $normalize): array
+    {
+        app(RecoveryState::class)->generation();
         abort_unless(in_array($op, ['lease', 'ack', 'result', 'router-lease', 'router-ack', 'router-result', 'network-lease', 'network-ack', 'network-result'], true) && app(ModuleAvailability::class)->active('nusanet.local-connector'), 403);
         $d = app(ManageInstallations::class)->validate($input, [...PairInstallation::FIELDS, 'connector_id', 'signature', 'payload'], ['operator_id' => 'required|ulid', 'network_connection_id' => 'required|ulid', 'connector_id' => 'required|ulid', 'installation_id' => 'required|uuid', 'platform' => 'required|in:windows/amd64,linux/amd64', 'version' => 'required|string|max:30', 'protocol_version' => 'required|integer|in:1', 'request_id' => 'required|uuid', 'timestamp' => 'required|date_format:Y-m-d\TH:i:sP', 'signature' => 'required|string|size:88', 'payload' => 'present|array']);
         abort_unless(preg_match(str_starts_with($op, 'network-') ? '/^0[.]5[.](0|[1-9][0-9]*)$/D' : (str_starts_with($op, 'router-') ? '/^0[.][45][.](0|[1-9][0-9]*)$/D' : '/^0[.][345][.](0|[1-9][0-9]*)$/D'), $d['version']), 426);

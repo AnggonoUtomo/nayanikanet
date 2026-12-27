@@ -35,10 +35,10 @@ class SecureTunnelTest extends TestCase
     {
         app(SyncPermissionRegistry::class)->execute();
         $op = Operator::factory()->create(['status' => 'ACTIVE']);
-        $owner = User::factory()->create();
+        $owner = User::factory()->create(['email' => 'tunnel-owner-'.Str::uuid().'@example.test']);
         OperatorMembership::create(['operator_id' => $op->id, 'user_id' => $owner->id, 'role_key' => 'owner', 'status' => 'ACTIVE']);
         $ctx = app(ResolveOperatorContext::class)->resolve($owner, $op->id);
-        $system = User::factory()->create();
+        $system = User::factory()->create(['email' => 'tunnel-system-'.Str::uuid().'@example.test']);
         $system->assignRole('super-system');
         $p = app(ManageConnections::class)->create($owner, $ctx, ['name' => 'Tunnel sintetis', 'mode' => 'secure_tunnel', 'requirements' => ['peer_identity' => 'peer-test'], 'request_key' => (string) Str::uuid()]);
         foreach ([[$owner, $ctx, 'submit'], [$system, null, 'approve']] as [$u, $c, $action]) {

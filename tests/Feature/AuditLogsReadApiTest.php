@@ -23,15 +23,16 @@ class AuditLogsReadApiTest extends SystemApiTestCase
     {
         $actor = $this->actor(['system.audit.view']);
         $token = $this->token($actor, ['audit-logs:read']);
+        $existingAuditCount = DB::table('audit_logs')->count();
         $id = $this->row($actor);
         $unknown = $this->row($actor, 0, true);
         $this->row($actor, 40);
-        $this->api('/audit-logs', $token)->assertOk()->assertJsonCount(2, 'data')->assertDontSee('RAHASIA')->assertDontSee('old_values')->assertDontSee('context');
+        $this->api('/audit-logs?filters[actor]='.$actor->id, $token)->assertOk()->assertJsonCount(2, 'data')->assertDontSee('RAHASIA')->assertDontSee('old_values')->assertDontSee('context');
         $this->api('/audit-logs/'.$id, $token)->assertOk()->assertJsonCount(1, 'data.changes')->assertDontSee('RAHASIA')->assertDontSee('BARU-PRIVAT')->assertJsonPath('data.source', 'API');
         $this->api('/audit-logs/'.$unknown, $token)->assertOk()->assertJsonPath('data.module', 'Modul lain')->assertJsonPath('data.event', 'Kejadian lain')->assertJsonCount(0, 'data.changes');
-        $this->api('/audit-logs?filters[module]=UserManagement&filters[period]=90', $token)->assertOk()->assertJsonCount(2, 'data');
+        $this->api('/audit-logs?filters[module]=UserManagement&filters[period]=90&filters[actor]='.$actor->id, $token)->assertOk()->assertJsonCount(2, 'data');
         $this->api('/audit-logs?page=999', $token)->assertOk()->assertJsonCount(0, 'data');
-        $this->assertSame(3, DB::table('audit_logs')->count());
+        $this->assertSame($existingAuditCount + 3, DB::table('audit_logs')->count());
     }
 
     public function test_audit_input_and_routes_are_read_only_and_bounded(): void
@@ -59,6 +60,6 @@ class AuditLogsReadApiTest extends SystemApiTestCase
         $this->api('/audit-logs', $token)->assertForbidden();
         $actor->givePermissionTo('system.audit.view');
         $this->disableModule('system.audit-log');
-        $this->api('/audit-logs',$token)->assertForbidden();
+        $this->api('/audit-logs', $token)->assertForbidden();
     }
 }

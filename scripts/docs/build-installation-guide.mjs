@@ -18,7 +18,7 @@ await mkdir(path.join(root, 'docs/installation'), { recursive: true });
 await mkdir(path.join(root, 'output/pdf'), { recursive: true });
 
 const refs = {
- repo: ['Kode dan dokumentasi proyek pada 37527cb; revisi panduan gateway pada TASK-NN-DOC-005', '../../README.md'],
+ repo: ['Kode proyek dasar 8300bcf dan pembaruan operasi pada TASK-NN-024', '../../README.md'],
  'accel-common': ['Accel-PPP: batas sesi pada bagian common', 'https://docs.accel-ppp.org/configuration/common.html'],
  laravel: ['Laravel: penerapan, akar public, folder tulis dan cache', 'https://github.com/laravel/docs/blob/13.x/deployment.md'],
  inertia: ['Inertia 3: perenderan sisi server', 'https://laravel.com/inertia/docs/server-side-rendering'],

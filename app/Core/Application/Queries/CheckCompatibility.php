@@ -81,7 +81,22 @@ class CheckCompatibility
         try {
             $files = app(MigrationPaths::class)->files($root);
             $ran = app('migration.repository')->getRan();
-            $ok = DB::connection()->getDriverName() === 'pgsql' && count($files) === ApplicationVersion::SCHEMA && array_diff(array_keys($files), $ran) === [];
+            $schemaMatches = count($files) === ApplicationVersion::SCHEMA;
+            if (is_file($root.'/nusanet.json')) {
+                // NUSACORE-DELTA: aplikasi turunan memiliki migrasi domain tambahan.
+                $derived = $this->json($root.'/nusanet.json');
+                $digests = [];
+                foreach ($files as $name => $path) {
+                    $digests[$name] = hash('sha256', str_replace("\r\n", "\n", file_get_contents($path)));
+                }
+                ksort($digests);
+                $schemaMatches = ($derived['product'] ?? null) === 'NusaNet'
+                    && ($derived['foundation_schema_version'] ?? null) === ApplicationVersion::SCHEMA
+                    && ($derived['migration_count'] ?? null) === count($files)
+                    && is_string($derived['migrations_sha256'] ?? null)
+                    && hash_equals($derived['migrations_sha256'], hash('sha256', json_encode($digests)));
+            }
+            $ok = DB::connection()->getDriverName() === 'pgsql' && $schemaMatches && array_diff(array_keys($files), $ran) === [];
         } catch (Throwable) {
             $ok = false;
         }

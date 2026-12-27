@@ -13,6 +13,7 @@ use App\Modules\NusaNet\Billing\Infrastructure\Persistence\Models\Payment;
 use App\Modules\NusaNet\OperatorManagement\Application\Queries\ResolveOperatorContext;
 use App\Modules\NusaNet\OperatorManagement\Domain\OperatorContext;
 use App\Modules\NusaNet\OperatorManagement\Domain\RequestOperatorContext;
+use App\Modules\NusaNet\ReportingOperations\Policies\OperationsPolicy;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -102,8 +103,8 @@ class PaymentsTable
             'views' => $views, 'view_id' => $saved?->id,
             'notice' => ($restored['changed'] ?? false) ? 'Tampilan disesuaikan karena kolom, izin atau pengaturan telah berubah.' : null,
             'can' => ['bulk' => false,
-                'export' => false],
+                'export' => Gate::forUser($actor)->allows('export', [OperationsPolicy::class, $this->context($actor)])],
             'routes' => ['index' => route('tenant.payments.index'), 'views' => route('table-views.store', ['table' => $definition->id]),
-                'bulk' => '', 'export' => '']];
+                'bulk' => '', 'export' => route('table-exports.store', ['table' => $definition->id])]];
     }
 }

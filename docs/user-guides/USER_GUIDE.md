@@ -1,6 +1,6 @@
 # Panduan pengguna NusaNet Cloud
 
-Edisi: 26 Desember 2026. Versi: 1.4.
+Edisi: 27 Desember 2026. Versi: 1.5.
 
 > Naskah ini dibuat dari resources/content/user-guide.json. Ubah sumber tersebut lalu jalankan node scripts/docs/build-user-guide.mjs agar halaman, naskah dan PDF tetap sama.
 
@@ -44,6 +44,10 @@ Siklus kerja dari awal sampai akhir, langkah per peran, screenshot dan pemeriksa
 34. [Kendala umum dan istilah penting](#kendala)
 35. [Menghentikan, memulihkan dan memeriksa satu pelanggan](#operasi-pelanggan)
 36. [Memindahkan hasil lab ke pemasangan nyata](#kesesuaian-produksi)
+37. [Membaca ringkasan operasi](#ringkasan-operasi)
+38. [Mengunduh pelanggan, tagihan dan pembayaran](#ekspor-operasional)
+39. [Setelah memulihkan cadangan](#pemulihan-aman)
+40. [Mencatat keputusan uji coba yang sebenarnya](#penerimaan-uji-coba)
 
 <a id="mulai"></a>
 
@@ -1149,3 +1153,115 @@ Uji virtual memakai RouterOS dan adapter aplikasi yang sama. Hasilnya terbatas p
 **Periksa hasil:** Dua CHR 6.49.24/7.25.3 lulus alur penulisan dan sesi virtual. MikroTik/modem pelanggan fisik serta endpoint publik belum dibuktikan oleh hasil ini.
 
 **Jika ada kendala:** Jangan melewati TLS atau memperluas firewall agar tes terlihat lulus. Hentikan penerapan jika target, versi, sertifikat atau hasil berbeda; catat dan selesaikan sebelum perluasan.
+
+<a id="ringkasan-operasi"></a>
+
+## 37. Membaca ringkasan operasi
+
+Ringkasan membantu menentukan pekerjaan berikutnya. Waktu halaman dibaca berbeda dari waktu terakhir perangkat diamati.
+
+**Pelaksana:** Staf operator sesuai haknya; pengelola platform membaca cakupan pusat.
+
+**Sebelum mulai:** Akun aktif, operator dipilih untuk halaman operator dan hak membaca data terkait.
+
+**Letak menu:** Operator > Ringkasan operasi; pusat > Kesiapan operasi.
+
+1. **Periksa cakupan dan waktu.** Pastikan operator benar. Setelah lima menit, muat ulang angka ringkasan sebelum mengambil keputusan.
+
+2. **Baca keuangan sesuai hak.** Jumlah pelanggan, tagihan terbit, sisa tagihan dan pembayaran terkonfirmasi berasal dari domain masing-masing. Admin Jaringan tidak melihat angka keuangan.
+
+3. **Pisahkan setiap kondisi.** Connector baru memberi kabar bukan berarti router sehat. Perhatikan waktu pengamatan router. Belum diketahui berarti belum ada bukti yang cukup; bukan berarti pelanggan pasti terputus.
+
+4. **Tindak lanjuti melalui menu terkait.** Gunakan halaman pelanggan, tagihan atau jaringan sesuai kewenangan. Memuat ringkasan tidak menjalankan perintah router.
+
+**Hasil yang diharapkan:** Prioritas diketahui tanpa mengubah transaksi atau perangkat.
+
+**Periksa hasil:** Rupiah dan tanggal terbaca. Data usang atau tidak diketahui diberi keterangan.
+
+**Jika ada kendala:** Jika akses tidak sesuai, periksa peran dan operator. Jangan menyimpulkan router sehat hanya dari connector.
+
+![Ringkasan operasi pada data sintetis.](../../public/guides/manual/17-operasi.png)
+
+Gambar 17. Ringkasan operasi dengan waktu data dan batas kesiapan. Akun: Owner. Data contoh; bukan bukti perangkat nyata.
+
+<a id="ekspor-operasional"></a>
+
+## 38. Mengunduh pelanggan, tagihan dan pembayaran
+
+Ekspor adalah salinan data yang boleh dibaca dalam cakupan operator saat ini. Simpan hasilnya di tempat yang aman.
+
+**Pelaksana:** Owner, Admin atau Super System pada konteks operator yang sah.
+
+**Sebelum mulai:** Pilih operator dan buka daftar yang hendak diunduh.
+
+**Letak menu:** Pelanggan / Tagihan / Pembayaran > Ekspor.
+
+1. **Tentukan isi.** Atur pencarian, penyaring dan kolom yang terlihat. Ekspor mengikuti hasil yang diizinkan, bukan seluruh database.
+
+2. **Minta ekspor.** Pilih format yang tersedia. Hasil kecil disiapkan langsung; hasil besar dikerjakan oleh pekerja antrean table-exports.
+
+3. **Tunggu dan unduh.** Tunggu status siap, lalu unduh. Maksimal 10.000 baris dan tautan berlaku satu jam. Jika kedaluwarsa, buat permintaan baru.
+
+4. **Periksa hasil.** Cocokkan operator dan penyaring. Nominal memakai rupiah utuh, tanggal memakai format manusiawi. Isi yang menyerupai rumus spreadsheet diamankan.
+
+**Hasil yang diharapkan:** Berkas privat hanya memuat kolom dan baris yang diizinkan.
+
+**Periksa hasil:** Kasir tidak melihat tombol ekspor ini. Pergantian operator atau pencabutan hak membuat akses lama ditolak.
+
+**Jika ada kendala:** Jika proses lama menunggu, minta pengelola memeriksa pekerja table-exports. Jangan mengirim tautan atau berkas ke pihak yang tidak berhak.
+
+<a id="pemulihan-aman"></a>
+
+## 39. Setelah memulihkan cadangan
+
+Pemulihan data tidak menghidupkan kembali kepercayaan jaringan dari cadangan lama. Penanda generasi disimpan di luar arsip untuk menahan pekerjaan lama.
+
+**Pelaksana:** Super System dan pengelola server yang memahami prosedur pemulihan.
+
+**Sebelum mulai:** Cadangan terenkripsi, kunci yang benar, versi kode dan skema cocok, lokasi uji terpisah serta izin pemulihan yang jelas.
+
+**Letak menu:** Pengaturan Global > Cadangan. Prosedur teknis: docs/operations/PILOT_READINESS.md.
+
+1. **Latih dahulu di lingkungan terpisah.** Jangan menimpa database aktif untuk latihan. Simpan kunci dan penanda pemulihan di lokasi privat di luar isi cadangan; jangan membagikannya.
+
+2. **Tunggu hasil pemulihan.** Aplikasi mengunci perubahan, membuat cadangan pengaman dan memulihkan data serta media. Bila gagal, pemulihan pengaman dicoba; kondisi tidak pasti mempertahankan pemeliharaan.
+
+3. **Masuk ulang dan cocokkan transaksi.** Sesi, token API dan token pemulihan kata sandi lama dicabut. Periksa pelanggan, tagihan, pembayaran dan media. Pembayaran terkonfirmasi tetap menjadi fakta keuangan.
+
+4. **Verifikasi jaringan dari awal.** Pasangkan ulang connector, periksa profil tunnel atau Direct API-SSL, identitas target dan kemampuan router. Tugas lama dihentikan; bukti baru diperlukan sebelum tindakan jaringan berikutnya.
+
+**Hasil yang diharapkan:** Data kembali dan jaringan menunggu verifikasi baru.
+
+**Periksa hasil:** Penanda pemulihan siap, jumlah/nominal cocok, token lama ditolak dan riwayat tetap tersedia.
+
+**Jika ada kendala:** Jika pengaman hilang, rusak atau tidak cocok, hentikan operasi. Jangan menghapus penanda, mengedit generasi atau memaksa aplikasi hidup. Libatkan pengelola server.
+
+<a id="penerimaan-uji-coba"></a>
+
+## 40. Mencatat keputusan uji coba yang sebenarnya
+
+Persetujuan rencana pengembangan berbeda dari penerimaan produksi. Setiap keputusan dicatat atas akun pihak yang benar-benar meninjau bukti.
+
+**Pelaksana:** Owner operator dan pengelola platform yang berwenang, menggunakan akun terpisah tanpa impersonasi.
+
+**Sebelum mulai:** Commit versi lengkap, bukti G01 sampai G15, operator yang benar dan hasil pengujian yang masih berlaku.
+
+**Letak menu:** Ringkasan operasi / Kesiapan operasi > Catat keputusan uji coba.
+
+1. **Periksa bukti.** Isi 15 pemeriksaan dengan hasil sebenarnya serta rujukan bukti yang dapat diperiksa. Belum diuji tetap Belum diverifikasi. Jangan menempelkan kata sandi, token atau data privat.
+
+2. **Catat Tunda atau Bersyarat.** Tulis alasan dan kekurangan. Pengelola platform memilih operator bila keputusan untuk satu operator. Popup meminta konfirmasi sebelum menyimpan.
+
+3. **Minta pihak pasangan meninjau.** Owner meninjau operatornya. Pengelola platform meninjau commit dan bukti yang sama. Akun developer tidak menggantikan tanda tangan Owner.
+
+4. **Gunakan Lanjut hanya jika syarat terpenuhi.** Lanjut memerlukan semua hasil lulus, bukti cocok dan catatan pihak pasangan yang berwenang dalam 24 jam pada generasi pemulihan yang sama. Keputusan terbaru tetap harus dibaca bersama batas lingkungan nyata.
+
+**Hasil yang diharapkan:** Riwayat keputusan tersimpan dan dapat diaudit tanpa persetujuan yang direkayasa.
+
+**Periksa hasil:** Nama pelaku, operator, commit, alasan dan waktu sesuai. Produksi proyek ini tetap TUNDA sampai penerimaan nyata tersedia.
+
+**Jika ada kendala:** Jika Lanjut ditolak, cocokkan bukti, operator, commit, waktu dan akun pasangan. Jangan mengubah hasil menjadi lulus untuk melewati pemeriksaan.
+
+![Popup penerimaan uji coba menggunakan data sintetis; belum disimpan.](../../public/guides/manual/18-penerimaan.png)
+
+Gambar 18. Popup pencatatan keputusan dan pemeriksaan G01 sampai G15. Akun: Owner. Data contoh; bukan bukti perangkat nyata.

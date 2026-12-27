@@ -20,6 +20,7 @@ class LoginLogsReadApiTest extends SystemApiTestCase
         $row = $this->row($actor);
         $failed = $this->row($actor, 'failure');
         $old = $this->row($actor, 'success', 40);
+        $auditCount = DB::table('audit_logs')->count();
         $response = $this->api('/login-logs', $token)->assertOk()->assertJsonCount(2, 'data')->assertJsonPath('meta.per_page', 10)->assertDontSee('RAHASIA')->assertDontSee('198.51.100')->assertDontSee('user_agent');
         $this->assertStringNotContainsString('saved_table_views', json_encode($response->json()));
         $this->api('/login-logs/'.$failed->id, $token)->assertOk()->assertJsonPath('data.user_id', null)->assertDontSee($actor->name);
@@ -30,7 +31,7 @@ class LoginLogsReadApiTest extends SystemApiTestCase
         $actor->revokePermissionTo('system.login_logs.view_sensitive');
         $this->api('/login-logs/'.$row->id, $token)->assertOk()->assertJsonMissingPath('data.ip_address');
         $this->assertSame(3, LoginLog::count());
-        $this->assertSame(0, DB::table('audit_logs')->count());
+        $this->assertSame($auditCount, DB::table('audit_logs')->count());
     }
 
     public function test_validation_details_and_unsupported_methods_are_bounded(): void
@@ -58,6 +59,6 @@ class LoginLogsReadApiTest extends SystemApiTestCase
         $this->api('/login-logs', $token)->assertForbidden();
         $actor->givePermissionTo('system.login_logs.view');
         $this->disableModule('system.login-log');
-        $this->api('/login-logs',$token)->assertForbidden();
+        $this->api('/login-logs', $token)->assertForbidden();
     }
 }

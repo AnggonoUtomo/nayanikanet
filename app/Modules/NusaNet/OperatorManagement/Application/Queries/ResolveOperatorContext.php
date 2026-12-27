@@ -5,6 +5,7 @@ namespace App\Modules\NusaNet\OperatorManagement\Application\Queries;
 use App\Core\Features\ModuleAvailability;
 use App\Modules\NusaNet\OperatorManagement\Domain\Contracts\OperatorAccess;
 use App\Modules\NusaNet\OperatorManagement\Domain\OperatorContext;
+use App\Modules\NusaNet\OperatorManagement\Domain\RequestOperatorContext;
 use App\Modules\NusaNet\OperatorManagement\Infrastructure\Persistence\Models\Operator;
 use App\Modules\System\AccessControl\Domain\AccessRules;
 use App\Modules\System\Impersonation\Application\Actions\StartImpersonation;
@@ -58,6 +59,9 @@ class ResolveOperatorContext
 
     public function authorize(User $actor, OperatorContext $context): void
     {
+        if ($actor->id === $context->actorId && app(RequestOperatorContext::class)->uiReadContext === $context) {
+            return;
+        }
         if ($actor->id !== $context->actorId || $this->resolve($actor, $context->operatorId)->roleKey !== $context->roleKey) {
             throw new AuthorizationException('Konteks operator telah berubah.');
         }

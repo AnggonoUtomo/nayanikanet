@@ -75,7 +75,7 @@ class ConnectorPolicy
     {
         $fresh = User::find($actor->id);
 
-        return $fresh?->is_active && ! $fresh->needsEmailVerification() && $fresh->hasAnyRole(['super-system', 'super-admin']) && ! app(ImpersonationContext::class)->session && app(ModuleAvailability::class)->active('nusanet.local-connector') && $fresh->can('platform.connectors.'.$ability);
+        return $fresh?->is_active && ! $fresh->needsEmailVerification() && $fresh->hasAnyRole(['super-system', 'super-admin']) && ! app(ImpersonationContext::class)->session && app(ModuleAvailability::class)->active('nusanet.local-connector') && ($fresh->hasRole('super-system') || $fresh->hasPermissionTo('platform.connectors.'.$ability));
     }
 
     public function viewAny(User $actor): bool

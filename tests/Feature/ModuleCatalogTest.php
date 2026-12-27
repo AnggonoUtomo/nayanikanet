@@ -24,7 +24,7 @@ class ModuleCatalogTest extends TestCase
         $this->assertSame($definition, $validated['nusanet.example-probe']);
         $keys = array_keys($validated);
         $this->assertLessThan(array_search('nusanet.example-probe', $keys), array_search('system.user-management', $keys));
-        $this->assertCount(16, $runtime);
+        $this->assertCount(19, $runtime);
         $this->assertArrayNotHasKey('nusanet.example-probe', $catalog->all());
     }
 
@@ -37,7 +37,7 @@ class ModuleCatalogTest extends TestCase
     {
         $catalog = app(ModuleCatalog::class);
         $actual = $catalog->all();
-        $this->assertCount(16, $actual);
+        $this->assertCount(19, $actual);
         $this->assertArrayHasKey('core.media', $actual);
         $this->assertArrayHasKey('system.system-health', $actual);
         $a = $this->manifest('example.alpha');

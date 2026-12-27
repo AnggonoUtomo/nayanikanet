@@ -38,9 +38,9 @@ test('ketujuh PDF sah, cocok hash dan berisi pemilihan bab peran yang tepat', as
     }
 });
 
-test('panduan membedakan batas keuangan, akses pelanggan dan fitur perangkat yang tertunda', () => {
+test('panduan membedakan batas keuangan, akses pelanggan dan penerimaan produksi', () => {
     const text = source.toString();
-    for (const phrase of ['Pembayaran tidak otomatis', 'pengujian perangkat', 'VS-024 belum dibuka', 'customer_accounts', 'Kasir hanya', 'tanpa nominal', 'Super System tetap satu peran']) assert.ok(text.includes(phrase), phrase);
+    for (const phrase of ['Pembayaran tidak otomatis', 'pengujian perangkat', 'Produksi tetap TUNDA', 'customer_accounts', 'Kasir hanya', 'tanpa nominal', 'Super System tetap satu peran']) assert.ok(text.includes(phrase), phrase);
     const network = manifest.publications.find(item => item.edition === 'admin-jaringan');
     assert.ok(!network.chapters.includes('pembayaran'));
     const cashier = manifest.publications.find(item => item.edition === 'kasir');

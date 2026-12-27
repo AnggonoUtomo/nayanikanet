@@ -2,6 +2,7 @@
 
 namespace App\Modules\NusaNet\CustomerService\Http\Web;
 
+use App\Core\Tables\TableExports;
 use App\Modules\NusaNet\CustomerService\Application\Actions\CommitCustomerImport;
 use App\Modules\NusaNet\CustomerService\Application\Actions\ManageCustomer;
 use App\Modules\NusaNet\CustomerService\Application\Queries\CustomerCsv;
@@ -33,7 +34,7 @@ class CustomerController
     {
         Gate::authorize('viewAny', [Customer::class, $this->context()]);
 
-        return Inertia::render('NusaNet/Customers/Index', [...$this->shared(), 'table' => app(CustomersTable::class)->for($request)]);
+        return Inertia::render('NusaNet/Customers/Index', [...$this->shared(), 'tableExport' => $request->filled('export') ? app(TableExports::class)->status($request->user(), $request->input('export'), 'tenant.customers.'.app(RequestOperatorContext::class)->current->operatorId) : null, 'table' => app(CustomersTable::class)->for($request)]);
     }
 
     public function show(Request $request, string $customer)

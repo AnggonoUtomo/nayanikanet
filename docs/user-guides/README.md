@@ -1,8 +1,8 @@
 # Panduan pengguna NusaNet Cloud
 
-Untuk memasang sistem dari awal, gunakan [panduan instalasi bergambar](../installation/README.md), termasuk PDF 74 halaman. Panduan instalasi terpisah dari petunjuk pemakaian per peran di bawah.
+Untuk memasang sistem dari awal, gunakan [panduan instalasi bergambar](../installation/README.md), termasuk PDF 85 halaman. Panduan instalasi terpisah dari petunjuk pemakaian per peran di bawah.
 
-Panduan utama berbahasa Indonesia sederhana mencakup 34 bab dari penyiapan sampai penutupan layanan, matriks hak, enam jalur peran, contoh rupiah/tanggal, pemecahan masalah dan 15 screenshot bernomor. Edisi 26 Desember 2026 menambahkan penyiapan Direct API-SSL dan perpindahan/pemulihan jalur melalui popup, beserta batas penerimaan endpoint publik yang belum tersedia.
+Panduan utama berbahasa Indonesia sederhana mencakup 40 bab dari penyiapan sampai penutupan layanan, matriks hak, enam jalur peran, contoh rupiah/tanggal, pemecahan masalah dan 18 tangkapan layar bernomor. Edisi 27 Desember 2026 mencakup Direct API-SSL, perpindahan jalur, henti/pulih satu pelanggan, ringkasan operasi, ekspor, pengaman pemulihan dan popup penerimaan uji coba. Tujuh PDF berisi total 317 halaman.
 
 - **Dalam aplikasi:** Akun > Panduan pengguna (`/account/guide`). Panel bantuan **?** tetap tersedia dan menautkan bab terkait serta PDF.
 - **Naskah lengkap:** [USER_GUIDE.md](USER_GUIDE.md).
@@ -11,12 +11,12 @@ Panduan utama berbahasa Indonesia sederhana mencakup 34 bab dari penyiapan sampa
 
 ## Memperbarui publikasi
 
-1. Perbarui sumber isi dan screenshot data contoh di `public/guides/manual`. Cocokkan isi dengan Policy serta label UI aktual; jangan mengambil rahasia atau data pelanggan nyata.
+1. Perbarui sumber isi dan screenshot data contoh di `public/guides/manual`. Gunakan akhir baris LF sesuai `.gitattributes` sebelum merakit agar checksum sumber cocok setelah checkout pada Windows/Linux. Cocokkan isi dengan Policy serta label UI aktual; jangan mengambil rahasia atau data pelanggan nyata.
 2. Jalankan `node scripts/docs/build-user-guide.mjs`. Gunakan Chrome terpasang atau tetapkan `GUIDE_CHROME` ke berkas Chrome/Edge yang dipercaya. Tidak ada pengunduhan dependensi. Skrip memakai profil sementara khusus workspace, bukan profil browser pengguna.
 3. Pada Windows, jalankan `powershell -File scripts/docs/render-user-guide-pages.ps1`. Periksa seluruh lembar kontak dan halaman rinci di `storage/framework/testing/user-guide`. Manifest menyimpan hash, pilihan bab, jumlah halaman dan hasil pemeriksaan tidak kosong.
 4. Jalankan `node --test tests/Unit/UserGuidePublication.test.mjs` dan `php artisan test --compact --filter=UserGuideTest`. Hasil PDF memang harus sudah dibuat sebelum tes unduhan.
 
-VS-019 diterima dengan pengecualian dan VS-020 menyediakan pemetaan. Integrasi VS-021 serta LAB-004 telah memverifikasi dua CHR virtual/PPPoE; sesi pelanggan fisik tetap NOT_VERIFIED, router LIMITED dan Ubuntu lama LAB_ONLY. VS-022 masih IN_PROGRESS: aplikasi penyiapan akses langsung dan perpindahan tersedia, tetapi endpoint publik nyata belum diterima. VS-023 dan VS-024 belum selesai. REST API pelanggan tersedia; aplikasi Android dan penghentian/pemulihan router manual belum tersedia. Screenshot memakai data sintetis pada database testing, bukan bukti produksi.
+VS-019, VS-021, VS-022 dan VS-023 diterima dengan pengecualian masing-masing; VS-020 menyediakan pemetaan. LAB-004 dan VS-023 memverifikasi dua CHR virtual/PPPoE beserta operasi manual satu pelanggan. Endpoint publik dan modem pelanggan fisik tetap NOT_VERIFIED, router LIMITED dan Ubuntu lama LAB_ONLY. Bagian aplikasi serta pengujian lab VS-024 tersedia, tetapi penerimaan Owner/pengelola platform dan lingkungan produksi belum selesai. **Produksi tetap TUNDA.** REST API pelanggan tersedia; aplikasi Android berada di luar pekerjaan ini. Tangkapan layar memakai data sintetis pada database khusus, bukan bukti produksi.
 
 ## Standar panduan modul
 

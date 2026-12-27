@@ -1,16 +1,16 @@
 {
     "title":  "Panduan instalasi lengkap NusaNet",
-    "edition":  "26 Desember 2026",
+    "edition":  "27 Desember 2026",
     "source":  "resources/content/installation-guide.mjs",
-    "sourceSha256":  "52aa8ff50f6ae762109679c5863bf33d34e59028ded154aefc5b3a6e9f8bb76f",
+    "sourceSha256":  "b24bf78d13039bb8460f03e7864135a4ccbfe1130494696909978ef6b0998475",
     "html":  "docs/installation/INSTALLATION_GUIDE.html",
-    "htmlSha256":  "5183c213a1920e4cda962ebf18fe857e9bd9391a424f380f46bc7d379c6ceec2",
+    "htmlSha256":  "eb04568c5612826149fe2feccc8ae49ba1b35ab299a894988258a519bb8e572a",
     "file":  "output/pdf/panduan-instalasi-lengkap-nusanet.pdf",
-    "sha256":  "afaa553b707731f35cd3cd7522f0111bfd07758d72720a1ce512750808ab3148",
-    "bytes":  1631046,
-    "expectedPages":  82,
-    "chapters":  75,
-    "screenshots":  8,
+    "sha256":  "a7a80299b1a69b8773ea0e2fc624c471e79cc4fb77efc3d3c11ca70f359304a5",
+    "bytes":  1710267,
+    "expectedPages":  85,
+    "chapters":  78,
+    "screenshots":  9,
     "diagrams":  8,
     "illustratedForms":  12,
     "pageIds":  [
@@ -94,6 +94,9 @@
                     "lembar-serah",
                     "operasi-pelanggan",
                     "kesesuaian-produksi",
+                    "operasi-vs024",
+                    "restore-vs024",
+                    "penerimaan-vs024",
                     "sumber-1",
                     "sumber-2"
                 ],
@@ -145,11 +148,17 @@
                        "file":  "tasks/plans/TASK-NN-021/evidence/tunnel-popup-desktop.png",
                        "sha256":  "00f3dc9997a647417ab0556ea1ee444f37e84a3fbe44be7eb410cc3c0a0827b4",
                        "bytes":  168746
+                   },
+                   {
+                       "id":  "operasi",
+                       "file":  "public/guides/manual/17-operasi.png",
+                       "sha256":  "e53a0e04adbe34c630a95fe711a9b8bf7d469e862532aa6b1d1f71befab36f50",
+                       "bytes":  52955
                    }
                ],
     "layout":  {
-                   "pageCount":  82,
-                   "expectedPages":  82,
+                   "pageCount":  85,
+                   "expectedPages":  85,
                    "pages":  [
                                  {
                                      "page":  1,
@@ -633,12 +642,30 @@
                                  },
                                  {
                                      "page":  81,
+                                     "id":  "operasi-vs024",
+                                     "heightMm":  246.09,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  82,
+                                     "id":  "restore-vs024",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  83,
+                                     "id":  "penerimaan-vs024",
+                                     "heightMm":  245,
+                                     "overflowX":  false
+                                 },
+                                 {
+                                     "page":  84,
                                      "id":  "sumber-1",
                                      "heightMm":  245,
                                      "overflowX":  false
                                  },
                                  {
-                                     "page":  82,
+                                     "page":  85,
                                      "id":  "sumber-2",
                                      "heightMm":  245,
                                      "overflowX":  false
@@ -676,6 +703,10 @@
                                   {
                                       "ok":  true,
                                       "alt":  "Popup penyiapan Secure Tunnel dengan data sintetis"
+                                  },
+                                  {
+                                      "ok":  true,
+                                      "alt":  "Ringkasan operasi pada data sintetis"
                                   }
                               ],
                    "missingLinks":  [
@@ -700,6 +731,6 @@
                                   "sha256":  "7bfb12227ab34044bd52f93fb8c5820aeb1a7369669974372e7383310c2e6851"
                               }
                           ],
-    "pageCount":  82,
-    "nonblankPages":  82
+    "pageCount":  85,
+    "nonblankPages":  85
 }

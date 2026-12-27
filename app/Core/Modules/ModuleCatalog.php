@@ -3,6 +3,7 @@
 namespace App\Core\Modules;
 
 use App\Core\Features\ModuleAvailability;
+use App\Core\Support\DataRestoreHandler;
 use Illuminate\Support\ServiceProvider;
 use LogicException;
 use Throwable;
@@ -70,6 +71,14 @@ class ModuleCatalog
                     throw new LogicException('Penyedia layanan manifest tidak sah.');
                 }
                 $providers[$provider] = true;
+            }
+            if (! is_array($d['restore_handlers'] ?? [])) {
+                throw new LogicException('Daftar pengaman pemulihan tidak sah.');
+            }
+            foreach ($d['restore_handlers'] ?? [] as $handler) {
+                if (! is_string($handler) || ! is_subclass_of($handler, DataRestoreHandler::class)) {
+                    throw new LogicException('Pengaman pemulihan harus memenuhi kontrak fondasi.');
+                }
             }
             foreach ($d['permissions'] as $permission) {
                 if (! is_string($permission) || ! preg_match('/^[a-z][a-z0-9_-]*(\.[a-z][a-z0-9_-]*){2,}$/', $permission) || isset($permissions[$permission])) {

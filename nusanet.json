@@ -1,0 +1,7 @@
+{
+  "product": "NusaNet",
+  "version": "1.0.0",
+  "foundation_schema_version": 30,
+  "migration_count": 41,
+  "migrations_sha256": "262d55245cf40effd76342189a939bf76a5f8c2eaddab13d6e252b457eacd668"
+}

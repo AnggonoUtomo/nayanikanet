@@ -1,0 +1,65 @@
+{
+    "task": "TASK-NN-024",
+    "database": "nusanet_vs024_restore_20261226_174607_691f67ff",
+    "scope": "Query, pembuatan tagihan dan HTTP Kernel halaman Laravel melalui lima proses PHP. SSR dinonaktifkan; tanpa jaringan HTTP, server Web\/VPS atau pelanggan nyata.",
+    "runtime": {
+        "php": "8.4.16",
+        "os": "Windows",
+        "architecture": "AMD64",
+        "logical_processors": 4,
+        "php_memory_limit": "512M",
+        "postgresql": "14.5"
+    },
+    "scenarios": [
+        {
+            "customers_per_operator": 100,
+            "operators": 2,
+            "concurrent_processes": 5,
+            "measured_iterations": 50,
+            "p50_ms": 45.546,
+            "p95_ms": 117.115,
+            "http_kernel_requests": 150,
+            "http_p50_ms": 331.913,
+            "http_p95_ms": 789.281,
+            "max_queries_per_iteration": 304,
+            "max_process_peak_bytes": 46137344,
+            "unexpected_errors": 0,
+            "billing_concurrency_invariants": true
+        },
+        {
+            "customers_per_operator": 400,
+            "operators": 2,
+            "concurrent_processes": 5,
+            "measured_iterations": 50,
+            "p50_ms": 47.081,
+            "p95_ms": 143.205,
+            "http_kernel_requests": 150,
+            "http_p50_ms": 329.279,
+            "http_p95_ms": 769.944,
+            "max_queries_per_iteration": 304,
+            "max_process_peak_bytes": 48234496,
+            "unexpected_errors": 0,
+            "billing_concurrency_invariants": true
+        },
+        {
+            "customers_per_operator": 800,
+            "operators": 2,
+            "concurrent_processes": 5,
+            "measured_iterations": 50,
+            "p50_ms": 47.612,
+            "p95_ms": 142.441,
+            "http_kernel_requests": 150,
+            "http_p50_ms": 318.243,
+            "http_p95_ms": 836.049,
+            "max_queries_per_iteration": 304,
+            "max_process_peak_bytes": 50331648,
+            "unexpected_errors": 0,
+            "billing_concurrency_invariants": true
+        }
+    ],
+    "export_800_seconds": 0.353,
+    "export_operator_isolation": true,
+    "production_capacity_verified": false,
+    "target_http_p95_ms": 2000,
+    "status": "PASS"
+}

@@ -4,6 +4,8 @@ namespace App\Modules\System\GlobalSettings\Application;
 
 use App\Core\Application\Queries\ApplicationVersion;
 use App\Core\Support\ApplicationDataLock;
+use App\Core\Support\DataRestorePreparing;
+use App\Core\Support\RecoveryState;
 use App\Modules\System\AccessControl\Domain\AccessRules;
 use App\Modules\System\AuditLog\Application\Actions\RecordAudit;
 use App\Modules\System\GlobalSettings\Infrastructure\Backup\BackupArchive;
@@ -237,7 +239,7 @@ class BackupManager
                 $zip->addFile($file->getPathname(), $name);
             }
             $manifest = ['format' => 1, 'application' => config('app.name'), 'version' => app(ApplicationVersion::class)->read(),
-                'created_at' => now()->utc()->toIso8601String(), 'files' => $files];
+                'created_at' => now()->utc()->toIso8601String(), 'migrations' => DB::table('migrations')->orderBy('migration')->pluck('migration')->all(), 'files' => $files];
             $zip->addFromString('manifest.json', json_encode($manifest, JSON_THROW_ON_ERROR));
             if (! $zip->close()) {
                 throw new BackupFailure('Arsip belum dapat diselesaikan.');
@@ -268,6 +270,9 @@ class BackupManager
         if (($manifest['version'] ?? null) !== app(ApplicationVersion::class)->read() || ($manifest['application'] ?? null) !== config('app.name')) {
             throw new BackupFailure('Versi/skema atau identitas aplikasi backup berbeda. Gunakan kode dan kunci asal arsip.');
         }
+        if (($manifest['migrations'] ?? null) !== DB::table('migrations')->orderBy('migration')->pluck('migration')->all()) {
+            throw new BackupFailure('Daftar migrasi arsip tidak cocok atau belum tercatat. Periksa arsip lama pada lingkungan terisolasi dengan kode asal; jangan menimpa data aktif.');
+        }
         $this->postgres->run('pg_restore', ['--list', $work.'/contents/database.dump']);
 
         return $manifest;
@@ -283,6 +288,7 @@ class BackupManager
         $mediaMoved = false;
         $safety = null;
         $dataLock = null;
+        $recoveryStarted = false;
         try {
             $this->unpack($this->store->path($row['id'].'.ncb'), $work);
             $media = $this->media();
@@ -304,6 +310,11 @@ class BackupManager
                 throw new BackupFailure('Permintaan/pekerjaan aktif belum selesai. Restore dibatalkan sebelum penggantian data.');
             }
             $safety = $this->create('safety');
+            // NUSACORE-DELTA: penanda di luar arsip menahan hasil/izin lama.
+            app(RecoveryState::class)->begin($job['id']);
+            $recoveryStarted = true;
+            // Izin connector sudah di luar proses Web; tunggu hingga berakhir.
+            event(new DataRestorePreparing);
             $this->store->write('recovery', ['job' => $job['id'], 'safety_archive' => $safety, 'started_at' => now()->utc()->toIso8601String()]);
             $oldMedia = dirname($media).'/media-before-'.$job['id'];
             if (is_dir($oldMedia) || ! rename($media, $oldMedia)) {
@@ -319,6 +330,8 @@ class BackupManager
             }
             $databaseChanged = true;
             $this->postgres->restore($work.'/contents/database.dump');
+            app(RecoveryState::class)->complete();
+            $recoveryStarted = false;
             DB::table('users')->update(['remember_token' => null]);
             app(PermissionRegistrar::class)->forgetCachedPermissions();
             $this->audit(null, 'restored', ['id' => $job['id'], 'archive' => $row['id'], 'safety_archive' => $safety]);
@@ -329,6 +342,10 @@ class BackupManager
             $rolledBack = ! $databaseChanged;
             try {
                 if ($databaseChanged && $safety) {
+                    if (! $recoveryStarted) {
+                        app(RecoveryState::class)->begin($job['id'].'-rollback');
+                        $recoveryStarted = true;
+                    }
                     $rollback = $work.'/rollback';
                     $this->unpack($this->store->path($safety.'.ncb'), $rollback);
                     $this->postgres->restore($rollback.'/contents/database.dump');
@@ -345,6 +362,10 @@ class BackupManager
                     }
                 }
                 if ($maintenance && $rolledBack) {
+                    if ($recoveryStarted) {
+                        app(RecoveryState::class)->complete();
+                        $recoveryStarted = false;
+                    }
                     Artisan::call('up');
                     $maintenance = false;
                 }

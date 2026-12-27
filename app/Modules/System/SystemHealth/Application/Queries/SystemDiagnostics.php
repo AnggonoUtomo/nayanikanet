@@ -65,6 +65,8 @@ class SystemDiagnostics
         // Ekspor memang memakai onConnection('database'), terlepas dari koneksi bawaan.
         $queueOk = config('queue.connections.database.driver') === 'database' && ($queue['connection'] ?? null) === 'database' && is_string($queue['queue'] ?? null) && in_array('table-exports', explode(',', $queue['queue']), true) && $fresh($queue['observed_at'] ?? null);
         $add('queue', 'Pekerja antrean', $queueOk ? 'healthy' : 'warning', $queueOk ? 'Sinyal pekerja table-exports masih baru.' : 'Belum ada bukti pekerja table-exports terbaru.', 'Periksa pekerja antrean; antrean kosong tidak membuktikan pekerja aktif.');
+        $networkQueueOk = config('queue.connections.database.driver') === 'database' && ($queue['connection'] ?? null) === 'database' && is_string($queue['queue'] ?? null) && in_array('default', explode(',', $queue['queue']), true) && $fresh($queue['observed_at'] ?? null);
+        $add('network_queue', 'Pekerja tugas jaringan', $networkQueueOk ? 'healthy' : 'warning', $networkQueueOk ? 'Sinyal pekerja default masih baru.' : 'Belum ada bukti pekerja default terbaru.', 'Tugas jaringan server memakai antrean default. Sinyal table-exports saja tidak membuktikan pekerja tugas jaringan aktif.');
         $scheduler = $evidence->scheduler();
         $add('scheduler', 'Penjadwal', $fresh($scheduler) ? 'healthy' : 'warning', $fresh($scheduler) ? 'Sinyal penjadwal masih baru.' : 'Sinyal penjadwal belum tersedia atau kedaluwarsa.', 'Pasang penjadwal OS sesuai panduan dan periksa pelaksanaannya.');
         $paths = [storage_path('app/private'), storage_path('framework/cache'), storage_path('framework/sessions'), storage_path('framework/views'), storage_path('logs'), app()->bootstrapPath('cache')];

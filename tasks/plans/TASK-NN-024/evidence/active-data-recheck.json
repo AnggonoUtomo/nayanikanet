@@ -1,0 +1,76 @@
+{
+  "database": "nayanikanet",
+  "comparison": "Cadangan sebelum migrasi VS-024; hanya membaca data sekarang",
+  "unchanged_tables": [
+    "connection_events",
+    "connection_switches",
+    "connection_verifications",
+    "connector_events",
+    "connector_job_attempts",
+    "connector_jobs",
+    "connector_pairing_tokens",
+    "connector_requests",
+    "connectors",
+    "customer_accounts",
+    "customer_imports",
+    "customers",
+    "direct_provisions",
+    "global_settings",
+    "impersonation_sessions",
+    "internet_packages",
+    "invoice_items",
+    "invoice_sequences",
+    "invoices",
+    "login_logs",
+    "mail_settings",
+    "media",
+    "model_has_permissions",
+    "model_has_roles",
+    "network_account_events",
+    "network_accounts",
+    "network_connections",
+    "network_decisions",
+    "network_emergency_controls",
+    "network_job_attempts",
+    "network_job_events",
+    "network_jobs",
+    "network_write_access",
+    "notifications",
+    "operator_memberships",
+    "operator_settings",
+    "operators",
+    "payments",
+    "receipt_sequences",
+    "roles",
+    "router_observations",
+    "router_read_jobs",
+    "routers",
+    "saved_table_views",
+    "service_locations",
+    "subscriptions",
+    "tunnel_provisions",
+    "user_preferences",
+    "users"
+  ],
+  "changed_tables": {
+    "audit_logs": {
+      "before_count": 270,
+      "after_count": 271
+    },
+    "permissions": {
+      "before_count": 109,
+      "after_count": 114
+    },
+    "role_has_permissions": {
+      "before_count": 153,
+      "after_count": 158
+    }
+  },
+  "latest_audit": {
+    "event": "permissions.synced",
+    "module": "AccessControl",
+    "created_at": "2026-12-27 01:23:58+07"
+  },
+  "date": "27 Desember 2026",
+  "assessment": "49 tabel lama persis sama dengan cadangan sebelum migrasi. Tiga perbedaan sesuai sinkronisasi lima izin operasi beserta penetapan peran dan satu audit permissions.synced. Penambahan migrasi/tabel baru dinilai terpisah; tabel sementara seperti sesi tidak termasuk pembandingan ini."
+}
