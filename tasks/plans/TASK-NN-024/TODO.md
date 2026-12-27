@@ -1,6 +1,6 @@
 # Daftar pekerjaan VS-024
 
-Status: IN_PROGRESS
+Status: COMPLETE
 Task-ID: TASK-NN-024
 VS: VS-024
 
@@ -14,9 +14,13 @@ VS: VS-024
 - [x] Uji pemulihan database/media khusus dan pemulihan kegagalan tanpa menyentuh data aktif.
 - [x] Bukti kapasitas 100/400/800 pelanggan sintetis, isolasi dan regresi akhir yang diwajibkan.
 - [x] Browser, panduan sederhana, screenshot dan PDF peran yang terdampak.
-- [ ] Penerimaan operator dan keputusan sebenarnya; catat syarat lingkungan nyata yang belum terbukti tanpa mengarang persetujuan.
+- [x] Penerimaan manual Owner/platform dari pengguna yang menyatakan berwenang; hasil lokasi tetap belum diverifikasi sesuai tambahan yang disetujui.
+- [x] Selesaikan peninjauan bukti teknis Owner/platform dan paket hasil penerimaan pada commit b372f0d.
+- [x] Catat penundaan penanganan dependensi sesuai arahan pengguna.
+- [x] Catat keputusan pengguna atas hasil penerimaan dan tambahan batas penerimaan aplikasi sebelum pemasangan nyata.
 - [x] REPORT sesuai hasil, pemeriksaan laporan dijalankan, status/serah terima dan commit bagian aplikasi/dokumen.
-- [ ] Selesaikan penerimaan nyata dan check-report PASS sebelum menutup VS-024.
-- [ ] Push hasil VS-024 setelah otorisasi pengguna.
+- [x] Selesaikan penerimaan aplikasi bersyarat dan check-report PASS sesuai tambahan yang disetujui; pemeriksaan lokasi menjadi tahap pemasangan.
+- [x] Push implementasi VS-024 b372f0d ke origin/main sesuai instruksi pengguna.
+- [ ] Push perubahan dokumen penerimaan terbaru setelah otorisasi.
 
-Bagian aplikasi dan pengujian lab selesai diverifikasi berdasarkan persetujuan 27 Desember 2026. Regresi gabungan mencakup 526 kasus PHP dan 86 tes JavaScript. check-report BLOCKED karena penerimaan nyata belum selesai. Kemajuan diterima tetap 24/25 dan produksi TUNDA sampai penerimaan sebenarnya selesai.
+VS-024 COMPLETE/ACCEPTED_WITH_EXCEPTION dan kemajuan aplikasi 25/25. REPORT/check-report PASS setelah jawaban pengguna dicatat. Pemeriksaan penggunaan rutin di lokasi tetap NOT_VERIFIED; penanganan dependensi ditunda pengguna. Push perubahan penerimaan berikutnya belum diotorisasi.

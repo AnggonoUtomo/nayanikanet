@@ -1,0 +1,36 @@
+{
+  "task": "TASK-NN-024",
+  "date": "27 Desember 2026",
+  "application_commit": "b372f0df8545d28832d74e250e8b37b3bcd3293a",
+  "review_type": "REVIEW_OF_EXISTING_VALID_EVIDENCE",
+  "technical_role_review": "COMPLETE",
+  "owner_platform_acceptance": "ACCEPTED_WITH_EXCEPTION",
+  "dependency_remediation": "DEFERRED_BY_USER",
+  "dependency_audit_result": "FAIL_RETAINED_AS_HISTORICAL_EVIDENCE",
+  "gateway_required_by_mode": {
+    "local_connector": false,
+    "secure_tunnel": true,
+    "direct_api_ssl": false
+  },
+  "deployment_target_verification": "NOT_VERIFIED",
+  "new_runtime_tests": false,
+  "device_or_service_changes": false,
+  "application_account_signatures_created": false,
+  "evidence": [
+    "regression-summary.json",
+    "browser-acceptance.json",
+    "capacity-runtime.json",
+    "recovery-runtime.json",
+    "quality-review.json",
+    "publication-portability.json"
+  ],
+  "acceptance_package": "../OWNER_PLATFORM_ACCEPTANCE.md",
+  "proposed_addendum": "../ACCEPTANCE_ADDENDUM.md",
+  "acceptance_addendum": "APPROVED",
+  "approver": "Pengguna melalui percakapan; menyatakan berwenang mewakili Owner/platform",
+  "user_answer_verbatim": "Saya berwenang dan menerima bersyarat",
+  "vs024_status": "COMPLETE",
+  "report_gate": "PASS",
+  "application_progress": "25/25",
+  "routine_use_at_destination": "NOT_VERIFIED"
+}

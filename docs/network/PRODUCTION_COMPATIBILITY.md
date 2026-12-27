@@ -1,5 +1,11 @@
 # Kesesuaian lab virtual dengan pemasangan produksi
 
+## Penerimaan aplikasi 27 Desember 2026
+
+**25/25 VS aplikasi diterima. VS-024 COMPLETE/ACCEPTED_WITH_EXCEPTION; REPORT/check-report PASS.** Pengguna berwenang mewakili Owner/platform menjawab "Saya berwenang dan menerima bersyarat" atas hasil b372f0d dan tambahan penerimaan. Penanganan dependensi DEFERRED_BY_USER; audit tetap memiliki temuan.
+
+Ini serah terima aplikasi/lab untuk pemasangan nyata terbatas, bukan hasil lulus penggunaan rutin di lokasi. Layanan server, startup/reboot, cadangan dan satu pelanggan uji diperiksa ketika dipasang. Gateway tambahan hanya untuk Secure Tunnel; endpoint publik untuk Direct API-SSL. Router LIMITED dan Ubuntu lama LAB_ONLY tetap berlaku. [Penerimaan dan batas](../../tasks/plans/TASK-NN-024/OWNER_PLATFORM_ACCEPTANCE.md). Bagian berikut mencatat riwayat sebelum keputusan ini.
+
 Tanggal pemeriksaan: 26 Desember 2026. Cakupan: pekerjaan yang telah diterima sampai VS-022 dan VS-023 yang diterima dengan pengecualian endpoint publik. Dokumen ini membedakan hasil pengujian, syarat pemasangan dan hal yang belum terbukti.
 
 **Keputusan produksi tetap TUNDA.** Lab membantu menemukan ketidakcocokan sebelum pemasangan. Hasil lab tidak dapat menjamin seluruh jaringan pelanggan bebas kendala. VS-024, pemulihan cadangan penuh dan pemeriksaan lingkungan tujuan belum selesai. Router tetap LIMITED; gateway Ubuntu lama tetap LAB_ONLY.
@@ -54,7 +60,7 @@ Protokol API yang dipakai memang mengikuti antarmuka RouterOS, termasuk query pe
 5. Jalankan pencocokan → persetujuan Owner → pengelolaan. Periksa pelanggan, langganan dan alasan; jangan mengisi MANAGED langsung melalui database.
 6. Dengan otorisasi target uji, hentikan satu akun, baca hasil akun/sesi, pastikan pelanggan lain tetap hidup, lalu pulihkan manual dan baca ulang. Periksa bahwa modem nyata menyambung kembali.
 7. Uji putus/sambung serta reboot layanan pada jadwal uji yang disetujui. Pastikan tugas lama tidak menulis ulang dan hasil tidak diketahui tetap ditampilkan jujur.
-8. Selesaikan pemulihan cadangan, beban, pemantauan, prosedur insiden dan keputusan penerimaan VS-024. Catat kekurangan yang tersisa sebelum menetapkan lanjut uji coba terbatas.
+8. Gunakan penerimaan aplikasi VS-024 yang sudah disetujui bersyarat sebagai dasar. Selesaikan pemeriksaan cadangan/pemulihan tujuan, pemantauan, prosedur insiden dan satu pelanggan uji sebelum penggunaan rutin; catat hasil lokasi dan kekurangan yang tersisa.
 
 Dokumen ini tidak mengotorisasi penulisan perangkat produksi. Tujuannya memastikan perbedaan lingkungan terlihat sebelum pelaksanaan dan tidak ditutupi oleh hasil lab yang lulus.
 # Tambahan VS-024 - 27 Desember 2026

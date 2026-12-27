@@ -1,16 +1,16 @@
 # Indeks Tugas
 
-## Kelanjutan terbaru - 27 Desember 2026
+## Penerimaan aplikasi selesai - 27 Desember 2026
 
-Pengguna sudah meminta melanjutkan setelah jeda. **Bagian aplikasi/dokumen VS-024 selesai diverifikasi; penerimaan operasional tetap IN_PROGRESS.** Kemajuan diterima **24/25**, produksi **TUNDA**. PLAN tetap APPROVED dengan hash e2971ec387ea411a39160001fe72ac92ccc2b2c9ae4d11a61a0c3c1d32e4e46f; tidak memerlukan persetujuan ulang.
+**25/25 VS aplikasi diterima. VS-024 COMPLETE/ACCEPTED_WITH_EXCEPTION; REPORT dan check-report PASS.** Pengguna menyatakan berwenang mewakili Owner/platform dan menjawab **"Saya berwenang dan menerima bersyarat"** atas hasil aplikasi b372f0d serta tambahan penerimaannya. Ini penerimaan manual melalui percakapan; tidak membuat tanda tangan atau riwayat popup akun lain.
 
-Ringkasan operasi, ekspor privat pelanggan/tagihan/pembayaran, popup keputusan dua pihak dan pengaman pemulihan tersedia. Regresi gabungan **526/526 kasus PHP dan 86/86 tes JavaScript** lulus; ini cakupan lintas putaran setelah interupsi, bukan satu proses penuh tanpa jeda. Bukti pemulihan PostgreSQL/media, kapasitas 100/400/800 pelanggan, 11 pemeriksaan browser, TypeScript/build, Go/vet dan delapan PDF/402 halaman tetap berlaku. Delapan PDF dirakit/dirender ulang setelah penyamaan akhir baris LF; acuan kode instalasi diperbarui ke dasar 8300bcf dan TASK-NN-024. Izin keputusan platform yang dicabut juga dibuktikan langsung.
+Implementasi **b372f0d sudah di-push ke origin/main**. Regresi gabungan 526 kasus PHP/86 tes JavaScript, browser, pemulihan, kapasitas dan publikasi memiliki bukti sesuai cakupannya. Penanganan temuan dependensi **DEFERRED_BY_USER**; hasil audit tidak diubah menjadi bersih. Perubahan penerimaan ini hanya dokumentasi, bukan pengujian runtime baru.
 
-Penghalang penerimaan: audit Composer 39 catatan pada 11 paket belum dinilai/diperbaiki; server/gateway tujuan yang dipelihara dan tahan reboot, SSR/dua antrean/penjadwal, cadangan di luar server/retensi/pemulihan tujuan, endpoint publik, satu pelanggan/modem fisik yang diotorisasi dan keputusan Owner/pengelola platform sebenarnya belum lengkap. Router LIMITED, Ubuntu lama LAB_ONLY. Tidak ada klaim bebas kendala saat pemasangan nyata.
+Hasil aplikasi diserahkan untuk **pemasangan nyata terbatas**. Penggunaan rutin di lokasi masih NOT_VERIFIED: saat pemasangan perlu membuktikan layanan server, startup/reboot, cadangan terpisah dan satu pelanggan uji. Server aplikasi dapat berupa komputer lokal/VPS; gateway tambahan hanya untuk Secure Tunnel. Local Connector dan Direct API-SSL tidak memerlukan gateway Secure Tunnel. Endpoint publik perlu dibuktikan bila memakai Direct API-SSL. Router LIMITED dan Ubuntu lama LAB_ONLY tetap berlaku.
 
-[REPORT VS-024](tasks/plans/TASK-NN-024/REPORT.md), [bukti regresi](tasks/plans/TASK-NN-024/evidence/regression-summary.json) dan [serah terima](tasks/plans/TASK-NN-024/RESUME.md). check-plan PASS; check-report BLOCKED karena REPORT IN_PROGRESS. Bagian yang selesai disimpan sebagai commit lokal; **push hasil VS-024 belum diotorisasi**. Commit remote terakhir sebelum pekerjaan ini adalah 8300bcf. Jangan membuka VS berikutnya atau mengulang bukti sah tanpa perubahan terkait.
+[Penerimaan Owner/platform](tasks/plans/TASK-NN-024/OWNER_PLATFORM_ACCEPTANCE.md), [tambahan yang disetujui](tasks/plans/TASK-NN-024/ACCEPTANCE_ADDENDUM.md), [persetujuan](tasks/plans/TASK-NN-024/APPROVAL.md), [REPORT](tasks/plans/TASK-NN-024/REPORT.md) dan [panduan penerapan](docs/operations/DEPLOYMENT.md).
 
-Bagian berikut merupakan riwayat; gunakan catatan di atas sebagai status terbaru.
+Langkah berikutnya: tentukan target/jalur pemasangan lalu susun rencana penerapan konkret. Pertanyaan target sudah diajukan; jangan mengasumsikan izin mengubah perangkat atau menimpa data. Perubahan dokumentasi penerimaan disimpan lokal, push baru belum diotorisasi. Bagian berikut merupakan riwayat.
 
 ## Penerimaan terbaru - VS-023 selesai dengan pengecualian
 
@@ -225,5 +225,5 @@ Perbaikan penerimaan VS-008: [TASK-NN-UI-001](tasks/plans/TASK-NN-UI-001/REPORT.
 | 21 | VS-021 | Jalur koneksi alternatif Secure Tunnel | Selesai (`COMPLETE`), `ACCEPTED_WITH_EXCEPTION`; ROS6/dua router ditunda | [PLAN](tasks/plans/TASK-NN-021/PLAN.md), [APPROVAL](tasks/plans/TASK-NN-021/APPROVAL.md), [REPORT](tasks/plans/TASK-NN-021/REPORT.md), [CHANGE_REQUEST](tasks/plans/TASK-NN-021/CHANGE_REQUEST.md) |
 | 22 | VS-022 | Alternatif Direct API-SSL dan perpindahan mode | Selesai dengan pengecualian publik (`COMPLETE/ACCEPTED_WITH_EXCEPTION`) | [REPORT](tasks/plans/TASK-NN-022/REPORT.md), [keputusan](tasks/plans/TASK-NN-022/CHANGE_REQUEST.md) |
 | 23 | VS-023 | Penghentian dan pemulihan layanan manual di seluruh jalur koneksi | Selesai dengan pengecualian publik (`COMPLETE/ACCEPTED_WITH_EXCEPTION`) | [REPORT](tasks/plans/TASK-NN-023/REPORT.md), [persetujuan](tasks/plans/TASK-NN-023/APPROVAL.md) |
-| 24 | VS-024 | Laporan, pemulihan cadangan, penguatan keamanan, dan uji coba | Aplikasi/lab terverifikasi; penerimaan nyata terbuka (`IN_PROGRESS`) | [PLAN](tasks/plans/TASK-NN-024/PLAN.md), [APPROVAL](tasks/plans/TASK-NN-024/APPROVAL.md), [REPORT](tasks/plans/TASK-NN-024/REPORT.md) |
+| 24 | VS-024 | Laporan, pemulihan cadangan, penguatan keamanan, dan uji coba | Selesai, diterima bersyarat untuk pemasangan nyata (`COMPLETE/ACCEPTED_WITH_EXCEPTION`) | [PLAN](tasks/plans/TASK-NN-024/PLAN.md), [APPROVAL](tasks/plans/TASK-NN-024/APPROVAL.md), [REPORT](tasks/plans/TASK-NN-024/REPORT.md) |
 | 25 | VS-025 | REST API Android pelanggan dan popup pengelolaan akses | Selesai (`COMPLETE`), penerimaan lokal | [Rencana](tasks/plans/TASK-NN-API-001/PLAN.md); [persetujuan](tasks/plans/TASK-NN-API-001/APPROVAL.md); [perubahan](tasks/plans/TASK-NN-API-001/CHANGE_REQUEST.md); [laporan](tasks/plans/TASK-NN-API-001/REPORT.md) |

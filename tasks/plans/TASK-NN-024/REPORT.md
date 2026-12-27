@@ -1,14 +1,24 @@
 # Laporan - operasi, pemulihan dan kesiapan uji coba
 
-Status: IN_PROGRESS
+Status: PASS
 Task-ID: TASK-NN-024
 VS: VS-024
 Label: NUSANET-DOMAIN / NUSACORE-DELTA
 Tanggal: 27 Desember 2026
 Commit-Dasar: 8300bcff77107026c76524c45595de5b22a8e713
-Produksi: TUNDA
+Penerimaan: ACCEPTED_WITH_EXCEPTION
+Pemasangan-nyata: DISETUJUI_BERSYARAT
+Penggunaan-rutin-di-lokasi: NOT_VERIFIED
 
-Pekerjaan dilanjutkan 27 Desember 2026 setelah pengguna kembali. Bagian aplikasi, dokumen dan pengujian laboratorium telah diselesaikan; penerimaan produksi tetap terbuka. Titik serah terima terbaru ada pada [RESUME.md](RESUME.md). Bagian yang telah diverifikasi disimpan sebagai commit lokal; push hasil VS-024 belum diotorisasi.
+Implementasi VS-024 disimpan pada commit b372f0df8545d28832d74e250e8b37b3bcd3293a dan sudah di-push ke origin/main sesuai perintah pengguna. Perubahan catatan penerimaan berikutnya belum di-push.
+
+## Arahan dan hasil peninjauan penerimaan terbaru
+
+27 Desember 2026: pengguna meminta penanganan temuan dependensi sementara ditunda dan menjelaskan bahwa aplikasi akan dilanjutkan ke lingkungan nyata. Penanganan dependensi DEFERRED_BY_USER; hasil audit historis tetap dicatat sebagai temuan, bukan PASS.
+
+Peninjauan bukti teknis peran Owner/platform selesai dan dituangkan pada [paket penerimaan](OWNER_PLATFORM_ACCEPTANCE.md), termasuk pemetaan G01-G15 dan penjelasan server/gateway. Tidak menjalankan ulang atau mengarang bukti pengujian. Pengguna kemudian menyatakan berwenang mewakili Owner/platform dan menerima hasilnya secara bersyarat melalui jawaban "Saya berwenang dan menerima bersyarat".
+
+[Tambahan penerimaan](ACCEPTANCE_ADDENDUM.md) mengajukan penerimaan aplikasi bersyarat sebelum pemasangan nyata terbatas. Pemeriksaan layanan pada server tujuan dan jalur yang dipilih dilaksanakan saat pemasangan, sebelum penggunaan rutin. Gateway tambahan hanya diperlukan untuk Secure Tunnel; Local Connector tidak memerlukannya. Perubahan batas penerimaan telah disetujui pengguna dan dicatat pada APPROVAL.md. PLAN asli tidak diubah. REPORT PASS dengan ACCEPTED_WITH_EXCEPTION untuk hasil aplikasi/lab; verifikasi lokasi menjadi bagian pemasangan nyata sebelum penggunaan rutin.
 
 ## Hasil pekerjaan <!-- Result -->
 
@@ -47,14 +57,14 @@ Pemeriksaan izin UI pada GET berkonteks memakai snapshot sementara dalam satu pe
 
 ## Pemeriksaan penerimaan <!-- Acceptance -->
 
-Kemajuan yang diterima tetap **24/25**, VS-024 **IN_PROGRESS**. Bagian perangkat lunak/laboratorium tidak menutup penerimaan produksi. check-report tetap ditolak selama Status bukan PASS; penolakan ini disengaja untuk menjaga batas penerimaan, bukan dilewati dengan mengganti status.
+Pengguna berwenang mewakili Owner/platform telah menerima hasil aplikasi b372f0d secara bersyarat dan menyetujui ACCEPTANCE_ADDENDUM.md. VS-024 **COMPLETE/ACCEPTED_WITH_EXCEPTION**; kemajuan penerimaan aplikasi **25/25** setelah check-report lulus. Ini serah terima aplikasi/lab untuk pemasangan nyata terbatas; penggunaan rutin di lokasi tetap NOT_VERIFIED. Status PASS berdasarkan persetujuan yang benar-benar diterima, bukan dengan menghapus pengecualian atau meluluskan hasil yang belum diuji.
 
 - G01-G06/G10/G14: bukti aplikasi dan regresi gabungan sudah dirangkum, seluruh 526 kasus PHP dan 86 tes JavaScript memiliki bukti lulus. Penerimaan sebelumnya tetap mengikuti REPORT masing-masing.
 - G07-G09/G11-G12: bukti dua CHR/adapter produksi sebelumnya tetap berlaku pada cakupan lab. Endpoint Direct API-SSL publik DEFERRED_BY_USER/NOT_VERIFIED; modem pelanggan fisik pada jalur tulis belum diverifikasi. Router LIMITED.
 - G13: pemulihan terisolasi dan fitur kondisi/ekspor lulus. Salinan di luar server utama, retensi, worker/penjadwal/SSR serta latihan pemulihan pada server tujuan belum diterima. RPO 24 jam/RTO 60 menit tetap usulan kebijakan.
-- G15: beban sintetis lulus, tetapi penerimaan Owner dan pengelola platform nyata belum dilakukan. Tidak ada tanda tangan atau keputusan lanjut yang direkayasa.
-- Keamanan dependensi belum lulus. Pengkajian dan perbaikan paket memerlukan rencana/persetujuan tersendiri karena PLAN melarang perubahan dependensi pada tugas ini.
-- Gateway Ubuntu lama LAB_ONLY, konfigurasi dua peer belum terbukti otomatis pulih setelah reboot. Server/VPS tujuan dan jalur publik belum tersedia; tidak ada perubahan VM/gateway/router fisik dalam VS-024.
+- G15: beban sintetis dan peninjauan bukti teknis Owner/platform selesai. Pengguna menerima hasil aplikasi serta tambahan penerimaan secara bersyarat. Penerimaan manual dicatat dari jawaban sebenarnya; tidak ada tanda tangan atau keputusan popup yang direkayasa.
+- Penanganan dependensi DEFERRED_BY_USER sesuai arahan terbaru. Audit historis belum lulus; temuan tidak dihapus atau dijadikan PASS. Tidak ada pembaruan paket.
+- Gateway Ubuntu lama LAB_ONLY, konfigurasi dua peer belum terbukti otomatis pulih setelah reboot. Target pemasangan berikutnya sedang ditentukan pengguna; belum ada bukti pemeriksaan lokasi. Gateway hanya disyaratkan untuk Secure Tunnel dan endpoint publik untuk Direct API-SSL; tidak ada perubahan VM/gateway/router fisik pada penerimaan ini.
 
 ## Bukti <!-- Evidence -->
 
@@ -68,8 +78,8 @@ Kemajuan yang diterima tetap **24/25**, VS-024 **IN_PROGRESS**. Bagian perangkat
 
 ## Serah terima <!-- Handoff -->
 
-Bagian aplikasi/dokumen serta regresi selesai diverifikasi dan disimpan sebagai commit lokal. **Push belum diotorisasi untuk hasil VS-024.** check-report tetap BLOCKED karena penerimaan nyata belum selesai. Jangan membuka VS berikutnya atau mengubah angka kemajuan menjadi 25/25.
+Bagian aplikasi/dokumen serta regresi selesai diverifikasi pada b372f0d yang sudah di-push. Peninjauan teknis dan penerimaan manual Owner/platform selesai sesuai jawaban pengguna dan tambahan yang disetujui. Perubahan dokumentasi terbaru belum diotorisasi untuk push. Pemeriksaan laporan dijalankan ulang setelah persetujuan, dengan seluruh batas hasil lokasi tetap terlihat.
 
 Catatan pelaksana regresi: putaran awal mewarisi lingkungan proses induk sehingga tidak digunakan sebagai bukti. Perbaikannya memaksakan seluruh variabel pengujian ke proses anak dan menolak lingkungan/database yang tidak cocok sebelum penyiapan data. Seluruh kelas pada putaran tersebut memakai transaksi; pembandingan ulang data tersimpan hanya menemukan penambahan izin/audit yang telah diotorisasi, seperti dirinci dalam bukti. Target uji baru dan log awal tetap privat, tanpa reset/penghapusan data.
 
-Pekerjaan penerimaan tersisa: penilaian/perbaikan dependensi dengan persetujuan, server/gateway yang dipelihara dan tahan reboot, layanan SSR/antrean/penjadwal, cadangan di luar server/retensi serta latihan pemulihan tujuan, endpoint publik yang sah, satu pelanggan/modem fisik yang diotorisasi, kemudian peninjauan bukti oleh Owner dan pengelola platform sebenarnya. Gunakan bukti lulus yang masih berlaku; ulangi hanya ketika kode/lingkungan terkait berubah atau ada kegagalan/temuan baru.
+Penerimaan hasil aplikasi selesai secara bersyarat. Langkah berikutnya adalah menyusun pemasangan nyata pada target/jalur yang dipilih pengguna. Penanganan dependensi ditunda pengguna. Pada tahap pemasangan berikutnya, buktikan layanan server, startup/reboot, cadangan terpisah/pemulihan dan satu pelanggan uji. Gateway hanya untuk Secure Tunnel; endpoint publik hanya untuk pemasangan Direct API-SSL. Penggunaan rutin tetap memerlukan hasil pemeriksaan lokasi. Gunakan bukti lulus yang masih berlaku; ulangi hanya ketika kode/lingkungan terkait berubah atau ada kegagalan/temuan baru.

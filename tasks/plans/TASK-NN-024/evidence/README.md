@@ -1,6 +1,6 @@
 # Cara membaca bukti VS-024
 
-Seluruh contoh beban/browser/pemulihan memakai data sintetis dan target khusus. PASS laboratorium tidak menyatakan produksi bebas kendala. REPORT tetap IN_PROGRESS sampai penerimaan sebenarnya tersedia.
+Seluruh contoh beban/browser/pemulihan memakai data sintetis dan target khusus. PASS laboratorium tidak menyatakan produksi bebas kendala. Pengguna berwenang mewakili Owner/platform sudah menerima hasil aplikasi secara bersyarat melalui percakapan: REPORT/check-report PASS dan VS-024 COMPLETE/ACCEPTED_WITH_EXCEPTION. Pemeriksaan lokasi tetap dilakukan saat pemasangan sebelum penggunaan rutin.
 
 1. `schema-additive.json`: cadangan sebelum migrasi pada aplikasi aktif dan pembandingan 52 tabel lama; bukan restore aktif.
 2. `recovery-runtime.json`: pencadangan dan pg_restore nyata pada database baru milik tugas ini, termasuk media, penolakan arsip dan pengembalian pengaman. Tidak mengirim perintah perangkat.
@@ -9,9 +9,10 @@ Seluruh contoh beban/browser/pemulihan memakai data sintetis dan target khusus. 
 5. `dependency-audit.json`: hasil registry resmi Composer/npm pada 27 Desember 2026. Composer belum bersih; jangan menafsirkan hasil ini sebagai semua peringatan sudah dinilai atau diperbaiki.
 6. `regression-summary.json`: seluruh 526 kasus PHP dan 86 tes JavaScript tercakup oleh gabungan hasil lulus yang relevan, termasuk putaran ulang kegagalan. Nama tes dan hash sumber/log dicatat tanpa keluaran privat.
 7. `active-data-recheck.json`: pembandingan ulang 49 tabel lama data aktif persis sama; tiga perubahan tersisa sesuai sinkronisasi izin yang diotorisasi. Tabel sementara dan tabel tambahan tidak termasuk pembandingan lama.
-8. `quality-review.json` dan `report-gate.txt`: peninjauan sumber serta batas pemeriksaan laporan; BLOCKED bukan PASS penerimaan.
+8. `quality-review.json` dan `report-gate.txt`: peninjauan sumber serta pemeriksaan laporan terbaru yang PASS setelah tambahan penerimaan disetujui. Hasil lokasi dan audit dependensi tidak ikut dijadikan PASS.
 9. Manifest PDF menyimpan hash sumber, gambar dan keluaran. Delapan PDF/402 halaman dirender dan diperiksa; bab baru diperiksa visual.
 10. `publication-portability.json`: sumber LF, HTML dan PDF cocok dengan bita Git. Tujuh PDF pengguna dibandingkan dengan gambar halaman sebelumnya; acuan kode instalasi diperbarui dan diperiksa kembali. Kecocokan checksum Windows/Linux bukan pengujian instalasi server Linux.
+11. `acceptance-review.json`: pencatatan peninjauan bukti dan jawaban penerimaan pengguna yang sebenarnya. Tidak mengklaim ada tes runtime atau tanda tangan akun aplikasi baru.
 
 Pengulangan yang memadai bila diperlukan:
 

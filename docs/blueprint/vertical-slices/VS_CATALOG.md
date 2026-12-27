@@ -1,5 +1,11 @@
 # Katalog Bagian Fitur
 
+## Penerimaan aplikasi 27 Desember 2026
+
+**25/25 VS aplikasi diterima. VS-024 COMPLETE/ACCEPTED_WITH_EXCEPTION; REPORT/check-report PASS.** Pengguna berwenang mewakili Owner/platform menjawab "Saya berwenang dan menerima bersyarat" atas hasil b372f0d dan tambahan penerimaan. Penanganan dependensi DEFERRED_BY_USER; audit tetap memiliki temuan.
+
+Ini serah terima aplikasi/lab untuk pemasangan nyata terbatas, bukan hasil lulus penggunaan rutin di lokasi. Layanan server, startup/reboot, cadangan dan satu pelanggan uji diperiksa ketika dipasang. Gateway tambahan hanya untuk Secure Tunnel; endpoint publik untuk Direct API-SSL. Router LIMITED dan Ubuntu lama LAB_ONLY tetap berlaku. [Penerimaan dan batas](../../../tasks/plans/TASK-NN-024/OWNER_PLATFORM_ACCEPTANCE.md). Bagian berikut mencatat riwayat sebelum keputusan ini.
+
 ## Posisi terbaru 26 Desember 2026
 
 **24/25 VS diterima.** VS-022 dan VS-023 COMPLETE/ACCEPTED_WITH_EXCEPTION; endpoint publik tetap NOT_VERIFIED. Dua CHR ROS6/ROS7 dan sesi virtual telah diuji. [REPORT VS-023](../../../tasks/plans/TASK-NN-023/REPORT.md) memisahkan bukti aplikasi/perangkat. VS-024 belum selesai; produksi TUNDA, router LIMITED dan gateway LAB_ONLY. Bagian berikut adalah riwayat.

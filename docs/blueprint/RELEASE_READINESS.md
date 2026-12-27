@@ -1,5 +1,11 @@
 # Kesiapan Rilis
 
+## Penerimaan aplikasi 27 Desember 2026
+
+**25/25 VS aplikasi diterima. VS-024 COMPLETE/ACCEPTED_WITH_EXCEPTION; REPORT/check-report PASS.** Pengguna berwenang mewakili Owner/platform menjawab "Saya berwenang dan menerima bersyarat" atas hasil b372f0d dan tambahan penerimaan. Penanganan dependensi DEFERRED_BY_USER; audit tetap memiliki temuan.
+
+Ini serah terima aplikasi/lab untuk pemasangan nyata terbatas, bukan hasil lulus penggunaan rutin di lokasi. Layanan server, startup/reboot, cadangan dan satu pelanggan uji diperiksa ketika dipasang. Gateway tambahan hanya untuk Secure Tunnel; endpoint publik untuk Direct API-SSL. Router LIMITED dan Ubuntu lama LAB_ONLY tetap berlaku. [Penerimaan dan batas](../../tasks/plans/TASK-NN-024/OWNER_PLATFORM_ACCEPTANCE.md). Bagian berikut mencatat riwayat sebelum keputusan ini.
+
 ## Pemeriksaan A — Cetak biru
 
 PASS bila struktur, cakupan, ketertelusuran, dan kumpulan referensi tugas konsisten. Paket v1.2 menargetkan Pemeriksaan A PASS setelah validator dan pemeriksaan manual.

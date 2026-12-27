@@ -75,6 +75,8 @@ Jika proses gagal, aplikasi mencoba cadangan pengaman. Validasi jaringan tetap d
 
 ## 7. Batas hasil pengujian saat ini
 
+Arahan terbaru 27 Desember 2026: penanganan temuan dependensi ditunda pengguna (DEFERRED_BY_USER); hasil audit tetap dipertahankan. Peninjauan bukti teknis Owner/platform selesai dan dapat ditinjau pada [paket penerimaan](../../tasks/plans/TASK-NN-024/OWNER_PLATFORM_ACCEPTANCE.md). Pengguna berwenang mewakili Owner/platform sudah menerima hasilnya secara bersyarat melalui percakapan. VS-024 COMPLETE/ACCEPTED_WITH_EXCEPTION; hasil lokasi tetap belum diverifikasi. Pemeriksaan layanan pada server tujuan dilakukan saat pemasangan nyata. Gateway Secure Tunnel hanya diperlukan jika memilih jalur tersebut; Local Connector tidak memerlukannya. Rincian [pembagian server/gateway](DEPLOYMENT.md).
+
 Uji virtual sebelumnya membuktikan alur PPPoE dan isolasi dua CHR RouterOS 6.49.24/7.25.3. VS-024 menambahkan pengujian pemulihan dan beban sintetis. Endpoint publik, jalur tulis sampai modem pelanggan fisik, gateway produksi yang pulih otomatis setelah reboot, serta lingkungan server tujuan tetap harus diterima menurut bukti sebenarnya. Router tetap LIMITED.
 
 Audit 27 Desember 2026: npm tidak menemukan peringatan, sedangkan Composer melaporkan peringatan pada 11 paket yang terkunci. Ini laporan registry, bukan bukti semua jalur tersebut dapat dieksploitasi. Keterjangkauan, versi perbaikan dan pengujian pembaruannya harus ditangani sebelum penerimaan keamanan. Alat Composer juga memberi peringatan pembaruan keamanan. Jangan melakukan pembaruan paket tanpa rencana dan persetujuan. Rincian: [audit dependensi](../../tasks/plans/TASK-NN-024/evidence/dependency-audit.json).

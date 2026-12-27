@@ -15,6 +15,7 @@
     "Endpoint publik dan satu pelanggan/modem fisik belum diverifikasi.",
     "Penerimaan Owner/pengelola platform sebenarnya belum dilakukan."
   ],
-  "pemeriksa_laporan": "BLOCKED: REPORT status not PASS; sesuai penerimaan yang masih terbuka, tidak dilewati.",
-  "batas": "Peninjauan sumber dan bukti terarah; bukan jaminan tidak ada cacat atau semua pemasangan nyata bebas kendala. Router LIMITED, Ubuntu lama LAB_ONLY dan produksi TUNDA."
+  "pemeriksa_laporan": "PASS setelah tambahan penerimaan disetujui pengguna yang berwenang. Status penerimaan aplikasi ACCEPTED_WITH_EXCEPTION; pemeriksaan lokasi tetap NOT_VERIFIED.",
+  "batas": "Peninjauan sumber dan bukti terarah; bukan jaminan tidak ada cacat atau semua pemasangan nyata bebas kendala. Router LIMITED, Ubuntu lama LAB_ONLY dan produksi TUNDA.",
+  "penerimaan_terbaru": "Pengguna menerima bersyarat hasil aplikasi/lab b372f0d untuk pemasangan nyata terbatas. Penanganan dependensi DEFERRED_BY_USER. Pengecualian tidak menjadikan audit atau hasil lokasi PASS."
 }

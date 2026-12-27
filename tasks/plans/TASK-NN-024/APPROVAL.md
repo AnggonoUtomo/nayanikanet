@@ -18,3 +18,19 @@ APPROVAL tetap PENDING sampai pengguna menyetujui rincian PLAN terbaru. Jangan m
 ## Persetujuan terbaru
 
 27 Desember 2026: pengguna menjawab "disetujui, langsung kerjakan bro" setelah PLAN terbaru beserta rincian pemulihan terisolasi diajukan. Persetujuan mencakup PLAN dengan hash di atas. PLAN dibekukan; status DRAFT pada naskah adalah riwayat penulisan. Paragraf PENDING sebelumnya adalah riwayat sebelum persetujuan ini. Seluruh batas target dan penerimaan tetap berlaku.
+
+
+## Penerimaan hasil aplikasi oleh Owner/platform
+
+Status penerimaan: APPROVED / ACCEPTED_WITH_EXCEPTION.
+Tanggal: 27 Desember 2026.
+Pihak penerima: pengguna melalui percakapan, yang menyatakan berwenang mewakili penerimaan Owner/platform.
+Commit aplikasi yang diterima: b372f0df8545d28832d74e250e8b37b3bcd3293a.
+
+Pertanyaan yang dijawab meminta penerimaan aplikasi commit tersebut untuk dilanjutkan ke pemasangan nyata terbatas, dengan persetujuan ACCEPTANCE_ADDENDUM.md. Penanganan dependensi ditunda; pemeriksaan server, koneksi yang dipilih, cadangan dan pelanggan uji diselesaikan saat pemasangan sebelum penggunaan rutin. Pertanyaan juga menegaskan tidak membuat tanda tangan akun aplikasi atas nama orang lain.
+
+Jawaban pengguna persis: **"Saya berwenang dan menerima bersyarat"**.
+
+Persetujuan ini menerima hasil aplikasi/lab dan pemisahan pemeriksaan lokasi menurut [tambahan penerimaan](ACCEPTANCE_ADDENDUM.md). VS-024 diserahterimakan COMPLETE/ACCEPTED_WITH_EXCEPTION. Penerimaan ini manual melalui percakapan; tidak mengklaim pengguna mencoba sendiri seluruh alur atau telah menandatangani popup dua akun.
+
+Penanganan dependensi DEFERRED_BY_USER; audit historis tetap memiliki temuan. Kesiapan penggunaan rutin di lokasi, layanan server serta router/modem fisik tetap NOT_VERIFIED sampai pemeriksaan pemasangan selesai. Router LIMITED dan Ubuntu lama LAB_ONLY. Tidak ada perluasan izin operasi perangkat, pembukaan port atau restore data aktif. PLAN/hash persetujuan implementasi tetap seperti semula. Persetujuan ini tidak mengotorisasi push perubahan dokumentasi berikutnya.
