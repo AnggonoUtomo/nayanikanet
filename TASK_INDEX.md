@@ -1,5 +1,13 @@
 # Indeks Tugas
 
+## Tugas terbaru — Alur contoh untuk pelatihan awal
+
+| Tugas | Bagian terkait | Status | Hasil yang direncanakan |
+|---|---|---|---|
+| [TASK-NN-DEMO-001](tasks/plans/TASK-NN-DEMO-001/REPORT.md) | Tambahan pelatihan VS-024 | COMPLETE / PASS | Satu seeder/perintah perjalanan pelanggan dan panduan pembina; 15/15 tes, 154 pemeriksaan lulus; akun, keanggotaan, role/permission dan perangkat tetap utuh. |
+
+27 Desember 2026: PLAN disetujui melalui jawaban "setuju bro"; implementasi dan penerimaan teknis selesai. Operator LATIHAN-NUSANET belum tersedia pada workspace; seeder diuji pada basis data testing, bukan diisikan ke data bisnis aktif. Siapkan target pelatihan sesuai panduan sebelum penggunaan. Penerimaan aplikasi tetap 25/25 VS; commit dokumentasi penerimaan a3165b7 sudah di origin/main. Push tugas tambahan belum diotorisasi. Catatan berbeda di bawah merupakan riwayat.
+
 ## Penerimaan aplikasi selesai - 27 Desember 2026
 
 **25/25 VS aplikasi diterima. VS-024 COMPLETE/ACCEPTED_WITH_EXCEPTION; REPORT dan check-report PASS.** Pengguna menyatakan berwenang mewakili Owner/platform dan menjawab **"Saya berwenang dan menerima bersyarat"** atas hasil aplikasi b372f0d serta tambahan penerimaannya. Ini penerimaan manual melalui percakapan; tidak membuat tanda tangan atau riwayat popup akun lain.

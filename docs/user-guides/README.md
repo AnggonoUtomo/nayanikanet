@@ -2,6 +2,8 @@
 
 Untuk memasang sistem dari awal, gunakan [panduan instalasi bergambar](../installation/README.md), termasuk PDF 85 halaman. Panduan instalasi terpisah dari petunjuk pemakaian per peran di bawah.
 
+Untuk pembinaan awal, gunakan [contoh satu alur pelanggan](../training/LIFECYCLE_EXAMPLE.md). Panduan tambahan ini menyediakan satu perintah pengisian pada salinan pelatihan, cerita pelanggan sampai diarsipkan, dua kuitansi dan urutan penjelasan per peran; akun/role/permission tetap utuh. Ini naskah tambahan, bukan revisi PDF edisi di bawah.
+
 Panduan utama berbahasa Indonesia sederhana mencakup 40 bab dari penyiapan sampai penutupan layanan, matriks hak, enam jalur peran, contoh rupiah/tanggal, pemecahan masalah dan 18 tangkapan layar bernomor. Edisi 27 Desember 2026 mencakup Direct API-SSL, perpindahan jalur, henti/pulih satu pelanggan, ringkasan operasi, ekspor, pengaman pemulihan dan popup penerimaan uji coba. Tujuh PDF berisi total 317 halaman.
 
 - **Dalam aplikasi:** Akun > Panduan pengguna (`/account/guide`). Panel bantuan **?** tetap tersedia dan menautkan bab terkait serta PDF.

@@ -1,0 +1,1 @@
+PASS structural; human must verify approval, scope, dependencies, contracts, and risk.

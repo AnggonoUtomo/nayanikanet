@@ -1,5 +1,13 @@
 # Status - NusaNet Cloud
 
+## Tugas terbaru — Alur contoh untuk pelatihan awal
+
+27 Desember 2026: [TASK-NN-DEMO-001](tasks/plans/TASK-NN-DEMO-001/REPORT.md) **COMPLETE / PASS** setelah pengguna menjawab "setuju bro" atas PLAN. Satu perintah pengisian alur pelanggan dan [panduan pembina](docs/training/LIFECYCLE_EXAMPLE.md) tersedia: satu pelanggan, satu tagihan Rp150.000, dua pembayaran, penangguhan/pengaktifan administratif dan pengakhiran/arsip. Pengulangan aman dan dua proses bersamaan diuji. **15/15 tes, 154 pemeriksaan lulus** pada basis data testing. Akun, keanggotaan, role/permission, pengaturan awal, operator lain dan perangkat tetap utuh.
+
+Operator LATIHAN-NUSANET belum tersedia pada workspace menurut pemeriksaan baca saja. Seeder belum dijalankan pada basis data bisnis aktif. Untuk penggunaan, siapkan operator/Owner melalui alur aplikasi pada salinan pelatihan lokal/testing, lalu jalankan perintah sesuai panduan. Data akhirnya dicari pada filter pelanggan Diarsipkan dan langganan Diakhiri. Perubahan tugas ini disimpan lokal; push belum diotorisasi.
+
+Kemajuan aplikasi tetap **25/25 VS diterima dengan batas penerimaan yang telah dicatat**. Commit dokumentasi penerimaan **a3165b7 sudah di-push ke origin/main**; keterangan belum di-push pada catatan sebelumnya merupakan riwayat. Pemasangan nyata belum dimulai. Rencana tambahan ini tidak mengubah status bukti produksi atau pengecualian sebelumnya.
+
 ## Penerimaan aplikasi selesai - 27 Desember 2026
 
 **25/25 VS aplikasi diterima. VS-024 COMPLETE/ACCEPTED_WITH_EXCEPTION; REPORT dan check-report PASS.** Pengguna menyatakan berwenang mewakili Owner/platform dan menjawab **"Saya berwenang dan menerima bersyarat"** atas hasil aplikasi b372f0d serta tambahan penerimaannya. Ini penerimaan manual melalui percakapan; tidak membuat tanda tangan atau riwayat popup akun lain.

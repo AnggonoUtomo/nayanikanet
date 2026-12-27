@@ -1,0 +1,18 @@
+{
+  "style": {
+    "exit_code": 0,
+    "output": "{\"tool\":\"pint\",\"result\":\"passed\"}"
+  },
+  "blueprint": {
+    "exit_code": 0,
+    "output": "PASS: blueprint structure, counts, links, traceability, and scripts validated."
+  },
+  "diff": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "report": {
+    "exit_code": 0,
+    "output": "PASS structural; human must verify approval, scope, dependencies, contracts, and risk.\nPASS structural; human must inspect evidence and actual source diff."
+  }
+}

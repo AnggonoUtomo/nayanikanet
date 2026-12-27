@@ -9,6 +9,7 @@ Edisi: 27 Desember 2026. Panduan untuk pembaca awam ini berisi **85 halaman dan 
 - [Panduan gateway terperinci dan contoh JSON](../network/GATEWAY_MANAGEMENT.md).
 - [Temuan/revisi gateway edisi terbaru](../../tasks/plans/TASK-NN-DOC-005/REPORT.md).
 - [Hasil pembaruan operasi dan batas penerimaan VS-024](../../tasks/plans/TASK-NN-024/REPORT.md).
+- [Contoh satu alur pelanggan untuk pembinaan awal](../training/LIFECYCLE_EXAMPLE.md): satu perintah pada salinan pelatihan, dari pendaftaran sampai penutupan, tanpa mengubah akun/hak akses atau perangkat. Panduan tambahan ini terpisah dari PDF instalasi edisi di atas.
 
 ## Pilih jalur yang dibutuhkan
 

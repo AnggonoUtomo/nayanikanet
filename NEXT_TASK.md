@@ -1,5 +1,13 @@
 # Tugas berikutnya - pemasangan nyata terbatas
 
+## Tugas terbaru — Alur contoh untuk pelatihan awal
+
+27 Desember 2026: [TASK-NN-DEMO-001](tasks/plans/TASK-NN-DEMO-001/REPORT.md) **COMPLETE / PASS**. PLAN disetujui melalui jawaban "setuju bro"; satu seeder/perintah alur lengkap dan [panduan pembina](docs/training/LIFECYCLE_EXAMPLE.md) selesai. **15/15 tes, 154 pemeriksaan lulus**, termasuk dua proses bersamaan dan pembacaan halaman aplikasi. Akun, keanggotaan, role/permission dan perangkat tetap utuh.
+
+Langkah penggunaan berikutnya: siapkan salinan aplikasi/basis data pelatihan, buat/aktifkan operator LATIHAN-NUSANET beserta Owner melalui aplikasi, lalu jalankan `php artisan nusanet:seed-lifecycle --operator=LATIHAN-NUSANET --confirm-training`. Operator tersebut belum ada pada workspace; pengisian basis data bisnis aktif belum dilakukan. Jangan menjalankan seeder akun/izin lama atau operasi perangkat untuk memaksa contoh berhasil. Pemasangan nyata tetap memerlukan target/rencana konkret; tidak otomatis dimulai oleh tugas pelatihan. Push tambahan ini belum diotorisasi.
+
+Aplikasi tetap 25/25 VS diterima; commit penerimaan a3165b7 sudah di origin/main. Tugas tambahan ini mendahului penentuan target pemasangan nyata. Bagian berikut merupakan riwayat sebelum permintaan pelatihan.
+
 ## Penerimaan aplikasi selesai - 27 Desember 2026
 
 **25/25 VS aplikasi diterima. VS-024 COMPLETE/ACCEPTED_WITH_EXCEPTION; REPORT dan check-report PASS.** Pengguna menyatakan berwenang mewakili Owner/platform dan menjawab **"Saya berwenang dan menerima bersyarat"** atas hasil aplikasi b372f0d serta tambahan penerimaannya. Ini penerimaan manual melalui percakapan; tidak membuat tanda tangan atau riwayat popup akun lain.

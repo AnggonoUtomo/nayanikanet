@@ -1,0 +1,31 @@
+{
+  "task": "TASK-NN-DEMO-001",
+  "scope": "Berkas sumber dan bukti tugas; manifest tidak menghitung dirinya sendiri.",
+  "files": {
+    "NEXT_TASK.md": "a900a834f531b60c452de893c461393f1838eef47af04070789400ad00c6d238",
+    "SESSION_HANDOFF.md": "6d2816c47eb6be5228ab126dfe49f6d8bfcd2f0d158badf381586a234a3e4a61",
+    "STATUS.md": "192a94f0e6788c45dcc338aca6b6f6ec50c29446e69d67226eedc1479ac40da5",
+    "TASK_INDEX.md": "380c4941e67062a69ac44249d8992ef3b045e612fd48c188120684b6ccb5bf8e",
+    "app/Modules/NusaNet/ReportingOperations/Console/SeedLifecycleCommand.php": "0e27e58f05ff14f86b86bf6eeef79378a4d00887b455dfc695efa2a0045d5176",
+    "app/Modules/NusaNet/ReportingOperations/Infrastructure/Seeders/LifecycleExampleSeeder.php": "1e8f3f7993a412aff3231328a06515c6b055e124afed020a3e94e2dcfc214032",
+    "app/Modules/NusaNet/ReportingOperations/Providers/ReportingOperationsServiceProvider.php": "ae7305c168863f65166326c4498edc71dd7fb32588a617fc0495937e4b050165",
+    "docs/installation/README.md": "5bc7acc2217ba0b5773e1a90857724e570235a09112707e13514c734fd79c125",
+    "docs/training/LIFECYCLE_EXAMPLE.md": "cdbecaf47a9917cb5a76cdae318975a1ee398d95d3e5d463e09f7e056662aa0e",
+    "docs/user-guides/README.md": "377e5558c61bca091928d83d101554751528f90da4a4b71ddd61a740c50eac98",
+    "tasks/plans/TASK-NN-DEMO-001/APPROVAL.md": "2a9ebc61735e88dd2d6017156fa8a3c359c798e99f0f983456843b3730107052",
+    "tasks/plans/TASK-NN-DEMO-001/PLAN.md": "e2ffae6738778a7b12f3411306e7e3a6b8485e56381c194b873908e37876dbcc",
+    "tasks/plans/TASK-NN-DEMO-001/REPORT.md": "93dcaeb6fa53fe4bcd5f8da151907d02853c975d67111f77bc4da044ac1660cf",
+    "tasks/plans/TASK-NN-DEMO-001/TODO.md": "95471d7a3fd92cfda4541e8089dad5d62c4bdb9589a4e6ffbe56eed9ad2dc62b",
+    "tasks/plans/TASK-NN-DEMO-001/evidence/README.md": "456183c2ae411141f16b8fb139b408779132b8246ea156890f55b30bf88a1216",
+    "tasks/plans/TASK-NN-DEMO-001/evidence/local-target.json": "a9dc7edc6426c78fdac496afbbcc0738fc630934daf4fbdfcfd488c5443ccf1d",
+    "tasks/plans/TASK-NN-DEMO-001/evidence/phpunit-result.json": "f983e91a77efe945d164b03274eb497ac3baf9685c9748e5099961d8531a2a50",
+    "tasks/plans/TASK-NN-DEMO-001/evidence/phpunit.xml": "26bb665f0a808d9f5a9f3ae2ddd7ff736f4fb432f16db535668ff4093aaa663b",
+    "tasks/plans/TASK-NN-DEMO-001/evidence/plan-gate.txt": "0a227e9707b09befe8a4164aa1ebbd0db2d8c31231cf68d0954a130298e26696",
+    "tasks/plans/TASK-NN-DEMO-001/evidence/quality-checks.json": "d1b73ed59e7865082ed7b4b8669708d2285a37c239ea072ea84e14073056923f",
+    "tasks/plans/TASK-NN-DEMO-001/evidence/quality-review.json": "01102c27d73a760523c8fc47ba354d6f4acb2cc122441f2b74f395db7e3698b9",
+    "tasks/plans/TASK-NN-DEMO-001/evidence/report-gate.txt": "9f8631060d1c9e72b69d65235463e56e7f7da8407b43a8c485d0483b1dcdbefa",
+    "tests/Feature/LifecycleExampleConcurrencyTest.php": "db226b996925491362b4d60d459e365c26eb914d5403d249db50e5fbf26dda77",
+    "tests/Feature/LifecycleExampleSeederTest.php": "5eafbb0028a5f44ff1bfd9f5d40f5ad4cba168004a3b25a2f0ce83032f43ac39",
+    "tests/Support/LifecycleExampleWorker.php": "a845a964524c08d6a7d2f0dee77fc1901c44ca88f5e3f75113742c20a3a7dedd"
+  }
+}

@@ -1,5 +1,17 @@
 # Catatan Serah Terima Sesi
 
+## Tugas terbaru — Alur contoh untuk pelatihan awal
+
+27 Desember 2026: [TASK-NN-DEMO-001](tasks/plans/TASK-NN-DEMO-001/REPORT.md) **COMPLETE / PASS**. Pengguna menyetujui PLAN melalui jawaban "setuju bro". APPROVAL mencatat hash e2ffae6738778a7b12f3411306e7e3a6b8485e56381c194b873908e37876dbcc; PLAN tetap beku dan check-plan lulus. Implementasi, panduan dan pengujian terarah selesai. Akun, keanggotaan, role/permission dan perangkat tidak diubah.
+
+Implementasi berada pada modul ReportingOperations: Infrastructure/Seeders/LifecycleExampleSeeder.php, Console/SeedLifecycleCommand.php, dan pendaftaran perintah pada provider yang sudah ada. Penggunaan: `php artisan nusanet:seed-lifecycle --operator=LATIHAN-NUSANET --confirm-training`. Target wajib lokal/testing, operator khusus aktif/kosong, Owner sah, seluruh Policy terpenuhi dan metode Tunai tersedia. Temuan awal bahwa seeder lama memilih layanan/tagihan umum ditangani dengan tidak memakainya. Jangan mengganti pemanggilan ini dengan DatabaseSeeder atau pengisi izin/akun lama.
+
+Cerita akhirnya: LATIHAN-001 Diarsipkan, langganan Diakhiri, satu tagihan Rp150.000 Lunas/sisa Rp0, dua pembayaran Rp100.000/Rp50.000 dan dua kuitansi. Pelunasan terjadi ketika Ditangguhkan, lalu pengaktifan kembali manual dilakukan terpisah. Pengisian satu transaksi memakai kunci operator dan hash cerita pada audit penyelesaian untuk pengulangan aman. Tidak ada router/connector/pemetaan/tugas jaringan yang dibuat. Panduan sederhana di docs/training/LIFECYCLE_EXAMPLE.md ditautkan dari indeks instalasi/pengguna; tiga gambar adalah aset contoh lama yang dijelaskan asalnya, bukan hasil tangkapan baru.
+
+Pengujian akhir **15/15, 154 pemeriksaan** mencakup data akhir, status ketika pembayaran dicatat, pengulangan melintasi bulan, pembatalan saat gagal, penolakan berbagai prasyarat, batas tahun/zona waktu, perbandingan akun/ACL/pengaturan/operator pembanding dan nihil transport/antrean/notifikasi. Dua proses PHP nyata membuat tepat satu cerita; fixture dibersihkan hanya dari database testing sesuai ID milik tes. Permintaan HTTP/Inertia membaca data arsip, rincian, dua kuitansi dan laporan; bukan uji visual browser baru. Hasil tersimpan pada direktori evidence tugas. Bukti JavaScript/SSR/PDF yang tidak terdampak dipakai kembali.
+
+Pemeriksaan lokal melalui transaksi baca saja membuktikan operator LATIHAN-NUSANET **belum ada**. Tidak menjalankan seeder pada basis data bisnis aktif dan tidak membuat Owner/keanggotaan secara diam-diam. Berikutnya untuk penggunaan: siapkan salinan pelatihan dan operator/Owner melalui alur aplikasi, kemudian jalankan perintah. Jangan menambah VS baru atau mengubah PLAN VS-024. Basis Git a3165b7 sudah di origin/main; tugas tambahan ini disimpan lokal dan push belum diotorisasi. Aplikasi tetap 25/25 diterima dengan pengecualian terdahulu; penundaan dependensi dan pemeriksaan lokasi belum berubah.
+
 ## Penerimaan aplikasi selesai - 27 Desember 2026
 
 **25/25 VS aplikasi diterima. VS-024 COMPLETE/ACCEPTED_WITH_EXCEPTION; REPORT dan check-report PASS.** Pengguna menyatakan berwenang mewakili Owner/platform dan menjawab **"Saya berwenang dan menerima bersyarat"** atas hasil aplikasi b372f0d serta tambahan penerimaannya. Ini penerimaan manual melalui percakapan; tidak membuat tanda tangan atau riwayat popup akun lain.
